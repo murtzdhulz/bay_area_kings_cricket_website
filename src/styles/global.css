@@ -1,16 +1,18 @@
 @import 'tailwindcss';
 
-/* CalCup brand: espresso and near-black grounds, gold and cream from the Tower wicket logo. */
+/* CalCup brand: espresso and near-black grounds, gold and cream from the Tower wicket logo.
+   Values match the CalCup Figma file and the calcup repo's tokens/calcup.tokens.json (Figma names in comments).
+   ink, panel and line are website-only for now; Figma has no variable for them yet. */
 @theme {
-  --color-gold: #ddb96f;
-  --color-gold-deep: #9c7130;
-  --color-gold-soft: #ecd7a6;
-  --color-cream: #f6f0e3;
-  --color-espresso: #1c110a;
+  --color-gold: #ddb96f; /* gold/100 */
+  --color-gold-deep: #9c7130; /* gold/dark */
+  --color-gold-soft: #f7e7bf; /* gold/light */
+  --color-cream: #f6f0e3; /* cream/100 */
+  --color-espresso: #1c110a; /* brown/espresso */
   --color-ink: #0f0905;
   --color-panel: #1a120c;
   --color-line: #3a2a1c;
-  --color-muted: #b8a993;
+  --color-muted: #f6f0e39e; /* text/muted: cream at 62% */
 
   --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
@@ -67,4 +69,109 @@
   background:
     radial-gradient(60% 60% at 50% 0%, rgb(221 185 111 / 0.28), transparent 70%),
     linear-gradient(180deg, #2a1a0e 0%, var(--color-ink) 85%);
+}
+
+/* ---------- Motion ----------
+   Borrowed from the Team Hero video: floodlights flicker on, the BAY AREA lettering settles, Phizenix fades up,
+   then the logo builds (stumps rise, bails drop, deck and cables draw, letters land) and a gold streak sweeps past.
+   Everything below runs only for visitors who have not asked their system for reduced motion. */
+:root {
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-logo: 0.9s;
+}
+
+@keyframes cc-grow-y { from { transform: scaleY(0.01); } to { transform: scaleY(1); } }
+@keyframes cc-grow-x { from { transform: scaleX(0.01); } to { transform: scaleX(1); } }
+@keyframes cc-drop { from { transform: translateY(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cc-rise { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes cc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes cc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes cc-settle { from { scale: 1.06; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes cc-pop { from { scale: 0.94; opacity: 0; } to { scale: 1; opacity: 1; } }
+@keyframes cc-up { from { translate: 0 18px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+@keyframes cc-flood { 0% { opacity: 0; } 14% { opacity: 0.9; } 22% { opacity: 0.25; } 34% { opacity: 1; } 100% { opacity: 1; } }
+@keyframes cc-streak {
+  0% { transform: translateX(-60vw) rotate(-14deg); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translateX(160vw) rotate(-14deg); opacity: 0; }
+}
+@keyframes cc-sheen { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+@keyframes cc-eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
+
+/* Two stadium floodlights behind the hero */
+.hero-flood::before,
+.hero-flood::after {
+  content: '';
+  position: absolute;
+  top: -18%;
+  width: min(60vw, 46rem);
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(255 238 204 / 0.22) 0%, rgb(236 215 166 / 0.08) 32%, transparent 62%);
+  mix-blend-mode: screen;
+}
+.hero-flood::before { left: -14%; }
+.hero-flood::after { right: -14%; }
+
+.hero-streak {
+  position: absolute;
+  top: 46%;
+  left: 0;
+  width: 55vw;
+  height: 2px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgb(247 231 191 / 0.9) 55%, transparent);
+  box-shadow: 0 0 18px 4px rgb(221 185 111 / 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cc-logo * { transform-box: fill-box; }
+  .cc-stump { transform-origin: bottom; animation: cc-grow-y 0.45s var(--ease-back) both; animation-delay: calc(var(--t-logo) + var(--i) * 0.07s); }
+  .cc-bail { animation: cc-drop 0.3s var(--ease-back) both; animation-delay: calc(var(--t-logo) + 0.35s); }
+  .cc-deck { transform-origin: center; animation: cc-grow-x 0.35s var(--ease-out) both; animation-delay: calc(var(--t-logo) + 0.4s); }
+  .cc-cable { stroke-dasharray: 1; animation: cc-draw 0.5s var(--ease-out) both; animation-delay: calc(var(--t-logo) + 0.5s); }
+  .cc-name { animation: cc-fade 0.5s ease-out both; animation-delay: calc(var(--t-logo) + 0.55s); }
+  .cc-letter { animation: cc-rise 0.35s var(--ease-out) both; animation-delay: calc(var(--t-logo) + 0.6s + var(--i) * 0.06s); }
+  .cc-tag { animation: cc-fade 0.3s ease-out both; animation-delay: calc(var(--t-logo) + 1.05s); }
+  .cc-rule-l { transform-origin: right; animation: cc-grow-x 0.4s var(--ease-out) both; animation-delay: calc(var(--t-logo) + 1.05s); }
+  .cc-rule-r { transform-origin: left; animation: cc-grow-x 0.4s var(--ease-out) both; animation-delay: calc(var(--t-logo) + 1.05s); }
+
+  .hero-flood::before { animation: cc-flood 1.3s linear both 0.05s; }
+  .hero-flood::after { animation: cc-flood 1.3s linear both 0.3s; }
+  .hero-bay { animation: cc-settle 1.4s var(--ease-out) both 0.2s; }
+  .hero-presented { animation: cc-pop 0.8s var(--ease-out) both 0.6s; }
+  .hero-streak { animation: cc-streak 1.6s var(--ease-out) 2.1s 1; }
+  [data-hero-in] { animation: cc-up 0.6s var(--ease-out) both; animation-delay: calc(2.2s + var(--i, 0) * 0.09s); }
+
+  /* Scroll reveals. Hidden only when JavaScript is running, so the page still reads without it. */
+  html.js [data-reveal] {
+    opacity: 0;
+    translate: 0 24px;
+    transition: opacity 0.7s var(--ease-out), translate 0.7s var(--ease-out);
+    transition-delay: min(calc(var(--i, 0) * 55ms), 600ms);
+  }
+  html.js [data-reveal].is-in { opacity: 1; translate: 0 0; }
+
+  /* Gold buttons catch the light on hover, like the metallic type in the flyers */
+  [data-calcup] .btn-gold { background-image: linear-gradient(110deg, transparent 35%, rgb(255 248 230 / 0.55) 50%, transparent 65%); background-size: 250% 100%; background-repeat: no-repeat; background-position: 200% 0; }
+  [data-calcup] .btn-gold:hover { animation: cc-sheen 0.9s var(--ease-out) 1; }
+}
+
+/* ---------- Soundtrack player ---------- */
+.soundtrack {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 50;
+}
+.soundtrack-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+.soundtrack-eq i { width: 3px; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(0.25); transform-origin: bottom; }
+.soundtrack.is-playing .soundtrack-eq i { animation: cc-eq 0.9s ease-in-out infinite; }
+.soundtrack.is-playing .soundtrack-eq i:nth-child(2) { animation-delay: -0.3s; }
+.soundtrack.is-playing .soundtrack-eq i:nth-child(3) { animation-delay: -0.6s; }
+.soundtrack.is-playing .soundtrack-eq i:nth-child(4) { animation-delay: -0.15s; }
+@media (prefers-reduced-motion: reduce) {
+  .soundtrack.is-playing .soundtrack-eq i { animation: none; transform: scaleY(0.7); }
 }

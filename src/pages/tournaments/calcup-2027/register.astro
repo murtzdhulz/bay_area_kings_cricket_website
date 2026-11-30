@@ -1,60 +1,33 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PageHeader from '../../../components/PageHeader.astro';
+import Crest from '../../../components/Crest.astro';
 import { calcup } from '../../../data/site';
+import { getTeams } from '../../../lib/teams';
+import { calcupUrl } from '../../../lib/url';
 
-const { registration: r } = calcup;
-const options = [
-  {
-    title: 'Team registration',
-    line: r.team.line,
-    fee: r.team.fee,
-    per: r.team.per,
-    extra: { k: 'Location', v: calcup.location },
-  },
-  {
-    title: 'Player registration',
-    line: r.player.line,
-    fee: r.player.fee,
-    per: r.player.per,
-    extra: { k: 'Spots', v: r.player.spots },
-  },
-];
+// Registration closed once the squads were finalized. The page stays so old links still land somewhere useful.
+const teams = await getTeams();
 ---
 
-<Base title="Register" description="Register a team or sign up as a player for CalCup 2027.">
-  <PageHeader eyebrow="Registration open" title="Register" intro={`Deadline ${r.deadline}. Pay via Zelle to ${r.zelle}.`} />
+<Base title="Registration" description={`${calcup.registration.closedNote} ${calcup.name}, ${calcup.dates}.`}>
+  <PageHeader eyebrow="Registration closed" title="Squads are final" intro={calcup.registration.closedNote} />
 
-  <section class="wrap grid gap-6 pt-14 md:grid-cols-2">
-    {
-      options.map((o) => (
-        <div class="glow card overflow-hidden p-8">
-          <h2 class="display text-4xl text-gold">{o.title}</h2>
-          <p class="mt-2 text-cream/80">{o.line}</p>
-          <dl class="mt-8 grid grid-cols-2 gap-6 border-y border-gold/30 py-6">
-            <div>
-              <dt class="eyebrow !text-xs">Registration fee</dt>
-              <dd class="display mt-1 text-3xl">
-                {o.fee} <span class="text-xl text-cream/70">{o.per}</span>
-              </dd>
-            </div>
-            <div>
-              <dt class="eyebrow !text-xs">Deadline</dt>
-              <dd class="display mt-1 text-3xl">{r.deadline.replace(/(\w{3})\w*/, '$1')}</dd>
-            </div>
-            <div>
-              <dt class="eyebrow !text-xs">Tournament weekend</dt>
-              <dd class="display mt-1 text-3xl">{calcup.datesShort}</dd>
-            </div>
-            <div>
-              <dt class="eyebrow !text-xs">{o.extra.k}</dt>
-              <dd class="display mt-1 text-3xl">{o.extra.v}</dd>
-            </div>
-          </dl>
-          <p class="mt-8 font-display text-lg font-bold tracking-wider uppercase">Pay via Zelle</p>
-          <p class="mt-1 text-lg break-all text-gold">{r.zelle}</p>
-        </div>
-      ))
-    }
+  <section class="wrap pt-14">
+    <div class="glow card overflow-hidden p-8 sm:p-12" data-reveal>
+      <p class="eyebrow">See you on {calcup.datesShort}</p>
+      <h2 class="display mt-2 text-4xl sm:text-5xl">Six teams. Two days. One cup.</h2>
+      <div class="mt-10 grid grid-cols-3 gap-6 sm:grid-cols-6">
+        {
+          teams.map((t, i) => (
+            <a href={calcupUrl(`teams/${t.id}/`)} class="group flex flex-col items-center gap-2 text-center" data-reveal style={`--i:${i}`}>
+              <Crest team={t} class="size-16 transition group-hover:scale-105 sm:size-20" />
+              <span class="font-display text-sm font-semibold tracking-wider uppercase group-hover:text-gold">{t.data.name}</span>
+            </a>
+          ))
+        }
+      </div>
+      <a href={calcupUrl('teams/')} class="btn-gold mt-10">Meet the squads</a>
+    </div>
   </section>
 </Base>

@@ -1,5 +1,5 @@
 ---
-import logo from '../assets/brand/calcup-logo-on-dark.svg';
+import logo from '../assets/brand/saifee-burhani-calcup-on-dark.svg';
 import phizenix from '../assets/brand/phizenix.png';
 import Countdown from './Countdown.astro';
 import { calcup } from '../data/site';
@@ -14,17 +14,17 @@ import { calcupUrl } from '../lib/url';
     >
       2027
     </div>
-    <img src={logo.src} alt="CalCup T10 2027" class="mx-auto w-44 sm:w-52" />
+    <img src={logo.src} alt={calcup.name} class="mx-auto w-44 sm:w-52" />
     <div class="relative">
       <p class="eyebrow">We’re hosting</p>
       <h2 id="calcup-banner-title" class="display mt-2 text-5xl sm:text-6xl">CalCup 2027</h2>
       <p class="mt-3 font-display text-2xl font-semibold tracking-wide text-cream uppercase">{calcup.dates} · {calcup.location}</p>
       <p class="mt-4 max-w-lg text-cream/75">
-        A two-day T10 tournament with teams coming from across the US. {calcup.tagline}
+        A two-day T10 tournament: four Bay Area teams and two visiting teams from Southern California. {calcup.tagline}
       </p>
-      <p class="mt-4 text-sm text-gold">Registration closes {calcup.registration.deadline}.</p>
+      <p class="mt-4 text-sm text-gold">{calcup.registration.closedNote}</p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a href={calcupUrl('register/')} class="btn-gold">Register</a>
+        <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>
         <a href={calcupUrl()} class="btn-ghost">Explore CalCup</a>
       </div>
     </div>

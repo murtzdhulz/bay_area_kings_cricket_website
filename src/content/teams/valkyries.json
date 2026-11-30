@@ -1,0 +1,65 @@
+{
+  "name": "Valkyries",
+  "fullName": "Bay Area Valkyries",
+  "code": "VAL",
+  "region": "Bay Area",
+  "colours": {
+    "primary": "#AD96DC",
+    "secondary": "#0B0A0F"
+  },
+  "colourNames": "Violet, black and gold",
+  "crest": "../../assets/teams/valkyries-crest.svg",
+  "kit": "../../assets/teams/valkyries-kit.webp",
+  "placeholder": false,
+  "players": [
+    {
+      "name": "Aamir Poonawalla",
+      "photo": "../../assets/players/aamir-poonawalla.webp"
+    },
+    {
+      "name": "Amir Fakhri",
+      "photo": "../../assets/players/amir-fakhri.webp"
+    },
+    {
+      "name": "Hussain Khandwala",
+      "photo": "../../assets/players/hussain-khandwala.webp"
+    },
+    {
+      "name": "Mansur Motorwala",
+      "photo": "../../assets/players/mansur-motorwala.webp"
+    },
+    {
+      "name": "Muffadal Lakadawala",
+      "captain": true,
+      "photo": "../../assets/players/muffadal-lakadawala.webp"
+    },
+    {
+      "name": "Muffi Ghadiali",
+      "photo": "../../assets/players/muffi-ghadiali.webp"
+    },
+    {
+      "name": "Murtaza Chunia",
+      "photo": "../../assets/players/murtaza-chunia.webp"
+    },
+    {
+      "name": "Murtaza Zafer",
+      "photo": "../../assets/players/murtaza-zafer.webp"
+    },
+    {
+      "name": "Mustafa Painter",
+      "photo": "../../assets/players/mustafa-painter.webp"
+    },
+    {
+      "name": "Raj Makda",
+      "photo": "../../assets/players/raj-makda.webp"
+    },
+    {
+      "name": "Saifuddin Chunia",
+      "photo": "../../assets/players/saifuddin-chunia.webp"
+    },
+    {
+      "name": "Shabbir Ghadiali",
+      "photo": "../../assets/players/shabbir-ghadiali.webp"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
 {
   "name": "Sharks",
+  "fullName": "Bay Area Sharks",
   "code": "SHA",
-  "group": "B",
+  "region": "Bay Area",
   "colours": {
     "primary": "#006D75",
     "secondary": "#EA7200"
@@ -9,65 +10,55 @@
   "colourNames": "Teal, black and orange",
   "crest": "../../assets/teams/sharks-crest.svg",
   "kit": "../../assets/teams/sharks-kit.webp",
-  "placeholder": true,
+  "placeholder": false,
   "players": [
     {
-      "name": "Player 1",
-      "role": "Batter",
-      "captain": true
+      "name": "Adnan Plumber",
+      "photo": "../../assets/players/adnan-plumber.webp"
     },
     {
-      "name": "Player 2",
-      "role": "Batter",
-      "viceCaptain": true
+      "name": "Adnan Sura",
+      "photo": "../../assets/players/adnan-sura.webp"
     },
     {
-      "name": "Player 3",
-      "role": "Wicket-keeper"
+      "name": "Hatim Kapdawala",
+      "captain": true,
+      "photo": "../../assets/players/hatim-kapdawala.webp"
     },
     {
-      "name": "Player 4",
-      "role": "Batter"
+      "name": "Husain Lohawala",
+      "photo": "../../assets/players/husain-lohawala.webp"
     },
     {
-      "name": "Player 5",
-      "role": "All-rounder"
+      "name": "Huzefa Amreliwala",
+      "photo": "../../assets/players/huzefa-amreliwala.webp"
     },
     {
-      "name": "Player 6",
-      "role": "All-rounder"
+      "name": "Ibrahim Rupawala",
+      "photo": "../../assets/players/ibrahim-rupawala.webp"
     },
     {
-      "name": "Player 7",
-      "role": "All-rounder"
+      "name": "Idrees Husain Mukadam",
+      "photo": "../../assets/players/idrees-husain-mukadam.webp"
     },
     {
-      "name": "Player 8",
-      "role": "Bowler"
+      "name": "Idris Saylawala",
+      "photo": "../../assets/players/idris-saylawala.webp"
     },
     {
-      "name": "Player 9",
-      "role": "Bowler"
+      "name": "Mohammed Suterwala"
     },
     {
-      "name": "Player 10",
-      "role": "Bowler"
+      "name": "Moiz Navsariwala",
+      "photo": "../../assets/players/moiz-navsariwala.webp"
     },
     {
-      "name": "Player 11",
-      "role": "Bowler"
+      "name": "Muffadal Daginawala",
+      "photo": "../../assets/players/muffadal-daginawala.webp"
     },
     {
-      "name": "Player 12",
-      "role": "Batter"
-    },
-    {
-      "name": "Player 13",
-      "role": "Wicket-keeper"
-    },
-    {
-      "name": "Player 14",
-      "role": "Bowler"
+      "name": "Shabbir Suterwala",
+      "photo": "../../assets/players/shabbir-suterwala.webp"
     }
   ]
 }

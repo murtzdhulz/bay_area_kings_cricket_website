@@ -1,8 +1,8 @@
 // DRAFT. Placeholder rules for the committee to review. Nothing here is confirmed yet.
 export const format = [
-  { step: '01', title: 'Group stage', body: 'Ten teams in two groups of five. Each team plays the other four in its group once.' },
-  { step: '02', title: 'Semi-finals', body: 'The top two in each group go through. A1 plays B2 and B1 plays A2.' },
-  { step: '03', title: 'Final', body: 'The two semi-final winners meet on Sunday afternoon for the CalCup.' },
+  { step: '01', title: 'Six teams', body: 'Four Bay Area teams and two visiting teams from Southern California.' },
+  { step: '02', title: 'Two days', body: 'Saturday and Sunday, March 20–21, 2027. The match format will be announced by the committee.' },
+  { step: '03', title: 'One cup', body: 'The tournament ends with a final for the Saifee Burhani CalCup.' },
 ];
 
 export const points = [

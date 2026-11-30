@@ -14,7 +14,8 @@ const isCalcupActive = (href: string) => (href === '' ? path === calcupUrl() : p
 const links = inCalcup
   ? calcupNav.map((item) => ({ href: calcupUrl(item.href), label: item.label, active: isCalcupActive(item.href) }))
   : nav.map((item) => ({ href: url(item.href), label: item.label, active: isActive(item.href) }));
-const cta = inCalcup ? { href: calcupUrl('register/'), label: 'Register' } : { href: url('support/'), label: 'Support us' };
+// Registration for CalCup is closed, so CalCup pages have no header call to action.
+const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
 ---
 
 <header class="sticky top-0 z-40 border-b border-line/70 bg-ink/85 backdrop-blur">
@@ -46,9 +47,10 @@ const cta = inCalcup ? { href: calcupUrl('register/'), label: 'Register' } : { h
   <div class="wrap flex h-16 items-center justify-between gap-6">
     {
       inCalcup ? (
-        <a href={calcupUrl()} class="flex items-center gap-3" aria-label="CalCup 2027 overview">
+        <a href={calcupUrl()} class="flex items-center gap-3" aria-label="Saifee Burhani CalCup 2027 overview">
           <img src={mark.src} alt="" class="h-9 w-auto" />
           <span class="leading-none">
+            <span class="block font-display text-[0.6rem] font-semibold tracking-[0.3em] text-gold">SAIFEE BURHANI</span>
             <span class="block font-display text-2xl font-semibold tracking-[0.18em] text-cream">CALCUP</span>
             <span class="block font-display text-[0.65rem] font-semibold tracking-[0.35em] text-gold">T10 · 2027</span>
           </span>
@@ -76,11 +78,10 @@ const cta = inCalcup ? { href: calcupUrl('register/'), label: 'Register' } : { h
           </a>
         ))
       }
-      <a href={cta.href} class="btn-gold ml-2 !px-5 !py-2 !text-base">{cta.label}</a>
+      {cta && <a href={cta.href} class="btn-gold ml-2 !px-5 !py-2 !text-base">{cta.label}</a>}
     </nav>
 
     <div class="flex items-center gap-2 lg:hidden">
-      {inCalcup && <a href={cta.href} class="btn-gold !px-4 !py-1.5 !text-sm">{cta.label}</a>}
       <details class="group relative">
         <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-4 py-2 font-display font-semibold tracking-wider uppercase [&::-webkit-details-marker]:hidden">
           Menu
@@ -109,7 +110,7 @@ const cta = inCalcup ? { href: calcupUrl('register/'), label: 'Register' } : { h
               </a>
             )
           }
-          <a href={cta.href} class="btn-gold mt-2 justify-center">{cta.label}</a>
+          {cta && <a href={cta.href} class="btn-gold mt-2 justify-center">{cta.label}</a>}
         </nav>
       </details>
     </div>

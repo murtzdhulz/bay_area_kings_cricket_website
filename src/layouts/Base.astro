@@ -9,6 +9,8 @@ import '@fontsource/barlow-condensed/800.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Soundtrack from '../components/Soundtrack.astro';
+import { ClientRouter } from 'astro:transitions';
 import { calcup, club } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
 
@@ -25,7 +27,8 @@ const fullTitle = title
   : inCalcup
     ? `${calcup.name} · T10 Cricket · ${calcup.location}`
     : `${club.name} · Cricket in the Bay Area`;
-const ogImage = new URL(url('og.png'), Astro.site).href;
+// CalCup pages share the Saifee Burhani CalCup card when linked on WhatsApp and social; the rest of the site keeps og.png.
+const ogImage = new URL(url(inCalcup ? 'og-calcup.png' : 'og.png'), Astro.site).href;
 ---
 
 <!doctype html>
@@ -44,12 +47,21 @@ const ogImage = new URL(url('og.png'), Astro.site).href;
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
     {club.preview && <meta name="robots" content="noindex" />}
+    {
+      inCalcup && (
+        <>
+          {/* CalCup page changes fade instead of reloading, so the soundtrack keeps playing between CalCup pages. */}
+          <ClientRouter />
+          <script is:inline>document.documentElement.classList.add('js');</script>
+        </>
+      )
+    }
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="flex min-h-screen flex-col" data-calcup={inCalcup ? '' : undefined}>
     {
       club.preview && (
         <div class="bg-gold px-4 py-1.5 text-center font-display text-xs font-bold tracking-[0.2em] text-espresso uppercase">
-          Preview · Work in progress, some content is placeholder
+          {inCalcup ? calcup.previewNote : 'Preview · Work in progress, some content is placeholder'}
         </div>
       )
     }
@@ -58,5 +70,29 @@ const ogImage = new URL(url('og.png'), Astro.site).href;
       <slot />
     </main>
     <Footer />
+    {inCalcup && <Soundtrack />}
   </body>
 </html>
+
+<script>
+  // CalCup pages: fade sections up as they scroll into view. Elements opt in with data-reveal (and --i for a stagger).
+  const reveal = () => {
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-in)');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      els.forEach((el) => el.classList.add('is-in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      }),
+      { rootMargin: '0px 0px -8% 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+  };
+  document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
+  document.addEventListener('astro:page-load', reveal);
+</script>

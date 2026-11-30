@@ -1,10 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/kings/logo.png';
-import calcupLogo from '../assets/brand/calcup-logo-on-dark.svg';
+import calcupLogo from '../assets/brand/saifee-burhani-calcup-on-dark.svg';
 import phizenix from '../assets/brand/phizenix.png';
 import { calcup, club, nav } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
+
+// CalCup pages have the soundtrack player docked at the bottom on phones, so the last line needs room under it.
+const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
 ---
 
 <footer class="mt-24 border-t border-line bg-espresso/60">
@@ -24,7 +27,7 @@ import { calcupUrl, url } from '../lib/url';
     <div>
       <p class="eyebrow mb-4">We’re hosting</p>
       <a href={calcupUrl()} class="group flex items-center gap-4">
-        <img src={calcupLogo.src} alt="CalCup T10 2027" class="h-20 w-auto" />
+        <img src={calcupLogo.src} alt={calcup.name} class="h-20 w-auto" />
         <span>
           <span class="block font-display text-2xl font-bold uppercase group-hover:text-gold">{calcup.dates}</span>
           <span class="block text-muted">{calcup.location}</span>
@@ -35,6 +38,6 @@ import { calcupUrl, url } from '../lib/url';
     </div>
   </div>
   <div class="border-t border-line/60">
-    <div class="wrap py-5 text-sm text-muted">© 2026 Bay Area Kings · Community cricket in the Bay Area</div>
+    <div class:list={['wrap text-sm text-muted', inCalcup ? 'pt-5 pb-24 sm:pb-5' : 'py-5']}>© 2026 Bay Area Kings · Community cricket in the Bay Area</div>
   </div>
 </footer>

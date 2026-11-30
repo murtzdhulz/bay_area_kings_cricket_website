@@ -39,7 +39,7 @@ export const journey: { when: string; title: string; body: string; tournament?: 
   {
     when: 'Mar 2027',
     title: 'Hosting CalCup 2027',
-    body: 'After travelling to play, we’re bringing a tournament home. Teams from across the US come to the Bay Area for CalCup.',
+    body: 'After travelling to play, we’re bringing a tournament home. Four Bay Area teams and two from Southern California meet here for CalCup.',
     tournament: 'calcup-2027',
   },
 ];
