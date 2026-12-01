@@ -37,13 +37,13 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 
 | File | What it controls |
 |---|---|
-| `src/data/site.ts` | Club details (Zelle, contact, sponsor tiers, preview strip), CalCup details (dates, fees, deadline, countdown) and both menus |
+| `src/data/site.ts` | Club details (Zelle, contact, sponsor tiers, preview strip), CalCup details (name, dates, countdown, registration status, soundtrack) and both menus |
 | `src/content/tournaments/<slug>.json` | One file per tournament. `status` is `past`, `hosting` or `upcoming`. Past ones get a page at `/tournaments/<slug>/`. Add paragraphs to `story` to replace the "write-up coming soon" box |
 | `src/data/journey.ts` | The Journey timeline. Steps marked `draft: true` show "details to confirm" |
 | `src/data/players.json` | Kings roster (from CricTrack) |
 | `src/data/gallery.ts` | Gallery photos and captions. Photos live in `src/assets/kings/` |
-| `src/content/teams/<slug>.json` | CalCup teams. `kings.json` links to our Team page via `clubPage` |
-| `src/content/matches.json` | CalCup schedule |
+| `src/content/teams/<slug>.json` | The six CalCup teams and their squads. A team with `clubPage` links to a page on our site |
+| `src/content/matches.json` | CalCup schedule. Empty until fixtures are announced, so the Schedule page shows "TBA" |
 | `src/data/rules.ts`, `src/data/faqs.ts` | CalCup format, rules and FAQs (draft) |
 
 If a content file has a mistake (missing field, misspelt status), `npm run build` stops and says which file and field.
@@ -51,6 +51,15 @@ If a content file has a mistake (missing field, misspelt status), `npm run build
 ### Adding a tournament
 
 Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), and fill in the fields. To add a photo, put it in `src/assets/kings/` and set `"image": "../../assets/kings/<file>"` plus `imageAlt`. When an upcoming tournament is done, change `status` to `past` and add `result`, `outcome` and `honours`.
+
+## CalCup section: squads, photos, soundtrack and motion
+
+- **Teams**: the six teams from the approved squad flyers (calcup repo, `2027/Final/Flyers/Squad flyers/`). Giants, Sharks, Valkyries and Warriors are the Bay Area teams; LA Royals and OC Titans are visiting, with `players` empty until their squads are announced.
+- **Player photos** are square headshots in `src/assets/players/`, cropped from the "15 Player Profile Pictures" folder in the CalCup Google Drive. A player without a `photo` shows their initials.
+- **Soundtrack**: `public/audio/calcup-soundtrack.mp3` is the CalCup Team Hero score (MP3, 128 kbps). The player (`src/components/Soundtrack.astro`) appears on CalCup pages only and never autoplays. CalCup pages use Astro's `ClientRouter`, so the music keeps playing between CalCup pages; going back to a Bay Area Kings page is a normal page load and stops it.
+- **Motion** follows the Team Hero video: the hero logo builds itself (`src/components/HeroLogo.astro`, the approved logo split into letters, geometry unchanged), and sections fade up with `data-reveal`. It lives in the Motion section of `src/styles/global.css`, applies to CalCup pages only, and switches off for visitors who prefer reduced motion.
+- **Page scripts in the CalCup section** run once per visit because of `ClientRouter`. Put page code inside `document.addEventListener('astro:page-load', ...)`, as the schedule filter does.
+- **Link previews**: CalCup pages use `public/og-calcup.png` (Saifee Burhani CalCup logo and dates); the rest of the site keeps `public/og.png`.
 
 ## Content rules carried over from the Kings site
 

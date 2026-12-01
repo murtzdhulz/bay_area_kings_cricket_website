@@ -1,7 +1,8 @@
 {
   "name": "Giants",
+  "fullName": "Bay Area Giants",
   "code": "GIA",
-  "group": "A",
+  "region": "Bay Area",
   "colours": {
     "primary": "#FD5A1E",
     "secondary": "#27251F"
@@ -9,65 +10,56 @@
   "colourNames": "Black, orange and cream",
   "crest": "../../assets/teams/giants-crest.svg",
   "kit": "../../assets/teams/giants-kit.webp",
-  "placeholder": true,
+  "placeholder": false,
   "players": [
     {
-      "name": "Player 1",
-      "role": "Batter",
-      "captain": true
+      "name": "Abdulqadir Ahmedabadwala",
+      "photo": "../../assets/players/abdulqadir-ahmedabadwala.webp"
     },
     {
-      "name": "Player 2",
-      "role": "Batter",
-      "viceCaptain": true
+      "name": "Haider Raja",
+      "photo": "../../assets/players/haider-raja.webp"
     },
     {
-      "name": "Player 3",
-      "role": "Wicket-keeper"
+      "name": "Husain Kalyaniwala",
+      "photo": "../../assets/players/husain-kalyaniwala.webp"
     },
     {
-      "name": "Player 4",
-      "role": "Batter"
+      "name": "Hussain Ali",
+      "photo": "../../assets/players/hussain-ali.webp"
     },
     {
-      "name": "Player 5",
-      "role": "All-rounder"
+      "name": "Huzaifa Galely",
+      "photo": "../../assets/players/huzaifa-galely.webp"
     },
     {
-      "name": "Player 6",
-      "role": "All-rounder"
+      "name": "Khouzema Unchwaniwala",
+      "captain": true,
+      "photo": "../../assets/players/khouzema-unchwaniwala.webp"
     },
     {
-      "name": "Player 7",
-      "role": "All-rounder"
+      "name": "Moiz Sonasath",
+      "photo": "../../assets/players/moiz-sonasath.webp"
     },
     {
-      "name": "Player 8",
-      "role": "Bowler"
+      "name": "Mufaddal Jhaveri",
+      "photo": "../../assets/players/mufaddal-jhaveri.webp"
     },
     {
-      "name": "Player 9",
-      "role": "Bowler"
+      "name": "Mufaddal Saifee",
+      "photo": "../../assets/players/mufaddal-saifee.webp"
     },
     {
-      "name": "Player 10",
-      "role": "Bowler"
+      "name": "Murtaza Pitalwala",
+      "photo": "../../assets/players/murtaza-pitalwala.webp"
     },
     {
-      "name": "Player 11",
-      "role": "Bowler"
+      "name": "Mustansir Lokhandwala",
+      "photo": "../../assets/players/mustansir-lokhandwala.webp"
     },
     {
-      "name": "Player 12",
-      "role": "Batter"
-    },
-    {
-      "name": "Player 13",
-      "role": "Wicket-keeper"
-    },
-    {
-      "name": "Player 14",
-      "role": "Bowler"
+      "name": "Tahir Kanch",
+      "photo": "../../assets/players/tahir-kanch.webp"
     }
   ]
 }

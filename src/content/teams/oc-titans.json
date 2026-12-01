@@ -1,0 +1,15 @@
+{
+  "name": "OC Titans",
+  "fullName": "OC Titans",
+  "code": "OCT",
+  "region": "Visiting",
+  "colours": {
+    "primary": "#02244E",
+    "secondary": "#E8C611"
+  },
+  "colourNames": "Navy, red and gold",
+  "crest": "../../assets/teams/oc-titans-crest.svg",
+  "kit": "../../assets/teams/oc-titans-kit.webp",
+  "placeholder": true,
+  "players": []
+}

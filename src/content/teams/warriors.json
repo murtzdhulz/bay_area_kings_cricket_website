@@ -1,7 +1,8 @@
 {
   "name": "Warriors",
+  "fullName": "Bay Area Warriors",
   "code": "WAR",
-  "group": "A",
+  "region": "Bay Area",
   "colours": {
     "primary": "#1D428A",
     "secondary": "#FFC72C"
@@ -9,65 +10,56 @@
   "colourNames": "Royal blue and golden yellow",
   "crest": "../../assets/teams/warriors-crest.svg",
   "kit": "../../assets/teams/warriors-kit.webp",
-  "placeholder": true,
+  "placeholder": false,
   "players": [
     {
-      "name": "Player 1",
-      "role": "Batter",
-      "captain": true
+      "name": "Abdul Kader Kapadia",
+      "photo": "../../assets/players/abdul-kader-kapadia.webp"
     },
     {
-      "name": "Player 2",
-      "role": "Batter",
-      "viceCaptain": true
+      "name": "Aziz Khilawala",
+      "captain": true,
+      "photo": "../../assets/players/aziz-khilawala.webp"
     },
     {
-      "name": "Player 3",
-      "role": "Wicket-keeper"
+      "name": "Hatim Mallu",
+      "photo": "../../assets/players/hatim-mallu.webp"
     },
     {
-      "name": "Player 4",
-      "role": "Batter"
+      "name": "Husain Husna",
+      "photo": "../../assets/players/husain-husna.webp"
     },
     {
-      "name": "Player 5",
-      "role": "All-rounder"
+      "name": "Idris Kothari",
+      "photo": "../../assets/players/idris-kothari.webp"
     },
     {
-      "name": "Player 6",
-      "role": "All-rounder"
+      "name": "Mohammed Khambaty",
+      "photo": "../../assets/players/mohammed-khambaty.webp"
     },
     {
-      "name": "Player 7",
-      "role": "All-rounder"
+      "name": "Murtaza Dhuliawala",
+      "photo": "../../assets/players/murtaza-dhuliawala.webp"
     },
     {
-      "name": "Player 8",
-      "role": "Bowler"
+      "name": "Murtaza Partapurwala",
+      "photo": "../../assets/players/murtaza-partapurwala.webp"
     },
     {
-      "name": "Player 9",
-      "role": "Bowler"
+      "name": "Muslim Saherwala",
+      "photo": "../../assets/players/muslim-saherwala.webp"
     },
     {
-      "name": "Player 10",
-      "role": "Bowler"
+      "name": "Mustafa Motiwala",
+      "photo": "../../assets/players/mustafa-motiwala.webp"
     },
     {
-      "name": "Player 11",
-      "role": "Bowler"
+      "name": "Raj Fakhri",
+      "photo": "../../assets/players/raj-fakhri.webp"
     },
     {
-      "name": "Player 12",
-      "role": "Batter"
-    },
-    {
-      "name": "Player 13",
-      "role": "Wicket-keeper"
-    },
-    {
-      "name": "Player 14",
-      "role": "Bowler"
+      "name": "Yusuf Badri",
+      "photo": "../../assets/players/yusuf-badri.webp"
     }
   ]
 }

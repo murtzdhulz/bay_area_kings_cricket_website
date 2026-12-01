@@ -1,0 +1,15 @@
+{
+  "name": "LA Royals",
+  "fullName": "LA Royals",
+  "code": "LAR",
+  "region": "Visiting",
+  "colours": {
+    "primary": "#8E3B39",
+    "secondary": "#BEB394"
+  },
+  "colourNames": "Maroon and sand",
+  "crest": "../../assets/teams/la-royals-crest.svg",
+  "kit": "../../assets/teams/la-royals-kit.webp",
+  "placeholder": true,
+  "players": []
+}

@@ -28,11 +28,12 @@ export const club = {
 
 // CalCup 2027 details. Event copy comes from the approved flyers (calcup repo, 2027/Final/Flyers).
 export const calcup = {
-  name: 'CalCup 2027',
+  name: 'Saifee Burhani CalCup 2027',
+  shortName: 'CalCup 2027',
   format: 'T10',
   tagline: 'The Bay is calling. Bring your game.',
   description:
-    'CalCup 2027 is a T10 cricket tournament in the Bay Area, California, on March 20–21, 2027. Hosted by Bay Area Kings, presented by Phizenix.',
+    'Saifee Burhani CalCup 2027 is a T10 cricket tournament in the Bay Area, California, on March 20–21, 2027. Six teams, two days, one cup. Hosted by Bay Area Kings, presented by Phizenix.',
   dates: 'March 20–21, 2027',
   datesShort: 'Mar 20–21, 2027',
   location: 'Bay Area, CA',
@@ -41,11 +42,19 @@ export const calcup = {
   venue: 'To be announced',
   presentedBy: 'Phizenix',
 
+  // Shown in the preview strip on CalCup pages.
+  previewNote: 'Preview · Schedule and venue to be announced',
+
+  // Registration closed once the squads were finalized (November 2026).
   registration: {
-    deadline: 'November 14, 2026',
-    zelle: 'bayareakings53@gmail.com',
-    team: { fee: '$1,553', per: 'per team', line: 'The Bay is calling. Bring your game.' },
-    player: { fee: '$53', per: 'per player', spots: 'First 39 players', line: 'Sign up solo. We’ll draft you into a squad.' },
+    open: false,
+    closedNote: 'Registration is closed. All six squads are final.',
+  },
+
+  // The CalCup soundtrack (the Team Hero score). Plays on CalCup pages, only when a visitor presses play.
+  soundtrack: {
+    title: 'CalCup Soundtrack',
+    file: 'audio/calcup-soundtrack.mp3',
   },
 };
 

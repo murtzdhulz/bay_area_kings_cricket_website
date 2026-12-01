@@ -8,8 +8,13 @@ const teams = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
+      // How the team is named in full, e.g. "Bay Area Giants".
+      fullName: z.string(),
       code: z.string().length(3),
-      group: z.enum(['A', 'B']),
+      // Bay Area teams or the visiting teams from Southern California.
+      region: z.enum(['Bay Area', 'Visiting']),
+      // Set once the committee confirms the format. Teams without a group are listed without standings.
+      group: z.enum(['A', 'B']).optional(),
       colours: z.object({ primary: z.string(), secondary: z.string() }),
       colourNames: z.string().optional(),
       crest: image().optional(),
@@ -17,12 +22,16 @@ const teams = defineCollection({
       placeholder: z.boolean().default(false),
       // Set on our own team: a site path to link to, e.g. "team/".
       clubPage: z.string().optional(),
+      // In the order of the approved squad flyer. An empty list means the squad is still to be announced.
       players: z.array(
         z.object({
           name: z.string(),
-          role: z.enum(['Batter', 'Wicket-keeper', 'All-rounder', 'Bowler']),
+          // Optional: the approved squads list names only. Add roles here if the committee publishes them.
+          role: z.enum(['Batter', 'Wicket-keeper', 'All-rounder', 'Bowler']).optional(),
           captain: z.boolean().default(false),
           viceCaptain: z.boolean().default(false),
+          // Square headshot in src/assets/players/. Players without one show their initials.
+          photo: image().optional(),
         }),
       ),
     }),
