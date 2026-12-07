@@ -57,7 +57,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
           <div class="mt-8 grid grid-cols-3 gap-4 sm:grid-cols-6">
             {teams.map((t) => (
               <a href={calcupUrl(`teams/${t.id}/`)} class="group flex flex-col items-center gap-2 text-center">
-                <Crest team={t} class="size-16 transition group-hover:scale-105" />
+                <Crest team={t} variant="full" class="size-20 transition group-hover:scale-105" />
                 <span class="font-display text-sm font-semibold tracking-wider uppercase group-hover:text-gold">{t.data.name}</span>
               </a>
             ))}

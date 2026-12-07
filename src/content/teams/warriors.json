@@ -9,56 +9,103 @@
   },
   "colourNames": "Royal blue and golden yellow",
   "crest": "../../assets/teams/warriors-crest.svg",
+  "crestFull": "../../assets/teams/warriors-crest-full.svg",
   "kit": "../../assets/teams/warriors-kit.webp",
   "placeholder": false,
   "players": [
     {
       "name": "Abdul Kader Kapadia",
+      "number": "18",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm fast",
       "photo": "../../assets/players/abdul-kader-kapadia.webp"
     },
     {
       "name": "Aziz Khilawala",
+      "number": "26",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "captain": true,
       "photo": "../../assets/players/aziz-khilawala.webp"
     },
     {
       "name": "Hatim Mallu",
+      "number": "19",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/hatim-mallu.webp"
     },
     {
       "name": "Husain Husna",
+      "number": "11",
+      "role": "Wicket-keeper",
+      "batting": "Right-hand bat",
       "photo": "../../assets/players/husain-husna.webp"
     },
     {
       "name": "Idris Kothari",
+      "number": "76",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin",
       "photo": "../../assets/players/idris-kothari.webp"
     },
     {
       "name": "Mohammed Khambaty",
+      "number": "23",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin",
       "photo": "../../assets/players/mohammed-khambaty.webp"
     },
     {
       "name": "Murtaza Dhuliawala",
+      "number": "5",
+      "role": "Batter",
+      "batting": "Right-hand bat",
       "photo": "../../assets/players/murtaza-dhuliawala.webp"
     },
     {
       "name": "Murtaza Partapurwala",
+      "number": "92",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/murtaza-partapurwala.webp"
     },
     {
       "name": "Muslim Saherwala",
+      "number": "07",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin",
       "photo": "../../assets/players/muslim-saherwala.webp"
     },
     {
       "name": "Mustafa Motiwala",
+      "number": "23",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/mustafa-motiwala.webp"
     },
     {
       "name": "Raj Fakhri",
+      "number": "88",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/raj-fakhri.webp"
     },
     {
       "name": "Yusuf Badri",
+      "number": "52",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/yusuf-badri.webp"
     }
   ]

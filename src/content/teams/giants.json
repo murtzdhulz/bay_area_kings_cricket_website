@@ -9,56 +9,104 @@
   },
   "colourNames": "Black, orange and cream",
   "crest": "../../assets/teams/giants-crest.svg",
+  "crestFull": "../../assets/teams/giants-crest-full.svg",
   "kit": "../../assets/teams/giants-kit.webp",
   "placeholder": false,
   "players": [
     {
       "name": "Abdulqadir Ahmedabadwala",
+      "number": "07",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/abdulqadir-ahmedabadwala.webp"
     },
     {
       "name": "Haider Raja",
+      "number": "5",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/haider-raja.webp"
     },
     {
       "name": "Husain Kalyaniwala",
+      "number": "153",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin",
       "photo": "../../assets/players/husain-kalyaniwala.webp"
     },
     {
       "name": "Hussain Ali",
+      "number": "30",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin",
       "photo": "../../assets/players/hussain-ali.webp"
     },
     {
       "name": "Huzaifa Galely",
+      "number": "19",
+      "role": "Wicket-keeper",
+      "batting": "Right-hand bat",
       "photo": "../../assets/players/huzaifa-galely.webp"
     },
     {
       "name": "Khouzema Unchwaniwala",
+      "number": "786",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "captain": true,
       "photo": "../../assets/players/khouzema-unchwaniwala.webp"
     },
     {
       "name": "Moiz Sonasath",
+      "number": "53",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/moiz-sonasath.webp"
     },
     {
       "name": "Mufaddal Jhaveri",
+      "number": "10",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/mufaddal-jhaveri.webp"
     },
     {
       "name": "Mufaddal Saifee",
+      "number": "53",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin",
       "photo": "../../assets/players/mufaddal-saifee.webp"
     },
     {
       "name": "Murtaza Pitalwala",
+      "number": "786",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/murtaza-pitalwala.webp"
     },
     {
       "name": "Mustansir Lokhandwala",
+      "number": "12",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/mustansir-lokhandwala.webp"
     },
     {
       "name": "Tahir Kanch",
+      "number": "42",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/tahir-kanch.webp"
     }
   ]

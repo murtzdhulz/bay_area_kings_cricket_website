@@ -21,7 +21,7 @@ const teams = await getTeams();
         {
           teams.map((t, i) => (
             <a href={calcupUrl(`teams/${t.id}/`)} class="group flex flex-col items-center gap-2 text-center" data-reveal style={`--i:${i}`}>
-              <Crest team={t} class="size-16 transition group-hover:scale-105 sm:size-20" />
+              <Crest team={t} variant="full" class="size-20 transition group-hover:scale-105 sm:size-24" />
               <span class="font-display text-sm font-semibold tracking-wider uppercase group-hover:text-gold">{t.data.name}</span>
             </a>
           ))

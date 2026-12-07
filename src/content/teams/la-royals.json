@@ -10,6 +10,97 @@
   "colourNames": "Maroon and sand",
   "crest": "../../assets/teams/la-royals-crest.svg",
   "kit": "../../assets/teams/la-royals-kit.webp",
-  "placeholder": true,
-  "players": []
+  "players": [
+    {
+      "name": "Burhanuddin Shabbir",
+      "number": "28",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Hunaid Baliwala",
+      "number": "28",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin"
+    },
+    {
+      "name": "Husain Pulav",
+      "number": "100",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Hussain Kheriwala",
+      "number": "25",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Khozema Campwala",
+      "number": "21",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Moiz Bootwalla",
+      "number": "16",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Mufaddal Hussain",
+      "number": "07",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Murtaza Tarvadi",
+      "number": "6",
+      "role": "All-rounder",
+      "batting": "Left-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Mustafa Safdari",
+      "number": "0",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin"
+    },
+    {
+      "name": "Saifuddin Tariwala",
+      "number": "12",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Shafiq Chandabhai",
+      "number": "64",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Taha Kapadia",
+      "number": "10",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin"
+    },
+    {
+      "name": "Taher Chawala",
+      "number": "14",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Left-arm off spin"
+    }
+  ]
 }

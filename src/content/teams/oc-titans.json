@@ -10,6 +10,48 @@
   "colourNames": "Navy, red and gold",
   "crest": "../../assets/teams/oc-titans-crest.svg",
   "kit": "../../assets/teams/oc-titans-kit.webp",
-  "placeholder": true,
-  "players": []
+  "players": [
+    {
+      "name": "Adnan Ezzi",
+      "number": "53",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Aziz Rangwala",
+      "number": "99",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin"
+    },
+    {
+      "name": "Huzefa Bagdadi",
+      "number": "7",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin"
+    },
+    {
+      "name": "Imran Zulfiquarwala",
+      "number": "14",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Mohammed Nomani",
+      "number": "10",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    },
+    {
+      "name": "Mustafa Samiwala",
+      "number": "23",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium"
+    }
+  ]
 }

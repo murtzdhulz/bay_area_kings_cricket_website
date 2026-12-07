@@ -17,17 +17,26 @@ const teams = defineCollection({
       group: z.enum(['A', 'B']).optional(),
       colours: z.object({ primary: z.string(), secondary: z.string() }),
       colourNames: z.string().optional(),
+      // crest: the emblem on its own (Mark), for small spots such as match cards and the league table.
+      // crestFull: the full shield crest with the team name, for big spots. Falls back to crest.
       crest: image().optional(),
+      crestFull: image().optional(),
+      // The kit render from the printer handoff. Not shown on the site since December 2026.
       kit: image().optional(),
       placeholder: z.boolean().default(false),
       // Set on our own team: a site path to link to, e.g. "team/".
       clubPage: z.string().optional(),
       // In the order of the approved squad flyer. An empty list means the squad is still to be announced.
+      // Number, role, batting and bowling come from the Roster tab of the CalCup sheet.
       players: z.array(
         z.object({
           name: z.string(),
-          // Optional: the approved squads list names only. Add roles here if the committee publishes them.
+          // Jersey number as written in the Roster, e.g. "07".
+          number: z.string().optional(),
           role: z.enum(['Batter', 'Wicket-keeper', 'All-rounder', 'Bowler']).optional(),
+          batting: z.enum(['Right-hand bat', 'Left-hand bat']).optional(),
+          // e.g. "Right-arm medium". Left out for players who don't bowl.
+          bowling: z.string().optional(),
           captain: z.boolean().default(false),
           viceCaptain: z.boolean().default(false),
           // Square headshot in src/assets/players/. Players without one show their initials.

@@ -2,12 +2,16 @@
 import type { Team } from '../lib/teams';
 
 // The team's crest if we have one, otherwise a default shield with its initial in team colours.
+// variant="full" shows the full shield crest with the team name (team pages, team grids); the default "mark" is the
+// emblem on its own, for small spots where the name in the crest would be too small to read.
 interface Props {
   team: Team;
   class?: string;
+  variant?: 'mark' | 'full';
 }
-const { team, class: className = 'size-20' } = Astro.props;
-const { crest, name, colours } = team.data;
+const { team, class: className = 'size-20', variant = 'mark' } = Astro.props;
+const { name, colours } = team.data;
+const crest = variant === 'full' ? (team.data.crestFull ?? team.data.crest) : team.data.crest;
 const gid = `crest-${team.id}`;
 ---
 
