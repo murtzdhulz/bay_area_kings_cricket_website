@@ -48,6 +48,8 @@ export const calcup = {
     apple: 'https://maps.apple.com/?daddr=2121%20Depot%20Rd%2C%20Hayward%2C%20CA%2094545',
   },
   presentedBy: 'Phizenix',
+  // CalCup's own Instagram account (run by Mustafa Motiwala). Linked from the CalCup home and the footer.
+  instagram: { handle: '@bayareacalcup', url: 'https://www.instagram.com/bayareacalcup/' },
 
   // Registration closed once the squads were finalized (November 2026).
   registration: {

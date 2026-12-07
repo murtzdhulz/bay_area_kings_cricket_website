@@ -6,6 +6,7 @@ import phizenix from '../assets/brand/phizenix.png';
 import nacl from '../assets/brand/nacl-sports-center.png';
 import { calcup, club, nav } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
+import InstagramIcon from './InstagramIcon.astro';
 
 ---
 
@@ -31,6 +32,10 @@ import { calcupUrl, url } from '../lib/url';
           <span class="block font-display text-2xl font-bold uppercase group-hover:text-gold">{calcup.dates}</span>
           <span class="block text-muted">{calcup.location}</span>
         </span>
+      </a>
+      <a href={calcup.instagram.url} target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-cream/80 hover:text-gold">
+        <InstagramIcon class="size-5" />
+        Follow {calcup.instagram.handle} on Instagram ↗
       </a>
       <div class="mt-6 flex flex-wrap items-start gap-x-8 gap-y-4">
         <a href={calcupUrl('partners/#phizenix')}>
