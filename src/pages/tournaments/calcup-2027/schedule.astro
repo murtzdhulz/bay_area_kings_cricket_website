@@ -24,6 +24,44 @@ const groups = isLeague
       .map((g) => ({ name: g, title: `Group ${g}`, teams: teams.filter((t) => t.data.group === g) }))
       .filter((g) => g.teams.length);
 const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
+
+// The timeline: matches that start together share a time slot, shown side by side, one column per ground.
+// Each slot carries its exact start and end (Pacific time, with the offset for that date) so the page can mark
+// what's on now and what's up next for visitors anywhere.
+const pacificOffset = (date: string) => {
+  const name = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'shortOffset' })
+    .formatToParts(new Date(`${date}T12:00:00Z`))
+    .find((p) => p.type === 'timeZoneName')!.value; // "GMT-7"
+  return `-${String(Math.abs(Number(name.replace('GMT', '')))).padStart(2, '0')}:00`;
+};
+const at = (date: string, time: string) => {
+  const [, h, mm, ap] = time.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i)!;
+  const hh = (Number(h) % 12) + (ap.toUpperCase() === 'PM' ? 12 : 0);
+  return `${date}T${String(hh).padStart(2, '0')}:${mm}:00${pacificOffset(date)}`;
+};
+const timelineFor = (list: typeof matches) => {
+  const byTime = new Map<string, typeof matches>();
+  list.forEach((m) => byTime.set(m.data.time, [...(byTime.get(m.data.time) ?? []), m]));
+  return [...byTime.values()]
+    .map((slotMatches) => {
+      const { date, day, time, endTime } = slotMatches[0].data;
+      const start = at(date, time);
+      // A T10 match with breaks runs about 1 hour 50 minutes when no end time is given.
+      const end = endTime ? at(date, endTime) : new Date(Date.parse(start) + 110 * 60_000).toISOString();
+      const [clock, meridiem] = time.split(' ');
+      return {
+        id: `slot-d${day}-${time.replace(/\W/g, '')}`,
+        start,
+        end,
+        clock,
+        meridiem,
+        until: endTime,
+        knockout: slotMatches.some((m) => m.data.stage !== 'League'),
+        matches: slotMatches,
+      };
+    })
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+};
 ---
 
 <Base title="Schedule" description={`${calcup.name} match schedule, March 20–21, 2027.`}>
@@ -35,6 +73,8 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
       : 'The schedule will be announced once the committee confirms the format and venue.'}
   >
     {days.length > 0 && <div class="mt-8 flex flex-wrap items-center gap-3">
+      {/* Shown only on match days, by the script below: jumps to the match that's on now or up next. */}
+      <a id="jump-now" href="#" hidden class="btn-gold !py-2 !text-base">On now ↓</a>
       {days.map((d) => <a href={`#day-${d.day}`} class="btn-ghost !py-2 !text-base">Day {d.day} · {d.date.split(',')[0]}</a>)}
       <a href="#standings" class="btn-ghost !py-2 !text-base">Standings</a>
       <label class="ml-auto flex items-center gap-3">
@@ -74,9 +114,71 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
           <h2 class="display text-4xl">Day {d.day}</h2>
           <p class="font-display text-xl tracking-wider text-gold uppercase">{d.date}</p>
         </div>
-        <div class="mt-6 grid gap-4 md:grid-cols-2" data-match-list>
-          {d.matches.map((match) => <MatchCard match={match} teams={teams} />)}
+        <div class="mt-8 hidden lg:grid lg:grid-cols-[7rem_1fr]" aria-hidden="true">
+          <span />
+          <div class="grid grid-cols-2 gap-4 pb-3 pl-8">
+            {grounds.map((g) => <p class="eyebrow">{g}</p>)}
+          </div>
         </div>
+        <ol class="mt-6 lg:mt-0" data-match-list>
+          {
+            timelineFor(d.matches).map((slot) => (
+              <li
+                id={slot.id}
+                class="group/slot grid scroll-mt-28 transition-opacity data-[state=done]:opacity-55 lg:grid-cols-[7rem_1fr]"
+                data-slot
+                data-start={slot.start}
+                data-end={slot.end}
+              >
+                <div class="hidden pt-4 pr-6 text-right lg:block">
+                  <p class="font-display text-4xl leading-none font-bold group-data-[state=next]/slot:text-gold group-data-[state=now]/slot:text-gold">
+                    {slot.clock}
+                    <span class="text-lg">{slot.meridiem}</span>
+                  </p>
+                  {slot.until && <p class="mt-1 text-sm text-muted">to {slot.until}</p>}
+                  <p class="mt-3 hidden justify-end group-data-[state=now]/slot:flex group-data-[state=next]/slot:flex">
+                    <span class="chip !border-gold/60 !text-gold" data-status>
+                      <span class="hidden group-data-[state=now]/slot:inline">On now</span>
+                      <span class="hidden group-data-[state=next]/slot:inline">Up next</span>
+                    </span>
+                  </p>
+                </div>
+                <div class="relative border-l border-line pb-8 pl-5 group-last/slot:pb-0 lg:pl-8">
+                  <span
+                    class="absolute top-2 -left-[6px] size-[11px] rounded-full border-2 border-gold/70 bg-ink group-data-[state=now]/slot:animate-pulse group-data-[state=now]/slot:bg-gold group-data-[state=next]/slot:bg-gold lg:top-6"
+                    aria-hidden="true"
+                  />
+                  <div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:hidden">
+                    <p class="font-display text-2xl leading-none font-bold group-data-[state=next]/slot:text-gold group-data-[state=now]/slot:text-gold">
+                      {slot.clock} <span class="text-base">{slot.meridiem}</span>
+                    </p>
+                    {slot.until && <p class="text-sm text-muted">to {slot.until}</p>}
+                    <span class="chip hidden !border-gold/60 !text-gold group-data-[state=now]/slot:inline-flex">On now</span>
+                    <span class="chip hidden !border-gold/60 !text-gold group-data-[state=next]/slot:inline-flex">Up next</span>
+                  </div>
+                  <div class="grid gap-4 md:grid-cols-2">
+                    {slot.knockout
+                      ? slot.matches.map((match) => (
+                          <div class="md:col-span-2">
+                            <MatchCard match={match} teams={teams} variant="timeline" />
+                          </div>
+                        ))
+                      : grounds.map((g) => {
+                          const match = slot.matches.find((m) => m.data.ground === g);
+                          return match ? (
+                            <MatchCard match={match} teams={teams} variant="timeline" />
+                          ) : (
+                            <p class="hidden items-center justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-muted md:flex" data-free>
+                              No match on {g}
+                            </p>
+                          );
+                        })}
+                  </div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
         <p class="mt-6 hidden text-muted" data-empty>No matches for this team on Day {d.day}.</p>
       </section>
     ))
@@ -128,10 +230,17 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
     const team = select?.value ?? '';
     document.querySelectorAll<HTMLElement>('[data-match-list]').forEach((list) => {
       let shown = 0;
-      list.querySelectorAll<HTMLElement>('[data-teams]').forEach((card) => {
-        const match = !team || card.dataset.teams!.split(' ').includes(team);
-        card.hidden = !match;
-        if (match) shown++;
+      // Hide the other teams' matches, and any time slot left with nothing in it.
+      list.querySelectorAll<HTMLElement>('[data-slot]').forEach((slot) => {
+        let inSlot = 0;
+        slot.querySelectorAll<HTMLElement>('[data-teams]').forEach((card) => {
+          const match = !team || card.dataset.teams!.split(' ').includes(team);
+          card.hidden = !match;
+          if (match) inSlot++;
+        });
+        slot.querySelectorAll<HTMLElement>('[data-free]').forEach((free) => (free.hidden = Boolean(team)));
+        slot.hidden = inSlot === 0;
+        shown += inSlot;
       });
       list.parentElement?.querySelector<HTMLElement>('[data-empty]')?.classList.toggle('hidden', shown > 0);
     });
@@ -143,4 +252,40 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
     apply();
   }
   });
+
+  // On match days, mark the time slot that's on now (or up next) and fade the ones already played.
+  // It starts 12 hours before the first ball and stops once the final is over. It checks again every 30 seconds.
+  let clockTimer: number | undefined;
+  document.addEventListener('astro:page-load', () => {
+    window.clearInterval(clockTimer);
+    const slots = [...document.querySelectorAll<HTMLElement>('[data-slot]')].map((el) => ({
+      el,
+      start: Date.parse(el.dataset.start!),
+      end: Date.parse(el.dataset.end!),
+    }));
+    if (!slots.length) return;
+    const jump = document.getElementById('jump-now') as HTMLAnchorElement | null;
+    const first = Math.min(...slots.map((s) => s.start));
+    const last = Math.max(...slots.map((s) => s.end));
+    const update = () => {
+      const now = Date.now();
+      const live = now >= first - 12 * 3_600_000 && now < last;
+      const current = live ? slots.find((s) => s.start <= now && now < s.end) : undefined;
+      const next = live && !current ? slots.find((s) => s.start > now) : undefined;
+      slots.forEach((s) => {
+        s.el.dataset.state = s === current ? 'now' : s === next ? 'next' : live && s.end <= now ? 'done' : '';
+      });
+      const target = current ?? next;
+      if (jump) {
+        jump.hidden = !target;
+        if (target) {
+          jump.href = `#${target.el.id}`;
+          jump.textContent = current ? 'On now ↓' : 'Up next ↓';
+        }
+      }
+    };
+    update();
+    clockTimer = window.setInterval(update, 30_000);
+  });
+  document.addEventListener('astro:before-swap', () => window.clearInterval(clockTimer));
 </script>
