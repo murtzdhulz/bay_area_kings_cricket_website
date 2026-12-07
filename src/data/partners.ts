@@ -2,7 +2,7 @@
 // the Kings Journey page. Aziz approved this wording on Dec 7, 2026 (feedback log #1 and #2); both of them see the
 // site before it goes public.
 // The "about" lines follow each company's own website: phizenix.com and naclsportscenter.com.
-// Jumana Ben's thank-you and About Phizenix were updated on Dec 7, 2026 with the wording Murtaza Chunia shared.
+// Jumana Ben's thank-you and About Phizenix were updated on Dec 7, 2026 with the wording Murtaza Chunia shared, and Reza's the same day.
 import jumanaPhoto from '../assets/partners/jumana-ghadiali.jpg';
 import rezaPhoto from '../assets/partners/reza-ali-khan.jpg';
 import phizenixLogo from '../assets/brand/phizenix.png';
@@ -40,13 +40,13 @@ export const partners = [
     photoAlt: 'Reza Ali Khan in his NACL jersey beside NACL championship trophies',
     photoPosition: 'object-[50%_20%]',
     thanks:
-      'Reza opened the NACL Sports Center to our team, so we could practice in the indoor nets. He has helped us find grounds for practice matches and has supported our Dawoodi Bohra community and this Umoor Sehhat initiative.',
+      'Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made.',
     company: 'NACL',
     logo: naclLogo,
     // The round NACL Sports Center badge: the only NACL logo used on the site, at the size given, never recolored.
     logoClass: 'h-14 w-auto',
     about:
-      'The North America Cricket League (NACL) is a Bay Area cricket league for youth and adults that grew out of pickup games Reza started in 2020. Its NACL Sports Center in San Jose has indoor lanes for net practice and box cricket.',
+      'What began as pandemic-era pickup cricket organized by Reza in 2020 with just six teams has grown into a thriving league of nearly 50 teams. Located at 1111 Felipe Avenue in San Jose, the 6,000-square-foot NACL Sports Center features three cricket lanes built for training sessions and box tournaments.',
     website: 'https://naclsportscenter.com/',
     websiteLabel: 'naclsportscenter.com',
     journey: 'Owner of NACL. Indoor nets at the NACL Sports Center and help finding grounds for practice matches.',
