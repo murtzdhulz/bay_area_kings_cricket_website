@@ -21,7 +21,7 @@ const teams = defineCollection({
       // crestFull: the full shield crest with the team name, for big spots. Falls back to crest.
       crest: image().optional(),
       crestFull: image().optional(),
-      // The kit render from the printer handoff. Not shown on the site since December 2026.
+      // Kit renders (src/assets/teams/*-kit.webp) are kept for later use but not shown on the site since December 2026.
       kit: image().optional(),
       placeholder: z.boolean().default(false),
       // Set on our own team: a site path to link to, e.g. "team/".
