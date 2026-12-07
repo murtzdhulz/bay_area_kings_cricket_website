@@ -2,6 +2,7 @@
 // the Kings Journey page. Aziz approved this wording on Dec 7, 2026 (feedback log #1 and #2); both of them see the
 // site before it goes public.
 // The "about" lines follow each company's own website: phizenix.com and naclsportscenter.com.
+// Jumana Ben's thank-you and About Phizenix were updated on Dec 7, 2026 with the wording Murtaza Chunia shared.
 import jumanaPhoto from '../assets/partners/jumana-ghadiali.jpg';
 import rezaPhoto from '../assets/partners/reza-ali-khan.jpg';
 import phizenixLogo from '../assets/brand/phizenix.png';
@@ -18,13 +19,13 @@ export const partners = [
     // Where narrow cards crop the photo: keeps her face in view.
     photoPosition: 'object-[35%_20%]',
     thanks:
-      'Jumana Ben has backed this team since our very first tournament. She has sponsored our tournaments, kits and jerseys. She was the first female sponsor at the Shujaee Premier League in Houston, where we became champions. Through Phizenix she is now presenting CalCup 2027 and helping fund the tournament.',
+      'Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community.',
     company: 'Phizenix',
     logo: phizenixLogo,
     // A wordmark, so it's sized by height like the "Presented by" logo elsewhere.
     logoClass: 'h-6 w-auto',
     about:
-      'Phizenix is a Livermore company that calls itself a partner for the AI era. It helps businesses hire top tech talent, automate their work with AI, and train their teams through AI workshops and courses.',
+      'Founded in 2025 and based in Livermore, Phizenix is an IT services and consulting company offering tech talent solutions, AI strategy and development, and workforce AI training.',
     website: 'https://www.phizenix.com/',
     websiteLabel: 'phizenix.com',
     // Shorter line for the "With thanks" note on the Kings Journey page.
