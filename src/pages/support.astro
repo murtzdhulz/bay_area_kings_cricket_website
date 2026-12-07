@@ -70,15 +70,18 @@ const { contact } = club;
 </Base>
 
 <script>
-  const btn = document.querySelector<HTMLButtonElement>('[data-copy-zelle]');
-  const feedback = document.getElementById('copy-feedback');
-  btn?.addEventListener('click', async () => {
-    const id = document.getElementById('zelle-id')?.textContent ?? '';
-    try {
-      await navigator.clipboard.writeText(id);
-      if (feedback) feedback.textContent = 'Copied.';
-    } catch {
-      if (feedback) feedback.textContent = 'Couldn’t copy. Select the ID and copy it manually.';
-    }
+  // Runs on every visit to this page (the site uses page transitions, so scripts don't re-run on their own).
+  document.addEventListener('astro:page-load', () => {
+    const btn = document.querySelector<HTMLButtonElement>('[data-copy-zelle]');
+    const feedback = document.getElementById('copy-feedback');
+    btn?.addEventListener('click', async () => {
+      const id = document.getElementById('zelle-id')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(id);
+        if (feedback) feedback.textContent = 'Copied.';
+      } catch {
+        if (feedback) feedback.textContent = 'Couldn’t copy. Select the ID and copy it manually.';
+      }
+    });
   });
 </script>

@@ -6,8 +6,6 @@ import phizenix from '../assets/brand/phizenix.png';
 import { calcup, club, nav } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
 
-// CalCup pages have the soundtrack player docked at the bottom on phones, so the last line needs room under it.
-const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
 ---
 
 <footer class="mt-24 border-t border-line bg-espresso/60">
@@ -38,6 +36,6 @@ const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
     </div>
   </div>
   <div class="border-t border-line/60">
-    <div class:list={['wrap text-sm text-muted', inCalcup ? 'pt-5 pb-24 sm:pb-5' : 'py-5']}>© 2026 Bay Area Kings · Community cricket in the Bay Area</div>
+    <div class="wrap pt-5 pb-24 text-sm text-muted sm:pb-5">{/* room under the soundtrack player docked on phones */}© 2026 Bay Area Kings · Community cricket in the Bay Area</div>
   </div>
 </footer>

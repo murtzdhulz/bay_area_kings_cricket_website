@@ -51,7 +51,7 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
           </span>
         </a>
       ) : (
-        <a href={url('')} class="flex items-center gap-3" aria-label="Bay Area Kings home">
+        <a href={url('kings/')} class="flex items-center gap-3" aria-label="Bay Area Kings home">
           <Image src={logo} alt="" width={84} class="h-11 w-auto" />
           <span class="leading-none">
             <span class="block font-display text-[0.65rem] font-semibold tracking-[0.35em] text-gold">BAY AREA</span>
@@ -74,6 +74,13 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
         ))
       }
       {cta && <a href={cta.href} class="btn-gold ml-2 !px-5 !py-2 !text-base">{cta.label}</a>}
+      {
+        inCalcup && (
+          <a href={url('kings/')} class="btn-ghost ml-2 !px-4 !py-1.5 !text-sm">
+            Bay Area Kings →
+          </a>
+        )
+      }
     </nav>
 
     <div class="flex items-center gap-2 lg:hidden">
@@ -96,7 +103,7 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
           }
           {
             inCalcup ? (
-              <a href={url('')} class="mt-1 rounded-xl border-t border-line px-4 py-3 font-display text-base font-semibold tracking-wider text-gold uppercase hover:bg-white/5">
+              <a href={url('kings/')} class="mt-1 rounded-xl border-t border-line px-4 py-3 font-display text-base font-semibold tracking-wider text-gold uppercase hover:bg-white/5">
                 ← Bay Area Kings site
               </a>
             ) : (

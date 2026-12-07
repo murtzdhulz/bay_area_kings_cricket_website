@@ -1,7 +1,7 @@
 ---
 import { calcup } from '../data/site';
 import { url } from '../lib/url';
-// A small floating player for the CalCup soundtrack. The music starts by itself when a visitor opens a CalCup page.
+// A small floating player for the CalCup soundtrack, on every page of the site. The music starts by itself when a visitor arrives.
 // Browsers often block sound until the visitor interacts with the page, so if the first try is blocked it starts on
 // their first tap, click or key press instead. Pausing is remembered on that device, and the music then stays off.
 // The element persists across page changes (ClientRouter in Base.astro), so the music keeps playing while people browse.

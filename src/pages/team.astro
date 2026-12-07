@@ -59,28 +59,31 @@ const retrieved = new Date(`${roster.retrieved}T12:00:00`).toLocaleDateString('e
 </Base>
 
 <script>
-  const search = document.getElementById('player-search') as HTMLInputElement | null;
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
-  const count = document.getElementById('roster-count');
-  const empty = document.getElementById('roster-empty');
-  let role = '';
-  const apply = () => {
-    const q = (search?.value ?? '').trim().toLowerCase();
-    let shown = 0;
-    document.querySelectorAll<HTMLElement>('[data-player]').forEach((card) => {
-      const match = card.dataset.name!.includes(q) && (!role || card.dataset.role === role);
-      card.hidden = !match;
-      if (match) shown++;
-    });
-    if (count) count.textContent = `Showing ${shown} player${shown === 1 ? '' : 's'}`;
-    if (empty) empty.hidden = shown > 0;
-  };
-  search?.addEventListener('input', apply);
-  buttons.forEach((b) =>
-    b.addEventListener('click', () => {
-      role = b.dataset.roleFilter ?? '';
-      buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-      apply();
-    }),
-  );
+  // Runs on every visit to this page (the site uses page transitions, so scripts don't re-run on their own).
+  document.addEventListener('astro:page-load', () => {
+    const search = document.getElementById('player-search') as HTMLInputElement | null;
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
+    const count = document.getElementById('roster-count');
+    const empty = document.getElementById('roster-empty');
+    let role = '';
+    const apply = () => {
+      const q = (search?.value ?? '').trim().toLowerCase();
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('[data-player]').forEach((card) => {
+        const match = card.dataset.name!.includes(q) && (!role || card.dataset.role === role);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      if (count) count.textContent = `Showing ${shown} player${shown === 1 ? '' : 's'}`;
+      if (empty) empty.hidden = shown > 0;
+    };
+    search?.addEventListener('input', apply);
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        role = b.dataset.roleFilter ?? '';
+        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        apply();
+      }),
+    );
+  });
 </script>

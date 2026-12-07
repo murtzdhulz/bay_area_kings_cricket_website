@@ -31,7 +31,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
     eyebrow="Fixtures · March 20–21, 2027"
     title="Schedule"
     intro={days.length
-      ? `Every team plays the other five once in the league, across two grounds: ${grounds.join(' and ')}. The top three go through: 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final. All times are Pacific.`
+      ? `Every team plays the other five once in the league, across two grounds at ${calcup.venue}, Hayward: ${grounds.join(' and ')}. The top three go through: 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final. All times are Pacific.`
       : 'The schedule will be announced once the committee confirms the format and venue.'}
   >
     {days.length > 0 && <div class="mt-8 flex flex-wrap items-center gap-3">
