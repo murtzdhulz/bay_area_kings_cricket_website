@@ -39,11 +39,12 @@ export const calcup = {
   location: 'Bay Area, CA',
   // First ball, Pacific time. Drives the countdowns.
   startsAt: '2027-03-20T08:00:00-07:00',
-  venue: 'To be announced',
+  // The two grounds named in the CalCup Schedule sheet. Add the address once it's confirmed.
+  venue: 'Anthony 1 & Anthony 2',
   presentedBy: 'Phizenix',
 
   // Shown in the preview strip on CalCup pages.
-  previewNote: 'Preview · Schedule and venue to be announced',
+  previewNote: 'Preview · Venue address to be announced',
 
   // Registration closed once the squads were finalized (November 2026).
   registration: {

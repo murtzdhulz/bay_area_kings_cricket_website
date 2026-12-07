@@ -16,16 +16,23 @@ const days = [1, 2]
     return { day, date: list.length ? formatDay(list[0].data.date) : '', matches: list };
   })
   .filter((d) => d.matches.length);
-const groups = (['A', 'B'] as const)
-  .map((g) => ({ name: g, teams: teams.filter((t) => t.data.group === g) }))
-  .filter((g) => g.teams.length);
+// One league table when the schedule is a single league (CalCup 2027); one table per group otherwise.
+const isLeague = matches.some((m) => m.data.stage === 'League');
+const groups = isLeague
+  ? [{ name: 'League', title: 'League table', teams }]
+  : (['A', 'B'] as const)
+      .map((g) => ({ name: g, title: `Group ${g}`, teams: teams.filter((t) => t.data.group === g) }))
+      .filter((g) => g.teams.length);
+const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
 ---
 
 <Base title="Schedule" description={`${calcup.name} match schedule, March 20–21, 2027.`}>
   <PageHeader
     eyebrow="Fixtures · March 20–21, 2027"
     title="Schedule"
-    intro={days.length ? 'Draft schedule. Match times and grounds are placeholders until the venue is confirmed.' : 'The schedule will be announced once the committee confirms the format and venue.'}
+    intro={days.length
+      ? `Every team plays the other five once in the league, across two grounds: ${grounds.join(' and ')}. The top three go through: 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final. All times are Pacific.`
+      : 'The schedule will be announced once the committee confirms the format and venue.'}
   >
     {days.length > 0 && <div class="mt-8 flex flex-wrap items-center gap-3">
       {days.map((d) => <a href={`#day-${d.day}`} class="btn-ghost !py-2 !text-base">Day {d.day} · {d.date.split(',')[0]}</a>)}
@@ -77,14 +84,14 @@ const groups = (['A', 'B'] as const)
 
   {groups.length > 0 && <section id="standings" class="wrap pt-20">
     <p class="eyebrow">Points table</p>
-    <h2 class="display mt-2 text-4xl">Group standings</h2>
-    <p class="mt-3 text-muted">Win 2 · No result 1 · Loss 0. Ties broken on net run rate.</p>
-    <div class="mt-8 grid gap-6 lg:grid-cols-2">
+    <h2 class="display mt-2 text-4xl">{isLeague ? 'League standings' : 'Group standings'}</h2>
+    <p class="mt-3 text-muted">Win 2 · Tie or no result 1 · Loss 0. Teams level on points are separated by net run rate, then head-to-head.{isLeague && ' The top three go through to the knockouts.'}</p>
+    <div class:list={['mt-8 grid gap-6', !isLeague && 'lg:grid-cols-2']}>
       {
         groups.map((g) => (
           <div class="card overflow-x-auto">
             <table class="w-full min-w-[28rem] text-left">
-              <caption class="border-b border-line px-5 py-4 text-left font-display text-2xl font-bold uppercase">Group {g.name}</caption>
+              <caption class="border-b border-line px-5 py-4 text-left font-display text-2xl font-bold uppercase">{g.title}</caption>
               <thead class="font-display text-sm tracking-widest text-muted uppercase">
                 <tr>
                   <th class="px-5 py-3 font-semibold">Team</th>

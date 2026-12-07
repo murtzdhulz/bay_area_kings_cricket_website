@@ -11,9 +11,9 @@ import { calcup } from '../../../data/site';
   <section class="wrap grid gap-4 pt-14 md:grid-cols-3">
     <div class="card p-7 md:col-span-2">
       <p class="eyebrow">Venue</p>
-      <h2 class="display mt-2 text-4xl">To be announced</h2>
+      <h2 class="display mt-2 text-4xl">{calcup.venue}</h2>
       <p class="mt-4 max-w-xl text-cream/75">
-        We’re finalizing a ground in the Bay Area. Once it’s confirmed you’ll find the address, a map, parking and directions here.
+        All 17 matches are played on two grounds, Anthony 1 and Anthony 2, in the Bay Area. The semi-final and the final are on Anthony 1. The address, a map, parking and directions will be added here soon.
       </p>
       <div class="mt-6 grid aspect-[16/7] place-items-center rounded-xl border border-dashed border-line text-muted">Map coming soon</div>
     </div>
@@ -21,8 +21,9 @@ import { calcup } from '../../../data/site';
       {
         [
           { k: 'Dates', v: calcup.dates },
-          { k: 'First ball', v: '8:00 AM (draft)' },
-          { k: 'Grounds', v: '2 (draft)' },
+          { k: 'First ball', v: '8:00 AM' },
+          { k: 'Grounds', v: '2' },
+          { k: 'Final', v: 'Sun 4:30 PM' },
         ].map((f) => (
           <div class="card p-6">
             <p class="eyebrow !text-xs">{f.k}</p>

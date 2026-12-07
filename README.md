@@ -43,7 +43,7 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 | `src/data/players.json` | Kings roster (from CricTrack) |
 | `src/data/gallery.ts` | Gallery photos and captions. Photos live in `src/assets/kings/` |
 | `src/content/teams/<slug>.json` | The six CalCup teams and their squads. A team with `clubPage` links to a page on our site |
-| `src/content/matches.json` | CalCup schedule. Empty until fixtures are announced, so the Schedule page shows "TBA" |
+| `src/content/matches.json` | CalCup schedule, from the "CalCup Schedule" Google Sheet: 15 league matches, the semi-final and the final, with times and grounds (Anthony 1, Anthony 2). Knockout slots use placeholders such as "2nd place" and "Winner SF1" until the league is decided |
 | `src/data/rules.ts`, `src/data/faqs.ts` | CalCup format, rules and FAQs (draft) |
 
 If a content file has a mistake (missing field, misspelt status), `npm run build` stops and says which file and field.

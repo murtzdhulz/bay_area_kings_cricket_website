@@ -12,6 +12,15 @@ const m = match.data;
 const side = (key: string) => teams.find((t) => t.id === key);
 const sides = [m.teamA, m.teamB].map((key) => ({ key, team: side(key) }));
 const knockout = m.stage === 'Semi-final' || m.stage === 'Final';
+// Knockout slots before the league finishes: "2nd place" shows as "2nd" in the badge and "2nd in league" beside it,
+// "Winner SF1" as "SF1" and "Semi-final winner". Older group keys like "A1" still read as "Group A #1".
+const placeholder = (key: string) => {
+  const place = key.match(/^(\d)(st|nd|rd|th) place$/);
+  if (place) return { badge: `${place[1]}${place[2]}`, label: `${place[1]}${place[2]} in league` };
+  if (key.startsWith('Winner ')) return { badge: key.replace('Winner ', ''), label: key === 'Winner SF1' ? 'Semi-final winner' : key };
+  return { badge: key, label: /^[AB]\d$/.test(key) ? `Group ${key[0]} #${key[1]}` : key };
+};
+const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
 ---
 
 <article
@@ -35,9 +44,9 @@ const knockout = m.stage === 'Semi-final' || m.stage === 'Final';
           ) : (
             <div class:list={['flex items-center gap-3', i === 1 && 'flex-row-reverse text-right']}>
               <span class="grid size-12 shrink-0 place-items-center rounded-full border border-dashed border-gold/40 font-display text-sm font-bold text-gold">
-                {key.replace('Winner ', '')}
+                {placeholder(key).badge}
               </span>
-              <span class="font-display text-lg font-semibold text-muted uppercase">{key.startsWith('Winner') ? key : `Group ${key[0]} #${key[1]}`}</span>
+              <span class="font-display text-lg leading-tight font-semibold text-muted uppercase">{placeholder(key).label}</span>
             </div>
           )}
         </Fragment>
@@ -45,7 +54,7 @@ const knockout = m.stage === 'Semi-final' || m.stage === 'Final';
     }
   </div>
   <div class="flex items-center justify-between border-t border-line pt-3 text-sm text-muted">
-    <span class="font-semibold text-cream">{m.time}</span>
-    <span>{m.ground}</span>
+    <span class="font-semibold text-cream">{slot}</span>
+    <span class="font-display tracking-wider uppercase">{m.ground}</span>
   </div>
 </article>

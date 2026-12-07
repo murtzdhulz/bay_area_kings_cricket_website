@@ -44,9 +44,12 @@ const matches = defineCollection({
     number: z.number(),
     day: z.union([z.literal(1), z.literal(2)]),
     date: z.string(),
+    // Start and end, Pacific time, as written in the CalCup Schedule sheet (e.g. "8:00 AM").
     time: z.string(),
+    endTime: z.string().optional(),
     ground: z.string(),
-    stage: z.enum(['Group A', 'Group B', 'Semi-final', 'Final']),
+    stage: z.enum(['League', 'Group A', 'Group B', 'Semi-final', 'Final']),
+    // A team id, or a knockout placeholder such as "2nd place" or "Winner SF1".
     teamA: z.string(),
     teamB: z.string(),
   }),

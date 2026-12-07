@@ -1,9 +1,11 @@
-// DRAFT. Placeholder rules for the committee to review. Nothing here is confirmed yet.
+// The format matches the CalCup Schedule sheet (December 2026): one league, then a semi-final and a final.
 export const format = [
   { step: '01', title: 'Six teams', body: 'Four Bay Area teams and two visiting teams from Southern California.' },
-  { step: '02', title: 'Two days', body: 'Saturday and Sunday, March 20–21, 2027. The match format will be announced by the committee.' },
-  { step: '03', title: 'One cup', body: 'The tournament ends with a final for the Saifee Burhani CalCup.' },
+  { step: '02', title: 'Two days', body: 'Saturday and Sunday, March 20–21, 2027. In the league, every team plays the other five once.' },
+  { step: '03', title: 'One cup', body: 'The top three go through. 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final.' },
 ];
+
+// DRAFT. The playing conditions below are placeholders for the committee to review.
 
 export const points = [
   { result: 'Win', pts: 2 },
