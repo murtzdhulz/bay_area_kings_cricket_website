@@ -100,12 +100,12 @@
       "photo": "../../assets/players/raj-fakhri.webp"
     },
     {
-      "name": "Yusuf Badri",
-      "number": "52",
-      "role": "All-rounder",
+      "name": "Amir Fakhri",
+      "number": "7",
+      "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/yusuf-badri.webp"
+      "photo": "../../assets/players/amir-fakhri.webp"
     }
   ]
 }
