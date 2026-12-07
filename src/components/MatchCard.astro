@@ -8,8 +8,9 @@ interface Props {
   teams: Team[];
   // 'timeline' is the schedule page's version: the time sits on the timeline beside it, so the card leaves it out.
   variant?: 'card' | 'timeline';
+  class?: string;
 }
-const { match, teams, variant = 'card' } = Astro.props;
+const { match, teams, variant = 'card', class: className } = Astro.props;
 const timeline = variant === 'timeline';
 const m = match.data;
 const side = (key: string) => teams.find((t) => t.id === key);
@@ -27,7 +28,7 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
 ---
 
 <article
-  class:list={['card flex flex-col gap-4 p-5', knockout && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel']}
+  class:list={['card flex flex-col gap-4 p-5', knockout && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel', className]}
   data-teams={`${m.teamA} ${m.teamB}`}
 >
   {

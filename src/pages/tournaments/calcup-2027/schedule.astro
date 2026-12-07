@@ -39,6 +39,8 @@ const at = (date: string, time: string) => {
   const hh = (Number(h) % 12) + (ap.toUpperCase() === 'PM' ? 12 : 0);
   return `${date}T${String(hh).padStart(2, '0')}:${mm}:00${pacificOffset(date)}`;
 };
+// Each ground keeps its own column even when the team picker hides the other ground's match.
+const groundColumn = ['md:col-start-1', 'md:col-start-2'];
 const timelineFor = (list: typeof matches) => {
   const byTime = new Map<string, typeof matches>();
   list.forEach((m) => byTime.set(m.data.time, [...(byTime.get(m.data.time) ?? []), m]));
@@ -163,12 +165,15 @@ const timelineFor = (list: typeof matches) => {
                             <MatchCard match={match} teams={teams} variant="timeline" />
                           </div>
                         ))
-                      : grounds.map((g) => {
+                      : grounds.map((g, i) => {
                           const match = slot.matches.find((m) => m.data.ground === g);
                           return match ? (
-                            <MatchCard match={match} teams={teams} variant="timeline" />
+                            <MatchCard match={match} teams={teams} variant="timeline" class={groundColumn[i]} />
                           ) : (
-                            <p class="hidden items-center justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-muted md:flex" data-free>
+                            <p
+                              class:list={['hidden items-center justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-muted md:flex', groundColumn[i]]}
+                              data-free
+                            >
                               No match on {g}
                             </p>
                           );
