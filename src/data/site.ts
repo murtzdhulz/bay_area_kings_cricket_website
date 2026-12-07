@@ -7,7 +7,7 @@ export const club = {
   location: 'San Jose & Fremont, CA',
   crictrack: 'https://cricket-scorer-76028449753.us-west1.run.app/',
 
-  // Shows the "preview" strip on every page while content is still being reviewed.
+  // Keeps the site out of search results (noindex) while content is still being reviewed. Set it to false at the public launch.
   preview: true,
 
   zelle: 'bayareakings53@gmail.com',
@@ -33,7 +33,7 @@ export const calcup = {
   format: 'T10',
   tagline: 'The Bay is calling. Bring your game.',
   description:
-    'Saifee Burhani CalCup 2027 is a T10 cricket tournament in Hayward, California, on March 20–21, 2027. Six teams, two days, one cup. Hosted by Bay Area Kings, presented by Phizenix.',
+    'Saifee Burhani CalCup 2027 is a T10 cricket tournament in Hayward, California, on March 20–21, 2027. Six teams, two days, one cup. Hosted by Bay Area Kings, presented by Phizenix, with NACL as partner.',
   dates: 'March 20–21, 2027',
   datesShort: 'Mar 20–21, 2027',
   location: 'Hayward, CA',
@@ -81,4 +81,5 @@ export const calcupNav = [
   { href: 'teams/', label: 'Teams' },
   { href: 'format/', label: 'Format & Rules' },
   { href: 'info/', label: 'Venue & FAQ' },
+  { href: 'partners/', label: 'Partners' },
 ];

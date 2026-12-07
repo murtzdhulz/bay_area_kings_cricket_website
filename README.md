@@ -30,7 +30,7 @@ To see it on your phone, run `npm run dev -- --host` and open the **Network** UR
 | One page per past tournament | `/tournaments/chicago-2025/` etc. |
 | Gallery | `/gallery/` |
 | Support / sponsorship | `/support/` |
-| CalCup 2027 section | `/tournaments/calcup-2027/` + `schedule/`, `teams/`, `format/`, `info/`, `register/` |
+| CalCup 2027 section | `/tournaments/calcup-2027/` + `schedule/`, `teams/`, `format/`, `info/`, `partners/`, `register/` |
 
 Pages inside the CalCup section get a second CalCup menu row and are titled "… · CalCup 2027".
 
@@ -46,6 +46,7 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 | `src/content/teams/<slug>.json` | The six CalCup teams and their squads. A team with `clubPage` links to a page on our site |
 | `src/content/matches.json` | CalCup schedule, from the "CalCup Schedule" Google Sheet: 15 league matches, the semi-final and the final, with times and grounds (Anthony 1, Anthony 2). Knockout slots use placeholders such as "2nd place" and "Winner SF1" until the league is decided |
 | `src/data/rules.ts`, `src/data/faqs.ts` | CalCup format, rules and FAQs (draft) |
+| `src/data/partners.ts` | CalCup's presenting sponsor and partner (Phizenix, NACL) and the thank-you to Jumana Ben Ghadiali and Reza Ali Khan: the CalCup home's "With thanks" cards, the Partners page and the note on the Journey page. Photos live in `src/assets/partners/`. Use only the round NACL Sports Center badge for NACL |
 
 If a content file has a mistake (missing field, misspelt status), `npm run build` stops and says which file and field.
 

@@ -4,8 +4,9 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import huddle from '../assets/kings/huddle.webp';
 import { journey } from '../data/journey';
+import { partners } from '../data/partners';
 import { getTournaments, tournamentHref } from '../lib/tournaments';
-import { url } from '../lib/url';
+import { calcupUrl, url } from '../lib/url';
 
 const tournaments = await getTournaments();
 const steps = journey.map((s) => {
@@ -45,6 +46,27 @@ const steps = journey.map((s) => {
         ))
       }
     </ol>
+  </section>
+
+  <section class="wrap pt-20">
+    <div class="card p-8 sm:p-10">
+      <p class="eyebrow">With thanks</p>
+      <h2 class="display mt-2 text-4xl">The people who backed our journey</h2>
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        {
+          partners.map((p) => (
+            <a href={calcupUrl(`partners/#${p.id}`)} class="group flex items-center gap-4">
+              <Image src={p.photo} alt="" width={160} class="size-16 shrink-0 rounded-full border border-line object-cover object-top" />
+              <span>
+                <span class="block font-display text-xl font-bold uppercase group-hover:text-gold">{p.person}</span>
+                <span class="block text-sm text-muted">{p.journey}</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <a href={calcupUrl('partners/')} class="btn-ghost mt-8">Read our thank-you</a>
+    </div>
   </section>
 
   <section class="wrap pt-20">

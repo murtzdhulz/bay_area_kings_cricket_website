@@ -1,6 +1,8 @@
 ---
 import logo from '../assets/brand/saifee-burhani-calcup-on-dark.svg';
+import { Image } from 'astro:assets';
 import phizenix from '../assets/brand/phizenix.png';
+import nacl from '../assets/brand/nacl-sports-center.png';
 import Countdown from './Countdown.astro';
 import { calcup } from '../data/site';
 import { calcupUrl } from '../lib/url';
@@ -30,9 +32,15 @@ import { calcupUrl } from '../lib/url';
     </div>
     <div class="relative flex flex-col items-center gap-5">
       <Countdown size="sm" />
-      <div class="flex items-center gap-3">
-        <span class="font-display text-xs font-semibold tracking-[0.3em] text-cream/60 uppercase">Presented by</span>
-        <img src={phizenix.src} alt="Phizenix" class="h-5 w-auto" />
+      <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <a href={calcupUrl('partners/#phizenix')} class="flex items-center gap-3">
+          <span class="font-display text-xs font-semibold tracking-[0.3em] text-cream/60 uppercase">Presented by</span>
+          <img src={phizenix.src} alt="Phizenix" class="h-5 w-auto" />
+        </a>
+        <a href={calcupUrl('partners/#nacl')} class="flex items-center gap-3">
+          <span class="font-display text-xs font-semibold tracking-[0.3em] text-cream/60 uppercase">Partner</span>
+          <Image src={nacl} alt="NACL" width={96} class="h-10 w-auto" />
+        </a>
       </div>
     </div>
   </div>
