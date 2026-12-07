@@ -88,7 +88,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/saifuddin-tariwala.webp"
+      "photo": "../../assets/players/saifuddin-tariwala.webp",
+      "captain": true
     },
     {
       "name": "Shafiq Chandabhai",
