@@ -6,46 +6,87 @@ import { calcupUrl } from '../lib/url';
 interface Props {
   match: Match;
   teams: Team[];
+  // 'timeline' is the schedule page's version: the time sits on the timeline beside it, so the card leaves it out.
+  variant?: 'card' | 'timeline';
+  class?: string;
 }
-const { match, teams } = Astro.props;
+const { match, teams, variant = 'card', class: className } = Astro.props;
+const timeline = variant === 'timeline';
 const m = match.data;
 const side = (key: string) => teams.find((t) => t.id === key);
 const sides = [m.teamA, m.teamB].map((key) => ({ key, team: side(key) }));
 const knockout = m.stage === 'Semi-final' || m.stage === 'Final';
+// Knockout slots before the league finishes: "2nd place" shows as "2nd" in the badge and "2nd in league" beside it,
+// "Winner SF1" as "SF1" and "Semi-final winner". Older group keys like "A1" still read as "Group A #1".
+const placeholder = (key: string) => {
+  const place = key.match(/^(\d)(st|nd|rd|th) place$/);
+  if (place) return { badge: `${place[1]}${place[2]}`, label: `${place[1]}${place[2]} in league` };
+  if (key.startsWith('Winner ')) return { badge: key.replace('Winner ', ''), label: key === 'Winner SF1' ? 'Semi-final winner' : key };
+  return { badge: key, label: /^[AB]\d$/.test(key) ? `Group ${key[0]} #${key[1]}` : key };
+};
+const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
 ---
 
 <article
-  class:list={['card flex flex-col gap-4 p-5', knockout && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel']}
+  class:list={['card flex flex-col gap-4 p-5', knockout && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel', className]}
   data-teams={`${m.teamA} ${m.teamB}`}
 >
-  <div class="flex items-center justify-between gap-3 text-sm">
-    <span class:list={['chip', knockout && '!border-gold/50 !text-gold']}>{m.stage}</span>
-    <span class="font-display tracking-wider text-muted uppercase">Match {m.number}</span>
-  </div>
-  <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+  {
+    timeline && !knockout ? (
+      // Below 1024px wide the card names its ground. On wider screens the timeline's ground columns do that.
+      <div class="flex items-center justify-between gap-3 text-sm">
+        <span class="font-display tracking-wider text-gold uppercase lg:hidden">{m.ground}</span>
+        <span class="font-display tracking-wider text-muted uppercase">Match {m.number}</span>
+      </div>
+    ) : (
+      <div class="flex items-center justify-between gap-3 text-sm">
+        <span class:list={['chip', knockout && '!border-gold/50 !text-gold']}>{m.stage}</span>
+        <span class="font-display tracking-wider text-muted uppercase">{timeline ? `${m.ground} · Match ${m.number}` : `Match ${m.number}`}</span>
+      </div>
+    )
+  }
+  {/* In the timeline below 1024px wide the two teams stack, one per line, so long names don't wrap. */}
+  <div
+    class:list={[
+      timeline ? 'grid gap-2.5 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-3' : 'grid grid-cols-[1fr_auto_1fr] items-center gap-3',
+      timeline && knockout && 'w-full lg:mx-auto lg:max-w-2xl',
+    ]}
+  >
     {
       sides.map(({ key, team }, i) => (
         <Fragment>
-          {i === 1 && <span class="font-display text-lg font-bold text-gold/80">VS</span>}
+          {i === 1 && <span class:list={['font-display text-lg font-bold text-gold/80', timeline && 'hidden lg:block']}>VS</span>}
           {team ? (
-            <a href={calcupUrl(`teams/${team.id}/`)} class:list={['group flex items-center gap-3', i === 1 && 'flex-row-reverse text-right']}>
-              <Crest team={team} class="size-12 shrink-0" />
+            <a
+              href={calcupUrl(`teams/${team.id}/`)}
+              class:list={['group flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}
+            >
+              <Crest team={team} class={timeline ? 'size-10 shrink-0 lg:size-12' : 'size-12 shrink-0'} />
               <span class="font-display text-xl font-bold uppercase group-hover:text-gold">{team.data.name}</span>
             </a>
           ) : (
-            <div class:list={['flex items-center gap-3', i === 1 && 'flex-row-reverse text-right']}>
-              <span class="grid size-12 shrink-0 place-items-center rounded-full border border-dashed border-gold/40 font-display text-sm font-bold text-gold">
-                {key.replace('Winner ', '')}
+            <div class:list={['flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}>
+              <span
+                class:list={[
+                  'grid shrink-0 place-items-center rounded-full border border-dashed border-gold/40 font-display text-sm font-bold text-gold',
+                  timeline ? 'size-10 lg:size-12' : 'size-12',
+                ]}
+              >
+                {placeholder(key).badge}
               </span>
-              <span class="font-display text-lg font-semibold text-muted uppercase">{key.startsWith('Winner') ? key : `Group ${key[0]} #${key[1]}`}</span>
+              <span class="font-display text-lg leading-tight font-semibold text-muted uppercase">{placeholder(key).label}</span>
             </div>
           )}
         </Fragment>
       ))
     }
   </div>
-  <div class="flex items-center justify-between border-t border-line pt-3 text-sm text-muted">
-    <span class="font-semibold text-cream">{m.time}</span>
-    <span>{m.ground}</span>
-  </div>
+  {
+    !timeline && (
+      <div class="flex items-center justify-between border-t border-line pt-3 text-sm text-muted">
+        <span class="font-semibold text-cream">{slot}</span>
+        <span class="font-display tracking-wider uppercase">{m.ground}</span>
+      </div>
+    )
+  }
 </article>

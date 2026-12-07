@@ -29,7 +29,7 @@ const groups = regionOrder.map((r) => ({ name: regionLabel[r], teams: teams.filt
               class="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-line p-5 transition hover:-translate-y-1 hover:border-gold/60"
               style={`background: linear-gradient(120deg, ${team.data.colours.primary}55 0%, var(--color-panel) 60%);--i:${i}`}
             >
-              <Crest team={team} class="size-24 shrink-0 transition group-hover:scale-105" />
+              <Crest team={team} variant="full" class="size-28 shrink-0 transition group-hover:scale-105" />
               <div>
                 <p class="display text-3xl">{team.data.fullName}</p>
                 <p class="mt-1 text-sm text-muted">{team.data.colourNames}</p>

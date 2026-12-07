@@ -9,56 +9,102 @@
   },
   "colourNames": "Violet, black and gold",
   "crest": "../../assets/teams/valkyries-crest.svg",
-  "kit": "../../assets/teams/valkyries-kit.webp",
+  "crestFull": "../../assets/teams/valkyries-crest-full.svg",
   "placeholder": false,
   "players": [
     {
       "name": "Aamir Poonawalla",
+      "number": "23",
+      "role": "Batter",
+      "batting": "Right-hand bat",
       "photo": "../../assets/players/aamir-poonawalla.webp"
     },
     {
-      "name": "Amir Fakhri",
-      "photo": "../../assets/players/amir-fakhri.webp"
+      "name": "Yusuf Badri",
+      "number": "52",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/yusuf-badri.webp"
     },
     {
       "name": "Hussain Khandwala",
+      "number": "111",
+      "role": "All-rounder",
+      "batting": "Left-hand bat",
+      "bowling": "Left-arm medium",
       "photo": "../../assets/players/hussain-khandwala.webp"
     },
     {
       "name": "Mansur Motorwala",
+      "number": "18",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/mansur-motorwala.webp"
     },
     {
       "name": "Muffadal Lakadawala",
+      "number": "25",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin",
       "captain": true,
       "photo": "../../assets/players/muffadal-lakadawala.webp"
     },
     {
       "name": "Muffi Ghadiali",
+      "number": "110",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Left-arm leg spin",
       "photo": "../../assets/players/muffi-ghadiali.webp"
     },
     {
       "name": "Murtaza Chunia",
+      "number": "25",
+      "role": "Wicket-keeper",
+      "batting": "Right-hand bat",
       "photo": "../../assets/players/murtaza-chunia.webp"
     },
     {
       "name": "Murtaza Zafer",
+      "number": "7",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/murtaza-zafer.webp"
     },
     {
       "name": "Mustafa Painter",
+      "number": "18",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/mustafa-painter.webp"
     },
     {
       "name": "Raj Makda",
+      "number": "7",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Left-arm medium",
       "photo": "../../assets/players/raj-makda.webp"
     },
     {
       "name": "Saifuddin Chunia",
+      "number": "23",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Left-arm off spin",
       "photo": "../../assets/players/saifuddin-chunia.webp"
     },
     {
       "name": "Shabbir Ghadiali",
+      "number": "7",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/shabbir-ghadiali.webp"
     }
   ]

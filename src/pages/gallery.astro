@@ -49,19 +49,22 @@ const items = await Promise.all(gallery.map(async (g) => ({ ...g, full: (await g
 </Base>
 
 <script>
-  const dialog = document.getElementById('gallery-dialog') as HTMLDialogElement | null;
-  const img = document.getElementById('dialog-image') as HTMLImageElement | null;
-  document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]').forEach((btn) =>
-    btn.addEventListener('click', () => {
-      if (!dialog || !img) return;
-      img.src = btn.dataset.full!;
-      img.alt = btn.dataset.alt!;
-      document.getElementById('dialog-title')!.textContent = btn.dataset.title!;
-      document.getElementById('dialog-caption')!.textContent = btn.dataset.caption!;
-      dialog.showModal();
-    }),
-  );
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
+  // Runs on every visit to this page (the site uses page transitions, so scripts don't re-run on their own).
+  document.addEventListener('astro:page-load', () => {
+    const dialog = document.getElementById('gallery-dialog') as HTMLDialogElement | null;
+    const img = document.getElementById('dialog-image') as HTMLImageElement | null;
+    document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        if (!dialog || !img) return;
+        img.src = btn.dataset.full!;
+        img.alt = btn.dataset.alt!;
+        document.getElementById('dialog-title')!.textContent = btn.dataset.title!;
+        document.getElementById('dialog-caption')!.textContent = btn.dataset.caption!;
+        dialog.showModal();
+      }),
+    );
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
   });
 </script>

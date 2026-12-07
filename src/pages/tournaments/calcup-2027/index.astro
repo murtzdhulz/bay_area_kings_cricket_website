@@ -4,7 +4,11 @@ import Crest from '../../../components/Crest.astro';
 import MatchCard from '../../../components/MatchCard.astro';
 import HeroLogo from '../../../components/HeroLogo.astro';
 import Countdown from '../../../components/Countdown.astro';
+import { Image } from 'astro:assets';
+import PartnerCard from '../../../components/PartnerCard.astro';
 import phizenix from '../../../assets/brand/phizenix.png';
+import nacl from '../../../assets/brand/nacl-sports-center.png';
+import { partners } from '../../../data/partners';
 import { calcup } from '../../../data/site';
 import { format } from '../../../data/rules';
 import { getMatches, getTeams } from '../../../lib/teams';
@@ -38,15 +42,22 @@ const stages = format;
         >
           Bay Area
         </div>
-        <div class="hero-presented flex flex-col items-center">
-          <p class="font-display text-sm font-semibold tracking-[0.35em] text-cream/70 uppercase">Presented by</p>
-          <img src={phizenix.src} alt="Phizenix" class="mt-3 h-7 w-auto sm:h-9" />
+        <div class="hero-presented flex items-start justify-center gap-6 sm:gap-10">
+          <a href={calcupUrl('partners/#phizenix')} class="flex flex-col items-center">
+            <span class="font-display text-sm font-semibold tracking-[0.35em] text-cream/70 uppercase">Presented by</span>
+            <span class="mt-2 flex h-12 items-center sm:h-14"><img src={phizenix.src} alt="Phizenix" class="h-6 w-auto sm:h-9" /></span>
+          </a>
+          <span class="mt-1 h-16 w-px bg-gold/30 sm:h-[4.5rem]" aria-hidden="true"></span>
+          <a href={calcupUrl('partners/#nacl')} class="flex flex-col items-center">
+            <span class="font-display text-sm font-semibold tracking-[0.35em] text-cream/70 uppercase">Partner</span>
+            <span class="mt-2 flex h-12 items-center sm:h-14"><Image src={nacl} alt="NACL" width={140} class="h-12 w-auto sm:h-14" /></span>
+          </a>
         </div>
       </div>
       <HeroLogo class="mt-10 w-64 sm:w-80" label={`${calcup.name} · T10`} />
       <div class="mt-8 flex flex-col items-center" data-hero-in style="--i:0">
         <p class="text-lg text-cream/80 sm:text-xl">{calcup.tagline}</p>
-        <a href={url('')} class="mt-3 font-display text-sm font-semibold tracking-[0.25em] text-gold uppercase hover:underline">Hosted by Bay Area Kings</a>
+        <a href={url('kings/')} class="mt-3 font-display text-sm font-semibold tracking-[0.25em] text-gold uppercase hover:underline">Hosted by Bay Area Kings</a>
       </div>
 
       <div class="mt-10 grid w-full max-w-xl grid-cols-2 divide-x divide-gold/40 border-y border-gold/40 py-5" data-hero-in style="--i:1">
@@ -106,7 +117,7 @@ const stages = format;
             class="card group flex flex-col items-center gap-3 p-6 transition hover:-translate-y-1 hover:border-gold/60"
             style={`--team:${team.data.colours.primary};--i:${i}`}
           >
-            <Crest team={team} class="size-24 transition group-hover:scale-105" />
+            <Crest team={team} variant="full" class="size-28 transition group-hover:scale-105" />
             <span class="display text-2xl">{team.data.name}</span>
             <span class="chip">{team.data.region}</span>
           </a>
@@ -163,15 +174,31 @@ const stages = format;
     <div class="glow card grid items-center gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[1.4fr_1fr]" data-reveal>
       <div>
         <p class="eyebrow">Venue</p>
-        <h2 class="display mt-2 text-5xl">Ground to be announced</h2>
+        <h2 class="display mt-2 text-5xl">{calcup.venue}</h2>
+        <p class="mt-3 font-display text-xl font-semibold tracking-wide text-gold uppercase">{calcup.address}</p>
         <p class="mt-4 max-w-lg text-cream/75">
-          Two days of cricket somewhere in the Bay Area. We’ll share the ground, parking and food details here as soon as they’re confirmed.
+          Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days.
         </p>
       </div>
       <div class="flex flex-col gap-3 md:items-end">
+        <a href={calcup.directions.google} class="btn-ghost" target="_blank" rel="noopener">Get directions</a>
         <a href={calcupUrl('info/')} class="btn-ghost">Venue & FAQ</a>
         <a href={calcupUrl('teams/')} class="btn-gold">Meet the squads</a>
       </div>
+    </div>
+  </section>
+
+  <!-- With thanks: the presenting sponsor and partner (src/data/partners.ts) -->
+  <section class="wrap pt-20" data-reveal>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow">With thanks</p>
+        <h2 class="display mt-2 text-5xl">Backing CalCup 2027</h2>
+      </div>
+      <a href={calcupUrl('partners/')} class="font-display text-sm font-semibold tracking-[0.25em] text-gold uppercase hover:underline">About our partners →</a>
+    </div>
+    <div class="mt-8 grid gap-6 xl:grid-cols-2">
+      {partners.map((p) => <PartnerCard partner={p} />)}
     </div>
   </section>
 </Base>

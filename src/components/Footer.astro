@@ -3,11 +3,10 @@ import { Image } from 'astro:assets';
 import logo from '../assets/kings/logo.png';
 import calcupLogo from '../assets/brand/saifee-burhani-calcup-on-dark.svg';
 import phizenix from '../assets/brand/phizenix.png';
+import nacl from '../assets/brand/nacl-sports-center.png';
 import { calcup, club, nav } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
 
-// CalCup pages have the soundtrack player docked at the bottom on phones, so the last line needs room under it.
-const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
 ---
 
 <footer class="mt-24 border-t border-line bg-espresso/60">
@@ -33,11 +32,19 @@ const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
           <span class="block text-muted">{calcup.location}</span>
         </span>
       </a>
-      <p class="eyebrow mt-6 mb-3 !text-xs !text-muted">CalCup presented by</p>
-      <img src={phizenix.src} alt="Phizenix" class="h-7 w-auto" />
+      <div class="mt-6 flex flex-wrap items-start gap-x-8 gap-y-4">
+        <a href={calcupUrl('partners/#phizenix')}>
+          <span class="eyebrow mb-3 block !text-xs !text-muted">CalCup presented by</span>
+          <span class="flex h-12 items-center"><img src={phizenix.src} alt="Phizenix" class="h-7 w-auto" /></span>
+        </a>
+        <a href={calcupUrl('partners/#nacl')}>
+          <span class="eyebrow mb-3 block !text-xs !text-muted">Partner</span>
+          <Image src={nacl} alt="NACL" width={120} class="h-12 w-auto" />
+        </a>
+      </div>
     </div>
   </div>
   <div class="border-t border-line/60">
-    <div class:list={['wrap text-sm text-muted', inCalcup ? 'pt-5 pb-24 sm:pb-5' : 'py-5']}>© 2026 Bay Area Kings · Community cricket in the Bay Area</div>
+    <div class="wrap pt-5 pb-24 text-sm text-muted sm:pb-5">{/* room under the soundtrack player docked on phones */}© 2026 Bay Area Kings · Community cricket in the Bay Area</div>
   </div>
 </footer>

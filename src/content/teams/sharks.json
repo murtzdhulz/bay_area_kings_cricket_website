@@ -9,56 +9,102 @@
   },
   "colourNames": "Teal, black and orange",
   "crest": "../../assets/teams/sharks-crest.svg",
-  "kit": "../../assets/teams/sharks-kit.webp",
+  "crestFull": "../../assets/teams/sharks-crest-full.svg",
   "placeholder": false,
   "players": [
     {
       "name": "Adnan Plumber",
+      "number": "10",
+      "role": "Batter",
+      "batting": "Right-hand bat",
       "photo": "../../assets/players/adnan-plumber.webp"
     },
     {
       "name": "Adnan Sura",
+      "number": "31",
+      "role": "Wicket-keeper",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/adnan-sura.webp"
     },
     {
       "name": "Hatim Kapdawala",
+      "number": "07",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "captain": true,
       "photo": "../../assets/players/hatim-kapdawala.webp"
     },
     {
       "name": "Husain Lohawala",
+      "number": "21",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/husain-lohawala.webp"
     },
     {
       "name": "Huzefa Amreliwala",
+      "number": "21",
+      "role": "Wicket-keeper",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin",
       "photo": "../../assets/players/huzefa-amreliwala.webp"
     },
     {
       "name": "Ibrahim Rupawala",
+      "number": "03",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/ibrahim-rupawala.webp"
     },
     {
       "name": "Idrees Husain Mukadam",
+      "number": "3",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/idrees-husain-mukadam.webp"
     },
     {
       "name": "Idris Saylawala",
+      "number": "18",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm off spin",
       "photo": "../../assets/players/idris-saylawala.webp"
     },
     {
       "name": "Mohammed Suterwala",
+      "number": "81",
+      "role": "Batter",
+      "batting": "Right-hand bat",
       "photo": "../../assets/players/mohammed-suterwala.webp"
     },
     {
       "name": "Moiz Navsariwala",
+      "number": "7",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/moiz-navsariwala.webp"
     },
     {
       "name": "Muffadal Daginawala",
+      "number": "02",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/muffadal-daginawala.webp"
     },
     {
       "name": "Shabbir Suterwala",
+      "number": "110",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
       "photo": "../../assets/players/shabbir-suterwala.webp"
     }
   ]

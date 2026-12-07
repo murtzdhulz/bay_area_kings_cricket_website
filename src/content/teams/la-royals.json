@@ -9,7 +9,111 @@
   },
   "colourNames": "Maroon and sand",
   "crest": "../../assets/teams/la-royals-crest.svg",
-  "kit": "../../assets/teams/la-royals-kit.webp",
-  "placeholder": true,
-  "players": []
+  "players": [
+    {
+      "name": "Burhanuddin Shabbir",
+      "number": "28",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/burhanuddin-shabbir.webp"
+    },
+    {
+      "name": "Hunaid Baliwala",
+      "number": "28",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin",
+      "photo": "../../assets/players/hunaid-baliwala.webp"
+    },
+    {
+      "name": "Husain Pulav",
+      "number": "100",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/husain-pulav.webp"
+    },
+    {
+      "name": "Hussain Kheriwala",
+      "number": "25",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/hussain-kheriwala.webp"
+    },
+    {
+      "name": "Khozema Campwala",
+      "number": "21",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/khozema-campwala.webp"
+    },
+    {
+      "name": "Moiz Bootwalla",
+      "number": "16",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/moiz-bootwalla.webp"
+    },
+    {
+      "name": "Mufaddal Hussain",
+      "number": "07",
+      "role": "Bowler",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/mufaddal-hussain.webp"
+    },
+    {
+      "name": "Murtaza Tarvadi",
+      "number": "6",
+      "role": "All-rounder",
+      "batting": "Left-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/murtaza-tarvadi.webp"
+    },
+    {
+      "name": "Mustafa Safdari",
+      "number": "0",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin",
+      "photo": "../../assets/players/mustafa-safdari.webp"
+    },
+    {
+      "name": "Saifuddin Tariwala",
+      "number": "12",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/saifuddin-tariwala.webp",
+      "captain": true
+    },
+    {
+      "name": "Shafiq Chandabhai",
+      "number": "64",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm medium",
+      "photo": "../../assets/players/shafiq-chandabhai.webp"
+    },
+    {
+      "name": "Taha Kapadia",
+      "number": "10",
+      "role": "Batter",
+      "batting": "Right-hand bat",
+      "bowling": "Right-arm leg spin",
+      "photo": "../../assets/players/taha-kapadia.webp"
+    },
+    {
+      "name": "Taher Chawala",
+      "number": "14",
+      "role": "All-rounder",
+      "batting": "Right-hand bat",
+      "bowling": "Left-arm off spin",
+      "photo": "../../assets/players/taher-chawala.webp"
+    }
+  ]
 }

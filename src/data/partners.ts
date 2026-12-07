@@ -1,0 +1,55 @@
+// CalCup 2027's presenting sponsor and partner, thanked on the CalCup home ("With thanks"), the Partners page and
+// the Kings Journey page. Aziz approved this wording on Dec 7, 2026 (feedback log #1 and #2); both of them see the
+// site before it goes public.
+// The "about" lines follow each company's own website: phizenix.com and naclsportscenter.com.
+import jumanaPhoto from '../assets/partners/jumana-ghadiali.jpg';
+import rezaPhoto from '../assets/partners/reza-ali-khan.jpg';
+import phizenixLogo from '../assets/brand/phizenix.png';
+import naclLogo from '../assets/brand/nacl-sports-center.png';
+
+export const partners = [
+  {
+    id: 'phizenix',
+    role: 'Presenting sponsor',
+    person: 'Jumana Ben Ghadiali',
+    title: 'Owner, Phizenix',
+    photo: jumanaPhoto,
+    photoAlt: 'Jumana Ben Ghadiali holding an award presented to her as franchise owner',
+    // Where narrow cards crop the photo: keeps her face in view.
+    photoPosition: 'object-[35%_20%]',
+    thanks:
+      'Jumana Ben has backed this team since our very first tournament. She has sponsored our tournaments, kits and jerseys. She was the first female sponsor at the Shujaee Premier League in Houston, where we became champions. Through Phizenix she is now presenting CalCup 2027 and helping fund the tournament.',
+    company: 'Phizenix',
+    logo: phizenixLogo,
+    // A wordmark, so it's sized by height like the "Presented by" logo elsewhere.
+    logoClass: 'h-6 w-auto',
+    about:
+      'Phizenix is a Livermore company that calls itself a partner for the AI era. It helps businesses hire top tech talent, automate their work with AI, and train their teams through AI workshops and courses.',
+    website: 'https://www.phizenix.com/',
+    websiteLabel: 'phizenix.com',
+    // Shorter line for the "With thanks" note on the Kings Journey page.
+    journey: 'Owner of Phizenix. Our sponsor since our first tournament, from kits and jerseys to the Houston title.',
+  },
+  {
+    id: 'nacl',
+    role: 'Partner',
+    person: 'Reza Ali Khan',
+    title: 'Founder and owner, NACL',
+    photo: rezaPhoto,
+    photoAlt: 'Reza Ali Khan in his NACL jersey beside NACL championship trophies',
+    photoPosition: 'object-[50%_20%]',
+    thanks:
+      'Reza opened the NACL Sports Center to our team, so we could practice in the indoor nets. He has helped us find grounds for practice matches and has supported our Dawoodi Bohra community and this Umoor Sehhat initiative.',
+    company: 'NACL',
+    logo: naclLogo,
+    // The round NACL Sports Center badge: the only NACL logo used on the site, at the size given, never recolored.
+    logoClass: 'h-14 w-auto',
+    about:
+      'The North America Cricket League (NACL) is a Bay Area cricket league for youth and adults that grew out of pickup games Reza started in 2020. Its NACL Sports Center in San Jose has indoor lanes for net practice and box cricket.',
+    website: 'https://naclsportscenter.com/',
+    websiteLabel: 'naclsportscenter.com',
+    journey: 'Owner of NACL. Indoor nets at the NACL Sports Center and help finding grounds for practice matches.',
+  },
+];
+
+export type Partner = (typeof partners)[number];

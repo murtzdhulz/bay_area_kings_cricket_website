@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../../../../layouts/Base.astro';
 import Crest from '../../../../components/Crest.astro';
 import MatchCard from '../../../../components/MatchCard.astro';
-import { getMatches, getTeams, roleOrder, rolePlural, type Team } from '../../../../lib/teams';
+import { getMatches, getTeams, type Team } from '../../../../lib/teams';
 import { calcupUrl, url } from '../../../../lib/url';
 import { calcup } from '../../../../data/site';
 
@@ -21,17 +21,14 @@ interface Props {
   next: Team;
 }
 const { team, prev, next } = Astro.props;
-const { name, fullName, region, group, colours, kit, players, placeholder, clubPage } = team.data;
+const { name, fullName, region, group, colours, players, placeholder, clubPage } = team.data;
 const teams = await getTeams();
 const fixtures = (await getMatches()).filter((m) => m.data.teamA === team.id || m.data.teamB === team.id);
-// Group by role when roles are set; the approved squads list names only, so they show as one numbered squad.
-const hasRoles = players.length > 0 && players.every((p) => p.role);
-const squad = hasRoles
-  ? roleOrder
-      .map((role) => ({ label: rolePlural[role], players: players.filter((p) => p.role === role) }))
-      .filter((r) => r.players.length)
-  : [{ label: '', players }];
+// One list in the approved flyer order, with the captain first.
 const captain = players.find((p) => p.captain);
+const squad = [{ label: '', players: captain ? [captain, ...players.filter((p) => p !== captain)] : players }];
+// "All-rounder · Right-hand bat · Right-arm medium"
+const details = (p: (typeof players)[number]) => [p.role, p.batting, p.bowling].filter(Boolean).join(' · ');
 // "Asha Rao" -> "AR"; numbered placeholders keep their number ("Player 12" -> "P12").
 const initials = (n: string) =>
   n
@@ -46,8 +43,8 @@ const initials = (n: string) =>
   <section class="relative overflow-hidden border-b border-line" style={`--p:${colours.primary};--s:${colours.secondary}`}>
     <div class="absolute inset-0 bg-[linear-gradient(115deg,var(--p)_0%,color-mix(in_oklab,var(--p)_40%,var(--color-ink))_45%,var(--color-ink)_100%)] opacity-90"></div>
     <div class="absolute inset-y-0 right-0 w-2/5 bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgb(255_255_255/0.035)_22px_44px)]"></div>
-    <div class="wrap relative grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[auto_1fr_auto]">
-      <Crest team={team} class="size-40 drop-shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:size-52" />
+    <div class="wrap relative grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[auto_1fr]">
+      <Crest team={team} variant="full" class="size-40 drop-shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:size-56" />
       <div>
         <a href={calcupUrl('teams/')} class="font-display text-sm font-semibold tracking-[0.25em] text-cream/70 uppercase hover:text-cream">← All teams</a>
         <h1 class="display mt-3 text-6xl sm:text-8xl">{name}</h1>
@@ -60,7 +57,6 @@ const initials = (n: string) =>
         {placeholder && <p class="mt-5 text-cream/70">Squad to be announced.</p>}
         {clubPage && <a href={url(clubPage)} class="btn-ghost mt-6 !py-2 !text-base">Our home team · Meet Bay Area Kings →</a>}
       </div>
-      {kit && <Image src={kit} alt={`${name} playing kit`} width={260} class="hidden w-52 rounded-2xl md:block lg:w-64" />}
     </div>
   </section>
 
@@ -98,14 +94,18 @@ const initials = (n: string) =>
                       {initials(p.name)}
                     </span>
                   )}
-                  <span class="min-w-0">
-                    <span class="block truncate font-display text-xl font-semibold uppercase">{p.name}</span>
-                    <span class="mt-1 flex flex-wrap items-center gap-1.5">
-                      {!hasRoles && <span class="font-display text-sm tracking-wider text-muted tabular-nums">{String(i + 1).padStart(2, '0')}</span>}
-                      {p.captain && <span class="rounded bg-gold px-1.5 font-display text-xs font-bold tracking-wider text-espresso uppercase">Captain</span>}
-                      {p.viceCaptain && <span class="rounded border border-gold px-1.5 font-display text-xs font-bold text-gold">VC</span>}
-                      {p.role && <span class="text-sm text-muted">{p.role}</span>}
+                  <span class="min-w-0 flex-1">
+                    <span class="flex items-start justify-between gap-2">
+                      <span class="font-display text-xl leading-tight font-semibold uppercase">{p.name}</span>
+                      {p.number && <span class="shrink-0 font-display text-lg font-bold text-gold tabular-nums" aria-label={`Jersey number ${p.number}`}>#{p.number}</span>}
                     </span>
+                    {(p.captain || p.viceCaptain) && (
+                      <span class="mt-1 flex flex-wrap items-center gap-1.5">
+                        {p.captain && <span class="rounded bg-gold px-1.5 font-display text-xs font-bold tracking-wider text-espresso uppercase">Captain</span>}
+                        {p.viceCaptain && <span class="rounded border border-gold px-1.5 font-display text-xs font-bold text-gold">VC</span>}
+                      </span>
+                    )}
+                    {details(p) && <span class="mt-1 block text-sm leading-snug text-muted">{details(p)}</span>}
                   </span>
                 </li>
               ))}

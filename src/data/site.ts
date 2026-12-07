@@ -7,7 +7,7 @@ export const club = {
   location: 'San Jose & Fremont, CA',
   crictrack: 'https://cricket-scorer-76028449753.us-west1.run.app/',
 
-  // Shows the "preview" strip on every page while content is still being reviewed.
+  // Keeps the site out of search results (noindex) while content is still being reviewed. Set it to false at the public launch.
   preview: true,
 
   zelle: 'bayareakings53@gmail.com',
@@ -33,17 +33,21 @@ export const calcup = {
   format: 'T10',
   tagline: 'The Bay is calling. Bring your game.',
   description:
-    'Saifee Burhani CalCup 2027 is a T10 cricket tournament in the Bay Area, California, on March 20–21, 2027. Six teams, two days, one cup. Hosted by Bay Area Kings, presented by Phizenix.',
+    'Saifee Burhani CalCup 2027 is a T10 cricket tournament in Hayward, California, on March 20–21, 2027. Six teams, two days, one cup. Hosted by Bay Area Kings, presented by Phizenix, with NACL as partner.',
   dates: 'March 20–21, 2027',
   datesShort: 'Mar 20–21, 2027',
-  location: 'Bay Area, CA',
+  location: 'Hayward, CA',
   // First ball, Pacific time. Drives the countdowns.
   startsAt: '2027-03-20T08:00:00-07:00',
-  venue: 'To be announced',
+  // Both grounds in the CalCup Schedule sheet (Anthony 1 and Anthony 2) are on this school's field.
+  venue: 'Anthony W. Ochoa Middle School',
+  address: '2121 Depot Rd, Hayward, CA 94545',
+  grounds: 'Anthony 1 & Anthony 2',
+  directions: {
+    google: 'https://www.google.com/maps/dir/?api=1&destination=2121%20Depot%20Rd%2C%20Hayward%2C%20CA%2094545',
+    apple: 'https://maps.apple.com/?daddr=2121%20Depot%20Rd%2C%20Hayward%2C%20CA%2094545',
+  },
   presentedBy: 'Phizenix',
-
-  // Shown in the preview strip on CalCup pages.
-  previewNote: 'Preview · Schedule and venue to be announced',
 
   // Registration closed once the squads were finalized (November 2026).
   registration: {
@@ -51,7 +55,8 @@ export const calcup = {
     closedNote: 'Registration is closed. All six squads are final.',
   },
 
-  // The CalCup soundtrack (the Team Hero score). Plays on CalCup pages, only when a visitor presses play.
+  // The CalCup soundtrack (the Team Hero score). The player is on every page of the site and starts by itself
+  // (see Soundtrack.astro).
   soundtrack: {
     title: 'CalCup Soundtrack',
     file: 'audio/calcup-soundtrack.mp3',
@@ -60,7 +65,8 @@ export const calcup = {
 
 // Paths are relative to the site root; see lib/url.ts.
 export const nav = [
-  { href: '', label: 'Home' },
+  // The Kings home moved to /kings/ when the site started opening on CalCup (December 2026).
+  { href: 'kings/', label: 'Home' },
   { href: 'team/', label: 'Team' },
   { href: 'journey/', label: 'Journey' },
   { href: 'tournaments/', label: 'Tournaments' },
@@ -75,4 +81,5 @@ export const calcupNav = [
   { href: 'teams/', label: 'Teams' },
   { href: 'format/', label: 'Format & Rules' },
   { href: 'info/', label: 'Venue & FAQ' },
+  { href: 'partners/', label: 'Partners' },
 ];

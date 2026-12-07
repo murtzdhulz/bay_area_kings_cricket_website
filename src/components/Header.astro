@@ -2,10 +2,14 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/kings/logo.png';
 import mark from '../assets/brand/calcup-mark.svg';
+// The Umoor Sehhat emblem, cut out of the logo shared in December 2026. The full lockup with the Arabic wordmark is
+// umoor-sehhat-logo.png next to it.
+import umoorSehhat from '../assets/brand/umoor-sehhat-emblem.png';
 import { calcupNav, nav } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
 
-// Kings pages get the Kings header. CalCup pages get the CalCup header, with a thin Kings bar above it.
+// Kings pages get the Kings header. CalCup pages get the CalCup header, with a thin Umoor Sehhat band above it.
+// (The Bay Area Kings links live in the footer and the mobile menu.)
 const path = Astro.url.pathname;
 const inCalcup = path.startsWith(calcupUrl());
 const isActive = (href: string) => (href === '' ? path === url('') : path.startsWith(url(href)));
@@ -22,24 +26,15 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
   {
     inCalcup && (
       <div class="border-b border-line/70 bg-espresso">
-        <div class="wrap flex h-9 items-center justify-between gap-4 text-sm">
-          <a href={url('')} class="flex min-w-0 items-center gap-2 text-cream/80 hover:text-gold">
-            <Image src={logo} alt="" width={40} class="h-6 w-auto shrink-0" />
-            <span class="truncate">
-              A <span class="font-semibold text-cream">Bay Area Kings</span> event
-            </span>
-          </a>
-          <nav class="hidden items-center gap-5 md:flex" aria-label="Bay Area Kings">
-            {nav.map((item) => (
-              <a href={url(item.href)} class="font-display tracking-wider text-cream/60 uppercase hover:text-gold">
-                {item.label}
-              </a>
-            ))}
-          </nav>
-          <a href={url('')} class="shrink-0 font-display font-semibold tracking-wider text-gold uppercase hover:underline md:hidden">
-            Kings site →
-          </a>
-        </div>
+        <p class="wrap flex h-10 items-center justify-center gap-2.5 text-sm text-cream/80">
+          {/* The logo's greens need a light ground, so the emblem sits on a cream disc. */}
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-cream ring-1 ring-gold/50">
+            <Image src={umoorSehhat} alt="" width={64} class="h-5 w-auto" />
+          </span>
+          <span>
+            An <span class="font-semibold text-gold">Umoor Sehhat</span> Initiative
+          </span>
+        </p>
       </div>
     )
   }
@@ -56,7 +51,7 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
           </span>
         </a>
       ) : (
-        <a href={url('')} class="flex items-center gap-3" aria-label="Bay Area Kings home">
+        <a href={url('kings/')} class="flex items-center gap-3" aria-label="Bay Area Kings home">
           <Image src={logo} alt="" width={84} class="h-11 w-auto" />
           <span class="leading-none">
             <span class="block font-display text-[0.65rem] font-semibold tracking-[0.35em] text-gold">BAY AREA</span>
@@ -79,6 +74,13 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
         ))
       }
       {cta && <a href={cta.href} class="btn-gold ml-2 !px-5 !py-2 !text-base">{cta.label}</a>}
+      {
+        inCalcup && (
+          <a href={url('kings/')} class="btn-ghost ml-2 !px-4 !py-1.5 !text-sm">
+            Bay Area Kings →
+          </a>
+        )
+      }
     </nav>
 
     <div class="flex items-center gap-2 lg:hidden">
@@ -101,8 +103,8 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
           }
           {
             inCalcup ? (
-              <a href={url('')} class="mt-1 rounded-xl border-t border-line px-4 py-3 font-display text-base font-semibold tracking-wider text-gold uppercase hover:bg-white/5">
-                ← Bay Area Kings site
+              <a href={url('kings/')} class="mt-1 rounded-xl border-t border-line px-4 py-3 font-display text-base font-semibold tracking-wider text-gold uppercase hover:bg-white/5">
+                Bay Area Kings site →
               </a>
             ) : (
               <a href={calcupUrl()} class="rounded-xl px-4 py-3 font-display text-lg font-semibold tracking-wider text-gold uppercase hover:bg-white/5">
