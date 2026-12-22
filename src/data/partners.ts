@@ -3,6 +3,7 @@
 // site before it goes public.
 // The "about" lines follow each company's own website: phizenix.com and naclsportscenter.com.
 // Jumana Ben's thank-you and About Phizenix were updated on Dec 7, 2026 with the wording Murtaza Chunia shared, and Reza's the same day.
+// Jumana Ben's photo is her approved profile picture, shared by Aziz on Dec 22, 2026.
 import jumanaPhoto from '../assets/partners/jumana-ghadiali.jpg';
 import rezaPhoto from '../assets/partners/reza-ali-khan.jpg';
 import phizenixLogo from '../assets/brand/phizenix.png';
@@ -15,9 +16,9 @@ export const partners = [
     person: 'Jumana Ben Ghadiali',
     title: 'Owner, Phizenix',
     photo: jumanaPhoto,
-    photoAlt: 'Jumana Ben Ghadiali holding an award presented to her as franchise owner',
+    photoAlt: 'Portrait of Jumana Ben Ghadiali',
     // Where narrow cards crop the photo: keeps her face in view.
-    photoPosition: 'object-[35%_20%]',
+    photoPosition: 'object-[50%_30%]',
     thanks:
       'Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community.',
     company: 'Phizenix',
