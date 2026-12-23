@@ -12,7 +12,7 @@ const sm = size === 'sm';
 <div data-countdown={calcup.startsAt} class:list={['flex', sm ? 'gap-2' : 'gap-3 sm:gap-5']} aria-label="Countdown to CalCup first ball">
   {
     ['days', 'hours', 'mins', 'secs'].map((unit) => (
-      <div class:list={['card', sm ? 'w-16 py-2' : 'w-20 py-3 sm:w-24']}>
+      <div class:list={['card text-center', sm ? 'w-16 py-2' : 'w-20 py-3 sm:w-24']}>
         <p data-unit={unit} class:list={['display text-gold tabular-nums', sm ? 'text-3xl' : 'text-4xl sm:text-5xl']}>--</p>
         <p class:list={['mt-1 font-display tracking-[0.25em] text-muted uppercase', sm ? 'text-[0.6rem]' : 'text-xs']}>{unit}</p>
       </div>
