@@ -1,12 +1,11 @@
-import "design/components/PlayerCard.elyx" as players
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/PlayerCard.elyx" as players
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
 
-// The Bay Area Kings roster, /team/.
 @variants(teamMobile)
 export team = frame {
   meta: {code: "src/pages/team.astro"},
@@ -31,18 +30,19 @@ export team = frame {
     overrides: [insert(toolbar, after = pageHeaders.pageHeader.copy)],
 
     copy {
-      intro {
-        contents: "The players who make up Bay Area Kings. Names and roles follow our public CricTrack player profiles."
-      }
-
       titles {
+        eyebrow {
+          display: .none,
+          contents: "26 PLAYERS"
+        }
+
         title {
           contents: "MEET THE TEAM"
         }
+      }
 
-        eyebrow {
-          contents: "26 PLAYERS"
-        }
+      intro {
+        contents: "The players who make up Bay Area Kings. Names and roles follow our public CricTrack player profiles."
       }
     }
   }

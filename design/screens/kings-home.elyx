@@ -44,7 +44,7 @@ export kingsHome = frame {
 
   hero = frame {
     width: 1440px,
-    height: 756px,
+    height: 720px,
     layout: {stack: {align-items: .center, item-gap: 40px}},
     fill: [
       {
@@ -88,6 +88,7 @@ export kingsHome = frame {
       children: [eyebrow, title, body, actions],
 
       eyebrow = text : t.eyebrow {
+        display: .none,
         contents: "BAY AREA KINGS · SAN JOSE & FREMONT"
       }
 

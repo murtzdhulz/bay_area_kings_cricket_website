@@ -1,25 +1,25 @@
+import "design/screens/team-giants.elyx" as giantsScreen
+import "design/screens/team-sharks.elyx" as sharksScreen
+import "design/screens/team-valkyries.elyx" as valkyriesScreen
+import "design/screens/team-la-royals.elyx" as royalsScreen
+import "design/screens/support.elyx" as supportScreen
 import "design/screens/calcup-overview.elyx" as overviewScreen
 import "design/screens/kings-home.elyx" as homeScreen
-import "design/screens/support.elyx" as supportScreen
 import "design/screens/journey.elyx" as journeyScreen
 import "design/screens/gallery.elyx" as galleryScreen
+import "design/screens/tournaments.elyx" as tournamentsScreen
+import "design/screens/team.elyx" as teamScreen
+import "design/screens/calcup-teams.elyx" as teamsScreen
 import "design/screens/calcup-format.elyx" as formatScreen
 import "design/screens/calcup-info.elyx" as infoScreen
 import "design/screens/calcup-partners.elyx" as partnersScreen
 import "design/screens/calcup-register.elyx" as registerScreen
-import "design/screens/calcup-teams.elyx" as teamsScreen
-import "design/screens/tournaments.elyx" as tournamentsScreen
+import "design/screens/calcup-schedule.elyx" as scheduleScreen
 import "design/screens/tournament-chicago-2025.elyx" as chicago2025Screen
-import "design/screens/team.elyx" as teamScreen
 import "design/screens/tournament-houston-2026.elyx" as houston2026Screen
 import "design/screens/tournament-chicago-2026.elyx" as chicago2026Screen
-import "design/screens/team-giants.elyx" as giantsScreen
-import "design/screens/team-sharks.elyx" as sharksScreen
-import "design/screens/team-valkyries.elyx" as valkyriesScreen
 import "design/screens/team-warriors.elyx" as warriorsScreen
-import "design/screens/team-la-royals.elyx" as royalsScreen
 import "design/screens/team-oc-titans.elyx" as titansScreen
-import "design/screens/calcup-schedule.elyx" as scheduleScreen
 
 // Row 1: CalCup 2027, where the site opens.
 calcupOverview = frame : overviewScreen.calcupOverview {
@@ -91,12 +91,30 @@ teamTitans = frame : titansScreen.teamTitans {
 // Row 3: Bay Area Kings pages.
 kingsHome = frame : homeScreen.kingsHome {
   left: 0px,
-  top: 7900px
+  top: 7900px,
+
+  hero {
+    copy {
+      eyebrow {
+        display: .none
+      }
+    }
+  }
 }
 
 kingsTeam = frame : teamScreen.team {
   left: 1760px,
-  top: 7900px
+  top: 7900px,
+
+  pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          display: .none
+        }
+      }
+    }
+  }
 }
 
 kingsJourney = frame : journeyScreen.journey {
