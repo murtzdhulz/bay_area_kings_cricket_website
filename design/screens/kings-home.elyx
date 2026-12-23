@@ -65,22 +65,7 @@ export kingsHome = frame {
     border: {color: c.colors.line, sides: .bottom},
     overflow: .clip,
     padding: [0px, 168px, 1px],
-    children: [bayArea, copy, crest],
-
-    bayArea = text {
-      left: 220px,
-      top: 249px,
-      width: 1000px,
-      ignore-stack: .true,
-      fill: rgb(96.4706%, 94.1176%, 89.0196%, 3.9216%),
-      contents: "BAY AREA",
-      font-size: 256,
-      font-family: "Barlow Condensed ExtraBold",
-      font-style: "Regular",
-      line-height: 1,
-      letter-spacing: -2.5%,
-      align: .center
-    }
+    children: [copy, crest],
 
     copy = frame {
       width: 580px,
@@ -714,11 +699,6 @@ export kingsHomeMobile = frame : kingsHome {
     }
 
     height: .auto,
-
-    bayArea {
-      display: .none
-    }
-
     layout.stack.direction: .column,
     padding-top: 56px,
     padding-left: 16px,
