@@ -1,0 +1,308 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/Stat.elyx" as stats
+import "design/components/FaqRow.elyx" as FaqRow
+
+// Venue and questions, /tournaments/calcup-2027/info/.
+@variants(calcupInfoMobile)
+export calcupInfo = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/info.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, venue, faq, footer],
+
+  header = frame : headers.calcupHeader {
+    barRow {
+      links {
+        @with-variant(nav.current)
+        infoLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      intro {
+        display: .none
+      }
+
+      titles {
+        eyebrow {
+          contents: "HAYWARD, CA"
+        }
+
+        title {
+          contents: "VENUE & FAQ"
+        }
+      }
+    }
+  }
+
+  venue = frame {
+    width: 1104px,
+    layout: {stack: {align-items: .stretch, item-gap: 16px}},
+    padding: [56px, 0px, 0px],
+    children: [place, facts],
+
+    place = frame {
+      width: 731px,
+      height: 442px,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 29px,
+      children: [heading, address, body, actions],
+
+      heading = frame : headings.sectionHeadingSmall {
+        eyebrow {
+          contents: "VENUE"
+        }
+
+        title {
+          contents: "ANTHONY W. OCHOA MIDDLE SCHOOL"
+        }
+      }
+
+      address = text : t.nameSemi20 {
+        contents: "2121 DEPOT RD, HAYWARD, CA 94545",
+        letter-spacing: 2.5%,
+        fill[0].color: c.colors.gold
+      }
+
+      body = text : t.body16 {
+        width: 576px,
+        contents: "All 17 matches are played on the school’s field, across two grounds: Anthony 1 and Anthony 2. The semi-final and the final are on Anthony 1. Parking and food details will be added here soon."
+      }
+
+      actions = frame {
+        layout: {stack: {align-items: .stretch, item-gap: 12px}},
+        padding: [10px, 0px, 0px],
+        children: [google, apple],
+
+        google = frame : buttons.button {
+          label {
+            contents: "DIRECTIONS IN GOOGLE MAPS"
+          }
+        }
+
+        apple = frame : buttons.ghost {
+          label {
+            contents: "APPLE MAPS"
+          }
+        }
+      }
+    }
+
+    facts = frame {
+      width: 357px,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [dates, firstBall, grounds, final],
+
+      dates = frame : stats.factCard {}
+
+      firstBall = frame : stats.factCard {
+        label {
+          contents: "FIRST BALL"
+        }
+
+        figure {
+          contents: "8:00 AM"
+        }
+      }
+
+      grounds = frame : stats.factCard {
+        label {
+          contents: "GROUNDS"
+        }
+
+        figure {
+          contents: "2"
+        }
+      }
+
+      final = frame : stats.factCard {
+        label {
+          contents: "FINAL"
+        }
+
+        figure {
+          contents: "SUN 4:30 PM"
+        }
+      }
+    }
+  }
+
+  faq = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    padding: [64px, 0px, 96px],
+    children: [title, list],
+
+    title = text : t.display36 {
+      contents: "FREQUENTLY ASKED QUESTIONS"
+    }
+
+    list = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      border: {color: c.colors.line, sides: .top},
+      children: [played, start, watch, parking, food, register, contact],
+
+      played = frame : FaqRow.faqRow {}
+
+      start = frame : FaqRow.faqRow {
+        question {
+          contents: "WHEN DOES PLAY START EACH DAY?"
+        }
+      }
+
+      watch = frame : FaqRow.faqRow {
+        question {
+          contents: "CAN I COME AND WATCH?"
+        }
+      }
+
+      parking = frame : FaqRow.faqRow {
+        question {
+          contents: "IS THERE PARKING?"
+        }
+      }
+
+      food = frame : FaqRow.faqRow {
+        question {
+          contents: "WILL FOOD BE AVAILABLE?"
+        }
+      }
+
+      register = frame : FaqRow.faqRow {
+        question {
+          contents: "CAN I STILL REGISTER?"
+        }
+      }
+
+      contact = frame : FaqRow.faqRow {
+        question {
+          contents: "WHO DO I CONTACT WITH QUESTIONS?"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// Venue & FAQ on phones.
+@context(media="mobile")
+export calcupInfoMobile = frame : calcupInfo {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  faq {
+    width: 358px,
+
+    list {
+      contact {
+        width: 100%
+      }
+
+      register {
+        width: 100%
+      }
+
+      food {
+        width: 100%
+      }
+
+      parking {
+        width: 100%
+      }
+
+      watch {
+        width: 100%
+      }
+
+      start {
+        width: 100%
+      }
+
+      played {
+        width: 100%
+      }
+    }
+
+    title {
+      width: 100%
+    }
+  }
+
+  venue {
+    width: 358px,
+
+    facts {
+      width: 100%,
+
+      final {
+        width: 100%
+      }
+
+      grounds {
+        width: 100%
+      }
+
+      firstBall {
+        width: 100%
+      }
+
+      dates {
+        width: 100%
+      }
+    }
+
+    place {
+      width: 100%,
+
+      body {
+        width: 100%
+      }
+
+      heading {
+        width: 100%,
+
+        title {
+          width: 100%
+        }
+      }
+
+      height: .auto,
+
+      actions {
+        layout.stack.direction: .column,
+        layout.stack.align-items: .start
+      }
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.align-items: .start
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

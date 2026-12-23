@@ -1,0 +1,335 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Crest.elyx" as crests
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
+import "design/blocks/PageHeader.elyx" as pageHeaders
+
+// Registration is closed, /tournaments/calcup-2027/register/. No page links here; it catches old links.
+@variants(calcupRegisterMobile)
+export calcupRegister = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/register.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, squadsWrap, footer],
+
+  header = frame : headers.calcupHeader {}
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          contents: "REGISTRATION CLOSED"
+        }
+
+        title {
+          contents: "SQUADS ARE FINAL"
+        }
+      }
+
+      intro {
+        contents: "Registration is closed. All six squads are final."
+      }
+    }
+  }
+
+  squadsWrap = frame {
+    layout: {stack: {direction: .column}},
+    padding: [56px, 0px, 96px],
+    children: squads,
+
+    squads = frame {
+      width: 1104px,
+      layout: {stack: {direction: .column, item-gap: 40px}},
+      fill: [
+        {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+          }
+        },
+        {
+          radial-gradient: {
+            at: point(50%, 0%),
+            angle: 180deg,
+            radius: [60%, 155%],
+            stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+          }
+        }
+      ],
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 49px,
+      children: [heading, grid, squadsButton],
+
+      heading = frame : headings.sectionHeading {
+        eyebrow {
+          contents: "SEE YOU ON MAR 20–21, 2027"
+        }
+
+        title {
+          contents: "SIX TEAMS. TWO DAYS. ONE CUP."
+        }
+      }
+
+      grid = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 24px}},
+        children: [giants, sharks, valkyries, warriors, royals, titans],
+
+        giants = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 8px}
+          },
+          children: [crest, name],
+
+          crest = asset : crests.crest {
+            width: 96px,
+            height: 96px
+          }
+
+          name = text {
+            fill: c.colors.cream,
+            contents: "GIANTS",
+            font-size: 14,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.4286,
+            letter-spacing: 5%
+          }
+        }
+
+        sharks = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 8px}
+          },
+          children: [crest, name],
+
+          crest = asset : crests.sharksCrest {
+            width: 96px,
+            height: 96px
+          }
+
+          name = text {
+            fill: c.colors.cream,
+            contents: "SHARKS",
+            font-size: 14,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.4286,
+            letter-spacing: 5%
+          }
+        }
+
+        valkyries = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 8px}
+          },
+          children: [crest, name],
+
+          crest = asset : crests.valkyriesCrest {
+            width: 96px,
+            height: 96px
+          }
+
+          name = text {
+            fill: c.colors.cream,
+            contents: "VALKYRIES",
+            font-size: 14,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.4286,
+            letter-spacing: 5%
+          }
+        }
+
+        warriors = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 8px}
+          },
+          children: [crest, name],
+
+          crest = asset : crests.warriorsCrest {
+            width: 96px,
+            height: 96px
+          }
+
+          name = text {
+            fill: c.colors.cream,
+            contents: "WARRIORS",
+            font-size: 14,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.4286,
+            letter-spacing: 5%
+          }
+        }
+
+        royals = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 8px}
+          },
+          children: [crest, name],
+
+          crest = asset : crests.royalsCrest {
+            width: 96px,
+            height: 96px
+          }
+
+          name = text {
+            fill: c.colors.cream,
+            contents: "LA ROYALS",
+            font-size: 14,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.4286,
+            letter-spacing: 5%
+          }
+        }
+
+        titans = frame {
+          width: 100%,
+          layout: {
+            stack: {direction: .column, align-items: .center, item-gap: 8px}
+          },
+          children: [crest, name],
+
+          crest = asset : crests.titansCrest {
+            width: 96px,
+            height: 96px
+          }
+
+          name = text {
+            fill: c.colors.cream,
+            contents: "OC TITANS",
+            font-size: 14,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.4286,
+            letter-spacing: 5%
+          }
+        }
+      }
+
+      squadsButton = frame : buttons.button {
+        label {
+          contents: "MEET THE SQUADS"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Registration page on phones.
+@context(media="mobile")
+export calcupRegisterMobile = frame : calcupRegister {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  squadsWrap {
+    squads {
+      width: 358px,
+
+      grid {
+        titans {
+          width: .auto,
+
+          crest {
+            width: 80px,
+            height: 80px
+          }
+        }
+
+        royals {
+          width: .auto,
+
+          crest {
+            width: 80px,
+            height: 80px
+          }
+        }
+
+        warriors {
+          width: .auto,
+
+          crest {
+            width: 80px,
+            height: 80px
+          }
+        }
+
+        valkyries {
+          width: .auto,
+
+          crest {
+            width: 80px,
+            height: 80px
+          }
+        }
+
+        sharks {
+          width: .auto,
+
+          crest {
+            width: 80px,
+            height: 80px
+          }
+        }
+
+        giants {
+          width: .auto,
+
+          crest {
+            width: 80px,
+            height: 80px
+          }
+        }
+
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr],
+            column-gap: 24px,
+            row-gap: 24px,
+            justify-items: .stretch
+          }
+        }
+      }
+
+      heading {
+        width: 100%,
+
+        title {
+          width: 100%,
+          font-size: 36
+        }
+      }
+
+      padding-top: 33px,
+      padding-left: 33px,
+      padding-bottom: 33px,
+      padding-right: 33px
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

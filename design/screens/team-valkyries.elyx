@@ -1,0 +1,541 @@
+import "design/components/PlayerCard.elyx" as players
+import "design/tokens/colors.elyx" as c
+import "design/components/Crest.elyx" as crests
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
+import "design/components/Matches.elyx" as matches
+import "design/components/PagerCard.elyx" as pagers
+import "design/blocks/TeamHero.elyx" as heroes
+import "src/assets/players/muffadal-lakadawala.webp" as photo01
+import "src/assets/players/aamir-poonawalla.webp" as photo02
+import "src/assets/players/yusuf-badri.webp" as photo03
+import "src/assets/players/hussain-khandwala.webp" as photo04
+import "src/assets/players/mansur-motorwala.webp" as photo05
+import "src/assets/players/muffi-ghadiali.webp" as photo06
+import "src/assets/players/murtaza-chunia.webp" as photo07
+import "src/assets/players/murtaza-zafer.webp" as photo08
+import "src/assets/players/mustafa-painter.webp" as photo09
+import "src/assets/players/raj-makda.webp" as photo10
+import "src/assets/players/saifuddin-chunia.webp" as photo11
+import "src/assets/players/shabbir-ghadiali.webp" as photo12
+
+// Bay Area Valkyries, /tournaments/calcup-2027/teams/valkyries/.
+@variants(teamValkyriesMobile)
+export teamValkyries = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/teams/[slug].astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, hero, squad, fixtures, pager, footer],
+
+  header = frame : headers.calcupHeader {
+    barRow {
+      links {
+        @with-variant(nav.current)
+        teamsLink {}
+      }
+    }
+  }
+
+  hero = frame : heroes.valkyriesHero {}
+
+  squad = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 32px}},
+    padding: [56px, 0px, 64px],
+    children: [heading, grid],
+
+    heading = frame : headings.sectionHeadingSmall {}
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr, 1fr],
+          column-gap: 12px,
+          row-gap: 12px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [p01, p02, p03, p04, p05, p06, p07, p08, p09, p10, p11, p12],
+
+      p01 = frame : players.valkyriesPlayer {
+        width: .auto,
+        border[0].color: c.tints.gold-60,
+        fill[1].linear-gradient.from: [0%, 0%],
+        fill[1].linear-gradient.stops[0].color: c.tints.gold-10,
+        fill[1].linear-gradient.stops[0].position: 0%,
+        fill[1].linear-gradient.stops[1].color: c.colors.panel,
+        fill[1].linear-gradient.stops[1].position: 100%,
+        fill[1].linear-gradient.to: [100%, 100%],
+
+        photo {
+          fill[0].image.ref: photo01
+        }
+
+        info {
+          details {
+            contents: "All-rounder · Right-hand bat · Right-arm leg spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#25"
+            }
+
+            name {
+              contents: "MUFFADAL LAKADAWALA"
+            }
+          }
+
+          captainTag {
+            display: .visible
+          }
+        }
+      }
+
+      p02 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo02
+        }
+
+        info {
+          details {
+            contents: "Batter · Right-hand bat"
+          }
+
+          nameRow {
+            number {
+              contents: "#23"
+            }
+
+            name {
+              contents: "AAMIR POONAWALLA"
+            }
+          }
+        }
+      }
+
+      p03 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo03
+        }
+
+        info {
+          nameRow {
+            number {
+              contents: "#52"
+            }
+
+            name {
+              contents: "YUSUF BADRI"
+            }
+          }
+        }
+      }
+
+      p04 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo04
+        }
+
+        info {
+          details {
+            contents: "All-rounder · Left-hand bat · Left-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#111"
+            }
+
+            name {
+              contents: "HUSSAIN KHANDWALA"
+            }
+          }
+        }
+      }
+
+      p05 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo05
+        }
+
+        info {
+          nameRow {
+            number {
+              contents: "#18"
+            }
+
+            name {
+              contents: "MANSUR MOTORWALA"
+            }
+          }
+        }
+      }
+
+      p06 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo06
+        }
+
+        info {
+          details {
+            contents: "Batter · Right-hand bat · Left-arm leg spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#110"
+            }
+
+            name {
+              contents: "MUFFI GHADIALI"
+            }
+          }
+        }
+      }
+
+      p07 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo07
+        }
+
+        info {
+          details {
+            contents: "Wicket-keeper · Right-hand bat"
+          }
+
+          nameRow {
+            number {
+              contents: "#25"
+            }
+
+            name {
+              contents: "MURTAZA CHUNIA"
+            }
+          }
+        }
+      }
+
+      p08 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo08
+        }
+
+        info {
+          details {
+            contents: "Batter · Right-hand bat · Right-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#7"
+            }
+
+            name {
+              contents: "MURTAZA ZAFER"
+            }
+          }
+        }
+      }
+
+      p09 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo09
+        }
+
+        info {
+          nameRow {
+            number {
+              contents: "#18"
+            }
+
+            name {
+              contents: "MUSTAFA PAINTER"
+            }
+          }
+        }
+      }
+
+      p10 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo10
+        }
+
+        info {
+          details {
+            contents: "Bowler · Right-hand bat · Left-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#7"
+            }
+
+            name {
+              contents: "RAJ MAKDA"
+            }
+          }
+        }
+      }
+
+      p11 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo11
+        }
+
+        info {
+          details {
+            contents: "All-rounder · Right-hand bat · Left-arm off spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#23"
+            }
+
+            name {
+              contents: "SAIFUDDIN CHUNIA"
+            }
+          }
+        }
+      }
+
+      p12 = frame : players.valkyriesPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo12
+        }
+
+        info {
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#7"
+            }
+
+            name {
+              contents: "SHABBIR GHADIALI"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  fixtures = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [headingRow, grid],
+
+    headingRow = frame : headings.headingRow {
+      heading {
+        eyebrow {
+          contents: "FIXTURES"
+        }
+
+        title {
+          contents: "VALKYRIES MATCHES",
+          font-size: 36
+        }
+      }
+
+      link {
+        contents: "IN THE SCHEDULE →"
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: 16px,
+          row-gap: 16px,
+          justify-items: .stretch
+        }
+      },
+      children: [match1, match2, match3, match4, match5],
+
+      match1 = frame : matches.m01 {}
+
+      match2 = frame : matches.m05 {}
+
+      match3 = frame : matches.m09 {}
+
+      match4 = frame : matches.m11 {}
+
+      match5 = frame : matches.m13 {}
+    }
+  }
+
+  pager = frame {
+    width: 1104px,
+    layout: {stack: {item-gap: 16px}},
+    padding: [64px, 0px, 96px],
+    children: [previous, next],
+
+    previous = frame : pagers.previousTeam {
+      copy {
+        name {
+          contents: "SHARKS"
+        }
+      }
+
+      @with-variant(crests.sharksMark)
+      crest {}
+    }
+
+    next = frame : pagers.nextTeam {
+      @with-variant(crests.warriorsMark)
+      crest {}
+
+      copy {
+        name {
+          contents: "WARRIORS"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Valkyries page on phones.
+@context(media="mobile")
+export teamValkyriesMobile = frame : teamValkyries {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  pager {
+    width: 358px,
+    layout.stack.align-items: .stretch,
+
+    @with-variant(pagers.nextTeamMobile)
+    next {
+      crest {
+        width: 34px
+      }
+    }
+
+    @with-variant(pagers.previousTeamMobile)
+    previous {}
+  }
+
+  fixtures {
+    width: 358px,
+
+    grid {
+      match5 {
+        width: .auto
+      }
+
+      match4 {
+        width: .auto
+      }
+
+      match3 {
+        width: .auto
+      }
+
+      match2 {
+        width: .auto
+      }
+
+      match1 {
+        width: .auto
+      }
+
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0
+    }
+
+    @with-variant(headings.headingRowMobile)
+    headingRow {}
+  }
+
+  hero {
+    stripeArea {
+      left: 234px,
+      width: 156px,
+      height: 453px
+    }
+
+    width: 390px,
+
+    copy {
+      width: 100%,
+
+      tags {
+        width: 100%,
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 8px
+      }
+
+      title {
+        font-size: 60
+      }
+    }
+
+    crest {
+      width: 160px,
+      height: 160px
+    }
+
+    height: .auto,
+    layout.stack.direction: .column,
+    padding-top: 48px,
+    padding-left: 16px,
+    padding-bottom: 49px,
+    padding-right: 16px,
+    layout.stack.align-items: .start
+  }
+
+  squad {
+    width: 358px,
+
+    grid {
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0,
+      layout.grid.align-items: .start
+    }
+  }
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

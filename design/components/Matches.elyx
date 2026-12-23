@@ -1,0 +1,365 @@
+import "design/components/TeamSide.elyx" as sides
+import "design/components/MatchCard.elyx" as cards
+
+// The league fixtures, as in src/content/matches.json. The CalCup home and the team pages place these cards, so a change here shows on every page.
+export m01 = frame : cards.matchCard {
+  left: 0px,
+  top: 0px,
+
+  teams {
+    @with-variant(sides.awayValkyries)
+    teamB {}
+
+    @with-variant(sides.homeWarriors)
+    teamA {}
+  }
+}
+
+export m02 = frame : cards.matchCard {
+  left: 600px,
+  top: 0px,
+
+  footer {
+    ground {
+      contents: "ANTHONY 2"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayTitans)
+    teamB {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 2"
+    }
+  }
+}
+
+export m03 = frame : cards.matchCard {
+  left: 0px,
+  top: 220px,
+
+  footer {
+    time {
+      contents: "10:05 AM – 11:55 AM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayRoyals)
+    teamB {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 3"
+    }
+  }
+}
+
+export m04 = frame : cards.matchCard {
+  left: 600px,
+  top: 220px,
+
+  footer {
+    ground {
+      contents: "ANTHONY 2"
+    }
+
+    time {
+      contents: "10:05 AM – 11:55 AM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awaySharks)
+    teamB {}
+
+    @with-variant(sides.homeWarriors)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 4"
+    }
+  }
+}
+
+export m05 = frame : cards.matchCard {
+  left: 0px,
+  top: 440px,
+
+  footer {
+    time {
+      contents: "12:10 PM – 2:00 PM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayTitans)
+    teamB {}
+
+    @with-variant(sides.homeValkyries)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 5"
+    }
+  }
+}
+
+export m06 = frame : cards.matchCard {
+  left: 600px,
+  top: 440px,
+
+  footer {
+    ground {
+      contents: "ANTHONY 2"
+    }
+
+    time {
+      contents: "12:10 PM – 2:00 PM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayRoyals)
+    teamB {}
+
+    @with-variant(sides.homeSharks)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 6"
+    }
+  }
+}
+
+export m07 = frame : cards.matchCard {
+  left: 0px,
+  top: 660px,
+
+  footer {
+    time {
+      contents: "2:15 PM – 4:05 PM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awaySharks)
+    teamB {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 7"
+    }
+  }
+}
+
+export m08 = frame : cards.matchCard {
+  left: 600px,
+  top: 660px,
+
+  footer {
+    ground {
+      contents: "ANTHONY 2"
+    }
+
+    time {
+      contents: "2:15 PM – 4:05 PM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayTitans)
+    teamB {}
+
+    @with-variant(sides.homeWarriors)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 8"
+    }
+  }
+}
+
+export m09 = frame : cards.matchCard {
+  left: 0px,
+  top: 880px,
+
+  footer {
+    time {
+      contents: "4:20 PM – 6:10 PM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayRoyals)
+    teamB {}
+
+    @with-variant(sides.homeValkyries)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 9"
+    }
+  }
+}
+
+export m10 = frame : cards.matchCard {
+  left: 0px,
+  top: 1160px,
+
+  teams {
+    @with-variant(sides.awayRoyals)
+    teamB {}
+
+    @with-variant(sides.homeTitans)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 10"
+    }
+  }
+}
+
+export m11 = frame : cards.matchCard {
+  left: 600px,
+  top: 1160px,
+
+  footer {
+    ground {
+      contents: "ANTHONY 2"
+    }
+  }
+
+  teams {
+    @with-variant(sides.homeValkyries)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 11"
+    }
+  }
+}
+
+export m12 = frame : cards.matchCard {
+  left: 0px,
+  top: 1380px,
+
+  footer {
+    time {
+      contents: "10:05 AM – 11:55 AM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayRoyals)
+    teamB {}
+
+    @with-variant(sides.homeWarriors)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 12"
+    }
+  }
+}
+
+export m13 = frame : cards.matchCard {
+  left: 600px,
+  top: 1380px,
+
+  footer {
+    ground {
+      contents: "ANTHONY 2"
+    }
+
+    time {
+      contents: "10:05 AM – 11:55 AM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awaySharks)
+    teamB {}
+
+    @with-variant(sides.homeValkyries)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 13"
+    }
+  }
+}
+
+export m14 = frame : cards.matchCard {
+  left: 0px,
+  top: 1600px,
+
+  footer {
+    time {
+      contents: "12:10 PM – 2:00 PM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.awayTitans)
+    teamB {}
+
+    @with-variant(sides.homeSharks)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 14"
+    }
+  }
+}
+
+export m15 = frame : cards.matchCard {
+  left: 600px,
+  top: 1600px,
+
+  footer {
+    ground {
+      contents: "ANTHONY 2"
+    }
+
+    time {
+      contents: "12:10 PM – 2:00 PM"
+    }
+  }
+
+  teams {
+    @with-variant(sides.homeWarriors)
+    teamA {}
+  }
+
+  header {
+    number {
+      contents: "MATCH 15"
+    }
+  }
+}

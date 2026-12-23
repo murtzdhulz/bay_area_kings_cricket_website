@@ -1,0 +1,49 @@
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2"
+
+import "design/tokens/colors.elyx" as c
+
+// Small outlined tag (chip in global.css).
+@variants(goldChip, creamChip)
+export chip = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center}},
+  border: c.colors.line,
+  corner-radius: 999px,
+  padding: [3px, 11px],
+  children: label,
+
+  label = text {
+    fill: c.colors.muted,
+    contents: "LEAGUE",
+    font-size: 12,
+    font-family: "Barlow Condensed SemiBold",
+    font-style: "Regular",
+    line-height: 1.3333,
+    letter-spacing: 10%
+  }
+}
+
+// Knockout matches and confirmed tournaments.
+export goldChip = frame : chip {
+  left: 0px,
+  top: 60px,
+  border[0].color: c.tints.gold-60,
+
+  label {
+    fill[0].color: c.colors.gold,
+    contents: "SEMI-FINAL"
+  }
+}
+
+// Team page hero tags, on the team's colour.
+export creamChip = frame : chip {
+  left: 0px,
+  top: 120px,
+  border[0].color: c.tints.cream-30,
+
+  label {
+    fill[0].color: c.colors.cream,
+    contents: "BAY AREA TEAM"
+  }
+}

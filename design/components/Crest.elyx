@@ -1,0 +1,92 @@
+import "src/assets/teams/giants-crest.svg" as giantsMarkSvg
+import "src/assets/teams/sharks-crest.svg" as sharksMarkSvg
+import "src/assets/teams/valkyries-crest.svg" as valkyriesMarkSvg
+import "src/assets/teams/warriors-crest.svg" as warriorsMarkSvg
+import "src/assets/teams/la-royals-crest.svg" as royalsMarkSvg
+import "src/assets/teams/oc-titans-crest.svg" as titansMarkSvg
+import "design/images/giants-crest-full.svg" as giantsShield
+import "design/images/sharks-crest-full.svg" as sharksShield
+import "design/images/valkyries-crest-full.svg" as valkyriesShield
+import "design/images/warriors-crest-full.svg" as warriorsShield
+
+// The emblem on its own, for small spots. The base shows the Giants; each other team is a variant.
+@variants(sharksMark, valkyriesMark, warriorsMark, royalsMark, titansMark)
+export mark = asset {
+  left: 0px,
+  top: 0px,
+  width: 48px,
+  height: 48px,
+  contents: giantsMarkSvg,
+  sizing: .fit
+}
+
+export sharksMark = asset : mark {
+  left: 160px,
+  top: 0px,
+  contents: sharksMarkSvg
+}
+
+export valkyriesMark = asset : mark {
+  left: 320px,
+  top: 0px,
+  contents: valkyriesMarkSvg
+}
+
+export warriorsMark = asset : mark {
+  left: 480px,
+  top: 0px,
+  contents: warriorsMarkSvg
+}
+
+export royalsMark = asset : mark {
+  left: 640px,
+  top: 0px,
+  contents: royalsMarkSvg
+}
+
+export titansMark = asset : mark {
+  left: 800px,
+  top: 0px,
+  contents: titansMarkSvg
+}
+
+// The full shield with the team name. LA Royals and OC Titans have one crest for both uses. These SVGs are copies of src/assets/teams with gradient outlines made solid, since Elyx doesn't draw gradient strokes in SVGs.
+@variants(sharksCrest, valkyriesCrest, warriorsCrest, royalsCrest, titansCrest)
+export crest = asset {
+  left: 0px,
+  top: 120px,
+  width: 112px,
+  height: 112px,
+  contents: giantsShield,
+  sizing: .fit
+}
+
+export sharksCrest = asset : crest {
+  left: 160px,
+  top: 120px,
+  contents: sharksShield
+}
+
+export valkyriesCrest = asset : crest {
+  left: 320px,
+  top: 120px,
+  contents: valkyriesShield
+}
+
+export warriorsCrest = asset : crest {
+  left: 480px,
+  top: 120px,
+  contents: warriorsShield
+}
+
+export royalsCrest = asset : crest {
+  left: 640px,
+  top: 120px,
+  contents: royalsMarkSvg
+}
+
+export titansCrest = asset : crest {
+  left: 800px,
+  top: 120px,
+  contents: titansMarkSvg
+}

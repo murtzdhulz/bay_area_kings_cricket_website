@@ -1,0 +1,161 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/kings/chicago-2025.webp" as samplePhoto
+
+// One moment on the Journey timeline: words only.
+@variants(journeyStepMobile)
+export journeyStep = frame {
+  left: 0px,
+  top: 0px,
+  width: 1080px,
+  layout: {stack: {direction: .column, item-gap: 8px}},
+  border: {color: c.tints.gold-30, width: 2px, sides: .left},
+  padding: [0px, 0px, 56px, 50px],
+  children: [dot, date, copy],
+
+  dot = frame {
+    left: -7px,
+    top: 4px,
+    width: 16px,
+    height: 16px,
+    ignore-stack: .true,
+    fill: c.colors.ink,
+    border: {color: c.colors.gold, width: 2px},
+    corner-radius: 999px
+  }
+
+  date = text : t.eyebrow {
+    contents: "2025"
+  }
+
+  copy = frame {
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    children: [title, body],
+
+    title = text : t.display36 {
+      contents: "A HANDFUL OF PLAYERS"
+    }
+
+    body = text : t.body18 {
+      width: 672px,
+      contents: "It started with a few friends who wanted to play cricket together on weekends in the Bay Area."
+    }
+  }
+}
+
+// A moment with a tournament photo and a link to its story.
+@variants(journeyStepPhotoMobile)
+export journeyStepPhoto = frame {
+  left: 0px,
+  top: 260px,
+  width: 1080px,
+  layout: {stack: {direction: .column, item-gap: 8px}},
+  border: {color: c.tints.gold-30, width: 2px, sides: .left},
+  padding: [0px, 0px, 56px, 50px],
+  children: [dot, date, content],
+
+  dot = frame {
+    left: -7px,
+    top: 4px,
+    width: 16px,
+    height: 16px,
+    ignore-stack: .true,
+    fill: c.colors.ink,
+    border: {color: c.colors.gold, width: 2px},
+    corner-radius: 999px
+  }
+
+  date = text : t.eyebrow {
+    contents: "SEP 2025"
+  }
+
+  content = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between}},
+    children: [copy, photo],
+
+    copy = frame {
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      children: [title, body, link],
+
+      title = text : t.display36 {
+        contents: "CHAMPIONS IN CHICAGO"
+      }
+
+      body = text : t.body18 {
+        width: 672px,
+        contents: "Our first tournament away from home. Bay Area Kings won Season 1 of the Saifee Cricket League."
+      }
+
+      link = text : t.textLink {
+        contents: "TOURNAMENT STORY →",
+        letter-spacing: 10%
+      }
+    }
+
+    photo = frame {
+      width: 320px,
+      height: 241px,
+      fill: {image: {ref: samplePhoto}},
+      border: c.colors.line,
+      corner-radius: 16px
+    }
+  }
+}
+
+@context(media="mobile")
+export journeyStepMobile = frame : journeyStep {
+  left: 1200px,
+  top: 0px,
+  width: 346px,
+  padding-top: 0px,
+  padding-left: 34px,
+  padding-bottom: 56px,
+  padding-right: 0px,
+
+  copy {
+    width: 100%,
+
+    title {
+      width: 100%
+    }
+
+    body {
+      width: 100%
+    }
+  }
+}
+
+@context(media="mobile")
+export journeyStepPhotoMobile = frame : journeyStepPhoto {
+  left: 1200px,
+  top: 260px,
+  width: 346px,
+  padding-top: 0px,
+  padding-left: 34px,
+  padding-bottom: 56px,
+  padding-right: 0px,
+
+  content {
+    copy {
+      width: 100%,
+
+      title {
+        width: 100%
+      }
+
+      body {
+        width: 100%
+      }
+    }
+
+    photo {
+      width: 100%,
+      height: 235px
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.item-gap: 24px,
+    layout.stack.justify-content: .start
+  }
+}

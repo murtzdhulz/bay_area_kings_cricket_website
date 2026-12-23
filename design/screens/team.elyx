@@ -1,0 +1,735 @@
+import "design/components/PlayerCard.elyx" as players
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/blocks/PageHeader.elyx" as pageHeaders
+
+// The Bay Area Kings roster, /team/.
+@variants(teamMobile)
+export team = frame {
+  meta: {code: "src/pages/team.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, roster, footer],
+
+  header = frame : headers.kingsHeader {
+    bar {
+      links {
+        @with-variant(nav.current)
+        teamLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    overrides: [insert(toolbar, after = pageHeaders.pageHeader.copy)],
+
+    copy {
+      intro {
+        contents: "The players who make up Bay Area Kings. Names and roles follow our public CricTrack player profiles."
+      }
+
+      titles {
+        title {
+          contents: "MEET THE TEAM"
+        }
+
+        eyebrow {
+          contents: "26 PLAYERS"
+        }
+      }
+    }
+  }
+
+  roster = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 40px}},
+    padding: [48px, 0px, 96px],
+    children: [grid, source],
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr, 1fr],
+          column-gap: 12px,
+          row-gap: 12px,
+          justify-items: .stretch
+        }
+      },
+      children: [
+        p01,
+        p02,
+        p03,
+        p04,
+        p05,
+        p06,
+        p07,
+        p08,
+        p09,
+        p10,
+        p11,
+        p12,
+        p13,
+        p14,
+        p15,
+        p16,
+        p17,
+        p18,
+        p19,
+        p20,
+        p21,
+        p22,
+        p23,
+        p24,
+        p25,
+        p26
+      ],
+
+      p01 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "AK"
+          }
+        }
+
+        info {
+          name {
+            contents: "ABDUL KADIR KAPADIA"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+
+      p02 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "AP"
+          }
+        }
+
+        info {
+          name {
+            contents: "ADNAN PLUMBER"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p03 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "AG"
+          }
+        }
+
+        info {
+          name {
+            contents: "ASIF GARHI"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p04 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "AK"
+          }
+        }
+
+        info {
+          name {
+            contents: "AZIZ KHILAWALA"
+          }
+
+          role {
+            contents: "All-rounder"
+          }
+        }
+      }
+
+      p05 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "HR"
+          }
+        }
+
+        info {
+          name {
+            contents: "HAIDER RAJA"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p06 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "HN"
+          }
+        }
+
+        info {
+          name {
+            contents: "HAKIM NEEMUCHWALA"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p07 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "HK"
+          }
+        }
+
+        info {
+          name {
+            contents: "HATIM KAPDA"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+
+      p08 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "HM"
+          }
+        }
+
+        info {
+          name {
+            contents: "HATIM MALLU"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p09 = frame : players.rosterCard {
+        info {
+          role {
+            contents: "Bowler"
+          }
+
+          name {
+            contents: "HUSAIN ALI RATLAM…"
+          }
+        }
+
+        badge {
+          initials {
+            contents: "HA"
+          }
+        }
+      }
+
+      p10 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "H"
+          }
+        }
+
+        info {
+          name {
+            contents: "HUSSAIN"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p11 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "HG"
+          }
+        }
+
+        info {
+          name {
+            contents: "HUZAIFA GALELY"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p12 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "HA"
+          }
+        }
+
+        info {
+          name {
+            contents: "HUZEFA AMRELIWALA"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p13 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "IM"
+          }
+        }
+
+        info {
+          name {
+            contents: "IDREES MUKADAM"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+
+      p14 = frame : players.rosterCard {
+        info {
+          role {
+            contents: "Batter"
+          }
+
+          name {
+            contents: "KHUZEM UNCHWANIW…"
+          }
+        }
+
+        badge {
+          initials {
+            contents: "KU"
+          }
+        }
+      }
+
+      p15 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "MM"
+          }
+        }
+
+        info {
+          name {
+            contents: "MANSUR MOTORWALA"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+
+      p16 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "MK"
+          }
+        }
+
+        info {
+          name {
+            contents: "MOHAMMED KHAMBATY"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+
+      p17 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "MS"
+          }
+        }
+
+        info {
+          name {
+            contents: "MOIZ SONASATH"
+          }
+
+          role {
+            contents: "All-rounder"
+          }
+        }
+      }
+
+      p18 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "MJ"
+          }
+        }
+
+        info {
+          name {
+            contents: "MUFADDAL JHAVERI"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p19 = frame : players.rosterCard {
+        info {
+          name {
+            contents: "MUFFADAL DAGINAWA…"
+          }
+        }
+
+        badge {
+          initials {
+            contents: "MD"
+          }
+        }
+      }
+
+      p20 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "ML"
+          }
+        }
+
+        info {
+          name {
+            contents: "MUFFADAL LAKDAWALA"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+
+      p21 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "MC"
+          }
+        }
+
+        info {
+          name {
+            contents: "MURTAZA CHUNNIA"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p22 = frame : players.rosterCard {
+        info {
+          role {
+            contents: "Batter"
+          }
+
+          name {
+            contents: "MURTAZA PARTAPUR…"
+          }
+        }
+
+        badge {
+          initials {
+            contents: "MP"
+          }
+        }
+      }
+
+      p23 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "MM"
+          }
+        }
+
+        info {
+          name {
+            contents: "MUSTAFA MOTIWALA"
+          }
+
+          role {
+            contents: "Batter"
+          }
+        }
+      }
+
+      p24 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "MP"
+          }
+        }
+
+        info {
+          name {
+            contents: "MUSTAFA PAINTER"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+
+      p25 = frame : players.rosterCard {
+        info {
+          role {
+            contents: "Bowler"
+          }
+
+          name {
+            contents: "MUSTANSIR LOKHAN…"
+          }
+        }
+
+        badge {
+          initials {
+            contents: "ML"
+          }
+        }
+      }
+
+      p26 = frame : players.rosterCard {
+        badge {
+          initials {
+            contents: "RM"
+          }
+        }
+
+        info {
+          name {
+            contents: "RAJ MAKDA"
+          }
+
+          role {
+            contents: "Bowler"
+          }
+        }
+      }
+    }
+
+    source = text : t.body14 {
+      width: 100%,
+      contents: "Source: CricTrack public player database, accessed October 5, 2026. Player photos and bios coming soon. Stats on CricTrack ↗",
+      subrange[0].fill[0].color: c.colors.gold,
+      subrange[0].range: [102, 122]
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+
+  toolbar = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: [search, filters, count],
+
+    search = frame {
+      width: 202px,
+      layout: {stack: {}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 999px,
+      padding: [9px, 17px],
+      children: placeholder,
+
+      placeholder = text : t.body16 {
+        contents: "Search by name",
+        fill[0].color: c.colors.muted
+      }
+    }
+
+    filters = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 8px}},
+      children: [all, allRounders, batters, bowlers],
+
+      all = frame {
+        layout: {stack: {}},
+        fill: c.tints.gold-15,
+        border: c.colors.gold,
+        corner-radius: 999px,
+        padding: [9px, 17px],
+        children: label,
+
+        label = text : t.textLink {
+          contents: "ALL"
+        }
+      }
+
+      allRounders = frame {
+        layout: {stack: {}},
+        border: c.colors.line,
+        corner-radius: 999px,
+        padding: [9px, 17px],
+        children: label,
+
+        label = text : t.textLink {
+          contents: "ALL-ROUNDERS",
+          fill[0].color: c.tints.cream-80
+        }
+      }
+
+      batters = frame {
+        layout: {stack: {}},
+        border: c.colors.line,
+        corner-radius: 999px,
+        padding: [9px, 17px],
+        children: label,
+
+        label = text : t.textLink {
+          contents: "BATTERS",
+          fill[0].color: c.tints.cream-80
+        }
+      }
+
+      bowlers = frame {
+        layout: {stack: {}},
+        border: c.colors.line,
+        corner-radius: 999px,
+        padding: [9px, 17px],
+        children: label,
+
+        label = text : t.textLink {
+          contents: "BOWLERS",
+          fill[0].color: c.tints.cream-80
+        }
+      }
+    }
+
+    count = text : t.body14 {
+      contents: "Showing 26 players"
+    }
+  }
+}
+
+// The Team page on phones.
+@context(media="mobile")
+export teamMobile = frame : team {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  roster {
+    width: 358px,
+
+    grid {
+      layout.grid.columns: 1fr,
+
+      p25 {
+        info {
+          name {
+            contents: "MUSTANSIR LOKHANDWALA"
+          }
+        }
+      }
+
+      p22 {
+        info {
+          name {
+            contents: "MURTAZA PARTAPURWALA"
+          }
+        }
+      }
+
+      p19 {
+        info {
+          name {
+            contents: "MUFFADAL DAGINAWALA"
+          }
+        }
+      }
+
+      p14 {
+        info {
+          name {
+            contents: "KHUZEM UNCHWANIWALA"
+          }
+        }
+      }
+
+      p09 {
+        info {
+          name {
+            contents: "HUSAIN ALI RATLAMWALA"
+          }
+        }
+      }
+
+      layout.grid.column-gap: 0
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {
+    toolbar {
+      count {
+        width: 100%,
+        align: .right
+      }
+
+      layout.stack.direction: .column,
+
+      filters {
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 8px
+      }
+
+      layout.stack.align-items: .start
+    }
+  }
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

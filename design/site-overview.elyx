@@ -1,0 +1,136 @@
+import "design/screens/calcup-overview.elyx" as overviewScreen
+import "design/screens/kings-home.elyx" as homeScreen
+import "design/screens/support.elyx" as supportScreen
+import "design/screens/journey.elyx" as journeyScreen
+import "design/screens/gallery.elyx" as galleryScreen
+import "design/screens/calcup-format.elyx" as formatScreen
+import "design/screens/calcup-info.elyx" as infoScreen
+import "design/screens/calcup-partners.elyx" as partnersScreen
+import "design/screens/calcup-register.elyx" as registerScreen
+import "design/screens/calcup-teams.elyx" as teamsScreen
+import "design/screens/tournaments.elyx" as tournamentsScreen
+import "design/screens/tournament-chicago-2025.elyx" as chicago2025Screen
+import "design/screens/team.elyx" as teamScreen
+import "design/screens/tournament-houston-2026.elyx" as houston2026Screen
+import "design/screens/tournament-chicago-2026.elyx" as chicago2026Screen
+import "design/screens/team-giants.elyx" as giantsScreen
+import "design/screens/team-sharks.elyx" as sharksScreen
+import "design/screens/team-valkyries.elyx" as valkyriesScreen
+import "design/screens/team-warriors.elyx" as warriorsScreen
+import "design/screens/team-la-royals.elyx" as royalsScreen
+import "design/screens/team-oc-titans.elyx" as titansScreen
+import "design/screens/calcup-schedule.elyx" as scheduleScreen
+
+// Row 1: CalCup 2027, where the site opens.
+calcupOverview = frame : overviewScreen.calcupOverview {
+  left: 0px,
+  top: 0px
+}
+
+calcupSchedule = frame : scheduleScreen.calcupSchedule {
+  left: 1760px,
+  top: 0px
+}
+
+calcupTeams = frame : teamsScreen.calcupTeams {
+  left: 3520px,
+  top: 0px
+}
+
+calcupFormat = frame : formatScreen.calcupFormat {
+  left: 5280px,
+  top: 0px
+}
+
+calcupInfo = frame : infoScreen.calcupInfo {
+  left: 7040px,
+  top: 0px
+}
+
+calcupPartners = frame : partnersScreen.calcupPartners {
+  left: 8800px,
+  top: 0px
+}
+
+calcupRegister = frame : registerScreen.calcupRegister {
+  left: 10560px,
+  top: 0px
+}
+
+// Row 2: CalCup team pages.
+teamGiants = frame : giantsScreen.teamGiants {
+  left: 0px,
+  top: 5000px
+}
+
+teamSharks = frame : sharksScreen.teamSharks {
+  left: 1760px,
+  top: 5000px
+}
+
+teamValkyries = frame : valkyriesScreen.teamValkyries {
+  left: 3520px,
+  top: 5000px
+}
+
+teamWarriors = frame : warriorsScreen.teamWarriors {
+  left: 5280px,
+  top: 5000px
+}
+
+teamRoyals = frame : royalsScreen.teamRoyals {
+  left: 7040px,
+  top: 5000px
+}
+
+teamTitans = frame : titansScreen.teamTitans {
+  left: 8800px,
+  top: 5000px
+}
+
+// Row 3: Bay Area Kings pages.
+kingsHome = frame : homeScreen.kingsHome {
+  left: 0px,
+  top: 7900px
+}
+
+kingsTeam = frame : teamScreen.team {
+  left: 1760px,
+  top: 7900px
+}
+
+kingsJourney = frame : journeyScreen.journey {
+  left: 3520px,
+  top: 7900px
+}
+
+kingsTournaments = frame : tournamentsScreen.tournaments {
+  left: 5280px,
+  top: 7900px
+}
+
+kingsGallery = frame : galleryScreen.gallery {
+  left: 7040px,
+  top: 7900px
+}
+
+kingsSupport = frame : supportScreen.support {
+  left: 8800px,
+  top: 7900px
+}
+
+// Row 4: past tournament stories.
+storyChicago2025 = frame : chicago2025Screen.chicago2025 {
+  left: 0px,
+  top: 12400px
+}
+
+storyHouston2026 = frame : houston2026Screen.houston2026 {
+  left: 1760px,
+  top: 12400px
+}
+
+storyChicago2026 = frame : chicago2026Screen.chicago2026 {
+  left: 3520px,
+  top: 12400px
+}

@@ -1,0 +1,196 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/components/PagerCard.elyx" as pagers
+import "design/components/Stat.elyx" as stats
+import "src/assets/kings/chicago-2026.webp" as chicagoPhoto
+import "design/blocks/TournamentStory.elyx" as template
+
+// Chicago 2026 story, /tournaments/chicago-2026/.
+@variants(chicago2026Mobile)
+export chicago2026 = frame : template.tournamentStory {
+  left: 0px,
+  top: 0px,
+
+  pager {
+    later {
+      display: .none
+    }
+
+    earlier {
+      name {
+        contents: "HOUSTON 2026"
+      }
+
+      display: .visible
+    }
+
+    layout.stack.justify-content: .start
+  }
+
+  storyRow {
+    awards {
+      list {
+        overrides: [remove(template.tournamentStory.storyRow.awards.list.mvp)],
+
+        bestBowler {
+          player {
+            contents: "ABDUL KADER KAPADIA"
+          }
+        }
+      }
+    }
+
+    story {
+      overrides: [
+        insert(
+          note,
+          after = template.tournamentStory.storyRow.story.placeholder
+        )
+      ],
+
+      placeholder {
+        body {
+          contents: "Match-by-match highlights, the final, standout performances and what the trip meant to the team. Have a memory or photo from Chicago 2026? Send it to the team."
+        }
+      }
+    }
+  }
+
+  hero {
+    photo {
+      fill[0].image.ref: chicagoPhoto,
+      height: 314px
+    }
+
+    copy {
+      result {
+        border[0].color: c.tints.gold-60,
+        padding-top: 7px,
+        padding-left: 17px,
+        padding-bottom: 7px,
+        padding-right: 17px,
+        fill[0]: .nil,
+
+        label {
+          fill[0].color: c.colors.gold,
+          contents: "SEMI-FINALISTS"
+        }
+      }
+
+      summary {
+        contents: "Back in Chicago to defend the title. The Bay Area players reached the Season 2 semi-finals."
+      }
+
+      titles {
+        title {
+          contents: "CHICAGO 2026"
+        }
+      }
+    }
+  }
+
+  facts {
+    resultFact {
+      figure {
+        contents: "SEMI-FINALISTS"
+      }
+    }
+
+    dateFact {
+      figure {
+        contents: "SEPTEMBER 2026"
+      }
+    }
+  }
+
+  note = text : t.body14 {
+    contents: "The Chicago 2026 group photo also includes Bay Area Knights players."
+  }
+}
+
+// Chicago 2026 story on phones.
+@context(media="mobile")
+export chicago2026Mobile = frame : chicago2026 {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  pager {
+    width: 358px,
+
+    @with-variant(pagers.laterTournamentMobile)
+    later {}
+
+    @with-variant(pagers.earlierTournamentMobile)
+    earlier {}
+  }
+
+  storyRow {
+    width: 358px,
+
+    awards {
+      width: 100%
+    }
+
+    story {
+      width: 100%,
+
+      note {
+        width: 100%
+      }
+    }
+
+    layout.stack.direction: .column
+  }
+
+  facts {
+    width: 390px,
+    layout.stack.wrap: .true,
+    padding-left: 16px,
+    padding-right: 16px,
+
+    @with-variant(stats.factMobile)
+    resultFact {}
+
+    @with-variant(stats.factMobile)
+    placeFact {}
+
+    @with-variant(stats.factMobile)
+    dateFact {}
+  }
+
+  hero {
+    fill[1].radial-gradient.ellipse-scale: 0.6,
+    width: 390px,
+
+    photo {
+      width: 358px,
+      height: 202px
+    }
+
+    copy {
+      width: 100%,
+
+      titles {
+        title {
+          font-size: 60
+        }
+      }
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.align-items: .start,
+    padding-top: 48px,
+    padding-left: 16px,
+    padding-bottom: 49px,
+    padding-right: 16px
+  }
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

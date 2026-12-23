@@ -1,0 +1,96 @@
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2"
+
+import "design/tokens/colors.elyx" as c
+
+// Main call to action (btn-gold in global.css).
+@variants(ghost, goldNav, ghostToolbar, ghostSmall)
+export button = frame {
+  left: 0px,
+  top: 0px,
+  layout: {
+    stack: {justify-content: .center, align-items: .center, item-gap: 8px}
+  },
+  fill: c.colors.gold,
+  corner-radius: 999px,
+  padding: [12px, 24px],
+  children: label,
+
+  label = text {
+    fill: c.colors.espresso,
+    contents: "MEET THE TEAMS",
+    font-size: 18,
+    font-family: "Barlow Condensed",
+    font-style: "Bold",
+    line-height: 1.5556,
+    letter-spacing: 5%
+  }
+}
+
+// Outlined button (btn-ghost in global.css).
+export ghost = frame : button {
+  left: 0px,
+  top: 100px,
+  padding-top: 13px,
+  padding-left: 25px,
+  padding-bottom: 13px,
+  padding-right: 25px,
+  border[0].color: c.tints.gold-50,
+  fill[0]: .nil,
+
+  label {
+    fill[0].color: c.colors.gold
+  }
+}
+
+// Smaller gold button, used in the Kings header.
+export goldNav = frame : button {
+  left: 240px,
+  top: 0px,
+  padding-top: 8px,
+  padding-left: 20px,
+  padding-bottom: 8px,
+  padding-right: 20px,
+
+  label {
+    font-size: 16,
+    line-height: 1.5
+  }
+}
+
+// Outlined button for toolbars, such as the schedule's day links.
+export ghostToolbar = frame : button {
+  left: 240px,
+  top: 100px,
+  padding-top: 9px,
+  padding-left: 25px,
+  padding-bottom: 9px,
+  padding-right: 25px,
+  border[0].color: c.tints.gold-50,
+  fill[0]: .nil,
+
+  label {
+    fill[0].color: c.colors.gold,
+    contents: "DAY 1 · SATURDAY",
+    font-size: 16,
+    line-height: 1.5
+  }
+}
+
+// The smallest outlined button, used in the CalCup header and beside the Zelle ID.
+export ghostSmall = frame : button {
+  left: 460px,
+  top: 100px,
+  padding-top: 7px,
+  padding-left: 17px,
+  padding-bottom: 7px,
+  padding-right: 17px,
+  border[0].color: c.tints.gold-50,
+  fill[0]: .nil,
+
+  label {
+    fill[0].color: c.colors.gold,
+    contents: "BAY AREA KINGS →",
+    font-size: 14,
+    line-height: 1.4286
+  }
+}

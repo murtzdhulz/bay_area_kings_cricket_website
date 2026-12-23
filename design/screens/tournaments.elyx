@@ -1,0 +1,207 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/blocks/CalcupBanner.elyx" as banners
+import "design/components/TournamentCard.elyx" as cards
+
+// Played, hosted and upcoming tournaments, /tournaments/.
+@variants(tournamentsMobile)
+export tournaments = frame {
+  meta: {code: "src/pages/tournaments/index.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, bannerWrap, results, upcoming, footer],
+
+  header = frame : headers.kingsHeader {
+    bar {
+      links {
+        @with-variant(nav.current)
+        tournamentsLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          contents: "3 PLAYED · 2 TITLES · 1 HOSTING"
+        }
+
+        title {
+          contents: "TOURNAMENTS"
+        }
+      }
+
+      intro {
+        contents: "Where we’ve played, how we did, and where we’re headed next, including the one we’re hosting."
+      }
+    }
+  }
+
+  bannerWrap = frame {
+    layout: {stack: {direction: .column}},
+    padding: [56px, 0px, 0px],
+    children: banner,
+
+    banner = frame : banners.calcupBanner {}
+  }
+
+  results = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 28px}},
+    padding: [80px, 0px, 0px],
+    children: [heading, grid, source],
+
+    heading = frame : headings.sectionHeading {
+      eyebrow {
+        contents: "RESULTS"
+      }
+
+      title {
+        contents: "WHERE WE’VE PLAYED"
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr],
+          column-gap: 20px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [first, second, third],
+
+      first = frame : cards.chicago2026 {
+        width: .auto
+      }
+
+      second = frame : cards.houston2026 {
+        width: .auto
+      }
+
+      third = frame : cards.chicago2025 {
+        width: .auto
+      }
+    }
+
+    source = text : t.body14 {
+      contents: "Results are team-reported. Community scorecards on CricTrack ↗",
+      subrange[0].fill[0].color: c.colors.gold,
+      subrange[0].range: [27, 62]
+    }
+  }
+
+  upcoming = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 32px}},
+    padding: [80px, 0px, 96px],
+    children: [heading, grid],
+
+    heading = frame : headings.sectionHeading {
+      eyebrow {
+        contents: "NEXT UP"
+      }
+
+      title {
+        contents: "ON THE ROAD IN 2027"
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr],
+          column-gap: 20px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [first, second],
+
+      first = frame : cards.houston2027 {
+        width: .auto
+      }
+
+      second = frame : cards.dallas2027 {
+        width: .auto
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Tournaments page on phones.
+@context(media="mobile")
+export tournamentsMobile = frame : tournaments {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  upcoming {
+    width: 358px,
+
+    heading {
+      width: 100%,
+
+      title {
+        width: 100%
+      }
+    }
+
+    grid {
+      layout.grid.columns: 1fr,
+      layout.grid.row-gap: 20px,
+      layout.grid.column-gap: 0
+    }
+  }
+
+  results {
+    width: 358px,
+
+    source {
+      width: 100%
+    }
+
+    heading {
+      width: 100%,
+
+      title {
+        width: 100%
+      }
+    }
+
+    grid {
+      layout.grid.columns: 1fr,
+      layout.grid.row-gap: 20px,
+      layout.grid.column-gap: 0
+    }
+  }
+
+  bannerWrap {
+    @with-variant(banners.calcupBannerMobile)
+    banner {}
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

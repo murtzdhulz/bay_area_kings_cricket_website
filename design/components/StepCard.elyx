@@ -1,0 +1,69 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+
+// One step of the tournament format. On the CalCup home and Format & Rules; both read src/data/rules.ts.
+@variants(twoDays, oneCup)
+export stepCard = frame {
+  left: 0px,
+  top: 0px,
+  width: 357px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 29px,
+  children: [step, title, body],
+
+  step = text : t.display96 {
+    top: -11px,
+    right: 13px,
+    ignore-stack: .true,
+    contents: "01",
+    fill[0].color: c.tints.gold-10
+  }
+
+  title = text : t.display30 {
+    contents: "SIX TEAMS",
+    fill[0].color: c.colors.gold
+  }
+
+  body = text : t.body16 {
+    width: 100%,
+    contents: "Four Bay Area teams and two visiting teams from Southern California."
+  }
+}
+
+export twoDays = frame : stepCard {
+  left: 400px,
+  top: 0px,
+
+  step {
+    contents: "02"
+  }
+
+  title {
+    contents: "TWO DAYS"
+  }
+
+  body {
+    contents: "Saturday and Sunday, March 20–21, 2027. In the league, every team plays the other five once."
+  }
+}
+
+export oneCup = frame : stepCard {
+  left: 800px,
+  top: 0px,
+
+  step {
+    contents: "03"
+  }
+
+  title {
+    contents: "ONE CUP"
+  }
+
+  body {
+    contents: "The top three go through. 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final."
+  }
+}

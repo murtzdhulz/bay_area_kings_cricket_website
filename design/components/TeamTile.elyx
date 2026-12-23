@@ -1,0 +1,226 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Chip.elyx" as chips
+import "design/components/Crest.elyx" as crests
+
+// A team on the CalCup home. The base shows the Giants; each other team is a variant.
+@variants(sharksTile, valkyriesTile, warriorsTile, royalsTile, titansTile)
+export tile = frame {
+  left: 0px,
+  top: 0px,
+  width: 171px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 12px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: [25px, 1px],
+  children: [crest, name, region],
+
+  crest = asset : crests.crest {}
+
+  name = text : t.display24 {
+    contents: "GIANTS"
+  }
+
+  region = frame : chips.chip {
+    label {
+      contents: "BAY AREA"
+    }
+  }
+}
+
+export sharksTile = frame : tile {
+  left: 200px,
+  top: 0px,
+
+  name {
+    contents: "SHARKS"
+  }
+
+  @with-variant(crests.sharksCrest)
+  crest {}
+}
+
+export valkyriesTile = frame : tile {
+  left: 400px,
+  top: 0px,
+
+  name {
+    contents: "VALKYRIES"
+  }
+
+  @with-variant(crests.valkyriesCrest)
+  crest {}
+}
+
+export warriorsTile = frame : tile {
+  left: 600px,
+  top: 0px,
+
+  name {
+    contents: "WARRIORS"
+  }
+
+  @with-variant(crests.warriorsCrest)
+  crest {}
+}
+
+export royalsTile = frame : tile {
+  left: 800px,
+  top: 0px,
+
+  region {
+    label {
+      contents: "VISITING"
+    }
+  }
+
+  name {
+    contents: "LA ROYALS"
+  }
+
+  @with-variant(crests.royalsCrest)
+  crest {}
+}
+
+export titansTile = frame : tile {
+  left: 1000px,
+  top: 0px,
+
+  region {
+    label {
+      contents: "VISITING"
+    }
+  }
+
+  name {
+    contents: "OC TITANS"
+  }
+
+  @with-variant(crests.titansCrest)
+  crest {}
+}
+
+// A team on the Teams page, over a wash of its colour.
+@variants(sharksRow, valkyriesRow, warriorsRow, royalsRow, titansRow)
+export row = frame {
+  left: 0px,
+  top: 300px,
+  width: 544px,
+  layout: {stack: {align-items: .center, item-gap: 20px}},
+  fill: [
+    c.colors.ink,
+    {
+      linear-gradient: {
+        angle: 120deg,
+        stops: [
+          stop(0%, rgb(99.2157%, 35.2941%, 11.7647%, 33.3333%)),
+          stop(60%, c.colors.panel)
+        ]
+      }
+    }
+  ],
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 21px,
+  children: [crest, info],
+
+  crest = asset : crests.crest {}
+
+  info = frame {
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    children: [name, link],
+
+    name = text : t.display30 {
+      contents: "BAY AREA GIANTS"
+    }
+
+    link = text : t.eyebrow {
+      contents: "VIEW SQUAD · 12 →",
+      letter-spacing: 10%
+    }
+  }
+}
+
+export sharksRow = frame : row {
+  left: 600px,
+  top: 300px,
+  fill[1].linear-gradient.stops[0].color: rgb(0%, 42.7451%, 45.8824%, 33.3333%),
+
+  info {
+    name {
+      contents: "BAY AREA SHARKS"
+    }
+  }
+
+  @with-variant(crests.sharksCrest)
+  crest {}
+}
+
+export valkyriesRow = frame : row {
+  left: 0px,
+  top: 500px,
+  fill[1].linear-gradient.stops[0].color: rgb(67.8431%, 58.8235%, 86.2745%, 33.3333%),
+
+  info {
+    name {
+      contents: "BAY AREA VALKYRIES"
+    }
+  }
+
+  @with-variant(crests.valkyriesCrest)
+  crest {}
+}
+
+export warriorsRow = frame : row {
+  left: 600px,
+  top: 500px,
+  fill[1].linear-gradient.stops[0].color: rgb(11.3725%, 25.8824%, 54.1176%, 33.3333%),
+
+  info {
+    name {
+      contents: "BAY AREA WARRIORS"
+    }
+  }
+
+  @with-variant(crests.warriorsCrest)
+  crest {}
+}
+
+export royalsRow = frame : row {
+  left: 0px,
+  top: 700px,
+  fill[1].linear-gradient.stops[0].color: rgb(55.6863%, 23.1373%, 22.3529%, 33.3333%),
+
+  info {
+    link {
+      contents: "VIEW SQUAD · 13 →"
+    }
+
+    name {
+      contents: "LA ROYALS"
+    }
+  }
+
+  @with-variant(crests.royalsCrest)
+  crest {}
+}
+
+export titansRow = frame : row {
+  left: 600px,
+  top: 700px,
+  fill[1].linear-gradient.stops[0].color: rgb(0.7843%, 14.1176%, 30.5882%, 33.3333%),
+
+  info {
+    link {
+      contents: "VIEW SQUAD · 6 →"
+    }
+
+    name {
+      contents: "OC TITANS"
+    }
+  }
+
+  @with-variant(crests.titansCrest)
+  crest {}
+}

@@ -1,0 +1,576 @@
+import "design/components/PlayerCard.elyx" as players
+import "design/tokens/colors.elyx" as c
+import "design/components/Crest.elyx" as crests
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
+import "design/components/Matches.elyx" as matches
+import "design/components/PagerCard.elyx" as pagers
+import "design/blocks/TeamHero.elyx" as heroes
+import "src/assets/players/saifuddin-tariwala.webp" as photo01
+import "src/assets/players/burhanuddin-shabbir.webp" as photo02
+import "src/assets/players/hunaid-baliwala.webp" as photo03
+import "src/assets/players/husain-pulav.webp" as photo04
+import "src/assets/players/hussain-kheriwala.webp" as photo05
+import "src/assets/players/khozema-campwala.webp" as photo06
+import "src/assets/players/moiz-bootwalla.webp" as photo07
+import "src/assets/players/mufaddal-hussain.webp" as photo08
+import "src/assets/players/murtaza-tarvadi.webp" as photo09
+import "src/assets/players/mustafa-safdari.webp" as photo10
+import "src/assets/players/shafiq-chandabhai.webp" as photo11
+import "src/assets/players/taha-kapadia.webp" as photo12
+import "src/assets/players/taher-chawala.webp" as photo13
+
+// LA Royals, /tournaments/calcup-2027/teams/la-royals/.
+@variants(teamRoyalsMobile)
+export teamRoyals = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/teams/[slug].astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, hero, squad, fixtures, pager, footer],
+
+  header = frame : headers.calcupHeader {
+    barRow {
+      links {
+        @with-variant(nav.current)
+        teamsLink {}
+      }
+    }
+  }
+
+  hero = frame : heroes.royalsHero {}
+
+  squad = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 32px}},
+    padding: [56px, 0px, 64px],
+    children: [heading, grid],
+
+    heading = frame : headings.sectionHeadingSmall {}
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr, 1fr],
+          column-gap: 12px,
+          row-gap: 12px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [
+        p01,
+        p02,
+        p03,
+        p04,
+        p05,
+        p06,
+        p07,
+        p08,
+        p09,
+        p10,
+        p11,
+        p12,
+        p13
+      ],
+
+      p01 = frame : players.royalsPlayer {
+        width: .auto,
+        border[0].color: c.tints.gold-60,
+        fill[1].linear-gradient.from: [0%, 0%],
+        fill[1].linear-gradient.stops[0].color: c.tints.gold-10,
+        fill[1].linear-gradient.stops[0].position: 0%,
+        fill[1].linear-gradient.stops[1].color: c.colors.panel,
+        fill[1].linear-gradient.stops[1].position: 100%,
+        fill[1].linear-gradient.to: [100%, 100%],
+
+        photo {
+          fill[0].image.ref: photo01
+        }
+
+        info {
+          nameRow {
+            number {
+              contents: "#12"
+            }
+
+            name {
+              contents: "SAIFUDDIN TARIWALA"
+            }
+          }
+
+          captainTag {
+            display: .visible
+          }
+        }
+      }
+
+      p02 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo02
+        }
+
+        info {
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#28"
+            }
+
+            name {
+              contents: "BURHANUDDIN SHABBIR"
+            }
+          }
+        }
+      }
+
+      p03 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo03
+        }
+
+        info {
+          details {
+            contents: "All-rounder · Right-hand bat · Right-arm leg spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#28"
+            }
+
+            name {
+              contents: "HUNAID BALIWALA"
+            }
+          }
+        }
+      }
+
+      p04 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo04
+        }
+
+        info {
+          nameRow {
+            number {
+              contents: "#100"
+            }
+
+            name {
+              contents: "HUSAIN PULAV"
+            }
+          }
+        }
+      }
+
+      p05 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo05
+        }
+
+        info {
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#25"
+            }
+
+            name {
+              contents: "HUSSAIN KHERIWALA"
+            }
+          }
+        }
+      }
+
+      p06 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo06
+        }
+
+        info {
+          details {
+            contents: "Batter · Right-hand bat · Right-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#21"
+            }
+
+            name {
+              contents: "KHOZEMA CAMPWALA"
+            }
+          }
+        }
+      }
+
+      p07 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo07
+        }
+
+        info {
+          nameRow {
+            number {
+              contents: "#16"
+            }
+
+            name {
+              contents: "MOIZ BOOTWALLA"
+            }
+          }
+        }
+      }
+
+      p08 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo08
+        }
+
+        info {
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#07"
+            }
+
+            name {
+              contents: "MUFADDAL HUSSAIN"
+            }
+          }
+        }
+      }
+
+      p09 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo09
+        }
+
+        info {
+          details {
+            contents: "All-rounder · Left-hand bat · Right-arm medium"
+          }
+
+          nameRow {
+            number {
+              contents: "#6"
+            }
+
+            name {
+              contents: "MURTAZA TARVADI"
+            }
+          }
+        }
+      }
+
+      p10 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo10
+        }
+
+        info {
+          details {
+            contents: "All-rounder · Right-hand bat · Right-arm leg spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#0"
+            }
+
+            name {
+              contents: "MUSTAFA SAFDARI"
+            }
+          }
+        }
+      }
+
+      p11 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo11
+        }
+
+        info {
+          nameRow {
+            number {
+              contents: "#64"
+            }
+
+            name {
+              contents: "SHAFIQ CHANDABHAI"
+            }
+          }
+        }
+      }
+
+      p12 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo12
+        }
+
+        info {
+          details {
+            contents: "Batter · Right-hand bat · Right-arm leg spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#10"
+            }
+
+            name {
+              contents: "TAHA KAPADIA"
+            }
+          }
+        }
+      }
+
+      p13 = frame : players.royalsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: photo13
+        }
+
+        info {
+          details {
+            contents: "All-rounder · Right-hand bat · Left-arm off spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#14"
+            }
+
+            name {
+              contents: "TAHER CHAWALA"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  fixtures = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [headingRow, grid],
+
+    headingRow = frame : headings.headingRow {
+      heading {
+        eyebrow {
+          contents: "FIXTURES"
+        }
+
+        title {
+          contents: "LA ROYALS MATCHES",
+          font-size: 36
+        }
+      }
+
+      link {
+        contents: "IN THE SCHEDULE →"
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: 16px,
+          row-gap: 16px,
+          justify-items: .stretch
+        }
+      },
+      children: [match1, match2, match3, match4, match5],
+
+      match1 = frame : matches.m03 {}
+
+      match2 = frame : matches.m06 {}
+
+      match3 = frame : matches.m09 {}
+
+      match4 = frame : matches.m10 {}
+
+      match5 = frame : matches.m12 {}
+    }
+  }
+
+  pager = frame {
+    width: 1104px,
+    layout: {stack: {item-gap: 16px}},
+    padding: [64px, 0px, 96px],
+    children: [previous, next],
+
+    previous = frame : pagers.previousTeam {
+      copy {
+        name {
+          contents: "WARRIORS"
+        }
+      }
+
+      @with-variant(crests.warriorsMark)
+      crest {}
+    }
+
+    next = frame : pagers.nextTeam {
+      @with-variant(crests.titansMark)
+      crest {}
+
+      copy {
+        name {
+          contents: "OC TITANS"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The LA Royals page on phones.
+@context(media="mobile")
+export teamRoyalsMobile = frame : teamRoyals {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  pager {
+    width: 358px,
+    layout.stack.align-items: .stretch,
+
+    @with-variant(pagers.nextTeamMobile)
+    next {}
+
+    @with-variant(pagers.previousTeamMobile)
+    previous {
+      crest {
+        width: 34px
+      }
+    }
+  }
+
+  fixtures {
+    width: 358px,
+
+    grid {
+      match5 {
+        width: .auto
+      }
+
+      match4 {
+        width: .auto
+      }
+
+      match3 {
+        width: .auto
+      }
+
+      match2 {
+        width: .auto
+      }
+
+      match1 {
+        width: .auto
+      }
+
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0
+    }
+
+    @with-variant(headings.headingRowMobile)
+    headingRow {}
+  }
+
+  hero {
+    stripeArea {
+      left: 234px,
+      width: 156px,
+      height: 453px
+    }
+
+    width: 390px,
+
+    copy {
+      width: 100%,
+
+      tags {
+        width: 100%,
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 8px
+      }
+
+      title {
+        font-size: 60
+      }
+    }
+
+    crest {
+      width: 160px,
+      height: 160px
+    }
+
+    height: .auto,
+    layout.stack.direction: .column,
+    padding-top: 48px,
+    padding-left: 16px,
+    padding-bottom: 49px,
+    padding-right: 16px,
+    layout.stack.align-items: .start
+  }
+
+  squad {
+    width: 358px,
+
+    grid {
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0,
+      layout.grid.align-items: .start
+    }
+  }
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

@@ -1,0 +1,321 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/RuleRow.elyx" as RuleRow
+import "design/components/StepCard.elyx" as steps
+import "design/components/PointsRow.elyx" as PointsRow
+
+// Format and playing conditions, /tournaments/calcup-2027/format/.
+@variants(calcupFormatMobile)
+export calcupFormat = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/format.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, format, conditions, footer],
+
+  header = frame : headers.calcupHeader {
+    barRow {
+      links {
+        @with-variant(nav.current)
+        formatLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          contents: "T10 · TEN OVERS A SIDE"
+        }
+
+        title {
+          contents: "FORMAT & RULES"
+        }
+      }
+
+      intro {
+        contents: "The tournament format is confirmed. The playing conditions below are still a draft for the organizing committee."
+      }
+    }
+  }
+
+  format = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 32px}},
+    padding: [56px, 0px, 0px],
+    children: [title, grid],
+
+    title = text : t.display36 {
+      contents: "TOURNAMENT FORMAT"
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr],
+          column-gap: 16px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [sixTeams, twoDays, oneCup],
+
+      sixTeams = frame : steps.stepCard {
+        width: .auto
+      }
+
+      twoDays = frame : steps.twoDays {
+        width: .auto
+      }
+
+      oneCup = frame : steps.oneCup {
+        width: .auto
+      }
+    }
+  }
+
+  conditions = frame {
+    width: 1104px,
+    layout: {stack: {item-gap: 40px}},
+    padding: [64px, 0px, 96px],
+    children: [rules, points],
+
+    rules = frame {
+      width: 744px,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      children: [title, list],
+
+      title = text : t.display36 {
+        contents: "PLAYING CONDITIONS"
+      }
+
+      list = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        border: {color: c.colors.line, sides: .top},
+        children: [
+          overs,
+          powerplay,
+          squads,
+          ball,
+          timing,
+          ties,
+          standings,
+          umpires
+        ],
+
+        overs = frame : RuleRow.ruleRow {}
+
+        powerplay = frame : RuleRow.ruleRow {
+          body {
+            contents: "Overs 1–3. Only two fielders allowed outside the inner circle."
+          }
+
+          name {
+            contents: "POWERPLAY"
+          }
+        }
+
+        squads = frame : RuleRow.ruleRow {
+          body {
+            contents: "Up to 14 players per squad, 11 on the field. Squads are locked before the first match."
+          }
+
+          name {
+            contents: "SQUADS"
+          }
+        }
+
+        ball = frame : RuleRow.ruleRow {
+          body {
+            contents: "Ball type to be confirmed."
+          }
+
+          name {
+            contents: "BALL"
+          }
+        }
+
+        timing = frame : RuleRow.ruleRow {
+          body {
+            contents: "Each innings should finish within 40 minutes. Teams report 30 minutes before their match."
+          }
+
+          name {
+            contents: "TIMING"
+          }
+        }
+
+        ties = frame : RuleRow.ruleRow {
+          body {
+            contents: "A tied knockout match is decided by a Super Over."
+          }
+
+          name {
+            contents: "TIES"
+          }
+        }
+
+        standings = frame : RuleRow.ruleRow {
+          body {
+            contents: "Teams level on points are separated by net run rate, then head-to-head result."
+          }
+
+          name {
+            contents: "STANDINGS"
+          }
+        }
+
+        umpires = frame : RuleRow.ruleRow {
+          body {
+            contents: "The umpires’ decisions are final. Disputes go to the tournament committee."
+          }
+
+          name {
+            contents: "UMPIRES"
+          }
+        }
+      }
+    }
+
+    points = frame {
+      width: 320px,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 25px,
+      children: [title, table, note],
+
+      title = text : t.display30 {
+        contents: "POINTS"
+      }
+
+      table = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: [win, tie, loss],
+
+        win = frame : PointsRow.pointsRow {}
+
+        tie = frame : PointsRow.pointsRow {
+          points {
+            contents: "1"
+          }
+
+          result {
+            contents: "Tie / no result"
+          }
+        }
+
+        loss = frame : PointsRow.pointsRow {
+          points {
+            contents: "0"
+          }
+
+          result {
+            contents: "Loss"
+          }
+        }
+      }
+
+      note = text : t.body14 {
+        width: 100%,
+        contents: "Ties on points: net run rate, then head-to-head."
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// Format & Rules on phones.
+@context(media="mobile")
+export calcupFormatMobile = frame : calcupFormat {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  conditions {
+    width: 358px,
+
+    points {
+      width: 100%,
+
+      table {
+        loss {
+          width: 100%
+        }
+
+        tie {
+          width: 100%
+        }
+
+        win {
+          width: 100%
+        }
+      }
+    }
+
+    rules {
+      width: 100%,
+
+      list {
+        @with-variant(RuleRow.ruleRowMobile)
+        umpires {}
+
+        @with-variant(RuleRow.ruleRowMobile)
+        standings {}
+
+        @with-variant(RuleRow.ruleRowMobile)
+        ties {}
+
+        @with-variant(RuleRow.ruleRowMobile)
+        timing {}
+
+        @with-variant(RuleRow.ruleRowMobile)
+        ball {}
+
+        @with-variant(RuleRow.ruleRowMobile)
+        squads {}
+
+        @with-variant(RuleRow.ruleRowMobile)
+        powerplay {}
+
+        @with-variant(RuleRow.ruleRowMobile)
+        overs {}
+      }
+    }
+
+    layout.stack.direction: .column
+  }
+
+  format {
+    width: 358px,
+
+    grid {
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0,
+      layout.grid.row-gap: 16px,
+      layout.grid.align-items: .start
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

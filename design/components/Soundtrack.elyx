@@ -1,0 +1,101 @@
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2"
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2"
+
+import "design/tokens/colors.elyx" as c
+import "design/images/play.svg" as playIcon
+
+// The floating soundtrack player. On the site it stays at the bottom right of the window on every page; here it sits at the end of the page.
+export soundtrack = frame {
+  meta: {code: "src/components/Soundtrack.astro"},
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  fill: rgb(5.8824%, 3.5294%, 1.9608%, 85.098%),
+  border: c.tints.gold-50,
+  shadow: {
+    drop-shadow: {
+      color: rgb(0%, 0%, 0%, 25.098%),
+      offset: point(0px, 25px),
+      blur-radius: 50px,
+      spread: -12px
+    }
+  },
+  corner-radius: 999px,
+  padding: [9px, 17px, 9px, 9px],
+  children: [playButton, bars, copy],
+
+  playButton = frame {
+    width: 36px,
+    height: 36px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    fill: c.colors.gold,
+    corner-radius: 999px,
+    children: glyph,
+
+    glyph = asset {
+      width: 16px,
+      height: 16px,
+      fill: c.colors.espresso,
+      contents: playIcon
+    }
+  }
+
+  bars = frame {
+    height: 14px,
+    layout: {stack: {align-items: .end, item-gap: 2px}},
+    children: [bar1, bar2, bar3, bar4],
+
+    bar1 = frame {
+      width: 3px,
+      height: 3.5px,
+      fill: c.colors.gold,
+      corner-radius: 1px
+    }
+
+    bar2 = frame {
+      width: 3px,
+      height: 3.5px,
+      fill: c.colors.gold,
+      corner-radius: 1px
+    }
+
+    bar3 = frame {
+      width: 3px,
+      height: 3.5px,
+      fill: c.colors.gold,
+      corner-radius: 1px
+    }
+
+    bar4 = frame {
+      width: 3px,
+      height: 3.5px,
+      fill: c.colors.gold,
+      corner-radius: 1px
+    }
+  }
+
+  copy = frame {
+    layout: {stack: {direction: .column}},
+    children: [state, title],
+
+    state = text {
+      fill: c.tints.cream-60,
+      contents: "PLAY",
+      font-size: 9.6,
+      font-family: "Barlow Condensed SemiBold",
+      font-style: "Regular",
+      line-height: 1.25,
+      letter-spacing: 30%
+    }
+
+    title = text {
+      fill: c.colors.gold,
+      contents: "CALCUP SOUNDTRACK",
+      font-size: 14,
+      font-family: "Barlow Condensed",
+      font-style: "Bold",
+      line-height: 1.4286,
+      letter-spacing: 5%
+    }
+  }
+}

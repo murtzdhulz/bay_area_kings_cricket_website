@@ -1,0 +1,40 @@
+import "design/tokens/colors.elyx" as colors
+import "design/components/Type.elyx" as Type
+
+// One playing condition.
+@variants(ruleRowMobile)
+export ruleRow = frame {
+  left: 1600px,
+  top: 0px,
+  width: 744px,
+  layout: {stack: {item-gap: 4px}},
+  border: {color: colors.colors.line, sides: .bottom},
+  padding: [20px, 0px, 21px],
+  children: [name, body],
+
+  name = text {
+    width: 160px,
+    fill: colors.colors.gold,
+    contents: "OVERS",
+    font-size: 18,
+    font-family: "Barlow Condensed",
+    font-style: "Bold",
+    line-height: 1.5556,
+    letter-spacing: 5%
+  }
+
+  body = text : Type.body16 {
+    width: 100%,
+    contents: "10 overs per side. Each bowler can bowl a maximum of 2 overs.",
+    fill[0].color: colors.tints.cream-80
+  }
+}
+
+@context(media="mobile")
+export ruleRowMobile = frame : ruleRow {
+  left: 1600px,
+  top: 120px,
+  width: 358px,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: 4px
+}

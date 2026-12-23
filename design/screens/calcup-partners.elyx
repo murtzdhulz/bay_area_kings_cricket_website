@@ -1,0 +1,412 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "design/blocks/Footer.elyx" as footers
+import "src/assets/brand/phizenix.png" as phizenixLogo
+import "src/assets/brand/nacl-sports-center.png" as naclLogo
+import "design/components/SectionHeading.elyx" as headings
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
+import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
+
+// Thanks to the sponsor and partner, /tournaments/calcup-2027/partners/.
+@variants(calcupPartnersMobile)
+export calcupPartners = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/partners.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, phizenix, nacl, closingWrap, footer],
+
+  header = frame : headers.calcupHeader {
+    barRow {
+      links {
+        @with-variant(nav.current)
+        partnersLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          contents: "WITH THANKS"
+        }
+
+        title {
+          contents: "PARTNERS"
+        }
+      }
+
+      intro {
+        contents: "CalCup 2027 is presented by Phizenix, with NACL as our partner. Thank you to the two people behind them for everything they have done for this team."
+      }
+    }
+  }
+
+  phizenix = frame {
+    width: 1104px,
+    layout: {stack: {item-gap: 48px}},
+    padding: [64px, 0px, 0px],
+    children: [photo, copy],
+
+    photo = frame {
+      width: 352px,
+      height: 422px,
+      fill: {image: {ref: jumanaPhoto}},
+      border: c.colors.line,
+      corner-radius: 16px
+    }
+
+    copy = frame {
+      width: 704px,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      children: [heads, thanks, about],
+
+      heads = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [heading, position],
+
+        heading = frame : headings.sectionHeading {
+          eyebrow {
+            contents: "PRESENTING SPONSOR"
+          }
+
+          title {
+            contents: "JUMANA BEN GHADIALI"
+          }
+        }
+
+        position = text {
+          fill: c.colors.muted,
+          contents: "OWNER, PHIZENIX",
+          font-size: 16,
+          font-family: "Barlow Condensed SemiBold",
+          font-style: "Regular",
+          line-height: 1.5,
+          letter-spacing: 20%
+        }
+      }
+
+      thanks = text : t.body18 {
+        width: 672px,
+        contents: "Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community.",
+        fill[0].color: c.tints.cream-80
+      }
+
+      about = frame {
+        width: 672px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        fill: c.colors.panel,
+        border: c.colors.line,
+        corner-radius: 16px,
+        padding: 29px,
+        children: [head, body, visitButton],
+
+        head = frame {
+          layout: {stack: {align-items: .center, item-gap: 20px}},
+          children: [logo, label],
+
+          logo = frame {
+            width: 199px,
+            height: 24px,
+            fill: {image: {ref: phizenixLogo, sizing: .fit}}
+          }
+
+          label = text : t.eyebrow {
+            contents: "ABOUT PHIZENIX"
+          }
+        }
+
+        body = text : t.body16 {
+          width: 100%,
+          contents: "Founded in 2025 and based in Livermore, Phizenix is an IT services and consulting company offering tech talent solutions, AI strategy and development, and workforce AI training."
+        }
+
+        visitButton = frame : buttons.ghost {
+          label {
+            contents: "VISIT PHIZENIX.COM ↗"
+          }
+        }
+      }
+    }
+  }
+
+  nacl = frame {
+    width: 1104px,
+    layout: {stack: {item-gap: 48px}},
+    padding: [64px, 0px, 80px],
+    children: [copy, photo],
+
+    copy = frame {
+      width: 704px,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      children: [heads, thanks, about],
+
+      heads = frame {
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [heading, position],
+
+        heading = frame : headings.sectionHeading {
+          eyebrow {
+            contents: "PARTNER"
+          }
+
+          title {
+            contents: "REZA ALI KHAN"
+          }
+        }
+
+        position = text {
+          fill: c.colors.muted,
+          contents: "FOUNDER AND OWNER, NACL",
+          font-size: 16,
+          font-family: "Barlow Condensed SemiBold",
+          font-style: "Regular",
+          line-height: 1.5,
+          letter-spacing: 20%
+        }
+      }
+
+      thanks = text : t.body18 {
+        width: 672px,
+        contents: "Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made.",
+        fill[0].color: c.tints.cream-80
+      }
+
+      about = frame {
+        width: 672px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        fill: c.colors.panel,
+        border: c.colors.line,
+        corner-radius: 16px,
+        padding: 29px,
+        children: [head, body, visitButton],
+
+        head = frame {
+          layout: {stack: {align-items: .center, item-gap: 20px}},
+          children: [logo, label],
+
+          logo = frame {
+            width: 55px,
+            height: 56px,
+            fill: {image: {ref: naclLogo, sizing: .fit}}
+          }
+
+          label = text : t.eyebrow {
+            contents: "ABOUT NACL"
+          }
+        }
+
+        body = text : t.body16 {
+          width: 100%,
+          contents: "What began as pandemic-era pickup cricket organized by Reza in 2020 with just six teams has grown into a thriving league of nearly 50 teams. Located at 1111 Felipe Avenue in San Jose, the 6,000-square-foot NACL Sports Center features three cricket lanes built for training sessions and box tournaments."
+        }
+
+        visitButton = frame : buttons.ghost {
+          label {
+            contents: "VISIT NACLSPORTSCENTER.COM ↗"
+          }
+        }
+      }
+    }
+
+    photo = frame {
+      width: 352px,
+      height: 422px,
+      fill: {image: {ref: rezaPhoto}},
+      border: c.colors.line,
+      corner-radius: 16px
+    }
+  }
+
+  closingWrap = frame {
+    layout: {stack: {direction: .column}},
+    padding: [0px, 0px, 96px],
+    children: closing,
+
+    closing = frame {
+      width: 1104px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      fill: [
+        {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+          }
+        },
+        {
+          radial-gradient: {
+            at: point(50%, 0%),
+            angle: 180deg,
+            radius: [60%, 459%],
+            stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+          }
+        }
+      ],
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 41px,
+      children: [heading, actions],
+
+      heading = frame : headings.sectionHeadingSmall {
+        eyebrow {
+          contents: "SEE YOU ON THE FIELD"
+        }
+
+        title {
+          contents: "MARCH 20–21, 2027"
+        }
+      }
+
+      actions = frame {
+        layout: {stack: {align-items: .stretch, item-gap: 12px}},
+        children: [scheduleButton, squadsButton],
+
+        scheduleButton = frame : buttons.ghost {
+          label {
+            contents: "SCHEDULE"
+          }
+        }
+
+        squadsButton = frame : buttons.button {
+          label {
+            contents: "MEET THE SQUADS"
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Partners page on phones. Both photos sit above their copy.
+@context(media="mobile")
+export calcupPartnersMobile = frame : calcupPartners {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  closingWrap {
+    closing {
+      width: 358px,
+      layout.stack.direction: .column,
+
+      actions {
+        layout.stack.direction: .column,
+        layout.stack.align-items: .start
+      }
+
+      layout.stack.justify-content: .start,
+      layout.stack.align-items: .start,
+      layout.stack.item-gap: 24px,
+      padding-top: 33px,
+      padding-left: 33px,
+      padding-bottom: 33px,
+      padding-right: 33px
+    }
+  }
+
+  nacl {
+    overrides: [move(calcupPartners.nacl.photo, after = .nil)],
+    width: 358px,
+
+    copy {
+      width: 100%,
+
+      about {
+        width: 100%,
+        padding-top: 25px,
+        padding-left: 25px,
+        padding-bottom: 25px,
+        padding-right: 25px
+      }
+
+      thanks {
+        width: 100%
+      }
+
+      heads {
+        width: 100%,
+
+        heading {
+          width: 100%,
+
+          title {
+            width: 100%
+          }
+        }
+      }
+    }
+
+    photo {
+      width: 358px,
+      height: 430px
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.item-gap: 32px
+  }
+
+  phizenix {
+    width: 358px,
+
+    copy {
+      width: 100%,
+
+      about {
+        width: 100%,
+
+        head {
+          layout.stack.direction: .column,
+          layout.stack.align-items: .start
+        }
+
+        padding-top: 25px,
+        padding-left: 25px,
+        padding-bottom: 25px,
+        padding-right: 25px
+      }
+
+      thanks {
+        width: 100%
+      }
+
+      heads {
+        width: 100%,
+
+        heading {
+          width: 100%,
+
+          title {
+            width: 100%
+          }
+        }
+      }
+    }
+
+    photo {
+      width: 358px,
+      height: 430px
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.item-gap: 32px
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

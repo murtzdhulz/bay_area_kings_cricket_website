@@ -1,0 +1,22 @@
+import "design/tokens/colors.elyx" as colors
+import "design/components/Type.elyx" as Type
+
+export pointsRow = frame {
+  left: 1600px,
+  top: 100px,
+  width: 270px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  border: {color: rgb(22.7451%, 16.4706%, 10.9804%, 60%), sides: .top},
+  padding: [13px, 0px, 12px],
+  children: [result, points],
+
+  result = text : Type.body16 {
+    contents: "Win",
+    fill[0].color: colors.tints.cream-80
+  }
+
+  points = text : Type.display30 {
+    contents: "2",
+    fill[0].color: colors.colors.gold
+  }
+}

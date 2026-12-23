@@ -1,0 +1,280 @@
+use "node_modules/@fontsource/barlow/files/barlow-latin-600-normal.woff2"
+
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/TeamSide.elyx" as sides
+import "design/components/Chip.elyx" as chips
+
+export matchCard = frame {
+  meta: {code: "src/components/MatchCard.astro"},
+  left: 0px,
+  top: 0px,
+  width: 544px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 21px,
+  children: [header, teams, footer],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [stage, number],
+
+    stage = frame : chips.chip {}
+
+    number = text : t.meta14 {
+      contents: "MATCH 1"
+    }
+  }
+
+  teams = frame {
+    width: 100%,
+    layout: {
+      grid: {
+        columns: [1fr, .auto, 1fr],
+        column-gap: 12px,
+        justify-items: .stretch,
+        align-items: .center
+      }
+    },
+    children: [teamA, versus, teamB],
+
+    teamA = frame : sides.home {}
+
+    versus = text {
+      opacity: 0.8,
+      fill: c.colors.gold,
+      contents: "VS",
+      font-size: 18,
+      font-family: "Barlow Condensed",
+      font-style: "Bold",
+      line-height: 1.5556
+    }
+
+    teamB = frame : sides.away {}
+  }
+
+  footer = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    border: {color: c.colors.line, sides: .top},
+    padding: [13px, 0px, 0px],
+    children: [time, ground],
+
+    time = text {
+      fill: c.colors.cream,
+      contents: "8:00 AM – 9:50 AM",
+      font-size: 14,
+      font-family: "Barlow SemiBold",
+      font-style: "Regular",
+      line-height: 1.4286
+    }
+
+    ground = text : t.meta14 {
+      contents: "ANTHONY 1"
+    }
+  }
+}
+
+// The schedule page's version: the time sits on the timeline beside it, so the card leaves it out.
+@variants(timelineCardMobile)
+export timelineCard = frame {
+  meta: {code: "src/components/MatchCard.astro"},
+  left: 0px,
+  top: 220px,
+  width: 472px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 21px,
+  children: [header, teams],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [ground, number],
+
+    number = text : t.meta14 {
+      contents: "MATCH 1"
+    }
+  }
+
+  teams = frame {
+    width: 100%,
+    layout: {
+      grid: {
+        columns: [1fr, .auto, 1fr],
+        column-gap: 12px,
+        justify-items: .stretch,
+        align-items: .center
+      }
+    },
+    children: [teamA, versus, teamB],
+
+    teamA = frame : sides.home {}
+
+    versus = text {
+      opacity: 0.8,
+      fill: c.colors.gold,
+      contents: "VS",
+      font-size: 18,
+      font-family: "Barlow Condensed",
+      font-style: "Bold",
+      line-height: 1.5556
+    }
+
+    teamB = frame : sides.away {}
+  }
+
+  ground = text : t.meta14 {
+    display: .none,
+    contents: "ANTHONY 1",
+    fill[0].color: c.colors.gold
+  }
+}
+
+// Semi-final and final on the schedule: full width, gold edge, places instead of teams.
+@variants(knockoutCardMobile)
+export knockoutCard = frame {
+  meta: {code: "src/components/MatchCard.astro"},
+  left: 0px,
+  top: 380px,
+  width: 959px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 16px}},
+  fill: [
+    c.colors.panel,
+    {
+      linear-gradient: {
+        from: point(0%, 0%),
+        to: point(100%, 100%),
+        stops: [stop(0%, c.tints.gold-10), stop(100%, c.colors.panel)]
+      }
+    }
+  ],
+  border: c.tints.gold-40,
+  corner-radius: 16px,
+  padding: 21px,
+  children: [header, teams],
+
+  header = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [stage, number],
+
+    stage = frame : chips.goldChip {}
+
+    number = text : t.meta14 {
+      contents: "ANTHONY 1 · MATCH 16"
+    }
+  }
+
+  teams = frame {
+    width: 672px,
+    layout: {
+      grid: {
+        columns: [1fr, .auto, 1fr],
+        column-gap: 12px,
+        justify-items: .stretch,
+        align-items: .center
+      }
+    },
+    children: [teamA, versus, teamB],
+
+    teamA = frame : sides.slotHome {}
+
+    versus = text {
+      opacity: 0.8,
+      fill: c.colors.gold,
+      contents: "VS",
+      font-size: 18,
+      font-family: "Barlow Condensed",
+      font-style: "Bold",
+      line-height: 1.5556
+    }
+
+    teamB = frame : sides.slotAway {}
+  }
+}
+
+// On phones the teams stack and the card names its ground.
+@context(media="mobile")
+export timelineCardMobile = frame : timelineCard {
+  left: 600px,
+  top: 0px,
+  width: 337px,
+
+  teams {
+    layout.grid.columns: 1fr,
+    layout.grid.column-gap: 0,
+    layout.grid.row-gap: 10px,
+    layout.grid.align-items: .start,
+
+    teamB {
+      overrides: [move(sides.away.crest, after = .nil)],
+
+      crest {
+        width: 40px,
+        height: 40px
+      }
+
+      layout.stack.justify-content: .start
+    }
+
+    teamA {
+      crest {
+        width: 40px,
+        height: 40px
+      }
+    }
+
+    versus {
+      display: .none
+    }
+  }
+
+  header {
+    ground {
+      display: .visible
+    }
+  }
+}
+
+@context(media="mobile")
+export knockoutCardMobile = frame : knockoutCard {
+  left: 0px,
+  top: 540px,
+  width: 337px,
+
+  teams {
+    width: 100%,
+    layout.grid.columns: 1fr,
+    layout.grid.column-gap: 0,
+    layout.grid.row-gap: 10px,
+    layout.grid.align-items: .start,
+
+    teamB {
+      overrides: [move(sides.slotAway.badge, after = .nil)],
+
+      badge {
+        width: 40px,
+        height: 40px
+      }
+
+      layout.stack.justify-content: .start
+    }
+
+    teamA {
+      badge {
+        width: 40px,
+        height: 40px
+      }
+    }
+
+    versus {
+      display: .none
+    }
+  }
+}

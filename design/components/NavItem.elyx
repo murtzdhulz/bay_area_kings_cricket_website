@@ -1,0 +1,33 @@
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2"
+
+import "design/tokens/colors.elyx" as c
+
+// A header link. The page you're on is gold.
+@variants(current)
+export navItem = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center}},
+  corner-radius: 999px,
+  padding: [8px, 16px],
+  children: label,
+
+  label = text {
+    fill: c.tints.cream-80,
+    contents: "SCHEDULE",
+    font-size: 16,
+    font-family: "Barlow Condensed SemiBold",
+    font-style: "Regular",
+    line-height: 1.5,
+    letter-spacing: 5%
+  }
+}
+
+export current = frame : navItem {
+  left: 0px,
+  top: 80px,
+
+  label {
+    fill[0].color: c.colors.gold
+  }
+}

@@ -1,0 +1,227 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Chip.elyx" as chips
+import "design/components/Crest.elyx" as crests
+import "design/images/stripes-team.svg" as stripes
+
+// The opening band of a team page, in the team's colour. The base shows the Giants; each other team is a variant.
+@variants(sharksHero, valkyriesHero, warriorsHero, royalsHero, titansHero)
+export teamHero = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 353px,
+  layout: {stack: {align-items: .center, item-gap: 32px}},
+  fill: [
+    {
+      linear-gradient: {
+        angle: 115deg,
+        stops: [
+          stop(0%, c.teams.giants),
+          stop(45%, c.teams.giants-deep),
+          stop(100%, c.colors.ink)
+        ]
+      }
+    },
+    rgb(5.8824%, 3.5294%, 1.9608%, 10.1961%)
+  ],
+  border: {color: c.colors.line, sides: .bottom},
+  overflow: .clip,
+  padding: [0px, 168px, 1px],
+  children: [stripeArea, crest, copy],
+
+  stripeArea = frame {
+    left: 864px,
+    top: 0px,
+    width: 576px,
+    height: 352px,
+    ignore-stack: .true,
+    fill: {image: {ref: stripes}}
+  }
+
+  crest = asset : crests.crest {
+    width: 224px,
+    height: 224px
+  }
+
+  copy = frame {
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [back, title, tags],
+
+    back = text : t.eyebrow {
+      contents: "← ALL TEAMS",
+      fill[0].color: c.tints.cream-70
+    }
+
+    title = text : t.display96 {
+      contents: "GIANTS"
+    }
+
+    tags = frame {
+      layout: {stack: {item-gap: 8px}},
+      children: [region, captain, count],
+
+      region = frame : chips.creamChip {
+        label {
+          contents: "BAY AREA TEAM"
+        }
+      }
+
+      captain = frame : chips.creamChip {
+        label {
+          contents: "CAPTAIN · KHOUZEMA UNCHWANIWALA"
+        }
+      }
+
+      count = frame : chips.creamChip {
+        label {
+          contents: "12 PLAYERS"
+        }
+      }
+    }
+  }
+}
+
+export sharksHero = frame : teamHero {
+  left: 0px,
+  top: 420px,
+  fill[0].linear-gradient.stops[0].color: c.teams.sharks,
+  fill[0].linear-gradient.stops[1].color: c.teams.sharks-deep,
+
+  copy {
+    tags {
+      captain {
+        label {
+          contents: "CAPTAIN · HATIM KAPDAWALA"
+        }
+      }
+    }
+
+    title {
+      contents: "SHARKS"
+    }
+  }
+
+  @with-variant(crests.sharksCrest)
+  crest {}
+}
+
+export valkyriesHero = frame : teamHero {
+  left: 0px,
+  top: 840px,
+  fill[0].linear-gradient.stops[0].color: c.teams.valkyries,
+  fill[0].linear-gradient.stops[1].color: c.teams.valkyries-deep,
+
+  copy {
+    tags {
+      captain {
+        label {
+          contents: "CAPTAIN · MUFFADAL LAKADAWALA"
+        }
+      }
+    }
+
+    title {
+      contents: "VALKYRIES"
+    }
+  }
+
+  @with-variant(crests.valkyriesCrest)
+  crest {}
+}
+
+export warriorsHero = frame : teamHero {
+  left: 0px,
+  top: 1260px,
+  fill[0].linear-gradient.stops[0].color: c.teams.warriors,
+  fill[0].linear-gradient.stops[1].color: c.teams.warriors-deep,
+
+  copy {
+    tags {
+      captain {
+        label {
+          contents: "CAPTAIN · AZIZ KHILAWALA"
+        }
+      }
+    }
+
+    title {
+      contents: "WARRIORS"
+    }
+  }
+
+  @with-variant(crests.warriorsCrest)
+  crest {}
+}
+
+export royalsHero = frame : teamHero {
+  left: 0px,
+  top: 1680px,
+  fill[0].linear-gradient.stops[0].color: c.teams.royals,
+  fill[0].linear-gradient.stops[1].color: c.teams.royals-deep,
+
+  copy {
+    tags {
+      count {
+        label {
+          contents: "13 PLAYERS"
+        }
+      }
+
+      captain {
+        label {
+          contents: "CAPTAIN · SAIFUDDIN TARIWALA"
+        }
+      }
+
+      region {
+        label {
+          contents: "VISITING TEAM"
+        }
+      }
+    }
+
+    title {
+      contents: "LA ROYALS"
+    }
+  }
+
+  @with-variant(crests.royalsCrest)
+  crest {}
+}
+
+export titansHero = frame : teamHero {
+  left: 0px,
+  top: 2100px,
+  fill[0].linear-gradient.stops[0].color: c.teams.titans,
+  fill[0].linear-gradient.stops[1].color: c.teams.titans-deep,
+
+  copy {
+    tags {
+      count {
+        label {
+          contents: "6 PLAYERS"
+        }
+      }
+
+      captain {
+        label {
+          contents: "CAPTAIN · HUZEFA BAGDADI"
+        }
+      }
+
+      region {
+        label {
+          contents: "VISITING TEAM"
+        }
+      }
+    }
+
+    title {
+      contents: "OC TITANS"
+    }
+  }
+
+  @with-variant(crests.titansCrest)
+  crest {}
+}

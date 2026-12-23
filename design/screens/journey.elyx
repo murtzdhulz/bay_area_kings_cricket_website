@@ -1,0 +1,427 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
+import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
+import "design/components/JourneyStep.elyx" as steps
+import "src/assets/kings/houston-2026.webp" as houstonPhoto
+import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "src/assets/kings/huddle.webp" as huddlePhoto
+
+// How the team grew, /journey/.
+@variants(journeyMobile)
+export journey = frame {
+  meta: {code: "src/pages/journey.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, timeline, thanksWrap, storyWrap, footer],
+
+  header = frame : headers.kingsHeader {
+    bar {
+      links {
+        @with-variant(nav.current)
+        journeyLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {}
+
+  timeline = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column}},
+    padding: [64px, 0px, 80px, 24px],
+    children: [
+      handful,
+      nets,
+      chicago2025,
+      houston2026,
+      chicago2026,
+      today,
+      hosting
+    ],
+
+    handful = frame : steps.journeyStep {
+      copy {
+        overrides: [insert(draft, after = steps.journeyStep.copy.body)]
+      }
+    }
+
+    nets = frame : steps.journeyStep {
+      copy {
+        overrides: [insert(draftNets, after = steps.journeyStep.copy.body)],
+
+        body {
+          contents: "Regular nets, fielding drills and practice matches gave newer players a way in, and turned a pickup game into a team."
+        }
+
+        title {
+          contents: "WEEKLY NETS IN SAN JOSE AND FREMONT"
+        }
+      }
+    }
+
+    chicago2025 = frame : steps.journeyStepPhoto {}
+
+    houston2026 = frame : steps.journeyStepPhoto {
+      content {
+        photo {
+          fill[0].image.ref: houstonPhoto,
+          height: 213px
+        }
+
+        copy {
+          body {
+            contents: "Playing as Taheri Royals, our players won Season 3 of the Shujaee Premier League."
+          }
+
+          title {
+            contents: "CHAMPIONS IN HOUSTON"
+          }
+        }
+      }
+
+      date {
+        contents: "APR 2026"
+      }
+    }
+
+    chicago2026 = frame : steps.journeyStepPhoto {
+      content {
+        photo {
+          fill[0].image.ref: chicago2026Photo,
+          height: 180px
+        }
+
+        copy {
+          body {
+            contents: "Back in Chicago to defend the title, with Bay Area Knights alongside. We reached the semi-finals."
+          }
+
+          title {
+            contents: "SEMI-FINALS IN CHICAGO"
+          }
+        }
+      }
+
+      date {
+        contents: "SEP 2026"
+      }
+    }
+
+    today = frame : steps.journeyStep {
+      date {
+        contents: "TODAY"
+      }
+
+      copy {
+        title {
+          contents: "25+ PLAYERS AND GROWING"
+        }
+
+        body {
+          contents: "From a handful to over 25 players on the roster, with more people asking to join every season."
+        }
+      }
+    }
+
+    hosting = frame : steps.journeyStep {
+      padding-bottom: 0px,
+
+      copy {
+        overrides: [insert(calcupLink, after = steps.journeyStep.copy.body)],
+
+        body {
+          contents: "After travelling to play, we’re bringing a tournament home. Four Bay Area teams and two from Southern California meet here for CalCup."
+        }
+
+        title {
+          contents: "HOSTING CALCUP 2027"
+        }
+      }
+
+      date {
+        contents: "MAR 2027"
+      }
+    }
+  }
+
+  thanksWrap = frame {
+    layout: {stack: {direction: .column}},
+    padding: [0px, 0px, 80px],
+    children: thanks,
+
+    thanks = frame {
+      width: 1104px,
+      layout: {stack: {direction: .column, item-gap: 28px}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 41px,
+      children: [heading, people, thanksButton],
+
+      heading = frame : headings.sectionHeadingSmall {
+        eyebrow {
+          contents: "WITH THANKS"
+        }
+
+        title {
+          contents: "THE PEOPLE WHO BACKED OUR JOURNEY"
+        }
+      }
+
+      people = frame {
+        width: 100%,
+        layout: {stack: {item-gap: 24px}},
+        children: [jumana, reza],
+
+        jumana = frame {
+          width: 100%,
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          children: [photo, copy],
+
+          photo = frame {
+            width: 64px,
+            height: 64px,
+            fill: {image: {ref: jumanaPhoto}},
+            border: c.colors.line,
+            corner-radius: 999px
+          }
+
+          copy = frame {
+            width: 100%,
+            layout: {stack: {direction: .column}},
+            children: [name, note],
+
+            name = text : t.name20 {
+              contents: "JUMANA BEN GHADIALI"
+            }
+
+            note = text : t.body14 {
+              width: 100%,
+              contents: "Owner of Phizenix. Our sponsor since our first tournament, from kits and jerseys to the Houston title."
+            }
+          }
+        }
+
+        reza = frame {
+          width: 100%,
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          children: [photo, copy],
+
+          photo = frame {
+            width: 64px,
+            height: 64px,
+            fill: {image: {ref: rezaPhoto}},
+            border: c.colors.line,
+            corner-radius: 999px
+          }
+
+          copy = frame {
+            width: 100%,
+            layout: {stack: {direction: .column}},
+            children: [name, note],
+
+            name = text : t.name20 {
+              contents: "REZA ALI KHAN"
+            }
+
+            note = text : t.body14 {
+              width: 100%,
+              contents: "Owner of NACL. Indoor nets at the NACL Sports Center and help finding grounds for practice matches."
+            }
+          }
+        }
+      }
+
+      thanksButton = frame : buttons.ghost {
+        label {
+          contents: "READ OUR THANK-YOU"
+        }
+      }
+    }
+  }
+
+  storyWrap = frame {
+    layout: {stack: {direction: .column}},
+    padding: [0px, 0px, 96px],
+    children: story,
+
+    story = frame {
+      width: 1104px,
+      layout: {stack: {align-items: .center, item-gap: 32px}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      overflow: .clip,
+      padding: 1px,
+      children: [photo, copy],
+
+      photo = frame {
+        width: 535px,
+        height: 268px,
+        fill: {image: {ref: huddlePhoto}}
+      }
+
+      copy = frame {
+        width: 535px,
+        layout: {stack: {direction: .column, item-gap: 20px}},
+        padding: 32px,
+        children: [heading, body, playersButton],
+
+        heading = frame : headings.sectionHeadingSmall {
+          eyebrow {
+            contents: "HAVE A STORY TO ADD?"
+          }
+
+          title {
+            contents: "HELP US TELL IT"
+          }
+        }
+
+        body = text : t.body16 {
+          width: 100%,
+          contents: "This page is a first draft. If you have photos, dates or memories from the early days, send them to the team and we’ll add them here."
+        }
+
+        playersButton = frame : buttons.ghost {
+          label {
+            contents: "MEET THE PLAYERS"
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+
+  draft = text {
+    fill: c.colors.muted,
+    contents: "DRAFT · DETAILS TO CONFIRM",
+    font-size: 12,
+    font-family: "Barlow",
+    font-style: "Regular",
+    line-height: 1.3333,
+    letter-spacing: 10%
+  }
+
+  draftNets = text {
+    fill: c.colors.muted,
+    contents: "DRAFT · DETAILS TO CONFIRM",
+    font-size: 12,
+    font-family: "Barlow",
+    font-style: "Regular",
+    line-height: 1.3333,
+    letter-spacing: 10%
+  }
+
+  calcupLink = text : t.textLink {
+    contents: "GO TO CALCUP 2027 →",
+    letter-spacing: 10%
+  }
+}
+
+// The Journey page on phones.
+@context(media="mobile")
+export journeyMobile = frame : journey {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  storyWrap {
+    story {
+      width: 358px,
+
+      copy {
+        width: 356px
+      }
+
+      photo {
+        width: 356px,
+        height: 164px
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.align-items: .start
+    }
+  }
+
+  thanksWrap {
+    thanks {
+      width: 358px,
+
+      heading {
+        width: 100%,
+
+        title {
+          width: 100%
+        }
+      }
+
+      people {
+        layout.stack.direction: .column
+      }
+
+      padding-top: 33px,
+      padding-left: 33px,
+      padding-bottom: 33px,
+      padding-right: 33px
+    }
+  }
+
+  timeline {
+    width: 358px,
+    padding-left: 12px,
+
+    @with-variant(steps.journeyStepMobile)
+    hosting {}
+
+    @with-variant(steps.journeyStepMobile)
+    today {}
+
+    @with-variant(steps.journeyStepPhotoMobile)
+    chicago2026 {
+      content {
+        photo {
+          height: 176px
+        }
+      }
+    }
+
+    @with-variant(steps.journeyStepPhotoMobile)
+    houston2026 {
+      content {
+        photo {
+          height: 208px
+        }
+      }
+    }
+
+    @with-variant(steps.journeyStepPhotoMobile)
+    chicago2025 {}
+
+    @with-variant(steps.journeyStepMobile)
+    nets {}
+
+    @with-variant(steps.journeyStepMobile)
+    handful {}
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

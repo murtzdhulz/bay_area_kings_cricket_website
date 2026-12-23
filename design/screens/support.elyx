@@ -1,0 +1,369 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/TierRow.elyx" as TierRow
+
+// Sponsorship and payment details, /support/.
+@variants(supportMobile)
+export support = frame {
+  meta: {code: "src/pages/support.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, why, cards, footer],
+
+  header = frame : headers.kingsHeader {}
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          contents: "SPONSORSHIP"
+        }
+
+        title {
+          contents: "HELP SHAPE THE NEXT INNINGS"
+        }
+      }
+
+      intro {
+        contents: "We’re looking for support for regular practice, player development, equipment and tournament travel."
+      }
+    }
+  }
+
+  why = frame {
+    width: 1104px,
+    layout: {stack: {item-gap: 40px}},
+    padding: [56px, 0px, 0px],
+    children: [reasons, levels],
+
+    reasons = frame {
+      width: 580px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [heading, paragraphs, resultsButton],
+
+      heading = frame : headings.sectionHeadingSmall {
+        eyebrow {
+          contents: "WHY SUPPORT THE TEAM"
+        }
+
+        title {
+          contents: "CRICKET BRINGS PEOPLE TOGETHER"
+        }
+      }
+
+      paragraphs = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        padding: [0px, 0px, 12px],
+        children: [first, second, third],
+
+        first = text : t.body18 {
+          width: 100%,
+          contents: "From a handful to over 25 passionate players, weekly nets, fielding drills and matches across San Jose and Fremont have built skills and friendships. The team has since won championships in Chicago and Houston."
+        }
+
+        second = text : t.body18 {
+          width: 100%,
+          contents: "We’re exploring a broader Bay Area Dawoodi Bohra cricket association. This is a proposed next step, and support conversations are currently for Bay Area Kings activity."
+        }
+
+        third = text : t.body18 {
+          width: 100%,
+          contents: "Interested in sponsoring CalCup 2027? See the tournament and get in touch with the contact on this page.",
+          subrange[0].fill[0].color: c.colors.gold,
+          subrange[0].range: [38, 56]
+        }
+      }
+
+      resultsButton = frame : buttons.ghost {
+        label {
+          contents: "SEE OUR RESULTS"
+        }
+      }
+    }
+
+    levels = frame {
+      width: 484px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 29px,
+      children: [heading, list, note],
+
+      heading = frame : headings.sectionHeadingSmall {
+        eyebrow {
+          contents: "WAYS TO HELP"
+        }
+
+        title {
+          contents: "SPONSORSHIP LEVELS",
+          font-size: 30
+        }
+      }
+
+      list = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        border: {color: c.colors.line, sides: .top},
+        children: [titleTier, gold, silver, bronze, friend],
+
+        titleTier = frame : TierRow.tierRow {}
+
+        gold = frame : TierRow.tierRow {
+          amount {
+            contents: "$2,500"
+          }
+
+          name {
+            contents: "GOLD SPONSOR"
+          }
+        }
+
+        silver = frame : TierRow.tierRow {
+          amount {
+            contents: "$1,000"
+          }
+
+          name {
+            contents: "SILVER SPONSOR"
+          }
+        }
+
+        bronze = frame : TierRow.tierRow {
+          amount {
+            contents: "$500"
+          }
+
+          name {
+            contents: "BRONZE SPONSOR"
+          }
+        }
+
+        friend = frame : TierRow.tierRow {
+          amount {
+            contents: "$100"
+          }
+
+          name {
+            contents: "FRIEND OF BAY AREA KINGS"
+          }
+        }
+      }
+
+      note = text : t.body14 {
+        width: 100%,
+        contents: "These are suggested contribution levels. No sponsor benefits are promised."
+      }
+    }
+  }
+
+  cards = frame {
+    width: 1104px,
+    layout: {
+      grid: {
+        columns: [1fr, 1fr],
+        column-gap: 24px,
+        justify-items: .stretch,
+        align-items: .stretch
+      }
+    },
+    padding: [48px, 0px, 96px],
+    children: [payment, contact],
+
+    payment = frame {
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      fill: [
+        {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+          }
+        },
+        {
+          radial-gradient: {
+            at: point(50%, 0%),
+            angle: 180deg,
+            radius: [60%, 139%],
+            stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+          }
+        }
+      ],
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 33px,
+      children: [heading, zelle, note],
+
+      heading = frame : headings.sectionHeadingSmall {
+        eyebrow {
+          contents: "PAYMENT"
+        }
+
+        title {
+          contents: "PAY VIA ZELLE",
+          font-size: 30
+        }
+      }
+
+      zelle = frame {
+        layout: {stack: {align-items: .center, item-gap: 12px}},
+        children: [account, copyButton],
+
+        account = text : t.body18 {
+          contents: "bayareakings53@gmail.com",
+          font-size: 20,
+          line-height: 1.4,
+          fill[0].color: c.colors.gold
+        }
+
+        copyButton = frame : buttons.ghostSmall {
+          padding-top: 7px,
+          padding-left: 25px,
+          padding-bottom: 7px,
+          padding-right: 25px,
+
+          label {
+            contents: "COPY"
+          }
+        }
+      }
+
+      note = frame {
+        layout: {stack: {}},
+        padding: [16px, 0px, 0px],
+        children: caution,
+
+        caution = text : t.body14 {
+          contents: "Confirm the recipient shown in your Zelle app before sending."
+        }
+      }
+    }
+
+    contact = frame {
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: 33px,
+      children: [heading, credit, phone],
+
+      heading = frame : headings.sectionHeadingSmall {
+        eyebrow {
+          contents: "CONTACT"
+        }
+
+        title {
+          contents: "JUMANA BEN GHADIALI",
+          font-size: 30
+        }
+      }
+
+      credit = text : t.body16 {
+        width: 100%,
+        contents: "Team owner and sponsor for the Chicago and Houston championship campaigns"
+      }
+
+      phone = text : t.name24 {
+        contents: "+1 408 802-9040",
+        letter-spacing: 2.5%,
+        fill[0].color: c.colors.gold
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Support page on phones.
+@context(media="mobile")
+export supportMobile = frame : support {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  cards {
+    width: 358px,
+
+    payment {
+      note {
+        width: 100%,
+
+        caution {
+          width: 100%
+        }
+      }
+
+      zelle {
+        layout.stack.direction: .column,
+        layout.stack.align-items: .start
+      }
+    }
+
+    layout.grid.columns: 1fr,
+    layout.grid.column-gap: 0,
+    layout.grid.row-gap: 24px,
+    layout.grid.align-items: .start
+  }
+
+  why {
+    width: 358px,
+
+    levels {
+      width: 100%,
+
+      list {
+        friend {
+          width: 100%
+        }
+
+        bronze {
+          width: 100%
+        }
+
+        silver {
+          width: 100%
+        }
+
+        gold {
+          width: 100%
+        }
+
+        titleTier {
+          width: 100%
+        }
+      }
+    }
+
+    reasons {
+      width: 100%,
+
+      heading {
+        width: 100%,
+
+        title {
+          width: 100%
+        }
+      }
+    }
+
+    layout.stack.direction: .column
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

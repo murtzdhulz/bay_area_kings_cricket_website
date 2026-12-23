@@ -1,0 +1,81 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+
+// The opening band of every inner page. Pages with a toolbar add it after the copy.
+@variants(pageHeaderMobile)
+export pageHeader = frame {
+  meta: {code: "src/components/PageHeader.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, item-gap: 32px}},
+  fill: [
+    {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+      }
+    },
+    {
+      radial-gradient: {
+        at: point(50%, 0%),
+        angle: 180deg,
+        radius: [60%, 256%],
+        stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+      }
+    }
+  ],
+  border: {color: c.colors.line, sides: .bottom},
+  padding: [80px, 168px, 81px],
+  children: copy,
+
+  copy = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [titles, intro],
+
+    titles = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [eyebrow, title],
+
+      eyebrow = text : t.eyebrow {
+        contents: "OUR JOURNEY"
+      }
+
+      title = text : t.display72 {
+        contents: "FROM A HANDFUL TO A HOME TEAM"
+      }
+    }
+
+    intro = text : t.body18 {
+      width: 672px,
+      contents: "How a few friends playing on weekends became a team that travels, wins, and now hosts its own tournament."
+    }
+  }
+}
+
+@context(media="mobile")
+export pageHeaderMobile = frame : pageHeader {
+  left: 1600px,
+  top: 0px,
+  width: 390px,
+  padding-top: 56px,
+  padding-left: 16px,
+  padding-bottom: 57px,
+  padding-right: 16px,
+  fill[1].radial-gradient.ellipse-scale: 1.15,
+
+  copy {
+    intro {
+      width: 100%
+    }
+
+    titles {
+      title {
+        width: 100%,
+        font-size: 48
+      }
+    }
+  }
+}

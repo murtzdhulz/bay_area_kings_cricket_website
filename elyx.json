@@ -1,0 +1,40 @@
+{
+  "files": {
+    "include": [
+      "."
+    ],
+    "exclude": [
+      "**/*-latin-ext-*",
+      "**/*-vietnamese-*",
+      "**/*.woff"
+    ],
+    "tokenDirectoryPatterns": [
+      "design/tokens"
+    ]
+  },
+  "assets": {
+    "include": [
+      "design/images",
+      "src/assets",
+      "public"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "node_modules/@fontsource/barlow/files",
+      "node_modules/@fontsource/barlow-condensed/files"
+    ]
+  },
+  "baseAppearance": "dark",
+  "defaults": {
+    "text": {
+      "font": {
+        "family": "Barlow",
+        "style": "Regular"
+      }
+    }
+  },
+  "git": {
+    "flow": "relaxed"
+  }
+}

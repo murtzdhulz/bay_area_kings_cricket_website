@@ -1,0 +1,402 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Crest.elyx" as crests
+import "design/components/MatchCard.elyx" as cards
+
+// One time on the schedule: two matches, one per ground.
+@variants(slotMobile)
+export slot = frame {
+  left: 0px,
+  top: 0px,
+  width: 1104px,
+  layout: {stack: {}},
+  children: [clockColumn, rail],
+
+  clockColumn = frame {
+    width: 112px,
+    layout: {stack: {direction: .column, align-items: .end, item-gap: 4px}},
+    padding: [16px, 24px, 0px, 0px],
+    children: [clock, until],
+
+    clock = frame {
+      layout: {stack: {align-items: .end}},
+      children: [hour, half],
+
+      hour = text {
+        fill: c.colors.cream,
+        contents: "8:00",
+        font-size: 36,
+        font-family: "Barlow Condensed",
+        font-style: "Bold",
+        line-height: 1
+      }
+
+      half = text {
+        fill: c.colors.cream,
+        contents: "AM",
+        font-size: 18,
+        font-family: "Barlow Condensed",
+        font-style: "Bold",
+        line-height: 1.5556
+      }
+    }
+
+    until = text : t.body14 {
+      contents: "to 9:50 AM"
+    }
+  }
+
+  rail = frame {
+    width: 992px,
+    layout: {stack: {}},
+    border: {color: c.colors.line, sides: .left},
+    padding: [0px, 0px, 32px, 33px],
+    children: [dot, matches],
+
+    dot = frame {
+      left: -5px,
+      top: 24px,
+      width: 11px,
+      height: 11px,
+      ignore-stack: .true,
+      fill: c.colors.ink,
+      border: {color: rgb(86.6667%, 72.549%, 43.5294%, 70.1961%), width: 2px},
+      corner-radius: 999px
+    }
+
+    matches = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: 16px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [first, second],
+
+      first = frame : cards.timelineCard {
+        width: .auto
+      }
+
+      second = frame : cards.timelineCard {
+        width: .auto,
+
+        header {
+          number {
+            contents: "MATCH 2"
+          }
+
+          ground {
+            contents: "ANTHONY 2"
+          }
+        }
+      }
+    }
+  }
+}
+
+// A knockout time: one full-width match.
+@variants(knockoutSlotMobile)
+export knockoutSlot = frame {
+  left: 0px,
+  top: 200px,
+  width: 1104px,
+  layout: {stack: {}},
+  children: [clockColumn, rail],
+
+  clockColumn = frame {
+    width: 112px,
+    layout: {stack: {direction: .column, align-items: .end, item-gap: 4px}},
+    padding: [16px, 24px, 0px, 0px],
+    children: [clock, until],
+
+    clock = frame {
+      layout: {stack: {align-items: .end}},
+      children: [hour, half],
+
+      hour = text {
+        fill: c.colors.cream,
+        contents: "2:20",
+        font-size: 36,
+        font-family: "Barlow Condensed",
+        font-style: "Bold",
+        line-height: 1
+      }
+
+      half = text {
+        fill: c.colors.cream,
+        contents: "PM",
+        font-size: 18,
+        font-family: "Barlow Condensed",
+        font-style: "Bold",
+        line-height: 1.5556
+      }
+    }
+
+    until = text : t.body14 {
+      contents: "to 4:10 PM"
+    }
+  }
+
+  rail = frame {
+    width: 992px,
+    layout: {stack: {}},
+    border: {color: c.colors.line, sides: .left},
+    padding: [0px, 0px, 32px, 33px],
+    children: [dot, match1],
+
+    dot = frame {
+      left: -5px,
+      top: 24px,
+      width: 11px,
+      height: 11px,
+      ignore-stack: .true,
+      fill: c.colors.ink,
+      border: {color: rgb(86.6667%, 72.549%, 43.5294%, 70.1961%), width: 2px},
+      corner-radius: 999px
+    }
+
+    match1 = frame : cards.knockoutCard {}
+  }
+}
+
+// One team in the league table.
+@variants(standingsRowMobile)
+export standingsRow = frame {
+  left: 0px,
+  top: 400px,
+  width: 1102px,
+  layout: {stack: {align-items: .center}},
+  border: {color: rgb(22.7451%, 16.4706%, 10.9804%, 60%), sides: .top},
+  padding: [13px, 0px, 12px],
+  children: [club, played, won, lost, noResult, runRate, points],
+
+  club = frame {
+    width: 474px,
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    padding: [0px, 20px],
+    children: [crest, name],
+
+    crest = asset : crests.mark {
+      width: 32px,
+      height: 32px
+    }
+
+    name = text {
+      fill: c.colors.cream,
+      contents: "GIANTS",
+      font-size: 18,
+      font-family: "Barlow Condensed SemiBold",
+      font-style: "Regular",
+      line-height: 1.5556
+    }
+  }
+
+  played = text : t.body16 {
+    width: 76px,
+    contents: "0",
+    align: .center,
+    fill[0].color: c.tints.cream-70
+  }
+
+  won = text : t.body16 {
+    width: 84px,
+    contents: "0",
+    align: .center,
+    fill[0].color: c.tints.cream-70
+  }
+
+  lost = text : t.body16 {
+    width: 76px,
+    contents: "0",
+    align: .center,
+    fill[0].color: c.tints.cream-70
+  }
+
+  noResult = text : t.body16 {
+    width: 101px,
+    contents: "0",
+    align: .center,
+    fill[0].color: c.tints.cream-70
+  }
+
+  runRate = text : t.body16 {
+    width: 169px,
+    contents: "0.000",
+    align: .center,
+    fill[0].color: c.tints.cream-70
+  }
+
+  points = text {
+    width: 122px,
+    fill: c.colors.gold,
+    contents: "0",
+    font-size: 16,
+    font-family: "Barlow SemiBold",
+    font-style: "Regular",
+    line-height: 1.5,
+    align: .center
+  }
+}
+
+// On phones the time sits above the matches, which stack.
+@context(media="mobile")
+export slotMobile = frame : slot {
+  left: 1300px,
+  top: 0px,
+  width: 358px,
+  padding-top: 0px,
+  padding-left: 21px,
+  padding-bottom: 32px,
+  padding-right: 0px,
+  border[0].color: c.colors.line,
+  border[0].sides: .left,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: 12px,
+
+  rail {
+    width: 100%,
+    padding-left: 0px,
+    padding-bottom: 0px,
+    border[0]: .nil,
+
+    matches {
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0,
+      layout.grid.row-gap: 16px,
+      layout.grid.align-items: .start,
+
+      @with-variant(cards.timelineCardMobile)
+      second {}
+
+      @with-variant(cards.timelineCardMobile)
+      first {}
+    }
+
+    dot {
+      left: -26px,
+      top: -30px
+    }
+  }
+
+  clockColumn {
+    width: 100%,
+    layout.stack.item-gap: 12px,
+
+    clock {
+      layout.stack.item-gap: 6px,
+
+      half {
+        font-size: 16,
+        line-height: 1.3
+      }
+
+      hour {
+        font-size: 24
+      }
+    }
+
+    layout.stack.direction: .row,
+    padding-top: 0px,
+    padding-right: 0px
+  }
+}
+
+@context(media="mobile")
+export knockoutSlotMobile = frame : knockoutSlot {
+  left: 1300px,
+  top: 480px,
+  width: 358px,
+  padding-top: 0px,
+  padding-left: 21px,
+  padding-bottom: 32px,
+  padding-right: 0px,
+  border[0].color: c.colors.line,
+  border[0].sides: .left,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: 12px,
+
+  rail {
+    width: 100%,
+    padding-left: 0px,
+    padding-bottom: 0px,
+    border[0]: .nil,
+
+    @with-variant(cards.knockoutCardMobile)
+    match1 {}
+
+    dot {
+      left: -26px,
+      top: -30px
+    }
+  }
+
+  clockColumn {
+    width: 100%,
+    layout.stack.item-gap: 12px,
+
+    clock {
+      layout.stack.item-gap: 6px,
+
+      half {
+        font-size: 16,
+        line-height: 1.3
+      }
+
+      hour {
+        font-size: 24
+      }
+    }
+
+    layout.stack.direction: .row,
+    padding-top: 0px,
+    padding-right: 0px
+  }
+}
+
+// On phones every column fits the screen, points included.
+@context(media="mobile")
+export standingsRowMobile = frame : standingsRow {
+  left: 1300px,
+  top: 760px,
+  width: 356px,
+
+  points {
+    width: 46px
+  }
+
+  runRate {
+    width: 60px
+  }
+
+  noResult {
+    width: 32px
+  }
+
+  lost {
+    width: 28px
+  }
+
+  won {
+    width: 28px
+  }
+
+  played {
+    width: 28px
+  }
+
+  club {
+    width: 134px,
+
+    crest {
+      width: 28px,
+      height: 28px
+    }
+
+    layout.stack.item-gap: 10px,
+    padding-left: 16px,
+    padding-right: 0px
+  }
+}

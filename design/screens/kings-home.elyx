@@ -1,0 +1,730 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Chip.elyx" as chips
+import "design/components/SectionHeading.elyx" as headings
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "src/assets/kings/logo.png" as kingsLogo
+import "design/blocks/Footer.elyx" as footers
+import "design/components/Stat.elyx" as stats
+import "design/blocks/CalcupBanner.elyx" as banners
+import "design/components/TournamentCard.elyx" as tournaments
+import "src/assets/kings/huddle.webp" as huddlePhoto
+
+@variants(kingsHomeMobile)
+export kingsHome = frame {
+  meta: {code: "src/pages/kings/index.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [
+    header,
+    hero,
+    facts,
+    bannerWrap,
+    record,
+    practice,
+    calendar,
+    supportWrap,
+    footer
+  ],
+
+  header = frame : headers.kingsHeader {
+    bar {
+      links {
+        @with-variant(nav.current)
+        homeLink {}
+      }
+    }
+  }
+
+  hero = frame {
+    width: 1440px,
+    height: 756px,
+    layout: {stack: {align-items: .center, item-gap: 40px}},
+    fill: [
+      {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+        }
+      },
+      {
+        radial-gradient: {
+          at: point(50%, 0%),
+          angle: 180deg,
+          radius: [60%, 114%],
+          stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+        }
+      }
+    ],
+    border: {color: c.colors.line, sides: .bottom},
+    overflow: .clip,
+    padding: [0px, 168px, 1px],
+    children: [bayArea, copy, crest],
+
+    bayArea = text {
+      left: 220px,
+      top: 249px,
+      width: 1000px,
+      ignore-stack: .true,
+      fill: rgb(96.4706%, 94.1176%, 89.0196%, 3.9216%),
+      contents: "BAY AREA",
+      font-size: 256,
+      font-family: "Barlow Condensed ExtraBold",
+      font-style: "Regular",
+      line-height: 1,
+      letter-spacing: -2.5%,
+      align: .center
+    }
+
+    copy = frame {
+      width: 580px,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      children: [eyebrow, title, body, actions],
+
+      eyebrow = text : t.eyebrow {
+        contents: "BAY AREA KINGS · SAN JOSE & FREMONT"
+      }
+
+      title = text : t.display96 {
+        width: 100%,
+        contents: "A SMALL GROUP BECAME A CRICKET COMMUNITY.",
+        subrange[0].fill[0].color: c.colors.gold,
+        subrange[0].range: [23, 41]
+      }
+
+      body = text : t.body18 {
+        width: 576px,
+        contents: "From a handful to over 25 passionate players, our weekly nets, fielding drills and practice matches across San Jose and Fremont have built skills and lasting friendships.",
+        fill[0].color: c.tints.cream-80
+      }
+
+      actions = frame {
+        layout: {stack: {align-items: .stretch, item-gap: 12px}},
+        padding: [4px, 0px, 0px],
+        children: [journeyButton, teamButton],
+
+        journeyButton = frame : buttons.button {
+          label {
+            contents: "OUR JOURNEY"
+          }
+        }
+
+        teamButton = frame : buttons.ghost {
+          label {
+            contents: "MEET THE TEAM"
+          }
+        }
+      }
+    }
+
+    crest = frame {
+      width: 484px,
+      layout: {stack: {justify-content: .center}},
+      children: [glow, image],
+
+      image = frame {
+        width: 416px,
+        height: 471px,
+        fill: {image: {ref: kingsLogo, sizing: .fit}}
+      }
+    }
+  }
+
+  facts = frame {
+    width: 1440px,
+    layout: {stack: {justify-content: .center}},
+    fill: c.tints.band,
+    border: {color: c.colors.line, sides: .bottom},
+    padding: [0px, 0px, 1px],
+    children: [players, championships, played, hosted],
+
+    players = frame : stats.stat {
+      figure {
+        contents: "26"
+      }
+
+      label {
+        contents: "PLAYERS"
+      }
+    }
+
+    championships = frame : stats.stat {
+      figure {
+        contents: "2"
+      }
+
+      label {
+        contents: "CHAMPIONSHIPS"
+      }
+    }
+
+    played = frame : stats.stat {
+      figure {
+        contents: "3"
+      }
+
+      label {
+        contents: "TOURNAMENTS PLAYED"
+      }
+    }
+
+    hosted = frame : stats.stat {
+      border[0]: .nil,
+
+      label {
+        contents: "TOURNAMENT HOSTED"
+      }
+
+      figure {
+        contents: "1"
+      }
+    }
+  }
+
+  bannerWrap = frame {
+    layout: {stack: {direction: .column}},
+    padding: [64px, 0px, 0px],
+    children: banner,
+
+    banner = frame : banners.calcupBanner {}
+  }
+
+  record = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 40px}},
+    padding: [80px, 0px],
+    children: [heading, grid],
+
+    heading = frame : headings.headingRow {
+      heading {
+        eyebrow {
+          contents: "TOURNAMENT RECORD"
+        }
+
+        title {
+          contents: "A TEAM WITH MOMENTUM"
+        }
+      }
+
+      link {
+        contents: "ALL TOURNAMENTS →"
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr],
+          column-gap: 20px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
+      children: [first, second, third],
+
+      first = frame : tournaments.chicago2026 {
+        width: .auto
+      }
+
+      second = frame : tournaments.houston2026 {
+        width: .auto
+      }
+
+      third = frame : tournaments.chicago2025 {
+        width: .auto
+      }
+    }
+  }
+
+  practice = frame {
+    width: 1440px,
+    layout: {stack: {align-items: .center, item-gap: 40px}},
+    fill: rgb(10.9804%, 6.6667%, 3.9216%, 40%),
+    border: {color: c.colors.line, sides: [.top, .bottom]},
+    padding: [81px, 168px],
+    children: [photo, copy],
+
+    photo = frame {
+      width: 532px,
+      height: 247px,
+      fill: {image: {ref: huddlePhoto}},
+      border: c.colors.line,
+      corner-radius: 16px
+    }
+
+    copy = frame {
+      width: 532px,
+      layout: {stack: {direction: .column, item-gap: 20px}},
+      children: [heading, body, actions],
+
+      heading = frame : headings.sectionHeading {
+        eyebrow {
+          contents: "THE STORY BEHIND THE TROPHIES"
+        }
+
+        title {
+          contents: "BUILT AT PRACTICE"
+        }
+      }
+
+      body = text : t.body18 {
+        width: 100%,
+        contents: "Weekly nets, fielding drills and practice matches give players room to learn together. The friendships formed in San Jose and Fremont travel with the team to every tournament."
+      }
+
+      actions = frame {
+        layout: {stack: {item-gap: 12px}},
+        padding: [12px, 0px, 0px],
+        children: [journeyButton, galleryButton],
+
+        journeyButton = frame : buttons.ghost {
+          label {
+            contents: "READ OUR JOURNEY"
+          }
+        }
+
+        galleryButton = frame : buttons.ghost {
+          label {
+            contents: "VIEW THE GALLERY"
+          }
+        }
+      }
+    }
+  }
+
+  calendar = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 32px}},
+    padding: [80px, 0px],
+    children: [heading, list],
+
+    heading = frame : headings.sectionHeading {
+      eyebrow {
+        contents: "LOOKING AHEAD"
+      }
+
+      title {
+        contents: "2027 ON THE CALENDAR"
+      }
+    }
+
+    list = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      border: {color: c.colors.line, sides: .top},
+      children: [march, april, september],
+
+      march = frame {
+        width: 100%,
+        layout: {stack: {align-items: .center, item-gap: 24px}},
+        border: {color: c.colors.line, sides: .bottom},
+        padding: [20px, 0px, 21px],
+        children: [month, event, tag],
+
+        month = text : t.display24 {
+          width: 160px,
+          contents: "MARCH 2027",
+          fill[0].color: c.colors.gold
+        }
+
+        event = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          children: [name, place],
+
+          name = text : t.name24 {
+            contents: "SAIFEE BURHANI CALCUP 2027"
+          }
+
+          place = text : t.body16 {
+            contents: "Hayward, CA",
+            fill[0].color: c.colors.muted
+          }
+        }
+
+        tag = frame : chips.goldChip {
+          border[0].color: c.colors.gold,
+
+          label {
+            contents: "HOSTING · DETAILS →"
+          }
+        }
+      }
+
+      april = frame {
+        width: 100%,
+        layout: {stack: {align-items: .center, item-gap: 24px}},
+        border: {color: c.colors.line, sides: .bottom},
+        padding: [20px, 0px, 21px],
+        children: [month, event, tag],
+
+        month = text : t.display24 {
+          width: 160px,
+          contents: "APRIL 2027",
+          fill[0].color: c.colors.gold
+        }
+
+        event = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          children: [name, place],
+
+          name = text : t.name24 {
+            contents: "SHUJAEE PREMIER LEAGUE · SEASON 4"
+          }
+
+          place = text : t.body16 {
+            contents: "Houston, TX",
+            fill[0].color: c.colors.muted
+          }
+        }
+
+        tag = frame : chips.goldChip {
+          label {
+            contents: "PARTICIPATION CONFIRMED"
+          }
+        }
+      }
+
+      september = frame {
+        width: 100%,
+        layout: {stack: {align-items: .center, item-gap: 24px}},
+        border: {color: c.colors.line, sides: .bottom},
+        padding: [20px, 0px, 21px],
+        children: [month, event, tag],
+
+        month = text : t.display24 {
+          width: 160px,
+          contents: "SEPTEMBER 2027",
+          fill[0].color: c.colors.gold
+        }
+
+        event = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          children: [name, place],
+
+          name = text : t.name24 {
+            contents: "SAIFEE CRICKET CHAMPIONSHIP"
+          }
+
+          place = text : t.body16 {
+            contents: "Dallas, TX",
+            fill[0].color: c.colors.muted
+          }
+        }
+
+        tag = frame : chips.chip {
+          label {
+            contents: "PARTICIPATION PLANNED"
+          }
+        }
+      }
+    }
+  }
+
+  supportWrap = frame {
+    layout: {stack: {direction: .column}},
+    padding: [0px, 0px, 96px],
+    children: support,
+
+    support = frame {
+      width: 1104px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      fill: [
+        {
+          linear-gradient: {
+            angle: 180deg,
+            stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+          }
+        },
+        {
+          radial-gradient: {
+            at: point(50%, 0%),
+            angle: 180deg,
+            radius: [60%, 281%],
+            stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+          }
+        }
+      ],
+      border: c.colors.line,
+      corner-radius: 16px,
+      overflow: .clip,
+      padding: 49px,
+      children: [copy, waysButton],
+
+      copy = frame {
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        children: [heading, body],
+
+        heading = frame : headings.sectionHeading {
+          eyebrow {
+            contents: "SUPPORT THE NEXT INNINGS"
+          }
+
+          title {
+            contents: "HELP KEEP CRICKET GROWING"
+          }
+        }
+
+        body = text : t.body16 {
+          width: 512px,
+          contents: "Funding support helps with regular practice, player development, equipment and tournament travel."
+        }
+      }
+
+      waysButton = frame : buttons.button {
+        label {
+          contents: "WAYS TO SUPPORT"
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+
+  glow = frame {
+    left: -58px,
+    top: -45px,
+    width: 600px,
+    height: 600px,
+    ignore-stack: .true,
+    fill: {
+      radial-gradient: {
+        at: point(50%, 50%),
+        angle: 180deg,
+        radius: 50%,
+        stops: [
+          stop(0%, rgb(86.6667%, 72.549%, 43.5294%, 25.098%)),
+          stop(55%, rgb(86.6667%, 72.549%, 43.5294%, 12.1569%)),
+          stop(80%, rgb(86.6667%, 72.549%, 43.5294%, 3.1373%)),
+          stop(100%, rgb(86.6667%, 72.549%, 43.5294%, 0%))
+        ]
+      }
+    }
+  }
+}
+
+// The Kings home on phones.
+@context(media="mobile")
+export kingsHomeMobile = frame : kingsHome {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  supportWrap {
+    support {
+      fill[1].radial-gradient.ellipse-scale: 0.8833,
+      width: 358px,
+
+      waysButton {
+        width: 100%
+      }
+
+      copy {
+        width: 100%,
+
+        body {
+          width: 100%
+        }
+
+        heading {
+          width: 100%,
+
+          title {
+            width: 100%
+          }
+        }
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 32px,
+      padding-top: 33px,
+      padding-left: 33px,
+      padding-bottom: 33px,
+      padding-right: 33px,
+      layout.stack.justify-content: .start,
+      layout.stack.align-items: .start
+    }
+  }
+
+  calendar {
+    width: 358px,
+
+    list {
+      september {
+        event {
+          width: 174px,
+
+          name {
+            width: 100%
+          }
+        }
+
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 8px
+      }
+
+      april {
+        event {
+          width: 174px,
+
+          name {
+            width: 100%
+          }
+        }
+
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 8px
+      }
+
+      march {
+        event {
+          width: 174px,
+
+          name {
+            width: 100%
+          }
+        }
+
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 8px
+      }
+    }
+
+    heading {
+      width: 100%,
+
+      title {
+        width: 100%
+      }
+    }
+  }
+
+  practice {
+    width: 390px,
+
+    copy {
+      width: 358px,
+
+      heading {
+        width: 100%,
+
+        title {
+          width: 100%
+        }
+      }
+
+      actions {
+        layout.stack.direction: .column
+      }
+    }
+
+    photo {
+      width: 358px,
+      height: 166px
+    }
+
+    layout.stack.direction: .column,
+    padding-left: 16px,
+    padding-right: 16px,
+    layout.stack.align-items: .start
+  }
+
+  record {
+    width: 358px,
+
+    grid {
+      layout.grid.columns: 1fr,
+      layout.grid.row-gap: 20px,
+      layout.grid.column-gap: 0
+    }
+
+    @with-variant(headings.headingRowMobile)
+    heading {}
+  }
+
+  bannerWrap {
+    @with-variant(banners.calcupBannerMobile)
+    banner {}
+  }
+
+  facts {
+    width: 390px,
+    layout.stack.justify-content: .start,
+    layout.stack.wrap: .true,
+    padding-left: 16px,
+    padding-right: 16px,
+
+    @with-variant(stats.statMobile)
+    hosted {}
+
+    @with-variant(stats.statMobile)
+    played {}
+
+    @with-variant(stats.statMobile)
+    championships {}
+
+    @with-variant(stats.statMobile)
+    players {}
+  }
+
+  hero {
+    fill[1].radial-gradient.ellipse-scale: 0.4167,
+
+    crest {
+      glow {
+        left: -21px,
+        top: -55px,
+        width: 400px,
+        height: 400px
+      }
+
+      width: 358px,
+
+      image {
+        width: 256px,
+        height: 290px
+      }
+    }
+
+    width: 390px,
+
+    copy {
+      width: 100%,
+
+      body {
+        width: 100%
+      }
+
+      title {
+        font-size: 60
+      }
+    }
+
+    height: .auto,
+
+    bayArea {
+      display: .none
+    }
+
+    layout.stack.direction: .column,
+    padding-top: 56px,
+    padding-left: 16px,
+    padding-bottom: 57px,
+    padding-right: 16px
+  }
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

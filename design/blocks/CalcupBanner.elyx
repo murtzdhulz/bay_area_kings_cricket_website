@@ -1,0 +1,200 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Button.elyx" as buttons
+import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
+import "src/assets/brand/phizenix.png" as phizenixLogo
+import "src/assets/brand/nacl-sports-center.png" as naclLogo
+import "design/components/Countdown.elyx" as timer
+
+// Invites Kings visitors to CalCup 2027. On the Kings home and Tournaments pages.
+@variants(calcupBannerMobile)
+export calcupBanner = frame {
+  meta: {code: "src/components/CalcupBanner.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1104px,
+  layout: {stack: {align-items: .center, item-gap: 40px}},
+  fill: [
+    {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+      }
+    },
+    {
+      radial-gradient: {
+        at: point(50%, 0%),
+        angle: 180deg,
+        radius: [60%, 120.7%],
+        stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+      }
+    }
+  ],
+  border: c.tints.gold-40,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 49px,
+  children: [year, logo, copy, aside],
+
+  year = text {
+    right: -24px,
+    bottom: -40px,
+    ignore-stack: .true,
+    fill: c.tints.cream-ghost,
+    contents: "2027",
+    font-size: 208,
+    font-family: "Barlow Condensed ExtraBold",
+    font-style: "Regular",
+    line-height: 1,
+    letter-spacing: -2.5%
+  }
+
+  logo = asset {
+    width: 208px,
+    height: 197px,
+    contents: calcupLogo,
+    sizing: .fit
+  }
+
+  copy = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [titles, dates, body, note, actions],
+
+    titles = frame {
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [eyebrow, title],
+
+      eyebrow = text : t.eyebrow {
+        contents: "WE’RE HOSTING"
+      }
+
+      title = text : t.display48 {
+        contents: "CALCUP 2027",
+        font-size: 60
+      }
+    }
+
+    dates = text {
+      width: 100%,
+      fill: c.colors.cream,
+      contents: "MARCH 20–21, 2027 · HAYWARD, CA",
+      font-size: 24,
+      font-family: "Barlow Condensed SemiBold",
+      font-style: "Regular",
+      line-height: 1.3333,
+      letter-spacing: 2.5%
+    }
+
+    body = text : t.body16 {
+      width: 100%,
+      contents: "A two-day T10 tournament: four Bay Area teams and two visiting teams from Southern California. The Bay is calling. Bring your game."
+    }
+
+    note = text : t.body14 {
+      contents: "Registration is closed. All six squads are final.",
+      fill[0].color: c.colors.gold
+    }
+
+    actions = frame {
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      padding: [8px, 0px, 0px],
+      children: [teamsButton, exploreButton],
+
+      teamsButton = frame : buttons.button {
+        label {
+          contents: "MEET THE TEAMS"
+        }
+      }
+
+      exploreButton = frame : buttons.ghost {
+        label {
+          contents: "EXPLORE CALCUP"
+        }
+      }
+    }
+  }
+
+  aside = frame {
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 20px}},
+    children: [countdown, sponsors],
+
+    countdown = frame : timer.countdownSmall {}
+
+    sponsors = frame {
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [phizenix, nacl],
+
+      phizenix = frame {
+        layout: {stack: {align-items: .center, item-gap: 12px}},
+        children: [role, logo],
+
+        role = text : t.eyebrowSmall {
+          contents: "PRESENTED BY",
+          letter-spacing: 30%,
+          fill[0].color: c.tints.cream-60
+        }
+
+        logo = frame {
+          width: 168px,
+          height: 20px,
+          fill: {image: {ref: phizenixLogo, sizing: .fit}}
+        }
+      }
+
+      nacl = frame {
+        layout: {stack: {align-items: .center, item-gap: 12px}},
+        children: [role, logo],
+
+        role = text : t.eyebrowSmall {
+          contents: "PARTNER",
+          letter-spacing: 30%,
+          fill[0].color: c.tints.cream-60
+        }
+
+        logo = frame {
+          width: 40px,
+          height: 40px,
+          fill: {image: {ref: naclLogo, sizing: .fit}}
+        }
+      }
+    }
+  }
+}
+
+@context(media="mobile")
+export calcupBannerMobile = frame : calcupBanner {
+  left: 1300px,
+  top: 0px,
+  width: 358px,
+  padding-top: 33px,
+  padding-left: 33px,
+  padding-bottom: 33px,
+  padding-right: 33px,
+  fill[1].radial-gradient.ellipse-scale: 0.4,
+  layout.stack.direction: .column,
+
+  logo {
+    width: 176px,
+    height: 167px
+  }
+
+  aside {
+    sponsors {
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px
+    }
+  }
+
+  copy {
+    titles {
+      title {
+        font-size: 48
+      }
+    }
+  }
+
+  year {
+    font-size: 144
+  }
+}

@@ -1,0 +1,61 @@
+import "design/tokens/colors.elyx" as colors
+import "design/components/Type.elyx" as Type
+
+// One question, closed. The answer opens under it on the site.
+export faqRow = frame {
+  left: 1600px,
+  top: 0px,
+  width: 1104px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  border: {color: colors.colors.line, sides: .bottom},
+  padding: [20px, 0px, 21px],
+  children: [question, toggle],
+
+  question = text : Type.nameSemi20 {
+    contents: "WHERE IS THE TOURNAMENT BEING PLAYED?"
+  }
+
+  toggle = text {
+    fill: colors.colors.gold,
+    contents: "+",
+    font-size: 24,
+    font-family: "Barlow Condensed SemiBold",
+    font-style: "Regular",
+    line-height: 1.3333
+  }
+}
+
+// The same row with its answer showing.
+export faqRowOpen = frame {
+  left: 1600px,
+  top: 120px,
+  width: 1104px,
+  layout: {stack: {direction: .column, item-gap: 12px}},
+  border: {color: colors.colors.line, sides: .bottom},
+  padding: [20px, 0px, 21px],
+  children: [head, answer],
+
+  head = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [question, toggle],
+
+    question = text : Type.nameSemi20 {
+      contents: "WHERE IS THE TOURNAMENT BEING PLAYED?"
+    }
+
+    toggle = text {
+      fill: colors.colors.gold,
+      contents: "×",
+      font-size: 24,
+      font-family: "Barlow Condensed SemiBold",
+      font-style: "Regular",
+      line-height: 1.3333
+    }
+  }
+
+  answer = text : Type.body16 {
+    width: 768px,
+    contents: "At Anthony W. Ochoa Middle School, 2121 Depot Rd, Hayward, CA 94545. Both grounds, Anthony 1 and Anthony 2, are on the school’s field."
+  }
+}

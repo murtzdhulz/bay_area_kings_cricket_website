@@ -1,0 +1,222 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Crest.elyx" as crests
+
+// The first team in a match: crest, then name. The base shows the Giants.
+@variants(homeSharks, homeValkyries, homeWarriors, homeRoyals, homeTitans)
+export home = frame {
+  left: 0px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  children: [crest, name],
+
+  crest = asset : crests.mark {}
+
+  name = text : t.name20 {
+    contents: "GIANTS"
+  }
+}
+
+export homeSharks = frame : home {
+  left: 0px,
+  top: 80px,
+
+  name {
+    contents: "SHARKS"
+  }
+
+  @with-variant(crests.sharksMark)
+  crest {}
+}
+
+export homeValkyries = frame : home {
+  left: 0px,
+  top: 160px,
+
+  name {
+    contents: "VALKYRIES"
+  }
+
+  @with-variant(crests.valkyriesMark)
+  crest {}
+}
+
+export homeWarriors = frame : home {
+  left: 0px,
+  top: 240px,
+
+  name {
+    contents: "WARRIORS"
+  }
+
+  @with-variant(crests.warriorsMark)
+  crest {}
+}
+
+export homeRoyals = frame : home {
+  left: 0px,
+  top: 320px,
+
+  name {
+    contents: "LA ROYALS"
+  }
+
+  @with-variant(crests.royalsMark)
+  crest {}
+}
+
+export homeTitans = frame : home {
+  left: 0px,
+  top: 400px,
+
+  name {
+    contents: "OC TITANS"
+  }
+
+  @with-variant(crests.titansMark)
+  crest {}
+}
+
+// The second team in a match: name, then crest, aligned right.
+@variants(awaySharks, awayValkyries, awayWarriors, awayRoyals, awayTitans)
+export away = frame {
+  left: 240px,
+  top: 0px,
+  layout: {stack: {justify-content: .end, align-items: .center, item-gap: 12px}},
+  children: [name, crest],
+
+  name = text : t.name20 {
+    contents: "GIANTS"
+  }
+
+  crest = asset : crests.mark {}
+}
+
+export awaySharks = frame : away {
+  left: 240px,
+  top: 80px,
+
+  @with-variant(crests.sharksMark)
+  crest {}
+
+  name {
+    contents: "SHARKS"
+  }
+}
+
+export awayValkyries = frame : away {
+  left: 240px,
+  top: 160px,
+
+  @with-variant(crests.valkyriesMark)
+  crest {}
+
+  name {
+    contents: "VALKYRIES"
+  }
+}
+
+export awayWarriors = frame : away {
+  left: 240px,
+  top: 240px,
+
+  @with-variant(crests.warriorsMark)
+  crest {}
+
+  name {
+    contents: "WARRIORS"
+  }
+}
+
+export awayRoyals = frame : away {
+  left: 240px,
+  top: 320px,
+
+  @with-variant(crests.royalsMark)
+  crest {}
+
+  name {
+    contents: "LA ROYALS"
+  }
+}
+
+export awayTitans = frame : away {
+  left: 240px,
+  top: 400px,
+
+  @with-variant(crests.titansMark)
+  crest {}
+
+  name {
+    contents: "OC TITANS"
+  }
+}
+
+// A knockout place that is not decided yet.
+export slotHome = frame {
+  left: 480px,
+  top: 0px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  children: [badge, name],
+
+  badge = frame {
+    width: 48px,
+    height: 48px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    border: {color: c.tints.gold-40, dash: [3px, 3px]},
+    corner-radius: 999px,
+    children: place,
+
+    place = text {
+      fill: c.colors.gold,
+      contents: "2nd",
+      font-size: 14,
+      font-family: "Barlow Condensed",
+      font-style: "Bold",
+      line-height: 1.4286
+    }
+  }
+
+  name = text {
+    fill: c.colors.muted,
+    contents: "2ND IN LEAGUE",
+    font-size: 18,
+    font-family: "Barlow Condensed SemiBold",
+    font-style: "Regular",
+    line-height: 1.25
+  }
+}
+
+export slotAway = frame {
+  left: 480px,
+  top: 80px,
+  layout: {stack: {justify-content: .end, align-items: .center, item-gap: 12px}},
+  children: [name, badge],
+
+  name = text {
+    fill: c.colors.muted,
+    contents: "3RD IN LEAGUE",
+    font-size: 18,
+    font-family: "Barlow Condensed SemiBold",
+    font-style: "Regular",
+    line-height: 1.25
+  }
+
+  badge = frame {
+    width: 48px,
+    height: 48px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    border: {color: c.tints.gold-40, dash: [3px, 3px]},
+    corner-radius: 999px,
+    children: place,
+
+    place = text {
+      fill: c.colors.gold,
+      contents: "3rd",
+      font-size: 14,
+      font-family: "Barlow Condensed",
+      font-style: "Bold",
+      line-height: 1.4286
+    }
+  }
+}

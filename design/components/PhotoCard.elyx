@@ -1,0 +1,40 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/kings/chicago-2025.webp" as samplePhoto
+
+// A gallery photo. On the site it opens larger when clicked.
+export photoCard = frame {
+  left: 0px,
+  top: 0px,
+  width: 357px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [photo, copy],
+
+  photo = frame {
+    width: 100%,
+    height: 267px,
+    fill: {image: {ref: samplePhoto}}
+  }
+
+  copy = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    padding: 16px,
+    children: [title, caption],
+
+    title = text : t.nameSemi20 {
+      contents: "CHICAGO · SEPTEMBER 2025"
+    }
+
+    caption = text : t.body14 {
+      width: 100%,
+      contents: "Bay Area Kings championship group with trophies.",
+      line-height: 1.6
+    }
+  }
+}

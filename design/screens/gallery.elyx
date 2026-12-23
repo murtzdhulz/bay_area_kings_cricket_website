@@ -1,0 +1,195 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "src/assets/kings/houston-2026.webp" as houstonPhoto
+import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "src/assets/kings/huddle.webp" as huddlePhoto
+import "design/components/PhotoCard.elyx" as photos
+import "src/assets/kings/chicago-night.webp" as nightPhoto
+
+// Team photos, /gallery/.
+@variants(galleryMobile)
+export gallery = frame {
+  meta: {code: "src/pages/gallery.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, columns, footer],
+
+  header = frame : headers.kingsHeader {
+    bar {
+      links {
+        @with-variant(nav.current)
+        galleryLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          contents: "GALLERY"
+        }
+
+        title {
+          contents: "MOMENTS THAT MADE THE TEAM"
+        }
+      }
+
+      intro {
+        contents: "Championship celebrations and the shared work between tournaments. More photos coming."
+      }
+    }
+  }
+
+  columns = frame {
+    width: 1104px,
+    layout: {stack: {justify-content: .space-between}},
+    padding: [48px, 0px, 96px],
+    children: [first, second, third],
+
+    first = frame {
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: chicago2025,
+
+      chicago2025 = frame : photos.photoCard {}
+    }
+
+    second = frame {
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [houston2026, chicago2026],
+
+      houston2026 = frame : photos.photoCard {
+        photo {
+          fill[0].image.ref: houstonPhoto,
+          height: 236px
+        }
+
+        copy {
+          caption {
+            contents: "The Houston championship group, which competed under the Taheri Royals name."
+          }
+
+          title {
+            contents: "HOUSTON · APRIL 2026"
+          }
+        }
+      }
+
+      chicago2026 = frame : photos.photoCard {
+        photo {
+          fill[0].image.ref: chicago2026Photo,
+          height: 200px
+        }
+
+        copy {
+          caption {
+            contents: "Players from Bay Area Kings and Bay Area Knights together in Chicago."
+          }
+
+          title {
+            contents: "CHICAGO · SEPTEMBER 2026"
+          }
+        }
+      }
+    }
+
+    third = frame {
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [practice, night],
+
+      practice = frame : photos.photoCard {
+        photo {
+          fill[0].image.ref: huddlePhoto,
+          height: 164px
+        }
+
+        copy {
+          caption {
+            contents: "The team joins hands before cricket."
+          }
+
+          title {
+            contents: "TOGETHER AT PRACTICE"
+          }
+        }
+      }
+
+      night = frame : photos.photoCard {
+        photo {
+          fill[0].image.ref: nightPhoto,
+          height: 265px
+        }
+
+        copy {
+          caption {
+            contents: "Team celebration during a Chicago tournament."
+          }
+
+          title {
+            contents: "A CHICAGO CRICKET NIGHT"
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Gallery on phones.
+@context(media="mobile")
+export galleryMobile = frame : gallery {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  columns {
+    width: 358px,
+
+    third {
+      night {
+        width: 358px
+      }
+
+      practice {
+        width: 358px
+      }
+    }
+
+    second {
+      chicago2026 {
+        width: 358px
+      }
+
+      houston2026 {
+        width: 358px
+      }
+    }
+
+    first {
+      chicago2025 {
+        width: 358px
+      }
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.justify-content: .start,
+    layout.stack.item-gap: 16px
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

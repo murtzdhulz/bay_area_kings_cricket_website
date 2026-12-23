@@ -1,0 +1,232 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/TeamTile.elyx" as tiles
+
+// The six teams, /tournaments/calcup-2027/teams/.
+@variants(calcupTeamsMobile)
+export calcupTeams = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/teams/index.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, bayArea, visiting, footer],
+
+  header = frame : headers.calcupHeader {
+    barRow {
+      links {
+        @with-variant(nav.current)
+        teamsLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          contents: "6 TEAMS · MAR 20–21, 2027"
+        }
+
+        title {
+          contents: "TEAMS"
+        }
+      }
+
+      intro {
+        contents: "Four Bay Area squads, drafted and final, and two visiting teams from Southern California."
+      }
+    }
+  }
+
+  bayArea = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    padding: [56px, 0px, 0px],
+    children: [titleRow, grid],
+
+    titleRow = frame {
+      width: 100%,
+      layout: {stack: {}},
+      border: {color: c.colors.line, sides: .bottom},
+      padding: [0px, 0px, 17px],
+      children: title,
+
+      title = text : t.display36 {
+        contents: "BAY AREA TEAMS"
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: 16px,
+          row-gap: 16px,
+          justify-items: .stretch
+        }
+      },
+      children: [giants, sharks, valkyries, warriors],
+
+      giants = frame : tiles.row {}
+
+      sharks = frame : tiles.sharksRow {}
+
+      valkyries = frame : tiles.valkyriesRow {}
+
+      warriors = frame : tiles.warriorsRow {}
+    }
+  }
+
+  visiting = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    padding: [56px, 0px, 96px],
+    children: [titleRow, grid],
+
+    titleRow = frame {
+      width: 100%,
+      layout: {stack: {}},
+      border: {color: c.colors.line, sides: .bottom},
+      padding: [0px, 0px, 17px],
+      children: title,
+
+      title = text : t.display36 {
+        contents: "VISITING TEAMS"
+      }
+    }
+
+    grid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: 16px,
+          row-gap: 16px,
+          justify-items: .stretch
+        }
+      },
+      children: [royals, titans],
+
+      royals = frame : tiles.royalsRow {}
+
+      titans = frame : tiles.titansRow {}
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Teams page on phones.
+@context(media="mobile")
+export calcupTeamsMobile = frame : calcupTeams {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  visiting {
+    width: 358px,
+
+    grid {
+      titans {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      royals {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0
+    }
+  }
+
+  bayArea {
+    width: 358px,
+
+    grid {
+      warriors {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      valkyries {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      sharks {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      giants {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

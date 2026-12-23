@@ -1,0 +1,152 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Crest.elyx" as crests
+
+@variants(previousTeamMobile)
+export previousTeam = frame {
+  left: 0px,
+  top: 0px,
+  width: 544px,
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 17px,
+  children: [crest, copy],
+
+  crest = asset : crests.mark {}
+
+  copy = frame {
+    layout: {stack: {direction: .column}},
+    children: [direction, name],
+
+    direction = text : t.body14 {
+      contents: "← Previous"
+    }
+
+    name = text : t.display24 {
+      contents: "GIANTS",
+      line-height: 1.18
+    }
+  }
+}
+
+@variants(nextTeamMobile)
+export nextTeam = frame {
+  left: 600px,
+  top: 0px,
+  width: 544px,
+  layout: {stack: {justify-content: .end, align-items: .center, item-gap: 16px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 17px,
+  children: [copy, crest],
+
+  copy = frame {
+    layout: {stack: {direction: .column, align-items: .end}},
+    children: [direction, name],
+
+    direction = text : t.body14 {
+      contents: "Next →"
+    }
+
+    name = text : t.display24 {
+      contents: "SHARKS",
+      line-height: 1.18
+    }
+  }
+
+  crest = asset : crests.mark {}
+}
+
+// The same links between tournament stories, without crests.
+@variants(earlierTournamentMobile)
+export earlierTournament = frame {
+  left: 0px,
+  top: 140px,
+  width: 544px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 17px,
+  children: [direction, name],
+
+  direction = text : t.body14 {
+    contents: "← Earlier"
+  }
+
+  name = text : t.display24 {
+    contents: "CHICAGO 2025",
+    line-height: 1.08
+  }
+}
+
+@variants(laterTournamentMobile)
+export laterTournament = frame {
+  left: 600px,
+  top: 140px,
+  width: 544px,
+  layout: {stack: {direction: .column, align-items: .end}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 17px,
+  children: [direction, name],
+
+  direction = text : t.body14 {
+    contents: "Later →"
+  }
+
+  name = text : t.display24 {
+    contents: "HOUSTON 2026",
+    line-height: 1.08
+  }
+}
+
+@context(media="mobile")
+export previousTeamMobile = frame : previousTeam {
+  left: 0px,
+  top: 280px,
+  width: 171px,
+  layout.stack.item-gap: 16px,
+
+  copy {
+    width: 100%,
+
+    name {
+      width: 100%
+    }
+  }
+}
+
+@context(media="mobile")
+export nextTeamMobile = frame : nextTeam {
+  left: 600px,
+  top: 280px,
+  width: 171px,
+
+  copy {
+    width: 100%,
+
+    name {
+      width: 100%,
+      align: .right
+    }
+  }
+}
+
+@context(media="mobile")
+export earlierTournamentMobile = frame : earlierTournament {
+  left: 0px,
+  top: 420px,
+  width: 171px
+}
+
+@context(media="mobile")
+export laterTournamentMobile = frame : laterTournament {
+  left: 600px,
+  top: 420px,
+  width: 171px
+}

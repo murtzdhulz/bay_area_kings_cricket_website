@@ -1,0 +1,93 @@
+import "design/blocks/Header.elyx" as headers
+import "design/blocks/Footer.elyx" as footers
+import "design/components/PagerCard.elyx" as pagers
+import "design/components/Stat.elyx" as stats
+import "design/blocks/TournamentStory.elyx" as TournamentStory
+
+// Chicago 2025 story, /tournaments/chicago-2025/.
+@variants(chicago2025Mobile)
+export chicago2025 = frame : TournamentStory.tournamentStory {
+  left: 0px,
+  top: 0px
+}
+
+// Chicago 2025 story on phones.
+@context(media="mobile")
+export chicago2025Mobile = frame : chicago2025 {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  pager {
+    width: 358px,
+
+    @with-variant(pagers.laterTournamentMobile)
+    later {}
+
+    @with-variant(pagers.earlierTournamentMobile)
+    earlier {}
+  }
+
+  storyRow {
+    width: 358px,
+
+    awards {
+      width: 100%
+    }
+
+    story {
+      width: 100%
+    }
+
+    layout.stack.direction: .column
+  }
+
+  facts {
+    width: 390px,
+    layout.stack.wrap: .true,
+    padding-left: 16px,
+    padding-right: 16px,
+
+    @with-variant(stats.factMobile)
+    resultFact {}
+
+    @with-variant(stats.factMobile)
+    placeFact {}
+
+    @with-variant(stats.factMobile)
+    dateFact {}
+  }
+
+  hero {
+    fill[1].radial-gradient.ellipse-scale: 0.5667,
+    width: 390px,
+
+    photo {
+      width: 358px,
+      height: 270px
+    }
+
+    copy {
+      width: 100%,
+
+      titles {
+        title {
+          font-size: 60
+        }
+      }
+    }
+
+    layout.stack.direction: .column,
+    layout.stack.align-items: .start,
+    padding-top: 48px,
+    padding-left: 16px,
+    padding-bottom: 49px,
+    padding-right: 16px
+  }
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}

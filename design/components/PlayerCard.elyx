@@ -1,0 +1,181 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/players/haider-raja.webp" as samplePhoto
+
+// A squad member on a CalCup team page. The photo ring takes the team's colour; the base is the Giants and each other team is a variant.
+@variants(
+  sharksPlayer,
+  valkyriesPlayer,
+  warriorsPlayer,
+  royalsPlayer,
+  titansPlayer
+)
+export playerCard = frame {
+  left: 0px,
+  top: 0px,
+  width: 267px,
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 17px,
+  children: [photo, info],
+
+  photo = frame {
+    width: 56px,
+    height: 56px,
+    fill: {image: {ref: samplePhoto}},
+    border: [
+      {color: c.teams.giants, width: 4px, position: .outside},
+      {color: c.colors.ink, width: 2px, position: .outside}
+    ],
+    corner-radius: 999px
+  }
+
+  info = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [nameRow, captainTag, details],
+
+    nameRow = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 8px}},
+      children: [name, number],
+
+      name = text {
+        width: 100%,
+        fill: c.colors.cream,
+        contents: "HAIDER RAJA",
+        font-size: 20,
+        font-family: "Barlow Condensed SemiBold",
+        font-style: "Regular",
+        line-height: 1.25
+      }
+
+      number = text {
+        fill: c.colors.gold,
+        contents: "#5",
+        font-size: 18,
+        font-family: "Barlow Condensed",
+        font-style: "Bold",
+        line-height: 1.5556
+      }
+    }
+
+    captainTag = frame {
+      display: .none,
+      layout: {stack: {}},
+      fill: c.colors.gold,
+      corner-radius: 4px,
+      padding: [0px, 6px],
+      children: label,
+
+      label = text {
+        fill: c.colors.espresso,
+        contents: "CAPTAIN",
+        font-size: 12,
+        font-family: "Barlow Condensed",
+        font-style: "Bold",
+        line-height: 1.3333,
+        letter-spacing: 5%
+      }
+    }
+
+    details = text {
+      width: 100%,
+      fill: c.colors.muted,
+      contents: "All-rounder · Right-hand bat · Right-arm medium",
+      font-size: 14,
+      font-family: "Barlow",
+      font-style: "Regular",
+      line-height: 1.375
+    }
+  }
+}
+
+export sharksPlayer = frame : playerCard {
+  left: 300px,
+  top: 0px,
+
+  photo {
+    border[0].color: c.teams.sharks
+  }
+}
+
+export valkyriesPlayer = frame : playerCard {
+  left: 600px,
+  top: 0px,
+
+  photo {
+    border[0].color: c.teams.valkyries
+  }
+}
+
+export warriorsPlayer = frame : playerCard {
+  left: 0px,
+  top: 160px,
+
+  photo {
+    border[0].color: c.teams.warriors
+  }
+}
+
+export royalsPlayer = frame : playerCard {
+  left: 300px,
+  top: 160px,
+
+  photo {
+    border[0].color: c.teams.royals
+  }
+}
+
+export titansPlayer = frame : playerCard {
+  left: 600px,
+  top: 160px,
+
+  photo {
+    border[0].color: c.teams.titans
+  }
+}
+
+// A Bay Area Kings player on the Team page: initials until photos arrive.
+export rosterCard = frame {
+  left: 0px,
+  top: 320px,
+  width: .auto,
+  min-width: 267px,
+  layout: {stack: {align-items: .center, item-gap: 16px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 17px,
+  children: [badge, info],
+
+  badge = frame {
+    width: 56px,
+    height: 56px,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    fill: c.tints.gold-15,
+    border: {color: c.tints.gold-50, width: 2px, position: .outside},
+    corner-radius: 999px,
+    children: initials,
+
+    initials = text : t.name20 {
+      contents: "AK",
+      fill[0].color: c.colors.gold
+    }
+  }
+
+  info = frame {
+    layout: {stack: {direction: .column, item-gap: 4px}},
+    children: [name, role],
+
+    name = text : t.nameSemi20 {
+      contents: "AZIZ KHILAWALA"
+    }
+
+    role = text : t.body14 {
+      contents: "All-rounder"
+    }
+  }
+}

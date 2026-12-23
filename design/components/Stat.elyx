@@ -1,0 +1,89 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+
+// One number in the strip under a home page hero.
+@variants(statMobile)
+export stat = frame {
+  left: 0px,
+  top: 0px,
+  width: 276px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+  border: {color: c.colors.line, sides: .right},
+  padding: [32px, 16px],
+  children: [figure, label],
+
+  figure = text : t.display48 {
+    contents: "6",
+    fill[0].color: c.colors.gold
+  }
+
+  label = text : t.meta16 {
+    contents: "TEAMS"
+  }
+}
+
+// One fact in the strip on a tournament story page.
+@variants(factMobile)
+export fact = frame {
+  left: 340px,
+  top: 0px,
+  width: 276px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+  border: {color: c.colors.line, sides: .right},
+  padding: [24px, 16px],
+  children: [label, figure],
+
+  label = text : t.eyebrowSmall {
+    contents: "WHEN"
+  }
+
+  figure = text : t.display30 {
+    contents: "SEPTEMBER 2025"
+  }
+}
+
+// Small labelled value card, as on Venue & FAQ.
+export factCard = frame {
+  left: 680px,
+  top: 0px,
+  width: 357px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 25px,
+  children: [label, figure],
+
+  label = text : t.eyebrowSmall {
+    contents: "DATES"
+  }
+
+  figure = text : t.display30 {
+    contents: "MARCH 20–21, 2027"
+  }
+}
+
+@context(media="mobile")
+export statMobile = frame : stat {
+  left: 0px,
+  top: 200px,
+  width: 179px,
+  border[0]: .nil,
+
+  label {
+    width: 100%,
+    align: .center
+  }
+}
+
+@context(media="mobile")
+export factMobile = frame : fact {
+  left: 340px,
+  top: 200px,
+  width: 179px,
+  border[0]: .nil,
+
+  figure {
+    font-size: 24
+  }
+}

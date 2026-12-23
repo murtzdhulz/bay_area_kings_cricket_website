@@ -1,0 +1,194 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/brand/phizenix.png" as phizenixLogo
+import "src/assets/brand/nacl-sports-center.png" as naclLogo
+import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
+import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
+
+// Thank-you card for the presenting sponsor, on the CalCup home.
+@variants(naclCard, phizenixCardMobile)
+export phizenixCard = frame {
+  meta: {code: "src/components/PartnerCard.astro"},
+  left: 0px,
+  top: 0px,
+  width: 540px,
+  height: 548px,
+  layout: {stack: {}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [photo, body],
+
+  photo = frame {
+    width: 208px,
+    height: 100%,
+    fill: {image: {ref: jumanaPhoto}}
+  }
+
+  body = frame {
+    width: 100%,
+    height: 100%,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    padding: 28px,
+    children: [copy, footer],
+
+    copy = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [heads, thanks],
+
+      heads = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [role, person, position],
+
+        role = text : t.eyebrow {
+          contents: "PRESENTING SPONSOR"
+        }
+
+        person = text : t.display30 {
+          contents: "JUMANA BEN GHADIALI"
+        }
+
+        position = text {
+          fill: c.colors.muted,
+          contents: "OWNER, PHIZENIX",
+          font-size: 14,
+          font-family: "Barlow Condensed SemiBold",
+          font-style: "Regular",
+          line-height: 1.4286,
+          letter-spacing: 20%
+        }
+      }
+
+      thanks = text : t.body16 {
+        width: 100%,
+        contents: "Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community."
+      }
+    }
+
+    footer = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      border: {color: c.colors.line, sides: .top},
+      padding: [21px, 0px, 0px],
+      children: [logo, website],
+
+      logo = frame {
+        width: 199px,
+        height: 24px,
+        fill: {image: {ref: phizenixLogo, sizing: .fit}}
+      }
+
+      website = text : t.eyebrow {
+        contents: "PHIZENIX.COM ↗",
+        letter-spacing: 20%
+      }
+    }
+  }
+}
+
+// The partner's card.
+@variants(naclCardMobile)
+export naclCard = frame : phizenixCard {
+  left: 600px,
+  top: 0px,
+
+  body {
+    footer {
+      logo {
+        fill[0].image.ref: naclLogo,
+        width: 55px,
+        height: 56px
+      }
+
+      website {
+        contents: "NACLSPORTSCENTER.COM ↗"
+      }
+    }
+
+    copy {
+      thanks {
+        contents: "Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made."
+      }
+
+      heads {
+        position {
+          contents: "FOUNDER AND OWNER, NACL"
+        }
+
+        person {
+          contents: "REZA ALI KHAN"
+        }
+
+        role {
+          contents: "PARTNER"
+        }
+      }
+    }
+  }
+
+  photo {
+    fill[0].image.ref: rezaPhoto
+  }
+}
+
+@context(media="mobile")
+export phizenixCardMobile = frame : phizenixCard {
+  left: 0px,
+  top: 620px,
+  width: 358px,
+  height: .auto,
+  layout.stack.direction: .column,
+
+  photo {
+    fill[0].image.sizing: {scale: 0.2967, offset: [0px, 32px]},
+    width: 100%,
+    height: 267px
+  }
+
+  body {
+    height: .auto,
+    layout.stack.justify-content: .start,
+    layout.stack.item-gap: 24px,
+    padding-top: 24px,
+    padding-left: 24px,
+    padding-bottom: 24px,
+    padding-right: 24px
+  }
+}
+
+@context(media="mobile")
+export naclCardMobile = frame : naclCard {
+  left: 600px,
+  top: 620px,
+  width: 358px,
+  height: .auto,
+  layout.stack.direction: .column,
+
+  photo {
+    fill[0].image.sizing: {scale: 0.6268, offset: [0px, 48px]},
+    width: 100%,
+    height: 267px
+  }
+
+  body {
+    height: .auto,
+
+    footer {
+      layout.stack.justify-content: .space-between,
+      layout.stack.align-items: .center,
+      layout.stack.direction: .row,
+      layout.stack.item-gap: 0
+    }
+
+    layout.stack.justify-content: .start,
+    layout.stack.item-gap: 24px,
+    padding-top: 24px,
+    padding-left: 24px,
+    padding-bottom: 24px,
+    padding-right: 24px
+  }
+}

@@ -1,0 +1,243 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/kings/logo.png" as kingsLogo
+import "design/components/Soundtrack.elyx" as player
+import "design/images/instagram.svg" as instagramIcon
+import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
+import "src/assets/brand/phizenix.png" as phizenixLogo
+import "src/assets/brand/nacl-sports-center.png" as naclLogo
+
+@variants(siteFooterMobile)
+export siteFooter = frame {
+  meta: {code: "src/components/Footer.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: [c.colors.ink, rgb(10.9804%, 6.6667%, 3.9216%, 60%)],
+  border: {color: c.colors.line, sides: .top},
+  children: [columns, legalRow, soundtrack],
+
+  columns = frame {
+    width: 1104px,
+    layout: {grid: {columns: [1.3fr, 1fr, 1.2fr], column-gap: 40px}},
+    padding: [57px, 0px, 56px],
+    children: [club, explore, hosting]
+  }
+
+  club = frame {
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [logo, tagline],
+
+    logo = frame {
+      width: 99px,
+      height: 112px,
+      fill: {image: {ref: kingsLogo, sizing: .fit}}
+    }
+
+    tagline = text : t.body16 {
+      width: 320px,
+      contents: "A small group became a cricket community. Cricket in San Jose & Fremont, CA.",
+      fill[0].color: c.colors.muted
+    }
+  }
+
+  explore = frame {
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [title, links],
+
+    title = text : t.eyebrow {
+      contents: "EXPLORE"
+    }
+
+    links = frame {
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [
+        homeLink,
+        teamLink,
+        journeyLink,
+        tournamentsLink,
+        galleryLink,
+        supportLink,
+        scoresLink
+      ],
+
+      homeLink = text : t.body16 {
+        contents: "Home",
+        fill[0].color: c.tints.cream-80
+      }
+
+      teamLink = text : t.body16 {
+        contents: "Team",
+        fill[0].color: c.tints.cream-80
+      }
+
+      journeyLink = text : t.body16 {
+        contents: "Journey",
+        fill[0].color: c.tints.cream-80
+      }
+
+      tournamentsLink = text : t.body16 {
+        contents: "Tournaments",
+        fill[0].color: c.tints.cream-80
+      }
+
+      galleryLink = text : t.body16 {
+        contents: "Gallery",
+        fill[0].color: c.tints.cream-80
+      }
+
+      supportLink = text : t.body16 {
+        contents: "Support us",
+        fill[0].color: c.tints.cream-80
+      }
+
+      scoresLink = text : t.body16 {
+        contents: "Scores on CricTrack ↗",
+        fill[0].color: c.tints.cream-80
+      }
+    }
+  }
+
+  hosting = frame {
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [title, event, instagram, sponsors],
+
+    title = text : t.eyebrow {
+      contents: "WE’RE HOSTING"
+    }
+
+    event = frame {
+      layout: {stack: {align-items: .center, item-gap: 16px}},
+      children: [logo, details],
+
+      logo = asset {
+        width: 84px,
+        height: 80px,
+        contents: calcupLogo,
+        sizing: .fit
+      }
+
+      details = frame {
+        layout: {stack: {direction: .column}},
+        children: [dates, place],
+
+        dates = text : t.name24 {
+          contents: "MARCH 20–21, 2027"
+        }
+
+        place = text : t.body16 {
+          contents: "Hayward, CA",
+          fill[0].color: c.colors.muted
+        }
+      }
+    }
+
+    instagram = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [glyph, label],
+
+      glyph = asset {
+        width: 20px,
+        height: 20px,
+        fill: c.tints.cream-80,
+        contents: instagramIcon
+      }
+
+      label = text : t.body16 {
+        contents: "Follow @bayareacalcup on Instagram ↗",
+        fill[0].color: c.tints.cream-80
+      }
+    }
+
+    sponsors = frame {
+      layout: {stack: {item-gap: 32px}},
+      padding: [12px, 0px, 0px],
+      children: [phizenix, nacl],
+
+      phizenix = frame {
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [role, logoBox],
+
+        role = text : t.eyebrowSmall {
+          contents: "CALCUP PRESENTED BY",
+          fill[0].color: c.colors.muted
+        }
+
+        logoBox = frame {
+          height: 48px,
+          layout: {stack: {align-items: .center}},
+          children: logo,
+
+          logo = frame {
+            width: 235px,
+            height: 28px,
+            fill: {image: {ref: phizenixLogo, sizing: .fit}}
+          }
+        }
+      }
+
+      nacl = frame {
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [role, logo],
+
+        role = text : t.eyebrowSmall {
+          contents: "PARTNER",
+          fill[0].color: c.colors.muted
+        }
+
+        logo = frame {
+          width: 47px,
+          height: 48px,
+          fill: {image: {ref: naclLogo, sizing: .fit}}
+        }
+      }
+    }
+  }
+
+  legalRow = frame {
+    width: 100%,
+    layout: {stack: {}},
+    border: {color: rgb(22.7451%, 16.4706%, 10.9804%, 60%), sides: .top},
+    padding: [21px, 168px, 20px],
+    children: legal,
+
+    legal = text : t.body14 {
+      contents: "© 2026 Bay Area Kings · Community cricket in the Bay Area"
+    }
+  }
+
+  soundtrack = frame : player.soundtrack {
+    right: 16px,
+    bottom: 16px,
+    ignore-stack: .true
+  }
+}
+
+@context(media="mobile")
+export siteFooterMobile = frame : siteFooter {
+  left: 1600px,
+  top: 0px,
+  width: 390px,
+
+  columns {
+    width: 358px,
+    layout.grid.columns: 1fr,
+    layout.grid.row-gap: 40px,
+    layout.grid.flow: .row,
+    layout.grid.column-gap: 0
+  }
+
+  soundtrack {
+    copy {
+      display: .none
+    }
+  }
+
+  legalRow {
+    padding-top: 21px,
+    padding-left: 16px,
+    padding-bottom: 96px,
+    padding-right: 16px
+  }
+}

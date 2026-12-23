@@ -1,0 +1,348 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/kings/chicago-2025.webp" as chicago2025Photo
+import "design/images/stripes-card.svg" as stripes
+import "src/assets/kings/houston-2026.webp" as houston2026Photo
+import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+
+// A tournament the team has played or plans to play.
+export tournamentCard = frame {
+  meta: {code: "src/components/TournamentCard.astro"},
+  left: 0px,
+  top: 0px,
+  width: 354px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.panel,
+  border: c.tints.gold-40,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [photo, body],
+
+  photo = frame {
+    width: 100%,
+    height: 220px,
+    fill: {image: {ref: chicago2025Photo}},
+    children: badge,
+
+    badge = frame {
+      left: 12px,
+      top: 12px,
+      layout: {stack: {}},
+      fill: c.colors.gold,
+      corner-radius: 999px,
+      padding: [4px, 12px],
+      children: label,
+
+      label = text {
+        fill: c.colors.espresso,
+        contents: "CHAMPIONS",
+        font-size: 14,
+        font-family: "Barlow Condensed",
+        font-style: "Bold",
+        line-height: 1.4286,
+        letter-spacing: 10%
+      }
+    }
+  }
+
+  body = frame {
+    width: 100%,
+    height: 100%,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    padding: 24px,
+    children: [heads, honours, summary, more],
+
+    heads = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [place, titles],
+
+      place = text : t.eyebrowSmall {
+        contents: "CHICAGO, IL · SEPTEMBER 2025"
+      }
+
+      titles = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [title, league],
+
+        title = text : t.display30 {
+          contents: "CHICAGO 2025"
+        }
+
+        league = text {
+          fill: c.tints.cream-70,
+          contents: "SAIFEE CRICKET LEAGUE · SEASON 1",
+          font-size: 18,
+          font-family: "Barlow Condensed Medium",
+          font-style: "Regular",
+          line-height: 1.5556,
+          letter-spacing: 2.5%
+        }
+      }
+    }
+
+    honours = frame {
+      layout: {stack: {direction: .column, item-gap: 4px}},
+      children: honour,
+
+      honour = text : t.body14 {
+        contents: "★ Best Bowler · Muffaddal Daginawala",
+        fill[0].color: c.tints.cream-80,
+        subrange[0].fill[0].color: c.colors.gold,
+        subrange[0].range: [0, 13]
+      }
+    }
+
+    summary = text : t.body16 {
+      width: 100%,
+      height: 100%,
+      contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket League in Chicago."
+    }
+
+    more = frame {
+      layout: {stack: {}},
+      padding: [4px, 0px, 0px],
+      children: link,
+
+      link = text : t.textLink {
+        contents: "READ MORE →",
+        letter-spacing: 10%
+      }
+    }
+  }
+}
+
+// The cards below are the tournaments themselves. Change one here and it changes on every page that shows it.
+export chicago2025 = frame : tournamentCard {
+  left: 0px,
+  top: 640px,
+
+  body {
+    honours {
+      overrides: [insert(mvp, after = .nil)]
+    }
+  }
+
+  mvp = text : t.body14 {
+    contents: "★ MVP · Muffaddal Daginawala",
+    fill[0].color: c.tints.cream-80,
+    subrange[0].fill[0].color: c.colors.gold,
+    subrange[0].range: [0, 5]
+  }
+}
+
+export houston2026 = frame : tournamentCard {
+  left: 400px,
+  top: 640px,
+
+  body {
+    summary {
+      contents: "A second title in a second city. Playing as Taheri Royals, our players won Season 3 of the Shujaee Premier League in Houston."
+    }
+
+    heads {
+      titles {
+        overrides: [
+          insert(playedAs, after = tournamentCard.body.heads.titles.league)
+        ],
+
+        league {
+          contents: "SHUJAEE PREMIER LEAGUE · SEASON 3"
+        }
+
+        title {
+          contents: "HOUSTON 2026"
+        }
+      }
+
+      place {
+        contents: "HOUSTON, TX · APRIL 2026"
+      }
+    }
+  }
+
+  photo {
+    fill[0].image.ref: houston2026Photo
+  }
+
+  playedAs = text : t.body14 {
+    contents: "Played as Taheri Royals"
+  }
+}
+
+export chicago2026 = frame : tournamentCard {
+  left: 800px,
+  top: 640px,
+  border[0].color: c.colors.line,
+
+  photo {
+    fill[0].image.ref: chicago2026Photo,
+
+    badge {
+      border[0].color: c.tints.gold-50,
+      fill[0].color: rgb(5.8824%, 3.5294%, 1.9608%, 80%),
+      padding-top: 5px,
+      padding-left: 13px,
+      padding-bottom: 5px,
+      padding-right: 13px,
+
+      label {
+        fill[0].color: c.colors.gold,
+        contents: "SEMI-FINALISTS"
+      }
+    }
+  }
+
+  body {
+    summary {
+      contents: "Back in Chicago to defend the title. The Bay Area players reached the Season 2 semi-finals."
+    }
+
+    honours {
+      honour {
+        contents: "★ Best Bowler · Abdul Kader Kapadia"
+      }
+    }
+
+    heads {
+      titles {
+        league {
+          contents: "SAIFEE CRICKET LEAGUE · SEASON 2"
+        }
+
+        title {
+          contents: "CHICAGO 2026"
+        }
+      }
+
+      place {
+        contents: "CHICAGO, IL · SEPTEMBER 2026"
+      }
+    }
+  }
+}
+
+export houston2027 = frame : tournamentCard {
+  left: 0px,
+  top: 1240px,
+  border[0].color: c.colors.line,
+
+  body {
+    overrides: [
+      remove(tournamentCard.body.more),
+      remove(tournamentCard.body.honours)
+    ],
+
+    summary {
+      contents: "Back to Houston for Season 4 of the Shujaee Premier League."
+    }
+
+    heads {
+      titles {
+        league {
+          contents: "SHUJAEE PREMIER LEAGUE · SEASON 4"
+        }
+
+        title {
+          contents: "HOUSTON 2027"
+        }
+      }
+
+      place {
+        contents: "HOUSTON, TX · APRIL 2027"
+      }
+    }
+  }
+
+  photo {
+    overrides: [insert(city, after = tournamentCard.photo.badge)],
+    fill[1].image.ref: stripes,
+    fill[0].color: c.colors.espresso,
+
+    badge {
+      border[0].color: c.tints.gold-50,
+      fill[0].color: rgb(5.8824%, 3.5294%, 1.9608%, 80%),
+      padding-top: 5px,
+      padding-left: 13px,
+      padding-bottom: 5px,
+      padding-right: 13px,
+
+      label {
+        fill[0].color: c.colors.gold,
+        contents: "CONFIRMED"
+      }
+    }
+  }
+
+  city = text : t.display48 {
+    left: 0px,
+    top: 87px,
+    width: 100%,
+    contents: "HOUSTON",
+    align: .center,
+    fill[0].color: c.tints.gold-30
+  }
+}
+
+export dallas2027 = frame : tournamentCard {
+  left: 400px,
+  top: 1240px,
+  border[0].color: c.colors.line,
+
+  body {
+    overrides: [
+      remove(tournamentCard.body.more),
+      remove(tournamentCard.body.honours)
+    ],
+
+    summary {
+      contents: "The Saifee Cricket Championship in Dallas is on our calendar for September 2027."
+    }
+
+    heads {
+      titles {
+        league {
+          contents: "SAIFEE CRICKET CHAMPIONSHIP"
+        }
+
+        title {
+          contents: "DALLAS 2027"
+        }
+      }
+
+      place {
+        contents: "DALLAS, TX · SEPTEMBER 2027"
+      }
+    }
+  }
+
+  photo {
+    overrides: [insert(city, after = tournamentCard.photo.badge)],
+    fill[1].image.ref: stripes,
+    fill[0].color: c.colors.espresso,
+
+    badge {
+      border[0].color: c.tints.gold-50,
+      fill[0].color: rgb(5.8824%, 3.5294%, 1.9608%, 80%),
+      padding-top: 5px,
+      padding-left: 13px,
+      padding-bottom: 5px,
+      padding-right: 13px,
+
+      label {
+        fill[0].color: c.colors.gold,
+        contents: "PLANNED"
+      }
+    }
+  }
+
+  city = text : t.display48 {
+    left: 0px,
+    top: 87px,
+    width: 100%,
+    contents: "DALLAS",
+    align: .center,
+    fill[0].color: c.tints.gold-30
+  }
+}

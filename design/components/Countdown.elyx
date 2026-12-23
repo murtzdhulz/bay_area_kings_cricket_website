@@ -1,0 +1,207 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+
+// One unit of the countdown.
+@variants(unitMobile)
+export unit = frame {
+  left: 0px,
+  top: 0px,
+  width: 96px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: [13px, 1px],
+  children: [figure, label],
+
+  figure = text : t.display48 {
+    contents: "86",
+    fill[0].color: c.colors.gold
+  }
+
+  label = text {
+    fill: c.colors.muted,
+    contents: "DAYS",
+    font-size: 12,
+    font-family: "Barlow Condensed Medium",
+    font-style: "Regular",
+    line-height: 1.3333,
+    letter-spacing: 25%
+  }
+}
+
+export unitSmall = frame {
+  left: 480px,
+  top: 0px,
+  width: 64px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: [9px, 1px],
+  children: [figure, label],
+
+  figure = text : t.display30 {
+    contents: "86",
+    fill[0].color: c.colors.gold
+  }
+
+  label = text {
+    fill: c.colors.muted,
+    contents: "DAYS",
+    font-size: 9.6,
+    font-family: "Barlow Condensed Medium",
+    font-style: "Regular",
+    line-height: 1.5,
+    letter-spacing: 25%
+  }
+}
+
+// Live countdown to CalCup's first ball, on the CalCup hero. The numbers are a sample.
+@variants(countdownMobile)
+export countdown = frame {
+  meta: {code: "src/components/Countdown.astro"},
+  left: 0px,
+  top: 140px,
+  layout: {stack: {item-gap: 20px}},
+  children: [days, hours, mins, secs],
+
+  days = frame : unit {
+    figure {
+      contents: "86"
+    }
+
+    label {
+      contents: "DAYS"
+    }
+  }
+
+  hours = frame : unit {
+    figure {
+      contents: "19"
+    }
+
+    label {
+      contents: "HOURS"
+    }
+  }
+
+  mins = frame : unit {
+    figure {
+      contents: "38"
+    }
+
+    label {
+      contents: "MINS"
+    }
+  }
+
+  secs = frame : unit {
+    figure {
+      contents: "50"
+    }
+
+    label {
+      contents: "SECS"
+    }
+  }
+}
+
+// Compact version for the banner.
+export countdownSmall = frame {
+  meta: {code: "src/components/Countdown.astro"},
+  left: 480px,
+  top: 140px,
+  layout: {stack: {item-gap: 8px}},
+  children: [days, hours, mins, secs],
+
+  days = frame : unitSmall {
+    figure {
+      contents: "86"
+    }
+
+    label {
+      contents: "DAYS"
+    }
+  }
+
+  hours = frame : unitSmall {
+    figure {
+      contents: "19"
+    }
+
+    label {
+      contents: "HOURS"
+    }
+  }
+
+  mins = frame : unitSmall {
+    figure {
+      contents: "38"
+    }
+
+    label {
+      contents: "MINS"
+    }
+  }
+
+  secs = frame : unitSmall {
+    figure {
+      contents: "50"
+    }
+
+    label {
+      contents: "SECS"
+    }
+  }
+}
+
+@context(media="mobile")
+export unitMobile = frame : unit {
+  left: 240px,
+  top: 0px,
+  width: 80px,
+
+  figure {
+    font-size: 36
+  }
+}
+
+@context(media="mobile")
+export countdownMobile = frame : countdown {
+  left: 0px,
+  top: 300px,
+  layout.stack.item-gap: 12px,
+
+  days {
+    width: 80px,
+
+    figure {
+      font-size: 36
+    }
+  }
+
+  hours {
+    width: 80px,
+
+    figure {
+      font-size: 36
+    }
+  }
+
+  mins {
+    width: 80px,
+
+    figure {
+      font-size: 36
+    }
+  }
+
+  secs {
+    width: 80px,
+
+    figure {
+      font-size: 36
+    }
+  }
+}

@@ -1,0 +1,22 @@
+import "design/tokens/colors.elyx" as colors
+import "design/components/Type.elyx" as Type
+
+// One sponsorship level and its amount.
+export tierRow = frame {
+  left: 1600px,
+  top: 0px,
+  width: 426px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  border: {color: colors.colors.line, sides: .bottom},
+  padding: [16px, 0px, 17px],
+  children: [name, amount],
+
+  name = text : Type.nameSemi20 {
+    contents: "TITLE SPONSOR"
+  }
+
+  amount = text : Type.display30 {
+    contents: "$5,000+",
+    fill[0].color: colors.colors.gold
+  }
+}

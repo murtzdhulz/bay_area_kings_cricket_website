@@ -1,0 +1,210 @@
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2"
+use "node_modules/@fontsource/barlow/files/barlow-latin-400-normal.woff2"
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-700-normal.woff2"
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2"
+use "node_modules/@fontsource/barlow-condensed/files/barlow-condensed-latin-500-normal.woff2"
+
+import "design/tokens/colors.elyx" as c
+
+// Small gold label above headings (the site's eyebrow class).
+export eyebrow = text {
+  left: 0px,
+  top: 0px,
+  fill: c.colors.gold,
+  contents: "EYEBROW",
+  font-size: 14,
+  font-family: "Barlow Condensed SemiBold",
+  font-style: "Regular",
+  line-height: 1.4286,
+  letter-spacing: 25%
+}
+
+export eyebrowSmall = text {
+  left: 0px,
+  top: 40px,
+  fill: c.colors.gold,
+  contents: "SMALL EYEBROW",
+  font-size: 12,
+  font-family: "Barlow Condensed SemiBold",
+  font-style: "Regular",
+  line-height: 1.3333,
+  letter-spacing: 25%
+}
+
+// Headings (the site's display class). Sizes follow Tailwind's scale.
+export display96 = text {
+  left: 0px,
+  top: 80px,
+  fill: c.colors.cream,
+  contents: "DISPLAY 96",
+  font-size: 96,
+  font-family: "Barlow Condensed ExtraBold",
+  font-style: "Regular",
+  line-height: 0.95,
+  letter-spacing: -2.5%
+}
+
+export display72 = text {
+  left: 0px,
+  top: 190px,
+  fill: c.colors.cream,
+  contents: "DISPLAY 72",
+  font-size: 72,
+  font-family: "Barlow Condensed ExtraBold",
+  font-style: "Regular",
+  line-height: 0.95,
+  letter-spacing: -2.5%
+}
+
+export display48 = text {
+  left: 0px,
+  top: 280px,
+  fill: c.colors.cream,
+  contents: "DISPLAY 48",
+  font-size: 48,
+  font-family: "Barlow Condensed ExtraBold",
+  font-style: "Regular",
+  line-height: 0.95,
+  letter-spacing: -2.5%
+}
+
+export display36 = text {
+  left: 0px,
+  top: 345px,
+  fill: c.colors.cream,
+  contents: "DISPLAY 36",
+  font-size: 36,
+  font-family: "Barlow Condensed ExtraBold",
+  font-style: "Regular",
+  line-height: 0.95,
+  letter-spacing: -2.5%
+}
+
+export display30 = text {
+  left: 0px,
+  top: 400px,
+  fill: c.colors.cream,
+  contents: "DISPLAY 30",
+  font-size: 30,
+  font-family: "Barlow Condensed ExtraBold",
+  font-style: "Regular",
+  line-height: 0.95,
+  letter-spacing: -2.5%
+}
+
+export display24 = text {
+  left: 0px,
+  top: 450px,
+  fill: c.colors.cream,
+  contents: "DISPLAY 24",
+  font-size: 24,
+  font-family: "Barlow Condensed ExtraBold",
+  font-style: "Regular",
+  line-height: 0.95,
+  letter-spacing: -2.5%
+}
+
+// Condensed names and titles inside cards.
+export name24 = text {
+  left: 480px,
+  top: 0px,
+  fill: c.colors.cream,
+  contents: "NAME 24",
+  font-size: 24,
+  font-family: "Barlow Condensed",
+  font-style: "Bold",
+  line-height: 1.3333
+}
+
+export name20 = text {
+  left: 480px,
+  top: 50px,
+  fill: c.colors.cream,
+  contents: "NAME 20",
+  font-size: 20,
+  font-family: "Barlow Condensed",
+  font-style: "Bold",
+  line-height: 1.4
+}
+
+export nameSemi20 = text {
+  left: 480px,
+  top: 95px,
+  fill: c.colors.cream,
+  contents: "NAME SEMI 20",
+  font-size: 20,
+  font-family: "Barlow Condensed SemiBold",
+  font-style: "Regular",
+  line-height: 1.4
+}
+
+// Gold text links, such as All teams.
+export textLink = text {
+  left: 480px,
+  top: 140px,
+  fill: c.colors.gold,
+  contents: "TEXT LINK →",
+  font-size: 16,
+  font-family: "Barlow Condensed SemiBold",
+  font-style: "Regular",
+  line-height: 1.5,
+  letter-spacing: 5%
+}
+
+// Condensed uppercase detail text, such as match numbers and grounds.
+export meta14 = text {
+  left: 480px,
+  top: 180px,
+  fill: c.colors.muted,
+  contents: "META 14",
+  font-size: 14,
+  font-family: "Barlow Condensed Medium",
+  font-style: "Regular",
+  line-height: 1.4286,
+  letter-spacing: 5%
+}
+
+export meta16 = text {
+  left: 480px,
+  top: 215px,
+  fill: c.colors.muted,
+  contents: "META 16",
+  font-size: 16,
+  font-family: "Barlow Condensed Medium",
+  font-style: "Regular",
+  line-height: 1.5,
+  letter-spacing: 20%
+}
+
+export body18 = text {
+  left: 480px,
+  top: 260px,
+  fill: c.tints.cream-75,
+  contents: "Body 18",
+  font-size: 18,
+  font-family: "Barlow",
+  font-style: "Regular",
+  line-height: 1.5556
+}
+
+export body16 = text {
+  left: 480px,
+  top: 300px,
+  fill: c.tints.cream-75,
+  contents: "Body 16",
+  font-size: 16,
+  font-family: "Barlow",
+  font-style: "Regular",
+  line-height: 1.5
+}
+
+export body14 = text {
+  left: 480px,
+  top: 340px,
+  fill: c.colors.muted,
+  contents: "Body 14",
+  font-size: 14,
+  font-family: "Barlow",
+  font-style: "Regular",
+  line-height: 1.4286
+}

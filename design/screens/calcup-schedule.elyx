@@ -1,0 +1,1023 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Crest.elyx" as crests
+import "design/components/ScheduleSlot.elyx" as slots
+import "design/components/TeamSide.elyx" as sides
+import "design/components/SectionHeading.elyx" as headings
+import "design/components/NavItem.elyx" as nav
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "design/blocks/Footer.elyx" as footers
+import "design/blocks/PageHeader.elyx" as pageHeaders
+
+@variants(calcupScheduleMobile)
+export calcupSchedule = frame {
+  meta: {code: "src/pages/tournaments/calcup-2027/schedule.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, pageHeader, day1, day2, standings, footer],
+
+  header = frame : headers.calcupHeader {
+    barRow {
+      links {
+        @with-variant(nav.current)
+        scheduleLink {}
+      }
+    }
+  }
+
+  pageHeader = frame : pageHeaders.pageHeader {
+    fill[1].radial-gradient.ellipse-scale: 3.0833,
+    overrides: [insert(toolbar, after = pageHeaders.pageHeader.copy)],
+
+    copy {
+      intro {
+        contents: "Every team plays the other five once in the league, across two grounds at Anthony W. Ochoa Middle School, Hayward: Anthony 1 and Anthony 2. The top three go through: 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final. All times are Pacific."
+      }
+
+      titles {
+        title {
+          contents: "SCHEDULE"
+        }
+
+        eyebrow {
+          contents: "FIXTURES · MARCH 20–21, 2027"
+        }
+      }
+    }
+  }
+
+  day1 = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column}},
+    padding: [56px, 0px, 0px],
+    children: [titleRow, grounds, slots1],
+
+    titleRow = frame {
+      width: 100%,
+      layout: {stack: {align-items: .end, item-gap: 16px}},
+      border: {color: c.colors.line, sides: .bottom},
+      padding: [0px, 0px, 17px],
+      children: [title, date],
+
+      title = text : t.display36 {
+        contents: "DAY 1"
+      }
+
+      date = text {
+        fill: c.colors.gold,
+        contents: "SATURDAY, MARCH 20",
+        font-size: 20,
+        font-family: "Barlow Condensed Medium",
+        font-style: "Regular",
+        line-height: 1.4,
+        letter-spacing: 5%
+      }
+    }
+
+    grounds = frame {
+      width: 1104px,
+      layout: {stack: {item-gap: 16px}},
+      padding: [32px, 0px, 12px, 144px],
+      children: [first, second],
+
+      first = text : t.eyebrow {
+        width: 472px,
+        contents: "ANTHONY 1"
+      }
+
+      second = text : t.eyebrow {
+        width: 472px,
+        contents: "ANTHONY 2"
+      }
+    }
+
+    slots1 = frame {
+      layout: {stack: {direction: .column}},
+      children: [at0800, at1005, at1210, at1415, at1620],
+
+      at0800 = frame : slots.slot {
+        rail {
+          matches {
+            second {
+              teams {
+                @with-variant(sides.awayTitans)
+                teamB {}
+              }
+            }
+
+            first {
+              teams {
+                @with-variant(sides.awayValkyries)
+                teamB {}
+
+                @with-variant(sides.homeWarriors)
+                teamA {}
+              }
+            }
+          }
+        }
+      }
+
+      at1005 = frame : slots.slot {
+        rail {
+          matches {
+            second {
+              teams {
+                @with-variant(sides.awaySharks)
+                teamB {}
+
+                @with-variant(sides.homeWarriors)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 4"
+                }
+              }
+            }
+
+            first {
+              teams {
+                @with-variant(sides.awayRoyals)
+                teamB {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 3"
+                }
+              }
+            }
+          }
+        }
+
+        clockColumn {
+          until {
+            contents: "to 11:55 AM"
+          }
+
+          clock {
+            hour {
+              contents: "10:05"
+            }
+          }
+        }
+      }
+
+      at1210 = frame : slots.slot {
+        rail {
+          matches {
+            second {
+              teams {
+                @with-variant(sides.awayRoyals)
+                teamB {}
+
+                @with-variant(sides.homeSharks)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 6"
+                }
+              }
+            }
+
+            first {
+              teams {
+                @with-variant(sides.awayTitans)
+                teamB {}
+
+                @with-variant(sides.homeValkyries)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 5"
+                }
+              }
+            }
+          }
+        }
+
+        clockColumn {
+          until {
+            contents: "to 2:00 PM"
+          }
+
+          clock {
+            half {
+              contents: "PM"
+            }
+
+            hour {
+              contents: "12:10"
+            }
+          }
+        }
+      }
+
+      at1415 = frame : slots.slot {
+        rail {
+          matches {
+            second {
+              teams {
+                @with-variant(sides.awayTitans)
+                teamB {}
+
+                @with-variant(sides.homeWarriors)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 8"
+                }
+              }
+            }
+
+            first {
+              teams {
+                @with-variant(sides.awaySharks)
+                teamB {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 7"
+                }
+              }
+            }
+          }
+        }
+
+        clockColumn {
+          until {
+            contents: "to 4:05 PM"
+          }
+
+          clock {
+            half {
+              contents: "PM"
+            }
+
+            hour {
+              contents: "2:15"
+            }
+          }
+        }
+      }
+
+      at1620 = frame : slots.slot {
+        rail {
+          padding-bottom: 0px,
+
+          matches {
+            overrides: [
+              insert(freeGround, after = slots.slot.rail.matches.first),
+              remove(slots.slot.rail.matches.second)
+            ],
+
+            first {
+              teams {
+                @with-variant(sides.awayRoyals)
+                teamB {}
+
+                @with-variant(sides.homeValkyries)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 9"
+                }
+              }
+            }
+          }
+        }
+
+        clockColumn {
+          until {
+            contents: "to 6:10 PM"
+          }
+
+          clock {
+            half {
+              contents: "PM"
+            }
+
+            hour {
+              contents: "4:20"
+            }
+          }
+        }
+      }
+    }
+  }
+
+  day2 = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column}},
+    padding: [56px, 0px, 0px],
+    children: [titleRow, grounds, slots2],
+
+    titleRow = frame {
+      width: 100%,
+      layout: {stack: {align-items: .end, item-gap: 16px}},
+      border: {color: c.colors.line, sides: .bottom},
+      padding: [0px, 0px, 17px],
+      children: [title, date],
+
+      title = text : t.display36 {
+        contents: "DAY 2"
+      }
+
+      date = text {
+        fill: c.colors.gold,
+        contents: "SUNDAY, MARCH 21",
+        font-size: 20,
+        font-family: "Barlow Condensed Medium",
+        font-style: "Regular",
+        line-height: 1.4,
+        letter-spacing: 5%
+      }
+    }
+
+    grounds = frame {
+      width: 1104px,
+      layout: {stack: {item-gap: 16px}},
+      padding: [32px, 0px, 12px, 144px],
+      children: [first, second],
+
+      first = text : t.eyebrow {
+        width: 472px,
+        contents: "ANTHONY 1"
+      }
+
+      second = text : t.eyebrow {
+        width: 472px,
+        contents: "ANTHONY 2"
+      }
+    }
+
+    slots2 = frame {
+      layout: {stack: {direction: .column}},
+      children: [sun0800, sun1005, sun1210, semi, final],
+
+      sun0800 = frame : slots.slot {
+        rail {
+          matches {
+            second {
+              teams {
+                @with-variant(sides.homeValkyries)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 11"
+                }
+              }
+            }
+
+            first {
+              teams {
+                @with-variant(sides.awayRoyals)
+                teamB {}
+
+                @with-variant(sides.homeTitans)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 10"
+                }
+              }
+            }
+          }
+        }
+      }
+
+      sun1005 = frame : slots.slot {
+        rail {
+          matches {
+            second {
+              teams {
+                @with-variant(sides.awaySharks)
+                teamB {}
+
+                @with-variant(sides.homeValkyries)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 13"
+                }
+              }
+            }
+
+            first {
+              teams {
+                @with-variant(sides.awayRoyals)
+                teamB {}
+
+                @with-variant(sides.homeWarriors)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 12"
+                }
+              }
+            }
+          }
+        }
+
+        clockColumn {
+          until {
+            contents: "to 11:55 AM"
+          }
+
+          clock {
+            hour {
+              contents: "10:05"
+            }
+          }
+        }
+      }
+
+      sun1210 = frame : slots.slot {
+        rail {
+          matches {
+            second {
+              teams {
+                @with-variant(sides.homeWarriors)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 15"
+                }
+              }
+            }
+
+            first {
+              teams {
+                @with-variant(sides.awayTitans)
+                teamB {}
+
+                @with-variant(sides.homeSharks)
+                teamA {}
+              }
+
+              header {
+                number {
+                  contents: "MATCH 14"
+                }
+              }
+            }
+          }
+        }
+
+        clockColumn {
+          until {
+            contents: "to 2:00 PM"
+          }
+
+          clock {
+            half {
+              contents: "PM"
+            }
+
+            hour {
+              contents: "12:10"
+            }
+          }
+        }
+      }
+
+      semi = frame : slots.knockoutSlot {}
+
+      final = frame : slots.knockoutSlot {
+        clockColumn {
+          clock {
+            hour {
+              contents: "4:30"
+            }
+          }
+
+          until {
+            contents: "to 6:20 PM"
+          }
+        }
+
+        rail {
+          match1 {
+            header {
+              stage {
+                label {
+                  contents: "FINAL"
+                }
+              }
+
+              number {
+                contents: "ANTHONY 1 · MATCH 17"
+              }
+            }
+
+            teams {
+              teamA {
+                badge {
+                  place {
+                    contents: "1st"
+                  }
+                }
+
+                name {
+                  contents: "1ST IN LEAGUE"
+                }
+              }
+
+              teamB {
+                name {
+                  contents: "SEMI-FINAL WINNER"
+                }
+
+                badge {
+                  place {
+                    contents: "SF1"
+                  }
+                }
+              }
+            }
+          }
+
+          padding-top: 0px,
+          padding-left: 33px,
+          padding-bottom: 0px,
+          padding-right: 0px
+        }
+      }
+    }
+  }
+
+  standings = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    padding: [80px, 0px, 96px],
+    children: [heading, note, tableWrap],
+
+    heading = frame : headings.sectionHeadingSmall {
+      eyebrow {
+        contents: "POINTS TABLE"
+      }
+
+      title {
+        contents: "LEAGUE STANDINGS"
+      }
+    }
+
+    note = text : t.body16 {
+      contents: "Win 2 · Tie or no result 1 · Loss 0. Teams level on points are separated by net run rate, then head-to-head. The top three go through to the knockouts.",
+      fill[0].color: c.colors.muted
+    }
+
+    tableWrap = frame {
+      layout: {stack: {direction: .column}},
+      padding: [20px, 0px, 0px],
+      children: table,
+
+      table = frame {
+        width: 1104px,
+        layout: {stack: {direction: .column}},
+        fill: c.colors.panel,
+        border: c.colors.line,
+        corner-radius: 16px,
+        overflow: .clip,
+        padding: 1px,
+        children: [
+          caption,
+          columnHeads,
+          giants,
+          sharks,
+          valkyries,
+          warriors,
+          royals,
+          titans
+        ],
+
+        caption = frame {
+          width: 100%,
+          layout: {stack: {}},
+          border: {color: c.colors.line, sides: .bottom},
+          padding: [16px, 20px, 17px],
+          children: title,
+
+          title = text : t.name24 {
+            contents: "LEAGUE TABLE"
+          }
+        }
+
+        columnHeads = frame {
+          width: 100%,
+          layout: {stack: {}},
+          padding: [12px, 0px],
+          children: [club, played, won, lost, noResult, runRate, points],
+
+          club = frame {
+            width: 474px,
+            layout: {stack: {}},
+            padding: [0px, 20px],
+            children: label,
+
+            label = text : t.eyebrow {
+              contents: "TEAM",
+              letter-spacing: 10%,
+              fill[0].color: c.colors.muted
+            }
+          }
+
+          played = text : t.eyebrow {
+            width: 76px,
+            contents: "P",
+            letter-spacing: 10%,
+            align: .center,
+            fill[0].color: c.colors.muted
+          }
+
+          won = text : t.eyebrow {
+            width: 84px,
+            contents: "W",
+            letter-spacing: 10%,
+            align: .center,
+            fill[0].color: c.colors.muted
+          }
+
+          lost = text : t.eyebrow {
+            width: 76px,
+            contents: "L",
+            letter-spacing: 10%,
+            align: .center,
+            fill[0].color: c.colors.muted
+          }
+
+          noResult = text : t.eyebrow {
+            width: 101px,
+            contents: "NR",
+            letter-spacing: 10%,
+            align: .center,
+            fill[0].color: c.colors.muted
+          }
+
+          runRate = text : t.eyebrow {
+            width: 169px,
+            contents: "NRR",
+            letter-spacing: 10%,
+            align: .center,
+            fill[0].color: c.colors.muted
+          }
+
+          points = text : t.eyebrow {
+            width: 122px,
+            contents: "PTS",
+            letter-spacing: 10%,
+            align: .center,
+            fill[0].color: c.colors.muted
+          }
+        }
+
+        giants = frame : slots.standingsRow {}
+
+        sharks = frame : slots.standingsRow {
+          club {
+            name {
+              contents: "SHARKS"
+            }
+
+            @with-variant(crests.sharksMark)
+            crest {}
+          }
+        }
+
+        valkyries = frame : slots.standingsRow {
+          club {
+            name {
+              contents: "VALKYRIES"
+            }
+
+            @with-variant(crests.valkyriesMark)
+            crest {}
+          }
+        }
+
+        warriors = frame : slots.standingsRow {
+          club {
+            name {
+              contents: "WARRIORS"
+            }
+
+            @with-variant(crests.warriorsMark)
+            crest {}
+          }
+        }
+
+        royals = frame : slots.standingsRow {
+          club {
+            name {
+              contents: "LA ROYALS"
+            }
+
+            @with-variant(crests.royalsMark)
+            crest {}
+          }
+        }
+
+        titans = frame : slots.standingsRow {
+          club {
+            name {
+              contents: "OC TITANS"
+            }
+
+            @with-variant(crests.titansMark)
+            crest {}
+          }
+        }
+      }
+    }
+  }
+
+  footer = frame : footers.siteFooter {}
+
+  toolbar = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [jumps, teamFilter],
+
+    jumps = frame {
+      layout: {stack: {item-gap: 12px}},
+      children: [dayOne, dayTwo, standingsJump],
+
+      dayOne = frame : buttons.ghostToolbar {
+        label {
+          contents: "DAY 1 · SATURDAY"
+        }
+      }
+
+      dayTwo = frame : buttons.ghostToolbar {
+        label {
+          contents: "DAY 2 · SUNDAY"
+        }
+      }
+
+      standingsJump = frame : buttons.ghostToolbar {
+        label {
+          contents: "STANDINGS"
+        }
+      }
+    }
+
+    teamFilter = frame {
+      layout: {stack: {align-items: .center, item-gap: 12px}},
+      children: [filterLabel, select],
+
+      filterLabel = text : t.meta16 {
+        contents: "TEAM",
+        letter-spacing: 5%
+      }
+
+      select = frame {
+        width: 114px,
+        height: 39px,
+        layout: {stack: {justify-content: .space-between, align-items: .center}},
+        fill: c.colors.panel,
+        border: c.colors.line,
+        corner-radius: 999px,
+        padding: [0px, 16px],
+        children: [choice, chevron],
+
+        choice = text {
+          fill: c.colors.cream,
+          contents: "ALL TEAMS",
+          font-size: 16,
+          font-family: "Barlow Condensed Medium",
+          font-style: "Regular",
+          line-height: 1.5,
+          letter-spacing: 2.5%
+        }
+
+        chevron = text : t.body14 {
+          contents: "⌄",
+          fill[0].color: c.colors.cream
+        }
+      }
+    }
+  }
+
+  freeGround = frame {
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    border: {color: c.colors.line, dash: [3px, 3px]},
+    corner-radius: 16px,
+    children: freeLabel,
+
+    freeLabel = text : t.body14 {
+      contents: "No match on Anthony 2"
+    }
+  }
+}
+
+// The Schedule on phones.
+@context(media="mobile")
+export calcupScheduleMobile = frame : calcupSchedule {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  standings {
+    width: 358px,
+
+    tableWrap {
+      table {
+        width: 358px,
+
+        @with-variant(slots.standingsRowMobile)
+        titans {}
+
+        @with-variant(slots.standingsRowMobile)
+        royals {}
+
+        @with-variant(slots.standingsRowMobile)
+        warriors {}
+
+        @with-variant(slots.standingsRowMobile)
+        valkyries {}
+
+        @with-variant(slots.standingsRowMobile)
+        sharks {}
+
+        @with-variant(slots.standingsRowMobile)
+        giants {}
+
+        columnHeads {
+          width: 356px,
+
+          points {
+            width: 46px
+          }
+
+          runRate {
+            width: 60px
+          }
+
+          noResult {
+            width: 32px
+          }
+
+          lost {
+            width: 28px
+          }
+
+          won {
+            width: 28px
+          }
+
+          played {
+            width: 28px
+          }
+
+          club {
+            width: 134px,
+            padding-left: 16px,
+            padding-right: 0px
+          }
+        }
+
+        caption {
+          width: 356px,
+          padding-left: 16px,
+          padding-right: 16px
+        }
+      }
+    }
+
+    note {
+      width: 100%
+    }
+
+    heading {
+      width: 100%,
+
+      title {
+        width: 100%
+      }
+    }
+  }
+
+  day2 {
+    width: 358px,
+
+    slots2 {
+      padding-top: 24px,
+      padding-left: 0px,
+      padding-bottom: 0px,
+      padding-right: 0px,
+
+      @with-variant(slots.knockoutSlotMobile)
+      final {
+        padding-bottom: 0px
+      }
+
+      @with-variant(slots.knockoutSlotMobile)
+      semi {}
+
+      @with-variant(slots.slotMobile)
+      sun1210 {}
+
+      @with-variant(slots.slotMobile)
+      sun1005 {}
+
+      @with-variant(slots.slotMobile)
+      sun0800 {}
+    }
+
+    grounds {
+      display: .none
+    }
+  }
+
+  day1 {
+    width: 358px,
+
+    slots1 {
+      padding-top: 24px,
+      padding-left: 0px,
+      padding-bottom: 0px,
+      padding-right: 0px,
+
+      @with-variant(slots.slotMobile)
+      at1620 {
+        rail {
+          matches {
+            freeGround {
+              display: .none
+            }
+          }
+        }
+
+        padding-bottom: 0px
+      }
+
+      @with-variant(slots.slotMobile)
+      at1415 {}
+
+      @with-variant(slots.slotMobile)
+      at1210 {}
+
+      @with-variant(slots.slotMobile)
+      at1005 {}
+
+      @with-variant(slots.slotMobile)
+      at0800 {}
+    }
+
+    grounds {
+      display: .none
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderMobile)
+  pageHeader {
+    toolbar {
+      teamFilter {
+        right: 0px,
+        bottom: 2px,
+        ignore-stack: .true
+      }
+
+      jumps {
+        width: 100%,
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 12px
+      }
+
+      layout.stack.justify-content: .start,
+      layout.stack.align-items: .start
+    }
+  }
+
+  @with-variant(headers.calcupHeaderMobile)
+  header {}
+}

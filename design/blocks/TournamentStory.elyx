@@ -1,0 +1,274 @@
+import "design/tokens/colors.elyx" as colors
+import "design/components/Type.elyx" as Type
+import "design/components/NavItem.elyx" as NavItem
+import "design/blocks/Header.elyx" as Header
+import "design/blocks/Footer.elyx" as Footer
+import "design/components/SectionHeading.elyx" as SectionHeading
+import "design/components/PagerCard.elyx" as PagerCard
+import "design/components/Stat.elyx" as Stat
+import "src/assets/kings/chicago-2025.webp" as chicago-2025
+
+// The page for a past tournament. Each story in design/screens is an instance of it, as the site builds them all from [slug].astro.
+export tournamentStory = frame {
+  meta: {code: "src/pages/tournaments/[slug].astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: colors.colors.ink,
+  overflow: .clip,
+  children: [header, hero, facts, storyRow, pager, footer],
+
+  header = frame : Header.kingsHeader {
+    bar {
+      links {
+        @with-variant(NavItem.current)
+        tournamentsLink {}
+      }
+    }
+  }
+
+  hero = frame {
+    width: 1440px,
+    layout: {stack: {align-items: .center, item-gap: 40px}},
+    fill: [
+      {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [stop(0%, colors.tints.glow-top), stop(85%, colors.colors.ink)]
+        }
+      },
+      {
+        radial-gradient: {
+          at: point(50%, 0%),
+          angle: 180deg,
+          radius: [60%, 157%],
+          stops: [
+            stop(0%, colors.tints.glow-light),
+            stop(70%, colors.tints.glow-clear)
+          ]
+        }
+      }
+    ],
+    border: {color: colors.colors.line, sides: .bottom},
+    padding: [64px, 168px, 65px],
+    children: [copy, photo],
+
+    copy = frame {
+      width: 507px,
+      layout: {stack: {direction: .column, item-gap: 22px}},
+      children: [back, titles, result, summary],
+
+      back = text : Type.eyebrow {
+        contents: "← ALL TOURNAMENTS",
+        fill[0].color: colors.tints.cream-70
+      }
+
+      titles = frame {
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [league, title],
+
+        league = text : Type.eyebrow {
+          contents: "SAIFEE CRICKET LEAGUE (SCL)"
+        }
+
+        title = text : Type.display96 {
+          contents: "CHICAGO 2025"
+        }
+      }
+
+      result = frame {
+        layout: {stack: {}},
+        fill: colors.colors.gold,
+        corner-radius: 999px,
+        padding: [6px, 16px],
+        children: label,
+
+        label = text {
+          fill: colors.colors.espresso,
+          contents: "🏆 CHAMPIONS",
+          font-size: 20,
+          font-family: "Barlow Condensed",
+          font-style: "Bold",
+          line-height: 1.4,
+          letter-spacing: 10%
+        }
+      }
+
+      summary = text : Type.body18 {
+        width: 100%,
+        contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket League in Chicago.",
+        fill[0].color: colors.tints.cream-80
+      }
+    }
+
+    photo = frame {
+      width: 557px,
+      height: 420px,
+      fill: {image: {ref: chicago-2025}},
+      border: colors.tints.gold-30,
+      shadow: {
+        drop-shadow: {
+          color: rgb(0%, 0%, 0%, 25.098%),
+          offset: point(0px, 25px),
+          blur-radius: 50px,
+          spread: -12px
+        }
+      },
+      corner-radius: 16px
+    }
+  }
+
+  facts = frame {
+    width: 1440px,
+    layout: {stack: {}},
+    fill: colors.tints.band,
+    border: {color: colors.colors.line, sides: .bottom},
+    padding: [0px, 168px, 1px],
+    children: [dateFact, placeFact, resultFact],
+
+    dateFact = frame : Stat.fact {}
+
+    placeFact = frame : Stat.fact {
+      label {
+        contents: "WHERE"
+      }
+
+      figure {
+        contents: "CHICAGO, IL"
+      }
+    }
+
+    resultFact = frame : Stat.fact {
+      border[0]: .nil,
+
+      figure {
+        contents: "CHAMPIONS"
+      }
+
+      label {
+        contents: "RESULT"
+      }
+    }
+  }
+
+  storyRow = frame {
+    width: 1104px,
+    layout: {stack: {item-gap: 40px}},
+    padding: [56px, 0px, 64px],
+    children: [story, awards],
+
+    story = frame {
+      width: 744px,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      children: [heading, placeholder],
+
+      heading = frame : SectionHeading.sectionHeadingSmall {
+        eyebrow {
+          contents: "THE STORY"
+        }
+
+        title {
+          contents: "HOW IT WENT"
+        }
+      }
+
+      placeholder = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        border: {color: colors.colors.line, dash: [3px, 3px]},
+        corner-radius: 16px,
+        padding: 33px,
+        children: [title, body],
+
+        title = text : Type.nameSemi20 {
+          contents: "WRITE-UP COMING SOON",
+          letter-spacing: 2.5%,
+          fill[0].color: colors.tints.cream-80
+        }
+
+        body = text : Type.body16 {
+          width: 100%,
+          contents: "Match-by-match highlights, the final, standout performances and what the trip meant to the team. Have a memory or photo from Chicago 2025? Send it to the team.",
+          fill[0].color: colors.colors.muted
+        }
+      }
+    }
+
+    awards = frame {
+      width: 320px,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      fill: colors.colors.panel,
+      border: colors.colors.line,
+      corner-radius: 16px,
+      padding: 25px,
+      children: [title, list],
+
+      title = text : Type.display30 {
+        contents: "AWARDS"
+      }
+
+      list = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: [mvp, bestBowler],
+
+        mvp = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          border: {color: colors.colors.line, sides: .bottom},
+          padding: [12px, 0px, 13px],
+          children: [award, player],
+
+          award = text : Type.eyebrowSmall {
+            contents: "MVP"
+          }
+
+          player = text {
+            fill: colors.colors.cream,
+            contents: "MUFFADDAL DAGINAWALA",
+            font-size: 24,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.3333
+          }
+        }
+
+        bestBowler = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          padding: [12px, 0px],
+          children: [award, player],
+
+          award = text : Type.eyebrowSmall {
+            contents: "BEST BOWLER"
+          }
+
+          player = text {
+            fill: colors.colors.cream,
+            contents: "MUFFADDAL DAGINAWALA",
+            font-size: 24,
+            font-family: "Barlow Condensed SemiBold",
+            font-style: "Regular",
+            line-height: 1.3333
+          }
+        }
+      }
+    }
+  }
+
+  pager = frame {
+    width: 1104px,
+    layout: {stack: {justify-content: .end, item-gap: 16px}},
+    padding: [0px, 0px, 96px],
+    children: [earlier, later],
+
+    earlier = frame : PagerCard.earlierTournament {
+      display: .none
+    }
+
+    later = frame : PagerCard.laterTournament {}
+  }
+
+  footer = frame : Footer.siteFooter {}
+}
