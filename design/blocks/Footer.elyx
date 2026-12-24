@@ -203,7 +203,7 @@ export siteFooter = frame {
     children: legal,
 
     legal = text : t.body14 {
-      contents: "© 2026 Bay Area Kings · Community cricket in the Bay Area"
+      contents: "© 2026 Bay Area Kings"
     }
   }
 

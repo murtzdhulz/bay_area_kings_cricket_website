@@ -325,12 +325,12 @@ export calcupOverview = frame {
     children: [overs, teamCount, days, cup],
 
     overs = frame : stats.stat {
-      figure {
-        contents: "T10"
-      }
-
       label {
         contents: "TEN OVERS A SIDE"
+      }
+
+      figure {
+        contents: "T 10"
       }
     }
 
