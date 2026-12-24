@@ -93,7 +93,7 @@ export siteFooter = frame {
       }
 
       scoresLink = text : t.body16 {
-        contents: "Scores on CricTrack ↗",
+        contents: "Scores on CalCup Scorer ↗",
         fill[0].color: c.tints.cream-80
       }
     }

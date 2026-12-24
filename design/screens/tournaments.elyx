@@ -97,9 +97,9 @@ export tournaments = frame {
     }
 
     source = text : t.body14 {
-      contents: "Results are team-reported. Community scorecards on CricTrack ↗",
+      contents: "Results are team-reported. Community scorecards on CalCup Scorer ↗",
       subrange[0].fill[0].color: c.colors.gold,
-      subrange[0].range: [27, 62]
+      subrange[0].range: [27, 66]
     }
   }
 
