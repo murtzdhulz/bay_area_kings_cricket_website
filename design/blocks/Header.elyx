@@ -9,7 +9,6 @@ import "src/assets/brand/calcup-mark.svg" as calcupMark
 import "src/assets/brand/umoor-sehhat-emblem.png" as umoorEmblem
 import "design/components/MenuButton.elyx" as menus
 
-// Header on the Bay Area Kings pages.
 @variants(kingsHeaderMobile)
 export kingsHeader = frame {
   meta: {code: "src/components/Header.astro"},
@@ -186,8 +185,8 @@ export calcupHeader = frame {
     children: [logo, wordmark],
 
     logo = asset {
-      width: 36px,
-      height: 36px,
+      width: 73px,
+      height: 42px,
       contents: calcupMark,
       sizing: .fit
     }
