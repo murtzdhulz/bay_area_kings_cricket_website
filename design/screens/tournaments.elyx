@@ -1,5 +1,4 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/Type.elyx" as t
 import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
@@ -59,7 +58,7 @@ export tournaments = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 28px}},
     padding: [80px, 0px, 0px],
-    children: [heading, grid, source],
+    children: [heading, grid],
 
     heading = frame : headings.sectionHeading {
       eyebrow {
@@ -94,12 +93,6 @@ export tournaments = frame {
       third = frame : cards.chicago2025 {
         width: .auto
       }
-    }
-
-    source = text : t.body14 {
-      contents: "Results are team-reported. Community scorecards on CalCup Scorer ↗",
-      subrange[0].fill[0].color: c.colors.gold,
-      subrange[0].range: [27, 66]
     }
   }
 
@@ -174,10 +167,6 @@ export tournamentsMobile = frame : tournaments {
 
   results {
     width: 358px,
-
-    source {
-      width: 100%
-    }
 
     heading {
       width: 100%,
