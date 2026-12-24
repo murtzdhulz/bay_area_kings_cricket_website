@@ -5,7 +5,7 @@
   "players": [
     {"name": "Abdul Kadir Kapadia", "role": "Bowler", "calcup": "Abdul Kader Kapadia"},
     {"name": "Adnan Plumber", "role": "Batsman", "calcup": "Adnan Plumber"},
-    {"name": "Asif Garhi", "role": "Batsman"},
+    {"name": "Asif Garhi", "role": "Batsman", "photo": "asif-garhi.webp"},
     {"name": "Aziz Khilawala", "role": "All-rounder", "calcup": "Aziz Khilawala"},
     {"name": "Haider Raja", "role": "Batsman", "calcup": "Haider Raja"},
     {"name": "Hakim Neemuchwala", "role": "Batsman"},

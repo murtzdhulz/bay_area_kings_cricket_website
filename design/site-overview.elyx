@@ -108,13 +108,7 @@ kingsHome = frame : homeScreen.kingsHome {
 
 kingsTeam = frame : teamScreen.team {
   left: 1760px,
-  top: 7900px,
-
-  roster {
-    source {
-      display: .none
-    }
-  }
+  top: 7900px
 }
 
 kingsJourney = frame : journeyScreen.journey {

@@ -29,6 +29,7 @@ import "src/assets/players/hatim-mallu.webp" as hatimMalluPhoto
 import "src/assets/players/mohammed-khambaty.webp" as mohammedPhoto
 import "src/assets/players/murtaza-partapurwala.webp" as partapurwalaPhoto
 import "src/assets/players/mustafa-motiwala.webp" as motiwalaPhoto
+import "src/assets/kings/players/asif-garhi.webp" as asifPhoto
 
 @variants(teamMobile)
 export team = frame {
@@ -167,20 +168,22 @@ export team = frame {
         }
       }
 
-      p03 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "AG"
-          }
+      p03 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: asifPhoto
         }
 
         info {
-          name {
-            contents: "ASIF GARHI"
+          details {
+            contents: "Batter"
           }
 
-          role {
-            contents: "Batter"
+          nameRow {
+            name {
+              contents: "ASIF GARHI"
+            }
           }
         }
       }
