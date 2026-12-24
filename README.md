@@ -50,6 +50,10 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 
 If a content file has a mistake (missing field, misspelt status), `npm run build` stops and says which file and field.
 
+### Checking the site against the designs
+
+`design/` holds an Elyx design of every page, desktop and phone. Before pushing, run the **Check site against design** workflow in Elyx (`.agents/elyx/workflows/check-site-against-design.md`). It captures the built site with `scripts/capture-site.mjs` and lists every difference in wording, text size, color and layout. When you add a page, add it to the list at the top of that script and to both overview files in `design/`.
+
 ### Adding a tournament
 
 Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), and fill in the fields. To add a photo, put it in `src/assets/kings/` and set `"image": "../../assets/kings/<file>"` plus `imageAlt`. When an upcoming tournament is done, change `status` to `past` and add `result`, `outcome` and `honours`.
