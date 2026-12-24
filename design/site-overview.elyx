@@ -91,19 +91,7 @@ teamTitans = frame : titansScreen.teamTitans {
 // Row 3: Bay Area Kings pages.
 kingsHome = frame : homeScreen.kingsHome {
   left: 0px,
-  top: 7900px,
-
-  supportWrap {
-    support {
-      copy {
-        heading {
-          eyebrow {
-            display: .none
-          }
-        }
-      }
-    }
-  }
+  top: 7900px
 }
 
 kingsTeam = frame : teamScreen.team {

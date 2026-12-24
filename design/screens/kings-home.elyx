@@ -455,6 +455,7 @@ export kingsHome = frame {
 
         heading = frame : headings.sectionHeading {
           eyebrow {
+            display: .none,
             contents: "SUPPORT THE NEXT INNINGS"
           }
 
