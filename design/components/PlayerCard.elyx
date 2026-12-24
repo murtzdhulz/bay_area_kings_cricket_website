@@ -8,7 +8,8 @@ import "src/assets/players/haider-raja.webp" as samplePhoto
   valkyriesPlayer,
   warriorsPlayer,
   royalsPlayer,
-  titansPlayer
+  titansPlayer,
+  kingsPlayer
 )
 export playerCard = frame {
   left: 0px,
@@ -138,7 +139,7 @@ export titansPlayer = frame : playerCard {
   }
 }
 
-// A Bay Area Kings player on the Team page: initials until photos arrive.
+// A Bay Area Kings player who isn't in a CalCup squad: initials, name and role.
 export rosterCard = frame {
   left: 0px,
   top: 320px,
@@ -167,15 +168,38 @@ export rosterCard = frame {
   }
 
   info = frame {
+    width: 100%,
     layout: {stack: {direction: .column, item-gap: 4px}},
     children: [name, role],
 
     name = text : t.nameSemi20 {
-      contents: "AZIZ KHILAWALA"
+      width: 100%,
+      contents: "AZIZ KHILAWALA",
+      line-height: 1.25
     }
 
     role = text : t.body14 {
       contents: "All-rounder"
+    }
+  }
+}
+
+// A Bay Area Kings player on the Team page, with the photo and details from their CalCup squad. The jersey number is hidden: it belongs to the CalCup team.
+export kingsPlayer = frame : playerCard {
+  left: 300px,
+  top: 320px,
+
+  photo {
+    border[0].color: c.tints.gold-50,
+    border[0].width: 2px,
+    border[1]: .nil
+  }
+
+  info {
+    nameRow {
+      number {
+        display: .none
+      }
     }
   }
 }

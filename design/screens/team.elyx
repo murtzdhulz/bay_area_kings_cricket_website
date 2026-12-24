@@ -1,10 +1,34 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 import "design/components/PlayerCard.elyx" as players
+import "src/assets/players/haider-raja.webp" as haiderPhoto
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
+import "src/assets/players/khouzema-unchwaniwala.webp" as khouzemaPhoto
+import "src/assets/players/hussain-ali.webp" as hussainAliPhoto
+import "src/assets/players/huzaifa-galely.webp" as huzaifaPhoto
+import "src/assets/players/moiz-sonasath.webp" as moizPhoto
+import "src/assets/players/mufaddal-jhaveri.webp" as mufaddalPhoto
+import "src/assets/players/mustansir-lokhandwala.webp" as mustansirPhoto
+import "src/assets/players/hatim-kapdawala.webp" as hatimKapdawalaPhoto
+import "src/assets/players/adnan-plumber.webp" as adnanPhoto
+import "src/assets/players/huzefa-amreliwala.webp" as huzefaPhoto
+import "src/assets/players/idrees-husain-mukadam.webp" as idreesPhoto
+import "src/assets/players/muffadal-daginawala.webp" as daginawalaPhoto
+import "src/assets/players/muffadal-lakadawala.webp" as lakadawalaPhoto
+import "src/assets/players/hussain-khandwala.webp" as hussainKhandwalaPhoto
+import "src/assets/players/mansur-motorwala.webp" as mansurPhoto
+import "src/assets/players/murtaza-chunia.webp" as chuniaPhoto
+import "src/assets/players/mustafa-painter.webp" as painterPhoto
+import "src/assets/players/raj-makda.webp" as rajPhoto
 import "design/blocks/PageHeader.elyx" as pageHeaders
+import "src/assets/players/aziz-khilawala.webp" as azizPhoto
+import "src/assets/players/abdul-kader-kapadia.webp" as abdulPhoto
+import "src/assets/players/hatim-mallu.webp" as hatimMalluPhoto
+import "src/assets/players/mohammed-khambaty.webp" as mohammedPhoto
+import "src/assets/players/murtaza-partapurwala.webp" as partapurwalaPhoto
+import "src/assets/players/mustafa-motiwala.webp" as motiwalaPhoto
 
 @variants(teamMobile)
 export team = frame {
@@ -42,7 +66,7 @@ export team = frame {
       }
 
       intro {
-        contents: "The players who make up Bay Area Kings. Names and roles follow our public CricTrack player profiles."
+        contents: "The players who make up Bay Area Kings."
       }
     }
   }
@@ -60,7 +84,8 @@ export team = frame {
           columns: [1fr, 1fr, 1fr, 1fr],
           column-gap: 12px,
           row-gap: 12px,
-          justify-items: .stretch
+          justify-items: .stretch,
+          align-items: .stretch
         }
       },
       children: [
@@ -92,38 +117,52 @@ export team = frame {
         p26
       ],
 
-      p01 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "AK"
-          }
+      p01 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: abdulPhoto
         }
 
         info {
-          name {
-            contents: "ABDUL KADIR KAPADIA"
+          nameRow {
+            name {
+              contents: "ABDUL KADER KAPADIA"
+            }
+
+            number {
+              contents: "#18"
+            }
           }
 
-          role {
-            contents: "Bowler"
+          details {
+            contents: "All-rounder · Right-hand bat · Right-arm fast"
           }
         }
       }
 
-      p02 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "AP"
-          }
+      p02 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: adnanPhoto
         }
 
         info {
-          name {
-            contents: "ADNAN PLUMBER"
+          nameRow {
+            name {
+              contents: "ADNAN PLUMBER"
+            }
+
+            number {
+              contents: "#10"
+            }
           }
 
-          role {
-            contents: "Batter"
+          details {
+            contents: "Batter · Right-hand bat"
           }
         }
       }
@@ -146,38 +185,44 @@ export team = frame {
         }
       }
 
-      p04 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "AK"
-          }
+      p04 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: azizPhoto
         }
 
         info {
-          name {
-            contents: "AZIZ KHILAWALA"
-          }
+          nameRow {
+            name {
+              contents: "AZIZ KHILAWALA"
+            }
 
-          role {
-            contents: "All-rounder"
+            number {
+              contents: "#26"
+            }
           }
         }
       }
 
-      p05 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "HR"
-          }
+      p05 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: haiderPhoto
         }
 
         info {
-          name {
-            contents: "HAIDER RAJA"
-          }
+          nameRow {
+            name {
+              contents: "HAIDER RAJA"
+            }
 
-          role {
-            contents: "Batter"
+            number {
+              contents: "#5"
+            }
           }
         }
       }
@@ -200,358 +245,463 @@ export team = frame {
         }
       }
 
-      p07 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "HK"
-          }
+      p07 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: hatimKapdawalaPhoto
         }
 
         info {
-          name {
-            contents: "HATIM KAPDA"
+          nameRow {
+            name {
+              contents: "HATIM KAPDAWALA"
+            }
+
+            number {
+              contents: "#07"
+            }
           }
 
-          role {
-            contents: "Bowler"
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
           }
         }
       }
 
-      p08 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "HM"
-          }
+      p08 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: hatimMalluPhoto
         }
 
         info {
-          name {
-            contents: "HATIM MALLU"
-          }
+          nameRow {
+            name {
+              contents: "HATIM MALLU"
+            }
 
-          role {
-            contents: "Batter"
+            number {
+              contents: "#19"
+            }
           }
         }
       }
 
-      p09 = frame : players.rosterCard {
-        info {
-          role {
-            contents: "Bowler"
-          }
+      p09 = frame : players.kingsPlayer {
+        width: .auto,
 
-          name {
-            contents: "HUSAIN ALI RATLAM…"
-          }
+        photo {
+          fill[0].image.ref: hussainAliPhoto
         }
 
-        badge {
-          initials {
-            contents: "HA"
+        info {
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm off spin"
+          }
+
+          nameRow {
+            number {
+              contents: "#30"
+            }
+
+            name {
+              contents: "HUSSAIN ALI"
+            }
           }
         }
       }
 
-      p10 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "H"
-          }
+      p10 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: hussainKhandwalaPhoto
         }
 
         info {
-          name {
-            contents: "HUSSAIN"
+          details {
+            contents: "All-rounder · Left-hand bat · Left-arm medium"
           }
 
-          role {
-            contents: "Batter"
+          nameRow {
+            number {
+              contents: "#111"
+            }
+
+            name {
+              contents: "HUSSAIN KHANDWALA"
+            }
           }
         }
       }
 
-      p11 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "HG"
-          }
+      p11 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: huzaifaPhoto
         }
 
         info {
-          name {
-            contents: "HUZAIFA GALELY"
+          nameRow {
+            name {
+              contents: "HUZAIFA GALELY"
+            }
+
+            number {
+              contents: "#19"
+            }
           }
 
-          role {
-            contents: "Batter"
+          details {
+            contents: "Wicket-keeper · Right-hand bat"
           }
         }
       }
 
-      p12 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "HA"
-          }
+      p12 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: huzefaPhoto
         }
 
         info {
-          name {
-            contents: "HUZEFA AMRELIWALA"
+          nameRow {
+            name {
+              contents: "HUZEFA AMRELIWALA"
+            }
+
+            number {
+              contents: "#21"
+            }
           }
 
-          role {
-            contents: "Batter"
+          details {
+            contents: "Wicket-keeper · Right-hand bat · Right-arm leg spin"
           }
         }
       }
 
-      p13 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "IM"
-          }
+      p13 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: idreesPhoto
         }
 
         info {
-          name {
-            contents: "IDREES MUKADAM"
-          }
+          nameRow {
+            name {
+              contents: "IDREES HUSAIN MUKADAM"
+            }
 
-          role {
-            contents: "Bowler"
+            number {
+              contents: "#3"
+            }
           }
         }
       }
 
-      p14 = frame : players.rosterCard {
-        info {
-          role {
-            contents: "Batter"
-          }
+      p14 = frame : players.kingsPlayer {
+        width: .auto,
 
-          name {
-            contents: "KHUZEM UNCHWANIW…"
-          }
+        photo {
+          fill: .nil,
+          fill[0].image.ref: khouzemaPhoto
         }
 
-        badge {
-          initials {
-            contents: "KU"
+        info {
+          nameRow {
+            name {
+              contents: "KHOUZEMA UNCHWANIWALA"
+            }
+
+            number {
+              contents: "#786"
+            }
           }
         }
       }
 
-      p15 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "MM"
-          }
+      p15 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: mansurPhoto
         }
 
         info {
-          name {
-            contents: "MANSUR MOTORWALA"
-          }
+          nameRow {
+            name {
+              contents: "MANSUR MOTORWALA"
+            }
 
-          role {
-            contents: "Bowler"
+            number {
+              contents: "#18"
+            }
           }
         }
       }
 
-      p16 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "MK"
-          }
+      p16 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: mohammedPhoto
         }
 
         info {
-          name {
-            contents: "MOHAMMED KHAMBATY"
+          nameRow {
+            name {
+              contents: "MOHAMMED KHAMBATY"
+            }
+
+            number {
+              contents: "#23"
+            }
           }
 
-          role {
-            contents: "Bowler"
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm off spin"
           }
         }
       }
 
-      p17 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "MS"
-          }
+      p17 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: moizPhoto
         }
 
         info {
-          name {
-            contents: "MOIZ SONASATH"
-          }
+          nameRow {
+            name {
+              contents: "MOIZ SONASATH"
+            }
 
-          role {
-            contents: "All-rounder"
+            number {
+              contents: "#53"
+            }
           }
         }
       }
 
-      p18 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "MJ"
-          }
+      p18 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: mufaddalPhoto
         }
 
         info {
-          name {
-            contents: "MUFADDAL JHAVERI"
-          }
+          nameRow {
+            name {
+              contents: "MUFADDAL JHAVERI"
+            }
 
-          role {
-            contents: "Batter"
+            number {
+              contents: "#10"
+            }
           }
         }
       }
 
-      p19 = frame : players.rosterCard {
-        info {
-          name {
-            contents: "MUFFADAL DAGINAWA…"
-          }
+      p19 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: daginawalaPhoto
         }
 
-        badge {
-          initials {
-            contents: "MD"
+        info {
+          nameRow {
+            name {
+              contents: "MUFFADAL DAGINAWALA"
+            }
+
+            number {
+              contents: "#02"
+            }
           }
         }
       }
 
-      p20 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "ML"
-          }
+      p20 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: lakadawalaPhoto
         }
 
         info {
-          name {
-            contents: "MUFFADAL LAKDAWALA"
+          nameRow {
+            name {
+              contents: "MUFFADAL LAKADAWALA"
+            }
+
+            number {
+              contents: "#25"
+            }
           }
 
-          role {
-            contents: "Bowler"
+          details {
+            contents: "All-rounder · Right-hand bat · Right-arm leg spin"
           }
         }
       }
 
-      p21 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "MC"
-          }
+      p21 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: chuniaPhoto
         }
 
         info {
-          name {
-            contents: "MURTAZA CHUNNIA"
+          nameRow {
+            name {
+              contents: "MURTAZA CHUNIA"
+            }
+
+            number {
+              contents: "#25"
+            }
           }
 
-          role {
-            contents: "Batter"
+          details {
+            contents: "Wicket-keeper · Right-hand bat"
           }
         }
       }
 
-      p22 = frame : players.rosterCard {
-        info {
-          role {
-            contents: "Batter"
-          }
+      p22 = frame : players.kingsPlayer {
+        width: .auto,
 
-          name {
-            contents: "MURTAZA PARTAPUR…"
-          }
+        photo {
+          fill: .nil,
+          fill[0].image.ref: partapurwalaPhoto
         }
 
-        badge {
-          initials {
-            contents: "MP"
+        info {
+          nameRow {
+            name {
+              contents: "MURTAZA PARTAPURWALA"
+            }
+
+            number {
+              contents: "#92"
+            }
+          }
+
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
           }
         }
       }
 
-      p23 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "MM"
-          }
+      p23 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: motiwalaPhoto
         }
 
         info {
-          name {
-            contents: "MUSTAFA MOTIWALA"
-          }
+          nameRow {
+            name {
+              contents: "MUSTAFA MOTIWALA"
+            }
 
-          role {
-            contents: "Batter"
+            number {
+              contents: "#23"
+            }
           }
         }
       }
 
-      p24 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "MP"
-          }
+      p24 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill: .nil,
+          fill[0].image.ref: painterPhoto
         }
 
         info {
-          name {
-            contents: "MUSTAFA PAINTER"
-          }
+          nameRow {
+            name {
+              contents: "MUSTAFA PAINTER"
+            }
 
-          role {
-            contents: "Bowler"
+            number {
+              contents: "#18"
+            }
           }
         }
       }
 
-      p25 = frame : players.rosterCard {
-        info {
-          role {
-            contents: "Bowler"
-          }
+      p25 = frame : players.kingsPlayer {
+        width: .auto,
 
-          name {
-            contents: "MUSTANSIR LOKHAN…"
-          }
+        photo {
+          fill: .nil,
+          fill[0].image.ref: mustansirPhoto
         }
 
-        badge {
-          initials {
-            contents: "ML"
+        info {
+          nameRow {
+            name {
+              contents: "MUSTANSIR LOKHANDWALA"
+            }
+
+            number {
+              contents: "#12"
+            }
+          }
+
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
           }
         }
       }
 
-      p26 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "RM"
-          }
+      p26 = frame : players.kingsPlayer {
+        width: .auto,
+
+        photo {
+          fill[0].image.ref: rajPhoto
         }
 
         info {
-          name {
-            contents: "RAJ MAKDA"
+          details {
+            contents: "Bowler · Right-hand bat · Left-arm medium"
           }
 
-          role {
-            contents: "Bowler"
+          nameRow {
+            number {
+              contents: "#7"
+            }
+
+            name {
+              contents: "RAJ MAKDA"
+            }
           }
         }
       }
@@ -559,9 +709,10 @@ export team = frame {
 
     source = text : t.body14 {
       width: 100%,
-      contents: "Source: CricTrack public player database, accessed October 5, 2026. Player photos and bios coming soon. Stats on CricTrack ↗",
+      display: .none,
+      contents: "Photos and details from the CalCup 2027 squads. Other players from the CricTrack public player database, accessed October 5, 2026. Stats on CricTrack ↗",
       subrange[0].fill[0].color: c.colors.gold,
-      subrange[0].range: [102, 122]
+      subrange[0].range: [131, 151]
     }
   }
 
@@ -590,7 +741,7 @@ export team = frame {
     filters = frame {
       width: 100%,
       layout: {stack: {item-gap: 8px}},
-      children: [all, allRounders, batters, bowlers],
+      children: [all, allRounders, batters, bowlers, wicketKeepers],
 
       all = frame {
         layout: {stack: {}},
@@ -649,6 +800,19 @@ export team = frame {
       contents: "Showing 26 players"
     }
   }
+
+  wicketKeepers = frame {
+    layout: {stack: {}},
+    border: c.colors.line,
+    corner-radius: 999px,
+    padding: [9px, 17px],
+    children: label,
+
+    label = text : t.textLink {
+      contents: "WICKET-KEEPERS",
+      fill[0].color: c.tints.cream-80
+    }
+  }
 }
 
 // The Team page on phones.
@@ -666,48 +830,8 @@ export teamMobile = frame : team {
 
     grid {
       layout.grid.columns: 1fr,
-
-      p25 {
-        info {
-          name {
-            contents: "MUSTANSIR LOKHANDWALA"
-          }
-        }
-      }
-
-      p22 {
-        info {
-          name {
-            contents: "MURTAZA PARTAPURWALA"
-          }
-        }
-      }
-
-      p19 {
-        info {
-          name {
-            contents: "MUFFADAL DAGINAWALA"
-          }
-        }
-      }
-
-      p14 {
-        info {
-          name {
-            contents: "KHUZEM UNCHWANIWALA"
-          }
-        }
-      }
-
-      p09 {
-        info {
-          name {
-            contents: "HUSAIN ALI RATLAMWALA"
-          }
-        }
-      }
-
-      layout.grid.column-gap: 0
+      layout.grid.column-gap: 0,
+      layout.grid.align-items: .start
     }
   }
 

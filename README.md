@@ -41,7 +41,7 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 | `src/data/site.ts` | Club details (Zelle, contact, sponsor tiers, `preview`, which keeps the site out of search results until launch), CalCup details (name, dates, venue and address, countdown, registration status, soundtrack) and both menus |
 | `src/content/tournaments/<slug>.json` | One file per tournament. `status` is `past`, `hosting` or `upcoming`. Past ones get a page at `/tournaments/<slug>/`. Add paragraphs to `story` to replace the "write-up coming soon" box |
 | `src/data/journey.ts` | The Journey timeline. Steps marked `draft: true` show "details to confirm" |
-| `src/data/players.json` | Kings roster (from CricTrack) |
+| `src/data/players.json` | Kings roster (from CricTrack). For a player who is also in a CalCup squad, set `calcup` to their name in `src/content/teams/`, and the Team page shows that photo and details |
 | `src/data/gallery.ts` | Gallery photos and captions. Photos live in `src/assets/kings/` |
 | `src/content/teams/<slug>.json` | The six CalCup teams and their squads. A team with `clubPage` links to a page on our site |
 | `src/content/matches.json` | CalCup schedule, from the "CalCup Schedule" Google Sheet: 15 league matches, the semi-final and the final, with times and grounds (Anthony 1, Anthony 2). Knockout slots use placeholders such as "2nd place" and "Winner SF1" until the league is decided |

@@ -93,10 +93,14 @@ kingsHome = frame : homeScreen.kingsHome {
   left: 0px,
   top: 7900px,
 
-  hero {
-    copy {
-      eyebrow {
-        display: .none
+  supportWrap {
+    support {
+      copy {
+        heading {
+          eyebrow {
+            display: .none
+          }
+        }
       }
     }
   }
@@ -104,6 +108,17 @@ kingsHome = frame : homeScreen.kingsHome {
 
 kingsTeam = frame : teamScreen.team {
   left: 1760px,
+  top: 7900px,
+
+  roster {
+    source {
+      display: .none
+    }
+  }
+}
+
+kingsJourney = frame : journeyScreen.journey {
+  left: 3520px,
   top: 7900px,
 
   pageHeader {
@@ -117,24 +132,49 @@ kingsTeam = frame : teamScreen.team {
   }
 }
 
-kingsJourney = frame : journeyScreen.journey {
-  left: 3520px,
-  top: 7900px
-}
-
 kingsTournaments = frame : tournamentsScreen.tournaments {
   left: 5280px,
-  top: 7900px
+  top: 7900px,
+
+  pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          display: .none
+        }
+      }
+    }
+  }
 }
 
 kingsGallery = frame : galleryScreen.gallery {
   left: 7040px,
-  top: 7900px
+  top: 7900px,
+
+  pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          display: .none
+        }
+      }
+    }
+  }
 }
 
 kingsSupport = frame : supportScreen.support {
   left: 8800px,
-  top: 7900px
+  top: 7900px,
+
+  pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          display: .none
+        }
+      }
+    }
+  }
 }
 
 // Row 4: past tournament stories.

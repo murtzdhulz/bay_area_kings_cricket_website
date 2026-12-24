@@ -1,12 +1,28 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import roster from '../data/players.json';
-import { club } from '../data/site';
+import { getTeams } from '../lib/teams';
 
 // CricTrack calls batters "Batsman"; we show "Batter" to match the rest of the site.
 const roleLabel = (role: string) => (role === 'Batsman' ? 'Batter' : role);
-const players = roster.players.map((p) => ({ ...p, role: roleLabel(p.role) }));
+// Players in a CalCup squad (`calcup` in players.json is their name there) show the photo and details from
+// src/content/teams, so both sites agree. Jersey numbers are left out: they belong to the CalCup teams. The rest show their CricTrack name and role, with initials for a photo.
+const squads = (await getTeams()).flatMap((t) => t.data.players);
+const players = roster.players.map((p) => {
+  const calcup = squads.find((s) => s.name === p.calcup);
+  if (p.calcup && !calcup) throw new Error(`players.json: no CalCup player named "${p.calcup}"`);
+  const role = calcup?.role ?? roleLabel(p.role);
+  return {
+    name: calcup?.name ?? p.name,
+    role,
+    photo: calcup?.photo,
+    details: [role, calcup?.batting, calcup?.bowling].filter(Boolean).join(' · '),
+    // Search finds a player by either spelling.
+    search: `${calcup?.name ?? ''} ${p.name}`.toLowerCase(),
+  };
+});
 const roles = [...new Set(players.map((p) => p.role))].sort();
 const initials = (n: string) =>
   n
@@ -15,11 +31,10 @@ const initials = (n: string) =>
     .join('')
     .slice(0, 2)
     .toUpperCase();
-const retrieved = new Date(`${roster.retrieved}T12:00:00`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 ---
 
 <Base title="Team" description="Meet the Bay Area Kings players.">
-  <PageHeader title="Meet the team" intro="The players who make up Bay Area Kings. Names and roles follow our public CricTrack player profiles.">
+  <PageHeader title="Meet the team" intro="The players who make up Bay Area Kings.">
     <div class="mt-8 flex flex-wrap items-center gap-3">
       <label class="flex items-center gap-3">
         <span class="sr-only">Search players</span>
@@ -40,21 +55,21 @@ const retrieved = new Date(`${roster.retrieved}T12:00:00`).toLocaleDateString('e
     <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {
         players.map((p) => (
-          <li class="card flex items-center gap-4 p-4" data-player data-name={p.name.toLowerCase()} data-role={p.role}>
-            <span class="grid size-14 shrink-0 place-items-center rounded-full bg-gold/15 font-display text-xl font-bold text-gold ring-2 ring-gold/50">{initials(p.name)}</span>
-            <span class="min-w-0">
-              <span class="block truncate font-display text-xl font-semibold uppercase">{p.name}</span>
-              <span class="text-sm text-muted">{p.role}</span>
+          <li class="card flex items-center gap-4 p-4" data-player data-name={p.search} data-role={p.role}>
+            {p.photo ? (
+              <Image src={p.photo} alt={p.name} width={112} height={112} class="size-14 shrink-0 rounded-full object-cover ring-2 ring-gold/50" />
+            ) : (
+              <span class="grid size-14 shrink-0 place-items-center rounded-full bg-gold/15 font-display text-xl font-bold text-gold ring-2 ring-gold/50">{initials(p.name)}</span>
+            )}
+            <span class="min-w-0 flex-1">
+              <span class="block font-display text-xl leading-tight font-semibold uppercase">{p.name}</span>
+              <span class="mt-1 block text-sm leading-snug text-muted">{p.details}</span>
             </span>
           </li>
         ))
       }
     </ul>
     <p id="roster-empty" class="mt-6 text-muted" hidden>No players match those filters.</p>
-    <p class="mt-10 text-sm text-muted">
-      Source: CricTrack public player database, accessed {retrieved}. Player photos and bios coming soon.
-      <a class="text-gold hover:underline" href={club.crictrack} target="_blank" rel="noopener noreferrer">Stats on CricTrack ↗</a>
-    </p>
   </section>
 </Base>
 
