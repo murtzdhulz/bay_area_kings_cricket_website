@@ -190,6 +190,7 @@ export kingsHome = frame {
     heading = frame : headings.headingRow {
       heading {
         eyebrow {
+          display: .none,
           contents: "TOURNAMENT RECORD"
         }
 
@@ -252,6 +253,7 @@ export kingsHome = frame {
 
       heading = frame : headings.sectionHeading {
         eyebrow {
+          display: .none,
           contents: "THE STORY BEHIND THE TROPHIES"
         }
 
@@ -293,6 +295,7 @@ export kingsHome = frame {
 
     heading = frame : headings.sectionHeading {
       eyebrow {
+        display: .none,
         contents: "LOOKING AHEAD"
       }
 
