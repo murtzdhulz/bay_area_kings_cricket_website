@@ -1,7 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/Chip.elyx" as chips
 import "design/components/Crest.elyx" as crests
+import "design/components/Chip.elyx" as chips
 import "design/images/stripes-team.svg" as stripes
 
 // The opening band of a team page, in the team's colour. The base shows the Giants; each other team is a variant.
@@ -15,7 +15,8 @@ export teamHero = frame {
   fill: [
     {
       linear-gradient: {
-        angle: 115deg,
+        from: point(4.25%, -37.17%),
+        to: point(95.75%, 136.89%),
         stops: [
           stop(0%, c.teams.giants),
           stop(45%, c.teams.giants-deep),
@@ -41,7 +42,10 @@ export teamHero = frame {
 
   crest = asset : crests.crest {
     width: 224px,
-    height: 224px
+    height: 224px,
+    shadow[0].drop-shadow.blur-radius: 50px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 21%),
+    shadow[0].drop-shadow.offset: [0px, 12px]
   }
 
   copy = frame {

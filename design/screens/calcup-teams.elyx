@@ -1,10 +1,10 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/TeamTile.elyx" as tiles
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
-import "design/components/TeamTile.elyx" as tiles
 
 // The six teams, /tournaments/calcup-2027/teams/.
 @variants(calcupTeamsMobile)
@@ -135,10 +135,10 @@ export calcupTeamsMobile = frame : calcupTeams {
   footer {}
 
   visiting {
-    width: 358px,
-
     grid {
       titans {
+        fill[1].linear-gradient.from: [3.52%, -12.39%],
+        fill[1].linear-gradient.to: [96.48%, 112.39%],
         width: .auto,
 
         info {
@@ -151,6 +151,8 @@ export calcupTeamsMobile = frame : calcupTeams {
       }
 
       royals {
+        fill[1].linear-gradient.from: [3.52%, -12.39%],
+        fill[1].linear-gradient.to: [96.48%, 112.39%],
         width: .auto,
 
         info {
@@ -165,13 +167,15 @@ export calcupTeamsMobile = frame : calcupTeams {
       layout.grid.columns: 1fr,
       layout.grid.column-gap: 0
     }
+
+    width: 358px
   }
 
   bayArea {
-    width: 358px,
-
     grid {
       warriors {
+        fill[1].linear-gradient.from: [3.52%, -12.39%],
+        fill[1].linear-gradient.to: [96.48%, 112.39%],
         width: .auto,
 
         info {
@@ -184,6 +188,8 @@ export calcupTeamsMobile = frame : calcupTeams {
       }
 
       valkyries {
+        fill[1].linear-gradient.from: [3.52%, -12.39%],
+        fill[1].linear-gradient.to: [96.48%, 112.39%],
         width: .auto,
 
         info {
@@ -196,6 +202,8 @@ export calcupTeamsMobile = frame : calcupTeams {
       }
 
       sharks {
+        fill[1].linear-gradient.from: [3.52%, -12.39%],
+        fill[1].linear-gradient.to: [96.48%, 112.39%],
         width: .auto,
 
         info {
@@ -208,6 +216,8 @@ export calcupTeamsMobile = frame : calcupTeams {
       }
 
       giants {
+        fill[1].linear-gradient.from: [3.52%, -12.39%],
+        fill[1].linear-gradient.to: [96.48%, 112.39%],
         width: .auto,
 
         info {
@@ -222,6 +232,8 @@ export calcupTeamsMobile = frame : calcupTeams {
       layout.grid.columns: 1fr,
       layout.grid.column-gap: 0
     }
+
+    width: 358px
   }
 
   @with-variant(pageHeaders.pageHeaderMobile)

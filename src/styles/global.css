@@ -1,5 +1,15 @@
 @import 'tailwindcss';
 
+/* Barlow has no arrows, so each device would draw its own. These are Inter's ← → ↓ ↗, on their own in a small file
+   (SIL Open Font License, next to it), and they match the arrows in the Elyx designs. */
+@font-face {
+  font-family: 'Inter Arrows';
+  src: url('../assets/fonts/inter-arrows.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+  unicode-range: U+2190, U+2192-2193, U+2197;
+}
+
 /* CalCup brand: espresso and near-black grounds, gold and cream from the Tower wicket logo.
    Values match the CalCup Figma file and the calcup repo's tokens/calcup.tokens.json (Figma names in comments).
    ink, panel and line are website-only for now; Figma has no variable for them yet. */
@@ -14,8 +24,8 @@
   --color-line: #3a2a1c;
   --color-muted: #f6f0e39e; /* text/muted: cream at 62% */
 
-  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+  --font-sans: 'Barlow', 'Inter Arrows', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', 'Inter Arrows', ui-sans-serif, sans-serif;
 }
 
 @layer base {

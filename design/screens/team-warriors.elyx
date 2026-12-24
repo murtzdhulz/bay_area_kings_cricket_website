@@ -1,10 +1,10 @@
-import "design/components/PlayerCard.elyx" as players
 import "design/tokens/colors.elyx" as c
 import "design/components/Crest.elyx" as crests
+import "design/components/PlayerCard.elyx" as players
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
-import "design/components/SectionHeading.elyx" as headings
 import "design/components/Matches.elyx" as matches
 import "design/components/PagerCard.elyx" as pagers
 import "design/blocks/TeamHero.elyx" as heroes
@@ -68,12 +68,12 @@ export teamWarriors = frame {
       p01 = frame : players.warriorsPlayer {
         width: .auto,
         border[0].color: c.tints.gold-60,
-        fill[1].linear-gradient.from: [0%, 0%],
+        fill[1].linear-gradient.from: [32.04%, -32.04%],
         fill[1].linear-gradient.stops[0].color: c.tints.gold-10,
         fill[1].linear-gradient.stops[0].position: 0%,
         fill[1].linear-gradient.stops[1].color: c.colors.panel,
         fill[1].linear-gradient.stops[1].position: 100%,
-        fill[1].linear-gradient.to: [100%, 100%],
+        fill[1].linear-gradient.to: [67.96%, 132.04%],
 
         photo {
           fill[0].image.ref: photo01
@@ -485,7 +485,25 @@ export teamWarriorsMobile = frame : teamWarriors {
     headingRow {}
   }
 
+  squad {
+    grid {
+      p01 {
+        fill[1].linear-gradient.from: [39.49%, -39.49%],
+        fill[1].linear-gradient.to: [60.51%, 139.49%]
+      }
+
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0,
+      layout.grid.align-items: .start
+    }
+
+    width: 358px
+  }
+
   hero {
+    fill[0].linear-gradient.from: [-13.17%, 24.42%],
+    fill[0].linear-gradient.to: [113.17%, 75.36%],
+
     stripeArea {
       left: 234px,
       width: 156px,
@@ -520,16 +538,6 @@ export teamWarriorsMobile = frame : teamWarriors {
     padding-bottom: 49px,
     padding-right: 16px,
     layout.stack.align-items: .start
-  }
-
-  squad {
-    width: 358px,
-
-    grid {
-      layout.grid.columns: 1fr,
-      layout.grid.column-gap: 0,
-      layout.grid.align-items: .start
-    }
   }
 
   @with-variant(headers.calcupHeaderMobile)

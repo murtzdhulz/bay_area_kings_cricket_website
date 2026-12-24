@@ -249,33 +249,39 @@ export support = frame {
     }
 
     contact = frame {
-      layout: {stack: {direction: .column, item-gap: 14px}},
+      layout: {stack: {direction: .column, item-gap: 20px}},
       fill: c.colors.panel,
       border: c.colors.line,
       corner-radius: 16px,
       padding: 33px,
-      children: [heading, credit, phone],
-
-      heading = frame : headings.sectionHeadingSmall {
-        eyebrow {
-          contents: "CONTACT"
-        }
-
-        title {
-          contents: "JUMANA BEN GHADIALI",
-          font-size: 30
-        }
-      }
-
-      credit = text : t.body16 {
-        width: 100%,
-        contents: "Team owner and sponsor for the Chicago and Houston championship campaigns"
-      }
+      children: [details, phone],
 
       phone = text : t.name24 {
         contents: "+1 408 802-9040",
         letter-spacing: 2.5%,
         fill[0].color: c.colors.gold
+      }
+
+      details = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [heading, credit],
+
+        heading = frame : headings.sectionHeadingSmall {
+          eyebrow {
+            contents: "CONTACT"
+          }
+
+          title {
+            contents: "JUMANA BEN GHADIALI",
+            font-size: 30
+          }
+        }
+
+        credit = text : t.body16 {
+          width: 100%,
+          contents: "Team owner and sponsor for the Chicago and Houston championship campaigns"
+        }
       }
     }
   }

@@ -1,7 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/Chip.elyx" as chips
 import "design/components/Crest.elyx" as crests
+import "design/components/Chip.elyx" as chips
 
 // A team on the CalCup home. The base shows the Giants; each other team is a variant.
 @variants(sharksTile, valkyriesTile, warriorsTile, royalsTile, titansTile)
@@ -112,7 +112,8 @@ export row = frame {
     c.colors.ink,
     {
       linear-gradient: {
-        angle: 120deg,
+        from: point(6.59%, -38.54%),
+        to: point(93.41%, 138.54%),
         stops: [
           stop(0%, rgb(99.2157%, 35.2941%, 11.7647%, 33.3333%)),
           stop(60%, c.colors.panel)
