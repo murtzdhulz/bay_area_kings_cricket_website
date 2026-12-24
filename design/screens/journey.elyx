@@ -1,19 +1,18 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
-import "design/components/JourneyStep.elyx" as steps
 import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
 import "src/assets/kings/huddle.webp" as huddlePhoto
+import "design/components/JourneyStep.elyx" as steps
 
-// How the team grew, /journey/.
 @variants(journeyMobile)
 export journey = frame {
   meta: {code: "src/pages/journey.astro"},
@@ -34,7 +33,15 @@ export journey = frame {
     }
   }
 
-  pageHeader = frame : pageHeaders.pageHeader {}
+  pageHeader = frame : pageHeaders.pageHeader {
+    copy {
+      titles {
+        eyebrow {
+          display: .none
+        }
+      }
+    }
+  }
 
   timeline = frame {
     width: 1104px,

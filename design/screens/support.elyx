@@ -1,13 +1,12 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/TierRow.elyx" as TierRow
 
-// Sponsorship and payment details, /support/.
 @variants(supportMobile)
 export support = frame {
   meta: {code: "src/pages/support.astro"},
@@ -25,6 +24,7 @@ export support = frame {
     copy {
       titles {
         eyebrow {
+          display: .none,
           contents: "SPONSORSHIP"
         }
 

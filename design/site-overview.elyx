@@ -101,62 +101,22 @@ kingsTeam = frame : teamScreen.team {
 
 kingsJourney = frame : journeyScreen.journey {
   left: 3520px,
-  top: 7900px,
-
-  pageHeader {
-    copy {
-      titles {
-        eyebrow {
-          display: .none
-        }
-      }
-    }
-  }
+  top: 7900px
 }
 
 kingsTournaments = frame : tournamentsScreen.tournaments {
   left: 5280px,
-  top: 7900px,
-
-  pageHeader {
-    copy {
-      titles {
-        eyebrow {
-          display: .none
-        }
-      }
-    }
-  }
+  top: 7900px
 }
 
 kingsGallery = frame : galleryScreen.gallery {
   left: 7040px,
-  top: 7900px,
-
-  pageHeader {
-    copy {
-      titles {
-        eyebrow {
-          display: .none
-        }
-      }
-    }
-  }
+  top: 7900px
 }
 
 kingsSupport = frame : supportScreen.support {
   left: 8800px,
-  top: 7900px,
-
-  pageHeader {
-    copy {
-      titles {
-        eyebrow {
-          display: .none
-        }
-      }
-    }
-  }
+  top: 7900px
 }
 
 // Row 4: past tournament stories.

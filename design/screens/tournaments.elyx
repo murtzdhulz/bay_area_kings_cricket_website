@@ -1,14 +1,13 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as cards
 
-// Played, hosted and upcoming tournaments, /tournaments/.
 @variants(tournamentsMobile)
 export tournaments = frame {
   meta: {code: "src/pages/tournaments/index.astro"},
@@ -33,6 +32,7 @@ export tournaments = frame {
     copy {
       titles {
         eyebrow {
+          display: .none,
           contents: "3 PLAYED · 2 TITLES · 1 HOSTING"
         }
 

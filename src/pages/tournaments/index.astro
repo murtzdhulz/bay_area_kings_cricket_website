@@ -9,12 +9,10 @@ import { getTournaments } from '../../lib/tournaments';
 const tournaments = await getTournaments();
 const past = tournaments.filter((t) => t.data.status === 'past').toReversed();
 const upcoming = tournaments.filter((t) => t.data.status === 'upcoming');
-const titles = past.filter((t) => t.data.outcome === 'champions').length;
 ---
 
 <Base title="Tournaments" description="Tournaments Bay Area Kings has played, is hosting and will play next.">
   <PageHeader
-    eyebrow={`${past.length} played · ${titles} titles · 1 hosting`}
     title="Tournaments"
     intro="Where we’ve played, how we did, and where we’re headed next, including the one we’re hosting."
   />

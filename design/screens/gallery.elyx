@@ -9,7 +9,6 @@ import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/components/PhotoCard.elyx" as photos
 import "src/assets/kings/chicago-night.webp" as nightPhoto
 
-// Team photos, /gallery/.
 @variants(galleryMobile)
 export gallery = frame {
   meta: {code: "src/pages/gallery.astro"},
@@ -34,6 +33,7 @@ export gallery = frame {
     copy {
       titles {
         eyebrow {
+          display: .none,
           contents: "GALLERY"
         }
 
