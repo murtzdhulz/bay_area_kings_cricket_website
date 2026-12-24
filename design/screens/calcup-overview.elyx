@@ -1,7 +1,6 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 import "design/components/SectionHeading.elyx" as headings
-import "design/components/TeamTile.elyx" as tiles
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
@@ -11,11 +10,12 @@ import "design/images/instagram.svg" as instagramIcon
 import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
 import "src/assets/brand/phizenix.png" as phizenixLogo
 import "src/assets/brand/nacl-sports-center.png" as naclLogo
-import "design/components/Matches.elyx" as matches
 import "design/components/Stat.elyx" as stats
 import "design/components/Countdown.elyx" as timer
-import "design/components/PartnerCard.elyx" as partners
 import "design/components/StepCard.elyx" as steps
+import "design/components/Matches.elyx" as matches
+import "design/components/TeamTile.elyx" as tiles
+import "design/components/PartnerCard.elyx" as partners
 
 @variants(calcupOverviewMobile)
 export calcupOverview = frame {
@@ -790,6 +790,27 @@ export calcupOverviewMobile = frame : calcupOverview {
     @with-variant(timer.countdownMobile)
     countdown {}
 
+    details {
+      weekend {
+        border[0].visible: .false,
+        width: 179px,
+
+        figure {
+          font-size: 30
+        }
+      }
+
+      width: 358px,
+
+      place {
+        width: 179px,
+
+        figure {
+          font-size: 30
+        }
+      }
+    }
+
     bayArea {
       left: -5px,
       top: 55px,
@@ -809,26 +830,6 @@ export calcupOverviewMobile = frame : calcupOverview {
       top: -180px,
       width: 234px,
       height: 234px
-    }
-
-    details {
-      width: 358px,
-
-      place {
-        width: 179px,
-
-        figure {
-          font-size: 30
-        }
-      }
-
-      weekend {
-        width: 179px,
-
-        figure {
-          font-size: 30
-        }
-      }
     }
 
     identity {
