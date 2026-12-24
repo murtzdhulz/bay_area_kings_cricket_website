@@ -32,10 +32,11 @@ export teamHero = frame {
   children: [stripeArea, crest, copy],
 
   stripeArea = frame {
-    left: 864px,
+    left: 0px,
     top: 0px,
-    width: 576px,
+    width: 1440px,
     height: 352px,
+    mix-blend-mode: .overlay,
     ignore-stack: .true,
     fill: {image: {ref: stripes}}
   }

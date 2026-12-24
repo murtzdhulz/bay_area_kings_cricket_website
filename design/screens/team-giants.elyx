@@ -19,6 +19,7 @@ import "src/assets/players/mufaddal-saifee.webp" as photo09
 import "src/assets/players/murtaza-pitalwala.webp" as photo10
 import "src/assets/players/mustansir-lokhandwala.webp" as photo11
 import "src/assets/players/tahir-kanch.webp" as photo12
+import "design/images/stripes-team-mobile.svg" as phoneStripes
 
 // Bay Area Giants, /tournaments/calcup-2027/teams/giants/.
 @variants(teamGiantsMobile)
@@ -431,14 +432,14 @@ export teamGiantsMobile = frame : teamGiants {
 
   hero {
     fill[0].linear-gradient.from: [-13.17%, 24.42%],
-    fill[0].linear-gradient.to: [113.17%, 75.36%],
 
     stripeArea {
-      left: 234px,
-      width: 156px,
-      height: 453px
+      fill[0].image.ref: phoneStripes,
+      width: 390px,
+      height: 450px
     }
 
+    fill[0].linear-gradient.to: [113.17%, 75.36%],
     width: 390px,
 
     copy {

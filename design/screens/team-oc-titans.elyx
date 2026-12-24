@@ -14,6 +14,7 @@ import "src/assets/players/aziz-rangwala.webp" as photo03
 import "src/assets/players/imran-zulfiquarwala.webp" as photo04
 import "src/assets/players/mohammed-nomani.webp" as photo05
 import "src/assets/players/mustafa-samiwala.webp" as photo06
+import "design/images/stripes-team-mobile.svg" as phoneStripes
 
 // OC Titans, /tournaments/calcup-2027/teams/oc-titans/.
 @variants(teamTitansMobile)
@@ -349,14 +350,14 @@ export teamTitansMobile = frame : teamTitans {
 
   hero {
     fill[0].linear-gradient.from: [-11.69%, 23.23%],
-    fill[0].linear-gradient.to: [111.69%, 76.53%],
 
     stripeArea {
-      left: 234px,
-      width: 156px,
-      height: 453px
+      fill[0].image.ref: phoneStripes,
+      width: 390px,
+      height: 450px
     }
 
+    fill[0].linear-gradient.to: [111.69%, 76.53%],
     width: 390px,
 
     copy {
