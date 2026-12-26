@@ -65,6 +65,7 @@ Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), 
 - **Team logos**: each team has `crest` (the emblem on its own, the Mark) and `crestFull` (the full shield crest with the team name), both from `2027/Final/Logo/` in the calcup repo. `<Crest variant="full">` is used where the logo is shown big (team pages, team grids); the Mark stays in small spots such as match cards and the league table. LA Royals and OC Titans have one logo each. Kit renders are no longer shown.
 - **Player photos** are square headshots in `src/assets/players/`, cropped from the "15 Player Profile Pictures" folder in the CalCup Google Drive. A player without a `photo` shows their initials.
 - **Soundtrack**: `public/audio/calcup-soundtrack.mp3` is the CalCup Team Hero score (MP3, 128 kbps). The player (`src/components/Soundtrack.astro`) is on every page, Bay Area Kings and CalCup. The music starts when a visitor opens the site, or on their first tap, click or key press where the browser blocks sound until then. Pausing it is remembered on that device, so it doesn't start by itself again. The whole site uses Astro's `ClientRouter`, so the music keeps playing from page to page.
+- **Instagram feed**: the "Latest from CalCup" section on the CalCup home shows the 8 newest posts from @bayareacalcup (6 on phones). See [Instagram feed](#instagram-feed).
 - **Motion** follows the Team Hero video: the hero logo builds itself (`src/components/HeroLogo.astro`, the approved logo split into letters, geometry unchanged), and sections fade up with `data-reveal`. It lives in the Motion section of `src/styles/global.css`, applies to CalCup pages only, and switches off for visitors who prefer reduced motion.
 - **Page scripts** run once per visit because the whole site uses `ClientRouter`. Put page code inside `document.addEventListener('astro:page-load', ...)`, as the schedule filter, team search, gallery and Zelle copy button do.
 - **Link previews**: CalCup pages use `public/og-calcup.png` (Saifee Burhani CalCup logo and dates); the rest of the site keeps `public/og.png`.
@@ -77,8 +78,21 @@ Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), 
 - Results are team-reported. Award names follow the approved sponsor flyer (v4.1).
 - Team photos: web use confirmed by Aziz Khilawala on October 5, 2026.
 
+## Instagram feed
+
+`scripts/fetch-instagram.mjs` saves the newest posts before each build, and the deploy workflow runs every 4 hours to pick up new ones. Visitors load nothing from Instagram until they tap a post. Until the account is connected, the section is hidden.
+
+**Connecting it (once).** @bayareacalcup must be a professional (Business or Creator) account.
+
+1. At [developers.facebook.com](https://developers.facebook.com/), create an app and add the Instagram product, using **API setup with Instagram login**.
+2. Add @bayareacalcup to the app and generate its access token. The feed only needs the `instagram_business_basic` permission.
+3. In this repo: **Settings → Secrets and variables → Actions → New repository secret**, named `INSTAGRAM_TOKEN`. Never put the token in a file or a chat.
+4. **Actions → Deploy to GitHub Pages → Run workflow.**
+
+**Looking after it.** The token lasts 60 days and the script renews it weekly. If there are no fresh posts for a day, the site keeps the last ones and the workflow run is marked as failed, so GitHub sends an email. If the message says the access has expired, repeat steps 2 to 4. GitHub also pauses scheduled runs in a public repo after 60 days without a commit; turn them back on in the Actions tab.
+
 ## Deploying
 
-`.github/workflows/deploy.yml` builds and publishes on every push to `main`. In the GitHub repo, **Settings → Pages → Source** must be set to **GitHub Actions** (one time).
+`.github/workflows/deploy.yml` builds and publishes on every push to `main`, and every 4 hours for the Instagram feed. In the GitHub repo, **Settings → Pages → Source** must be set to **GitHub Actions** (one time).
 
 For a custom domain later, set `site` in `astro.config.mjs` to the domain and remove `base`.

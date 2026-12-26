@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Every 4 hours, to pick up new Instagram posts.
+  schedule:
+    - cron: '17 */4 * * *'
 
 permissions:
   contents: read
@@ -17,9 +20,33 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      instagram: ${{ steps.instagram.outputs.status }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      # The posts saved last time and the renewed access (encrypted), so the feed survives a day when Instagram is down.
+      - name: Restore Instagram posts
+        uses: actions/cache/restore@v5
+        with:
+          path: |
+            src/generated/instagram
+            .instagram
+          key: instagram-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: instagram-
+      - name: Get the latest Instagram posts
+        id: instagram
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: node scripts/fetch-instagram.mjs
+      - name: Keep Instagram posts
+        if: steps.instagram.outputs.status == 'connected'
+        uses: actions/cache/save@v5
+        with:
+          path: |
+            src/generated/instagram
+            .instagram
+          key: instagram-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Install, build and upload
         uses: withastro/action@v6
         with:
@@ -35,3 +62,13 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # The site is already live at this point. This only marks the run as failed, so GitHub emails whoever looks after the site.
+  instagram-check:
+    needs: [build, deploy]
+    if: needs.build.outputs.instagram == 'failed'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::The Instagram feed has had no new posts for a day. The access may have expired: see 'Instagram feed' in the README."
+          exit 1

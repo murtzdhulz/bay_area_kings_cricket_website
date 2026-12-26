@@ -6,6 +6,7 @@ import HeroLogo from '../../../components/HeroLogo.astro';
 import Countdown from '../../../components/Countdown.astro';
 import { Image } from 'astro:assets';
 import PartnerCard from '../../../components/PartnerCard.astro';
+import InstagramFeed from '../../../components/InstagramFeed.astro';
 import InstagramIcon from '../../../components/InstagramIcon.astro';
 import phizenix from '../../../assets/brand/phizenix.png';
 import nacl from '../../../assets/brand/nacl-sports-center.png';
@@ -192,6 +193,9 @@ const stages = format;
       </div>
     </div>
   </section>
+
+  <!-- Latest Instagram posts, once the account is connected (scripts/fetch-instagram.mjs) -->
+  <InstagramFeed />
 
   <!-- With thanks: the presenting sponsor and partner (src/data/partners.ts) -->
   <section class="wrap pt-20" data-reveal>
