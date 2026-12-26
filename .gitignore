@@ -3,6 +3,10 @@ dist/
 # generated types
 .astro/
 
+# Instagram posts and access (scripts/fetch-instagram.mjs)
+src/generated/
+.instagram/
+
 # dependencies
 node_modules/
 

@@ -1,0 +1,61 @@
+---
+// The latest posts from CalCup's Instagram. scripts/fetch-instagram.mjs saves them before each build, so visitors load
+// nothing from Instagram until they tap a post. Hidden until the account is connected (see the README).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import InstagramIcon from './InstagramIcon.astro';
+import { calcup } from '../data/site';
+
+interface Post {
+  id: string;
+  image: string;
+  type: 'photo' | 'video' | 'album';
+  url: string;
+  caption: string;
+  date: string;
+}
+const dir = '/src/generated/instagram/';
+const feeds = import.meta.glob<{ posts: Post[] }>('/src/generated/instagram/feed.json', { eager: true, import: 'default' });
+const images = import.meta.glob<ImageMetadata>('/src/generated/instagram/*.jpg', { eager: true, import: 'default' });
+const posts = (feeds[`${dir}feed.json`]?.posts ?? []).filter((p) => images[dir + p.image]);
+
+const kind = { photo: 'Photo', video: 'Video', album: 'Album' };
+const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'America/Los_Angeles' });
+const title = (p: Post) => p.caption.split('\n').find((line) => /[\p{L}\p{N}]/u.test(line))?.trim() ?? 'CalCup on Instagram';
+---
+
+{
+  posts.length > 0 && (
+    <section class="wrap pt-20" data-instagram>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">On Instagram</p>
+          <h2 class="display mt-2 text-5xl">Latest from CalCup</h2>
+        </div>
+        <a href={calcup.instagram.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display font-semibold tracking-wider text-gold uppercase hover:underline">
+          <InstagramIcon class="size-5" />
+          <span class="normal-case">{calcup.instagram.handle}</span>
+        </a>
+      </div>
+      <ul class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+        {posts.map((p, i) => (
+          <li class:list={[i >= 6 && 'max-md:hidden']} data-reveal style={`--i:${i % 4}`}>
+            <a href={p.url} target="_blank" rel="noopener noreferrer" class="card group relative block h-full overflow-hidden transition hover:-translate-y-1 hover:border-gold/60">
+              <Image src={images[dir + p.image]} alt="" width={540} class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-105" />
+              <span class="block p-3 sm:p-4">
+                <span class="line-clamp-2 text-sm text-cream/85 group-hover:text-gold">{title(p)}</span>
+                <span class="mt-1.5 flex items-center gap-1.5 text-xs text-muted">
+                  {/* Below the picture, not on it: a badge would cover the logos in the posts' corners. */}
+                  {p.type === 'video' && <svg viewBox="0 0 24 24" class="size-3.5 text-gold" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>}
+                  {p.type === 'album' && <svg viewBox="0 0 24 24" class="size-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="2" /><path d="M8 3h11a2 2 0 0 1 2 2v11" stroke-linecap="round" /></svg>}
+                  <span>{kind[p.type]} · {day.format(new Date(p.date))}</span>
+                </span>
+              </span>
+              <span class="sr-only">Opens on Instagram</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
