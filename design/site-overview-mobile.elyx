@@ -1,3 +1,5 @@
+import "design/screens/tournaments.elyx" as tournamentsScreen
+import "design/screens/calcup-format.elyx" as formatScreen
 import "design/screens/team-giants.elyx" as giantsScreen
 import "design/screens/team-sharks.elyx" as sharksScreen
 import "design/screens/team-valkyries.elyx" as valkyriesScreen
@@ -7,10 +9,8 @@ import "design/screens/calcup-overview.elyx" as overviewScreen
 import "design/screens/kings-home.elyx" as homeScreen
 import "design/screens/journey.elyx" as journeyScreen
 import "design/screens/gallery.elyx" as galleryScreen
-import "design/screens/tournaments.elyx" as tournamentsScreen
 import "design/screens/team.elyx" as teamScreen
 import "design/screens/calcup-teams.elyx" as teamsScreen
-import "design/screens/calcup-format.elyx" as formatScreen
 import "design/screens/calcup-info.elyx" as infoScreen
 import "design/screens/calcup-partners.elyx" as partnersScreen
 import "design/screens/calcup-register.elyx" as registerScreen
@@ -21,6 +21,7 @@ import "design/screens/tournament-chicago-2026.elyx" as chicago2026Screen
 import "design/screens/team-warriors.elyx" as warriorsScreen
 import "design/screens/team-oc-titans.elyx" as titansScreen
 import "design/blocks/MobileMenu.elyx" as menus
+import "design/screens/gallery-popup.elyx" as popupScreen
 
 // Row 1: CalCup 2027 on phones, where the site opens.
 calcupOverview = frame : overviewScreen.calcupOverviewMobile {
@@ -144,4 +145,9 @@ storyHouston2026 = frame : houston2026Screen.houston2026Mobile {
 storyChicago2026 = frame : chicago2026Screen.chicago2026Mobile {
   left: 1080px,
   top: 20900px
+}
+
+galleryPopup = frame : popupScreen.galleryPopupMobile {
+  left: 4320px,
+  top: 13200px
 }

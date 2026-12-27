@@ -1,0 +1,125 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Button.elyx" as buttons
+import "src/assets/kings/chicago-2025.webp" as photoImage
+import "design/screens/gallery.elyx" as galleryScreen
+
+// The larger photo that opens over the Gallery page when one is tapped, shown in a 1440 × 900 window.
+@variants(galleryPopupMobile)
+export galleryPopup = frame {
+  meta: {code: "src/pages/gallery.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  height: 900px,
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [page, shade, dialog],
+
+  page = frame : galleryScreen.gallery {
+    left: 0px,
+    top: 0px
+  }
+
+  shade = frame {
+    left: 0px,
+    top: 0px,
+    width: 1440px,
+    height: 900px,
+    fill: rgb(0%, 0%, 0%, 80%)
+  }
+
+  dialog = frame {
+    left: 144px,
+    top: 63px,
+    width: 1152px,
+    layout: {stack: {direction: .column}},
+    fill: c.colors.panel,
+    border: c.colors.line,
+    corner-radius: 16px,
+    overflow: .clip,
+    padding: 1px,
+    children: [photo, footer],
+
+    photo = frame {
+      width: 100%,
+      height: 675px,
+      fill: {image: {ref: photoImage, sizing: .fit}}
+    }
+
+    footer = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, item-gap: 16px}},
+      padding: 20px,
+      children: [words, close],
+
+      words = frame {
+        layout: {stack: {direction: .column}},
+        children: [title, caption],
+
+        title = text : t.name24 {
+          contents: "CHICAGO · SEPTEMBER 2025"
+        }
+
+        caption = text : t.body16 {
+          contents: "Bay Area Kings championship group with trophies.",
+          fill[0].color: c.colors.muted
+        }
+      }
+
+      close = frame : buttons.ghost {
+        padding-top: 9px,
+        padding-bottom: 9px,
+
+        label {
+          contents: "CLOSE",
+          font-size: 16,
+          line-height: 1.5
+        }
+      }
+    }
+  }
+}
+
+// The popup on phones, in a 390 × 844 window.
+@context(media="mobile")
+export galleryPopupMobile = frame : galleryPopup {
+  left: 1600px,
+  top: 0px,
+  width: 390px,
+  height: 844px,
+
+  dialog {
+    left: 19px,
+    top: 213px,
+    width: 352px,
+
+    footer {
+      words {
+        width: 212px,
+
+        caption {
+          width: 100%
+        }
+
+        title {
+          width: 100%
+        }
+      }
+    }
+
+    photo {
+      height: 263px
+    }
+  }
+
+  shade {
+    width: 390px,
+    height: 844px
+  }
+
+  @with-variant(galleryScreen.galleryMobile)
+  page {
+    left: 0px
+  }
+}
