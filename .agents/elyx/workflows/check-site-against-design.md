@@ -120,4 +120,4 @@ Then ask which side is right, unless the user already said the design is. Once t
 
 ## 6. After a push
 
-Commit and push only when the user asks. Pushing `main` deploys the site in about a minute. Then fetch each live page from https://murtzdhulz.github.io/bay_area_kings_cricket_website/ and compare it with the same `index.html` in the `site` folder inside the capture folder, as long as that build has the pushed code. They should be identical. Say the change is live only once they are.
+Commit and push only when the user asks. Pushing `main` deploys the site in about a minute. Then fetch each live page from https://bayareakings.anjuman-e-jamali.com/ and compare it with the same `index.html` in the `site` folder inside the capture folder, as long as that build has the pushed code. They should be identical. Say the change is live only once they are.

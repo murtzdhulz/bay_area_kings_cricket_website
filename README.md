@@ -5,7 +5,7 @@ One site for **Bay Area Kings**: the team, our journey, the tournaments we've pl
 This merges the earlier [Bay Area Kings site](https://bay-area-kings.pages.dev/) (content, results, photos) with the CalCup 2027 website (design, Astro setup). The look comes from the CalCup brand in the `calcup` design repo.
 
 Built with [Astro](https://astro.build) and Tailwind CSS. It's a fully static site. Every push to `main` deploys to GitHub Pages:
-**https://murtzdhulz.github.io/bay_area_kings_cricket_website/**
+**https://bayareakings.anjuman-e-jamali.com/**
 
 ## Quick start
 
@@ -13,7 +13,7 @@ You need [Node.js](https://nodejs.org/) 22.23 or newer (`node -v`).
 
 ```bash
 npm install      # once
-npm run dev      # live preview at http://localhost:4321/bay_area_kings_cricket_website/
+npm run dev      # live preview at http://localhost:4321/
 ```
 
 To see it on your phone, run `npm run dev -- --host` and open the **Network** URL on the same Wi-Fi. `npm run build` makes the production site in `dist/`.
@@ -95,4 +95,4 @@ Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), 
 
 `.github/workflows/deploy.yml` builds and publishes on every push to `main`, and every 4 hours for the Instagram feed. In the GitHub repo, **Settings → Pages → Source** must be set to **GitHub Actions** (one time).
 
-For a custom domain later, set `site` in `astro.config.mjs` to the domain and remove `base`.
+The site uses the custom domain **bayareakings.anjuman-e-jamali.com**, set in **Settings → Pages → Custom domain**. Its DNS has a CNAME record pointing to `murtzdhulz.github.io`. If the domain changes, update it there and in `site` in `astro.config.mjs`.

@@ -14,7 +14,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(process.argv[2] ?? path.join(os.tmpdir(), 'compare'));
 const site = path.join(out, 'site');
-const base = '/bay_area_kings_cricket_website/';
+const base = '/';
 const calcup = 'tournaments/calcup-2027/';
 const widths = { desktop: 1440, mobile: 390 };
 
