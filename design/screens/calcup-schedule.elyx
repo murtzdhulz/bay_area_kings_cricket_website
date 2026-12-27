@@ -12,7 +12,7 @@ import "design/blocks/PageHeader.elyx" as pageHeaders
 
 @variants(calcupScheduleMobile)
 export calcupSchedule = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/schedule.astro"},
+  meta: {code: "src/pages/calcup/schedule.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

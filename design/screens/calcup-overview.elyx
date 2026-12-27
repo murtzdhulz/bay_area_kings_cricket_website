@@ -19,7 +19,7 @@ import "design/components/PartnerCard.elyx" as partners
 
 @variants(calcupOverviewMobile)
 export calcupOverview = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/index.astro"},
+  meta: {code: "src/pages/calcup/index.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

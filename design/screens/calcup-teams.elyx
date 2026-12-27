@@ -6,10 +6,10 @@ import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
 
-// The six teams, /tournaments/calcup-2027/teams/.
+// The six teams, /calcup/teams/.
 @variants(calcupTeamsMobile)
 export calcupTeams = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/teams/index.astro"},
+  meta: {code: "src/pages/calcup/teams/index.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

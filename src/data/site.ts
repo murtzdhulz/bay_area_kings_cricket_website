@@ -67,15 +67,14 @@ export const calcup = {
 
 // Paths are relative to the site root; see lib/url.ts.
 export const nav = [
-  // The Kings home moved to /kings/ when the site started opening on CalCup (December 2026).
-  { href: 'kings/', label: 'Home' },
+  { href: '', label: 'Home' },
   { href: 'team/', label: 'Team' },
   { href: 'journey/', label: 'Journey' },
   { href: 'tournaments/', label: 'Tournaments' },
   { href: 'gallery/', label: 'Gallery' },
 ];
 
-export const calcupBase = 'tournaments/calcup-2027/';
+export const calcupBase = 'calcup/';
 
 export const calcupNav = [
   { href: '', label: 'Overview' },

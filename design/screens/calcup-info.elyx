@@ -9,10 +9,10 @@ import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/Stat.elyx" as stats
 import "design/components/FaqRow.elyx" as FaqRow
 
-// Venue and questions, /tournaments/calcup-2027/info/.
+// Venue and questions, /calcup/info/.
 @variants(calcupInfoMobile)
 export calcupInfo = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/info.astro"},
+  meta: {code: "src/pages/calcup/info.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

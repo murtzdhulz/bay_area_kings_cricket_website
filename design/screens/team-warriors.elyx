@@ -22,10 +22,10 @@ import "src/assets/players/raj-fakhri.webp" as photo11
 import "src/assets/players/amir-fakhri.webp" as photo12
 import "design/images/stripes-team-mobile.svg" as phoneStripes
 
-// Bay Area Warriors, /tournaments/calcup-2027/teams/warriors/.
+// Bay Area Warriors, /calcup/teams/warriors/.
 @variants(teamWarriorsMobile)
 export teamWarriors = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/teams/[slug].astro"},
+  meta: {code: "src/pages/calcup/teams/[slug].astro"},
   left: 0px,
   top: 0px,
   width: 1440px,
