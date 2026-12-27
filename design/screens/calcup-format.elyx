@@ -8,10 +8,10 @@ import "design/components/RuleRow.elyx" as RuleRow
 import "design/components/StepCard.elyx" as steps
 import "design/components/PointsRow.elyx" as PointsRow
 
-// Format and playing conditions, /tournaments/calcup-2027/format/.
+// Format and playing conditions, /calcup/format/.
 @variants(calcupFormatMobile)
 export calcupFormat = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/format.astro"},
+  meta: {code: "src/pages/calcup/format.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

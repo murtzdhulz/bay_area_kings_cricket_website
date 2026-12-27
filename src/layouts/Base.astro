@@ -18,7 +18,7 @@ interface Props {
   title?: string;
   description?: string;
 }
-// Pages under /tournaments/calcup-2027/ are titled and described as CalCup pages.
+// Pages under /calcup/ are titled and described as CalCup pages.
 const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
 const brand = inCalcup ? calcup : club;
 const { title, description = brand.description } = Astro.props;

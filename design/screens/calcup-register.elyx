@@ -6,10 +6,10 @@ import "design/blocks/Footer.elyx" as footers
 import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 
-// Registration is closed, /tournaments/calcup-2027/register/. No page links here; it catches old links.
+// Registration is closed, /calcup/register/. No page links here; it catches old links.
 @variants(calcupRegisterMobile)
 export calcupRegister = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/register.astro"},
+  meta: {code: "src/pages/calcup/register.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

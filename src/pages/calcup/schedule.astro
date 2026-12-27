@@ -1,11 +1,11 @@
 ---
-import Base from '../../../layouts/Base.astro';
-import PageHeader from '../../../components/PageHeader.astro';
-import MatchCard from '../../../components/MatchCard.astro';
-import Crest from '../../../components/Crest.astro';
-import { formatDay, getMatches, getTeams } from '../../../lib/teams';
-import { calcupUrl } from '../../../lib/url';
-import { calcup } from '../../../data/site';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import MatchCard from '../../components/MatchCard.astro';
+import Crest from '../../components/Crest.astro';
+import { formatDay, getMatches, getTeams } from '../../lib/teams';
+import { calcupUrl } from '../../lib/url';
+import { calcup } from '../../data/site';
 
 const teams = await getTeams();
 const matches = await getMatches();

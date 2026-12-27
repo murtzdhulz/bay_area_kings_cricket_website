@@ -23,10 +23,10 @@ import "src/assets/players/taha-kapadia.webp" as photo12
 import "src/assets/players/taher-chawala.webp" as photo13
 import "design/images/stripes-team-mobile.svg" as phoneStripes
 
-// LA Royals, /tournaments/calcup-2027/teams/la-royals/.
+// LA Royals, /calcup/teams/la-royals/.
 @variants(teamRoyalsMobile)
 export teamRoyals = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/teams/[slug].astro"},
+  meta: {code: "src/pages/calcup/teams/[slug].astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

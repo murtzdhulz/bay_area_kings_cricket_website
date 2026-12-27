@@ -16,10 +16,10 @@ import "src/assets/players/mohammed-nomani.webp" as photo05
 import "src/assets/players/mustafa-samiwala.webp" as photo06
 import "design/images/stripes-team-mobile.svg" as phoneStripes
 
-// OC Titans, /tournaments/calcup-2027/teams/oc-titans/.
+// OC Titans, /calcup/teams/oc-titans/.
 @variants(teamTitansMobile)
 export teamTitans = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/teams/[slug].astro"},
+  meta: {code: "src/pages/calcup/teams/[slug].astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

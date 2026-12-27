@@ -1,11 +1,11 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../../../../layouts/Base.astro';
-import Crest from '../../../../components/Crest.astro';
-import MatchCard from '../../../../components/MatchCard.astro';
-import { getMatches, getTeams, type Team } from '../../../../lib/teams';
-import { calcupUrl, url } from '../../../../lib/url';
-import { calcup } from '../../../../data/site';
+import Base from '../../../layouts/Base.astro';
+import Crest from '../../../components/Crest.astro';
+import MatchCard from '../../../components/MatchCard.astro';
+import { getMatches, getTeams, type Team } from '../../../lib/teams';
+import { calcupUrl, url } from '../../../lib/url';
+import { calcup } from '../../../data/site';
 
 export async function getStaticPaths() {
   const teams = await getTeams();

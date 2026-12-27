@@ -6,7 +6,7 @@ export function url(path = ''): string {
   return `${base}/${path.replace(/^\//, '')}`;
 }
 
-// A path inside the CalCup 2027 section, e.g. calcupUrl('schedule/') -> '.../tournaments/calcup-2027/schedule/'.
+// A path inside the CalCup 2027 section, e.g. calcupUrl('schedule/') -> '.../calcup/schedule/'.
 export function calcupUrl(path = ''): string {
   return url(calcupBase + path.replace(/^\//, ''));
 }

@@ -11,10 +11,10 @@ import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
 
-// Thanks to the sponsor and partner, /tournaments/calcup-2027/partners/.
+// Thanks to the sponsor and partner, /calcup/partners/.
 @variants(calcupPartnersMobile)
 export calcupPartners = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/partners.astro"},
+  meta: {code: "src/pages/calcup/partners.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

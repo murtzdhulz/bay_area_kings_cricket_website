@@ -21,10 +21,10 @@ import "src/assets/players/mustansir-lokhandwala.webp" as photo11
 import "src/assets/players/tahir-kanch.webp" as photo12
 import "design/images/stripes-team-mobile.svg" as phoneStripes
 
-// Bay Area Giants, /tournaments/calcup-2027/teams/giants/.
+// Bay Area Giants, /calcup/teams/giants/.
 @variants(teamGiantsMobile)
 export teamGiants = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/teams/[slug].astro"},
+  meta: {code: "src/pages/calcup/teams/[slug].astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

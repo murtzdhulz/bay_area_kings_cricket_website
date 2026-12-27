@@ -15,7 +15,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(process.argv[2] ?? path.join(os.tmpdir(), 'compare'));
 const site = path.join(out, 'site');
 const base = '/';
-const calcup = 'tournaments/calcup-2027/';
+const calcup = 'calcup/';
 const widths = { desktop: 1440, mobile: 390 };
 
 // Each page and the layer that shows it in design/site-overview.elyx and design/site-overview-mobile.elyx.
@@ -33,7 +33,7 @@ const pages = {
   [`${calcup}teams/warriors/`]: 'teamWarriors',
   [`${calcup}teams/la-royals/`]: 'teamRoyals',
   [`${calcup}teams/oc-titans/`]: 'teamTitans',
-  'kings/': 'kingsHome',
+  '': 'kingsHome',
   'team/': 'kingsTeam',
   'journey/': 'kingsJourney',
   'tournaments/': 'kingsTournaments',
@@ -53,12 +53,11 @@ if (build.status !== 0) {
   process.exit(1);
 }
 
-// A page with no design, or a design with no page. The site's root only redirects to CalCup.
+// A page with no design, or a design with no page.
 const built = fs
   .readdirSync(site, { recursive: true })
   .filter((f) => path.basename(f) === 'index.html')
-  .map((f) => f.slice(0, -'index.html'.length).split(path.sep).join('/'))
-  .filter(Boolean);
+  .map((f) => f.slice(0, -'index.html'.length).split(path.sep).join('/'));
 const noDesign = built.filter((p) => !pages[p]);
 const noPage = Object.keys(pages).filter((p) => !built.includes(p));
 

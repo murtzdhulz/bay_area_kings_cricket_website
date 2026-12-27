@@ -22,15 +22,14 @@ To see it on your phone, run `npm run dev -- --host` and open the **Network** UR
 
 | Page | URL |
 |---|---|
-| Site address | `/` opens the CalCup 2027 section (`src/pages/index.astro` forwards visitors there) |
-| Bay Area Kings home (with CalCup banner) | `/kings/` |
+| Bay Area Kings home (with CalCup banner) | `/` |
 | Team roster | `/team/` |
 | Our journey (timeline) | `/journey/` |
 | Tournaments | `/tournaments/` |
 | One page per past tournament | `/tournaments/chicago-2025/` etc. |
 | Gallery | `/gallery/` |
 | Support / sponsorship | `/support/` |
-| CalCup 2027 section | `/tournaments/calcup-2027/` + `schedule/`, `teams/`, `format/`, `info/`, `partners/`, `register/` |
+| CalCup 2027 section | `/calcup/` + `schedule/`, `teams/`, `format/`, `info/`, `partners/`, `register/` |
 
 Pages inside the CalCup section get a second CalCup menu row and are titled "… · CalCup 2027".
 

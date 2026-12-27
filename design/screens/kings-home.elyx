@@ -14,7 +14,7 @@ import "src/assets/kings/huddle.webp" as huddlePhoto
 
 @variants(kingsHomeMobile)
 export kingsHome = frame {
-  meta: {code: "src/pages/kings/index.astro"},
+  meta: {code: "src/pages/index.astro"},
   left: 0px,
   top: 0px,
   width: 1440px,

@@ -22,10 +22,10 @@ import "src/assets/players/saifuddin-chunia.webp" as photo11
 import "src/assets/players/shabbir-ghadiali.webp" as photo12
 import "design/images/stripes-team-mobile.svg" as phoneStripes
 
-// Bay Area Valkyries, /tournaments/calcup-2027/teams/valkyries/.
+// Bay Area Valkyries, /calcup/teams/valkyries/.
 @variants(teamValkyriesMobile)
 export teamValkyries = frame {
-  meta: {code: "src/pages/tournaments/calcup-2027/teams/[slug].astro"},
+  meta: {code: "src/pages/calcup/teams/[slug].astro"},
   left: 0px,
   top: 0px,
   width: 1440px,
