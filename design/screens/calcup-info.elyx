@@ -1,16 +1,16 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/Stat.elyx" as stats
 import "design/components/FaqRow.elyx" as FaqRow
 
 // Venue and questions, /calcup/info/.
-@variants(calcupInfoMobile)
+@variants(calcupInfoMobile, calcupInfoTablet)
 export calcupInfo = frame {
   meta: {code: "src/pages/calcup/info.astro"},
   left: 0px,
@@ -304,5 +304,91 @@ export calcupInfoMobile = frame : calcupInfo {
   pageHeader {}
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export calcupInfoTablet = frame : calcupInfo {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  faq {
+    width: 772px,
+
+    list {
+      contact {
+        width: 100%
+      }
+
+      register {
+        width: 100%
+      }
+
+      food {
+        width: 100%
+      }
+
+      parking {
+        width: 100%
+      }
+
+      watch {
+        width: 100%
+      }
+
+      start {
+        width: 100%
+      }
+
+      played {
+        width: 100%
+      }
+    }
+  }
+
+  venue {
+    width: 772px,
+
+    facts {
+      width: 236px,
+
+      final {
+        width: 100%
+      }
+
+      grounds {
+        width: 100%
+      }
+
+      firstBall {
+        width: 100%
+      }
+
+      dates {
+        width: 100%
+      }
+    }
+
+    place {
+      width: 489px,
+
+      body {
+        width: 100%
+      }
+
+      heading {
+        width: 100%
+      }
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

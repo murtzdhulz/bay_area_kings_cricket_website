@@ -1,13 +1,13 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/TeamTile.elyx" as tiles
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/TeamTile.elyx" as tiles
 
 // The six teams, /calcup/teams/.
-@variants(calcupTeamsMobile)
+@variants(calcupTeamsMobile, calcupTeamsTablet)
 export calcupTeams = frame {
   meta: {code: "src/pages/calcup/teams/index.astro"},
   left: 0px,
@@ -240,5 +240,79 @@ export calcupTeamsMobile = frame : calcupTeams {
   pageHeader {}
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export calcupTeamsTablet = frame : calcupTeams {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  bayArea {
+    grid {
+      giants {
+        fill[1].linear-gradient.from: [1%, -20%],
+        fill[1].linear-gradient.to: [99%, 120%],
+        width: .auto
+      }
+
+      width: 772px,
+
+      warriors {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      valkyries {
+        width: .auto,
+
+        info {
+          width: 100%,
+
+          name {
+            width: 100%
+          }
+        }
+      }
+
+      sharks {
+        width: .auto
+      }
+    }
+
+    width: 772px
+  }
+
+  visiting {
+    width: 772px,
+
+    grid {
+      width: 772px,
+
+      titans {
+        width: .auto
+      }
+
+      royals {
+        width: .auto
+      }
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

@@ -1,4 +1,4 @@
-// Builds the site and captures every page on desktop and phone, for checking it against the designs in design/.
+// Builds the site and captures every page on desktop, tablet and phone, for checking it against the designs in design/.
 // Used by the "Check site against design" workflow (.agents/elyx/workflows/check-site-against-design.md).
 //
 //   node scripts/capture-site.mjs [output folder]
@@ -16,7 +16,7 @@ const out = path.resolve(process.argv[2] ?? path.join(os.tmpdir(), 'compare'));
 const site = path.join(out, 'site');
 const base = '/';
 const calcup = 'calcup/';
-const widths = { desktop: 1440, mobile: 390 };
+const widths = { desktop: 1440, tablet: 820, mobile: 390 };
 
 // Each page and the layer that shows it in design/site-overview.elyx and design/site-overview-mobile.elyx.
 const pages = {

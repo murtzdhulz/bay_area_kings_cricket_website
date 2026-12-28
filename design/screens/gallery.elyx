@@ -9,7 +9,7 @@ import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/components/PhotoCard.elyx" as photos
 import "src/assets/kings/chicago-night.webp" as nightPhoto
 
-@variants(galleryMobile)
+@variants(galleryMobile, galleryTablet)
 export gallery = frame {
   meta: {code: "src/pages/gallery.astro"},
   left: 0px,
@@ -192,4 +192,127 @@ export galleryMobile = frame : gallery {
 
   @with-variant(headers.kingsHeaderMobile)
   header {}
+}
+
+@context(media="tablet")
+export galleryTablet = frame : gallery {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  columns {
+    width: 772px,
+
+    third {
+      overrides: [
+        remove(gallery.columns.third.night),
+        remove(gallery.columns.third.practice)
+      ],
+      display: .none
+    }
+
+    second {
+      overrides: [
+        insert(practice, after = gallery.columns.second.chicago2026),
+        insert(night, after = practice),
+        remove(gallery.columns.second.houston2026)
+      ],
+
+      chicago2026 {
+        width: 378px,
+
+        photo {
+          height: 236px
+        }
+      }
+    }
+
+    first {
+      overrides: [
+        insert(houston2026, after = gallery.columns.first.chicago2025)
+      ],
+
+      chicago2025 {
+        width: 378px,
+
+        photo {
+          height: 284px
+        }
+      }
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {
+    copy {
+      titles {
+        title {
+          width: 700px
+        }
+      }
+    }
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
+  header {}
+
+  houston2026 = frame : photos.photoCard {
+    width: 378px,
+
+    photo {
+      fill[0].image.ref: houstonPhoto,
+      height: 236px
+    }
+
+    copy {
+      caption {
+        contents: "The Houston championship group, which competed under the Taheri Royals name."
+      }
+
+      title {
+        contents: "HOUSTON · APRIL 2026"
+      }
+    }
+  }
+
+  practice = frame : photos.photoCard {
+    width: 378px,
+
+    photo {
+      fill[0].image.ref: huddlePhoto,
+      height: 164px
+    }
+
+    copy {
+      caption {
+        contents: "The team joins hands before cricket."
+      }
+
+      title {
+        contents: "TOGETHER AT PRACTICE"
+      }
+    }
+  }
+
+  night = frame : photos.photoCard {
+    width: 378px,
+
+    photo {
+      fill[0].image.ref: nightPhoto,
+      height: 265px
+    }
+
+    copy {
+      caption {
+        contents: "Team celebration during a Chicago tournament."
+      }
+
+      title {
+        contents: "A CHICAGO CRICKET NIGHT"
+      }
+    }
+  }
 }

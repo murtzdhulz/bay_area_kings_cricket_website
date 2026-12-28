@@ -1,13 +1,13 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Crest.elyx" as crests
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 
 // Registration is closed, /calcup/register/. No page links here; it catches old links.
-@variants(calcupRegisterMobile)
+@variants(calcupRegisterMobile, calcupRegisterTablet)
 export calcupRegister = frame {
   meta: {code: "src/pages/calcup/register.astro"},
   left: 0px,
@@ -331,5 +331,27 @@ export calcupRegisterMobile = frame : calcupRegister {
   pageHeader {}
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export calcupRegisterTablet = frame : calcupRegister {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  squadsWrap {
+    squads {
+      width: 772px
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

@@ -1,18 +1,18 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
 import "src/assets/brand/phizenix.png" as phizenixLogo
 import "src/assets/brand/nacl-sports-center.png" as naclLogo
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
 
 // Thanks to the sponsor and partner, /calcup/partners/.
-@variants(calcupPartnersMobile)
+@variants(calcupPartnersMobile, calcupPartnersTablet)
 export calcupPartners = frame {
   meta: {code: "src/pages/calcup/partners.astro"},
   left: 0px,
@@ -408,5 +408,98 @@ export calcupPartnersMobile = frame : calcupPartners {
   pageHeader {}
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export calcupPartnersTablet = frame : calcupPartners {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  closingWrap {
+    closing {
+      width: 772px
+    }
+  }
+
+  nacl {
+    width: 772px,
+
+    photo {
+      width: 345px,
+      height: 414px
+    }
+
+    copy {
+      width: 368px,
+
+      about {
+        width: 100%
+      }
+
+      thanks {
+        width: 100%
+      }
+
+      heads {
+        width: 100%,
+
+        heading {
+          width: 100%,
+
+          title {
+            width: 100%
+          }
+        }
+      }
+    }
+  }
+
+  phizenix {
+    width: 772px,
+
+    copy {
+      width: 368px,
+
+      about {
+        width: 100%,
+
+        head {
+          layout.stack.direction: .column,
+          layout.stack.align-items: .start
+        }
+      }
+
+      thanks {
+        width: 100%
+      }
+
+      heads {
+        width: 100%,
+
+        heading {
+          width: 100%,
+
+          title {
+            width: 100%
+          }
+        }
+      }
+    }
+
+    photo {
+      width: 345px,
+      height: 414px
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

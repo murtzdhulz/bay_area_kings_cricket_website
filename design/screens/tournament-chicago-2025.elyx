@@ -5,7 +5,7 @@ import "design/components/Stat.elyx" as stats
 import "design/blocks/TournamentStory.elyx" as TournamentStory
 
 // Chicago 2025 story, /tournaments/chicago-2025/.
-@variants(chicago2025Mobile)
+@variants(chicago2025Mobile, chicago2025Tablet)
 export chicago2025 = frame : TournamentStory.tournamentStory {
   left: 0px,
   top: 0px
@@ -89,5 +89,73 @@ export chicago2025Mobile = frame : chicago2025 {
   }
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export chicago2025Tablet = frame : chicago2025 {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  pager {
+    width: 772px
+  }
+
+  storyRow {
+    width: 772px,
+
+    awards {
+      width: 100%
+    }
+
+    story {
+      width: 100%
+    }
+
+    layout.stack.direction: .column
+  }
+
+  facts {
+    width: 820px,
+
+    resultFact {
+      width: 273px
+    }
+
+    placeFact {
+      width: 273px
+    }
+
+    dateFact {
+      width: 273px
+    }
+
+    padding-left: 0px,
+    padding-right: 0px
+  }
+
+  hero {
+    width: 820px,
+
+    photo {
+      width: 772px,
+      height: 608px
+    }
+
+    copy {
+      width: 100%
+    }
+
+    layout.stack.direction: .column,
+    padding-left: 24px,
+    layout.stack.align-items: .start,
+    padding-right: 24px
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }

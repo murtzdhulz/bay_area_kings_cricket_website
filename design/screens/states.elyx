@@ -1,0 +1,242 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/screens/support.elyx" as support
+import "design/screens/calcup-schedule.elyx" as schedule
+
+// The Schedule filtered to the Giants.
+export scheduleFiltered = frame : schedule.calcupSchedule {
+  left: 0px,
+  top: 0px,
+
+  day2 {
+    slots2 {
+      final {
+        display: .none
+      }
+
+      semi {
+        display: .none
+      }
+
+      sun1210 {
+        rail {
+          matches {
+            first {
+              display: .hidden
+            }
+          }
+        }
+      }
+
+      sun1005 {
+        display: .none
+      }
+
+      sun0800 {
+        rail {
+          matches {
+            first {
+              display: .hidden
+            }
+          }
+        }
+      }
+    }
+  }
+
+  day1 {
+    slots1 {
+      at1620 {
+        display: .none
+      }
+
+      at1415 {
+        rail {
+          matches {
+            second {
+              display: .none
+            }
+          }
+        }
+      }
+
+      at1210 {
+        display: .none
+      }
+
+      at1005 {
+        rail {
+          matches {
+            second {
+              display: .none
+            }
+          }
+        }
+      }
+
+      at0800 {
+        rail {
+          matches {
+            first {
+              display: .hidden
+            }
+          }
+        }
+      }
+    }
+  }
+
+  pageHeader {
+    toolbar {
+      teamFilter {
+        select {
+          choice {
+            contents: "GIANTS"
+          }
+        }
+      }
+    }
+  }
+}
+
+export scheduleFilteredMobile = frame : schedule.calcupScheduleMobile {
+  left: 1600px,
+  top: 0px,
+
+  day2 {
+    slots2 {
+      final {
+        display: .none
+      }
+
+      semi {
+        display: .none
+      }
+
+      sun1210 {
+        rail {
+          matches {
+            first {
+              display: .none
+            }
+          }
+        }
+      }
+
+      sun1005 {
+        display: .none
+      }
+
+      sun0800 {
+        rail {
+          matches {
+            first {
+              display: .none
+            }
+          }
+        }
+      }
+    }
+  }
+
+  day1 {
+    slots1 {
+      at1620 {
+        display: .none
+      }
+
+      at1415 {
+        rail {
+          matches {
+            second {
+              display: .none
+            }
+          }
+        }
+      }
+
+      at1210 {
+        display: .none
+      }
+
+      at1005 {
+        rail {
+          matches {
+            second {
+              display: .none
+            }
+          }
+        }
+      }
+
+      at0800 {
+        rail {
+          matches {
+            first {
+              display: .none
+            }
+          }
+        }
+      }
+    }
+  }
+
+  pageHeader {
+    toolbar {
+      teamFilter {
+        select {
+          choice {
+            contents: "GIANTS"
+          }
+        }
+      }
+    }
+  }
+}
+
+// The Support page just after "Copy" is tapped.
+export supportCopied = frame : support.support {
+  left: 2400px,
+  top: 0px,
+
+  cards {
+    payment {
+      note {
+        overrides: [
+          insert(copied, after = support.support.cards.payment.note.caution)
+        ]
+      }
+    }
+  }
+
+  copied = text : t.body14 {
+    left: 0px,
+    top: -12px,
+    ignore-stack: .true,
+    contents: "Copied.",
+    fill[0].color: c.colors.gold
+  }
+}
+
+export supportCopiedMobile = frame : support.supportMobile {
+  left: 4000px,
+  top: 0px,
+
+  cards {
+    payment {
+      note {
+        overrides: [
+          insert(copied, after = support.support.cards.payment.note.caution)
+        ]
+      }
+    }
+  }
+
+  copied = text : t.body14 {
+    left: 0px,
+    top: -12px,
+    ignore-stack: .true,
+    contents: "Copied.",
+    fill[0].color: c.colors.gold
+  }
+}

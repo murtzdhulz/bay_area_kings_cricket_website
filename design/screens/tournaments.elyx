@@ -7,7 +7,7 @@ import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as cards
 
-@variants(tournamentsMobile)
+@variants(tournamentsMobile, tournamentsTablet)
 export tournaments = frame {
   meta: {code: "src/pages/tournaments/index.astro"},
   left: 0px,
@@ -192,5 +192,64 @@ export tournamentsMobile = frame : tournaments {
   pageHeader {}
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export tournamentsTablet = frame : tournaments {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  upcoming {
+    width: 772px,
+
+    grid {
+      layout.grid.columns: [1fr, 1fr],
+      layout.grid.row-gap: 20px
+    }
+  }
+
+  results {
+    width: 772px,
+
+    grid {
+      layout.grid.columns: [1fr, 1fr],
+      layout.grid.row-gap: 20px
+    }
+  }
+
+  bannerWrap {
+    @with-variant(banners.calcupBannerMobile)
+    banner {
+      width: 772px,
+
+      copy {
+        titles {
+          title {
+            font-size: 60
+          }
+        }
+
+        actions {
+          layout.stack.direction: .row
+        }
+      }
+
+      year {
+        font-size: 208
+      }
+
+      padding-bottom: 96px
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }

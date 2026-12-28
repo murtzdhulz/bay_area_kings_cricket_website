@@ -1,16 +1,16 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 import "design/components/Crest.elyx" as crests
-import "design/components/ScheduleSlot.elyx" as slots
-import "design/components/TeamSide.elyx" as sides
 import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/TeamSide.elyx" as sides
+import "design/components/ScheduleSlot.elyx" as slots
 
-@variants(calcupScheduleMobile)
+@variants(calcupScheduleMobile, calcupScheduleTablet)
 export calcupSchedule = frame {
   meta: {code: "src/pages/calcup/schedule.astro"},
   left: 0px,
@@ -1019,5 +1019,401 @@ export calcupScheduleMobile = frame : calcupSchedule {
   }
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export calcupScheduleTablet = frame : calcupSchedule {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  standings {
+    width: 772px,
+
+    tableWrap {
+      table {
+        width: 772px,
+
+        titans {
+          width: 770px,
+
+          points {
+            width: 100px
+          }
+
+          runRate {
+            width: 140px
+          }
+
+          noResult {
+            width: 90px
+          }
+
+          lost {
+            width: 80px
+          }
+
+          won {
+            width: 80px
+          }
+
+          played {
+            width: 80px
+          }
+
+          club {
+            width: 200px
+          }
+        }
+
+        royals {
+          width: 770px,
+
+          points {
+            width: 100px
+          }
+
+          runRate {
+            width: 140px
+          }
+
+          noResult {
+            width: 90px
+          }
+
+          lost {
+            width: 80px
+          }
+
+          won {
+            width: 80px
+          }
+
+          played {
+            width: 80px
+          }
+
+          club {
+            width: 200px
+          }
+        }
+
+        warriors {
+          width: 770px,
+
+          points {
+            width: 100px
+          }
+
+          runRate {
+            width: 140px
+          }
+
+          noResult {
+            width: 90px
+          }
+
+          lost {
+            width: 80px
+          }
+
+          won {
+            width: 80px
+          }
+
+          played {
+            width: 80px
+          }
+
+          club {
+            width: 200px
+          }
+        }
+
+        valkyries {
+          width: 770px,
+
+          points {
+            width: 100px
+          }
+
+          runRate {
+            width: 140px
+          }
+
+          noResult {
+            width: 90px
+          }
+
+          lost {
+            width: 80px
+          }
+
+          won {
+            width: 80px
+          }
+
+          played {
+            width: 80px
+          }
+
+          club {
+            width: 200px
+          }
+        }
+
+        sharks {
+          width: 770px,
+
+          points {
+            width: 100px
+          }
+
+          runRate {
+            width: 140px
+          }
+
+          noResult {
+            width: 90px
+          }
+
+          lost {
+            width: 80px
+          }
+
+          won {
+            width: 80px
+          }
+
+          played {
+            width: 80px
+          }
+
+          club {
+            width: 200px
+          }
+        }
+
+        giants {
+          width: 770px,
+
+          points {
+            width: 100px
+          }
+
+          runRate {
+            width: 140px
+          }
+
+          noResult {
+            width: 90px
+          }
+
+          lost {
+            width: 80px
+          }
+
+          won {
+            width: 80px
+          }
+
+          played {
+            width: 80px
+          }
+
+          club {
+            width: 200px
+          }
+        }
+
+        columnHeads {
+          points {
+            width: 100px
+          }
+
+          runRate {
+            width: 140px
+          }
+
+          noResult {
+            width: 90px
+          }
+
+          lost {
+            width: 80px
+          }
+
+          won {
+            width: 80px
+          }
+
+          played {
+            width: 80px
+          }
+
+          club {
+            width: 200px
+          }
+        }
+      }
+    }
+
+    note {
+      width: 100%
+    }
+  }
+
+  day2 {
+    width: 772px,
+
+    slots2 {
+      padding-top: 24px,
+      padding-left: 0px,
+
+      @with-variant(slots.knockoutSlotMobile)
+      final {
+        width: 772px,
+
+        rail {
+          match1 {
+            width: 100%
+          }
+        }
+      }
+
+      @with-variant(slots.knockoutSlotMobile)
+      semi {
+        width: 772px,
+
+        rail {
+          match1 {
+            width: 100%
+          }
+        }
+      }
+
+      @with-variant(slots.slotMobile)
+      sun1210 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+
+      @with-variant(slots.slotMobile)
+      sun1005 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+
+      @with-variant(slots.slotMobile)
+      sun0800 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+    }
+
+    grounds {
+      display: .none
+    }
+  }
+
+  day1 {
+    width: 772px,
+
+    slots1 {
+      padding-top: 24px,
+      padding-left: 0px,
+
+      @with-variant(slots.slotMobile)
+      at1620 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+
+      @with-variant(slots.slotMobile)
+      at1415 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+
+      @with-variant(slots.slotMobile)
+      at1210 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+
+      @with-variant(slots.slotMobile)
+      at1005 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+
+      @with-variant(slots.slotMobile)
+      at0800 {
+        width: 772px,
+
+        rail {
+          matches {
+            layout.grid.columns: [1fr, 1fr],
+            layout.grid.column-gap: 16px
+          }
+        }
+      }
+    }
+
+    grounds {
+      display: .none
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

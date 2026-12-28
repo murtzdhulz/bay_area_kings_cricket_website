@@ -7,7 +7,7 @@ import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
 import "src/assets/brand/phizenix.png" as phizenixLogo
 import "src/assets/brand/nacl-sports-center.png" as naclLogo
 
-@variants(siteFooterMobile)
+@variants(siteFooterMobile, siteFooterTablet)
 export siteFooter = frame {
   meta: {code: "src/components/Footer.astro"},
   left: 0px,
@@ -239,5 +239,56 @@ export siteFooterMobile = frame : siteFooter {
     padding-left: 16px,
     padding-bottom: 96px,
     padding-right: 16px
+  }
+}
+
+@context(media="tablet")
+export siteFooterTablet = frame : siteFooter {
+  left: 2100px,
+  top: 0px,
+  width: 820px,
+
+  columns {
+    width: 772px,
+
+    hosting {
+      width: 100%,
+
+      instagram {
+        width: 100%,
+
+        label {
+          width: 100%
+        }
+      }
+
+      event {
+        details {
+          width: 137px,
+
+          dates {
+            width: 100%
+          }
+        }
+      }
+
+      sponsors {
+        layout.stack.direction: .column,
+        layout.stack.item-gap: 16px
+      }
+    }
+
+    club {
+      width: 100%,
+
+      tagline {
+        width: 100%
+      }
+    }
+  }
+
+  legalRow {
+    padding-left: 24px,
+    padding-right: 24px
   }
 }

@@ -9,7 +9,7 @@ import "src/assets/brand/calcup-mark.svg" as calcupMark
 import "src/assets/brand/umoor-sehhat-emblem.png" as umoorEmblem
 import "design/components/MenuButton.elyx" as menus
 
-@variants(kingsHeaderMobile)
+@variants(kingsHeaderMobile, kingsHeaderTablet)
 export kingsHeader = frame {
   meta: {code: "src/components/Header.astro"},
   left: 0px,
@@ -119,7 +119,7 @@ export kingsHeader = frame {
   }
 }
 
-@variants(calcupHeaderMobile)
+@variants(calcupHeaderMobile, calcupHeaderTablet)
 export calcupHeader = frame {
   meta: {code: "src/components/Header.astro"},
   left: 0px,
@@ -317,6 +317,42 @@ export calcupHeaderMobile = frame : calcupHeader {
   barRow {
     overrides: [insert(menu, after = calcupHeader.links)],
     width: 358px,
+
+    links {
+      display: .none
+    }
+  }
+
+  menu = frame : menus.menuButton {}
+}
+
+@context(media="tablet")
+export kingsHeaderTablet = frame : kingsHeader {
+  left: 2100px,
+  top: 0px,
+  width: 820px,
+
+  bar {
+    overrides: [insert(menu, after = kingsHeader.links)],
+    width: 772px,
+
+    links {
+      display: .none
+    }
+  }
+
+  menu = frame : menus.menuButton {}
+}
+
+@context(media="tablet")
+export calcupHeaderTablet = frame : calcupHeader {
+  left: 2100px,
+  top: 160px,
+  width: 820px,
+
+  barRow {
+    overrides: [insert(menu, after = calcupHeader.links)],
+    width: 772px,
 
     links {
       display: .none

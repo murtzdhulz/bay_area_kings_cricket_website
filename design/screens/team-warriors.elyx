@@ -1,29 +1,29 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Crest.elyx" as crests
-import "design/components/PlayerCard.elyx" as players
 import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
-import "design/components/Matches.elyx" as matches
 import "design/components/PagerCard.elyx" as pagers
+import "design/components/PlayerCard.elyx" as players
+import "design/components/Matches.elyx" as matches
 import "design/blocks/TeamHero.elyx" as heroes
+import "design/images/stripes-team-mobile.svg" as phoneStripes
 import "src/assets/players/aziz-khilawala.webp" as photo01
 import "src/assets/players/abdul-kader-kapadia.webp" as photo02
 import "src/assets/players/hatim-mallu.webp" as photo03
+import "src/assets/players/mohammed-khambaty.webp" as photo06
+import "src/assets/players/murtaza-partapurwala.webp" as photo08
+import "src/assets/players/mustafa-motiwala.webp" as photo10
 import "src/assets/players/husain-husna.webp" as photo04
 import "src/assets/players/idris-kothari.webp" as photo05
-import "src/assets/players/mohammed-khambaty.webp" as photo06
 import "src/assets/players/murtaza-dhuliawala.webp" as photo07
-import "src/assets/players/murtaza-partapurwala.webp" as photo08
 import "src/assets/players/muslim-saherwala.webp" as photo09
-import "src/assets/players/mustafa-motiwala.webp" as photo10
 import "src/assets/players/raj-fakhri.webp" as photo11
 import "src/assets/players/amir-fakhri.webp" as photo12
-import "design/images/stripes-team-mobile.svg" as phoneStripes
 
 // Bay Area Warriors, /calcup/teams/warriors/.
-@variants(teamWarriorsMobile)
+@variants(teamWarriorsMobile, teamWarriorsTablet)
 export teamWarriors = frame {
   meta: {code: "src/pages/calcup/teams/[slug].astro"},
   left: 0px,
@@ -542,5 +542,79 @@ export teamWarriorsMobile = frame : teamWarriors {
   }
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export teamWarriorsTablet = frame : teamWarriors {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  pager {
+    width: 772px,
+
+    next {
+      width: 380px
+    }
+
+    previous {
+      width: 380px
+    }
+  }
+
+  fixtures {
+    width: 772px,
+
+    grid {
+      match5 {
+        width: .auto
+      }
+
+      match4 {
+        width: .auto
+      }
+
+      match3 {
+        width: .auto
+      }
+
+      match2 {
+        width: .auto
+      }
+
+      match1 {
+        width: .auto
+      }
+    }
+
+    headingRow {
+      width: 100%
+    }
+  }
+
+  squad {
+    width: 772px,
+
+    grid {
+      layout.grid.columns: [1fr, 1fr, 1fr]
+    }
+  }
+
+  hero {
+    width: 820px,
+
+    stripeArea {
+      width: 820px
+    }
+
+    padding-left: 24px,
+    padding-right: 24px
+  }
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

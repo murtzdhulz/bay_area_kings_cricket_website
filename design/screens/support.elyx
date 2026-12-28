@@ -7,7 +7,7 @@ import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/TierRow.elyx" as TierRow
 
-@variants(supportMobile)
+@variants(supportMobile, supportTablet)
 export support = frame {
   meta: {code: "src/pages/support.astro"},
   left: 0px,
@@ -371,5 +371,72 @@ export supportMobile = frame : support {
   pageHeader {}
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export supportTablet = frame : support {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  cards {
+    width: 772px,
+
+    payment {
+      note {
+        width: 100%
+      }
+
+      zelle {
+        layout.stack.direction: .column,
+        layout.stack.align-items: .start
+      }
+    }
+  }
+
+  why {
+    width: 772px,
+
+    levels {
+      width: 100%,
+
+      list {
+        friend {
+          width: 100%
+        }
+
+        bronze {
+          width: 100%
+        }
+
+        silver {
+          width: 100%
+        }
+
+        gold {
+          width: 100%
+        }
+
+        titleTier {
+          width: 100%
+        }
+      }
+    }
+
+    reasons {
+      width: 100%
+    }
+
+    layout.stack.direction: .column
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }

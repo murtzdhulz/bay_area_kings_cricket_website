@@ -2,7 +2,7 @@ import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 
 // The opening band of every inner page. Pages with a toolbar add it after the copy.
-@variants(pageHeaderMobile)
+@variants(pageHeaderMobile, pageHeaderTablet)
 export pageHeader = frame {
   meta: {code: "src/components/PageHeader.astro"},
   left: 0px,
@@ -78,4 +78,13 @@ export pageHeaderMobile = frame : pageHeader {
       }
     }
   }
+}
+
+@context(media="tablet")
+export pageHeaderTablet = frame : pageHeader {
+  left: 2100px,
+  top: 0px,
+  width: 820px,
+  padding-left: 24px,
+  padding-right: 24px
 }

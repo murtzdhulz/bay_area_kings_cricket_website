@@ -1,15 +1,15 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/PointsRow.elyx" as PointsRow
+import "design/components/RuleRow.elyx" as RuleRow
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
-import "design/components/RuleRow.elyx" as RuleRow
 import "design/components/StepCard.elyx" as steps
-import "design/components/PointsRow.elyx" as PointsRow
 
 // Format and playing conditions, /calcup/format/.
-@variants(calcupFormatMobile)
+@variants(calcupFormatMobile, calcupFormatTablet)
 export calcupFormat = frame {
   meta: {code: "src/pages/calcup/format.astro"},
   left: 0px,
@@ -317,5 +317,87 @@ export calcupFormatMobile = frame : calcupFormat {
   pageHeader {}
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export calcupFormatTablet = frame : calcupFormat {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  conditions {
+    width: 772px,
+
+    points {
+      width: 100%,
+
+      table {
+        loss {
+          width: 100%
+        }
+
+        tie {
+          width: 100%
+        }
+
+        win {
+          width: 100%
+        }
+      }
+    }
+
+    rules {
+      width: 100%,
+
+      list {
+        umpires {
+          width: 100%
+        }
+
+        standings {
+          width: 100%
+        }
+
+        ties {
+          width: 100%
+        }
+
+        timing {
+          width: 100%
+        }
+
+        ball {
+          width: 100%
+        }
+
+        squads {
+          width: 100%
+        }
+
+        powerplay {
+          width: 100%
+        }
+
+        overs {
+          width: 100%
+        }
+      }
+    }
+
+    layout.stack.direction: .column
+  }
+
+  format {
+    width: 772px
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {}
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

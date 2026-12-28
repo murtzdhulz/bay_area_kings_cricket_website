@@ -22,6 +22,7 @@ import "design/screens/team-warriors.elyx" as warriorsScreen
 import "design/screens/team-oc-titans.elyx" as titansScreen
 import "design/blocks/MobileMenu.elyx" as menus
 import "design/screens/gallery-popup.elyx" as popupScreen
+import "design/screens/states.elyx" as statesScreen
 
 // Row 1: CalCup 2027 on phones, where the site opens.
 calcupOverview = frame : overviewScreen.calcupOverviewMobile {
@@ -149,5 +150,15 @@ storyChicago2026 = frame : chicago2026Screen.chicago2026Mobile {
 
 galleryPopup = frame : popupScreen.galleryPopupMobile {
   left: 4320px,
+  top: 13200px
+}
+
+scheduleFiltered = frame : statesScreen.scheduleFilteredMobile {
+  left: 5400px,
+  top: 13200px
+}
+
+supportCopied = frame : statesScreen.supportCopiedMobile {
+  left: 6480px,
   top: 13200px
 }

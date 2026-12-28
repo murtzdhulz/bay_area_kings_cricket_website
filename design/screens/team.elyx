@@ -1,10 +1,10 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/PlayerCard.elyx" as players
-import "src/assets/players/haider-raja.webp" as haiderPhoto
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
+import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/PlayerCard.elyx" as players
 import "src/assets/players/khouzema-unchwaniwala.webp" as khouzemaPhoto
 import "src/assets/players/hussain-ali.webp" as hussainAliPhoto
 import "src/assets/players/huzaifa-galely.webp" as huzaifaPhoto
@@ -22,7 +22,6 @@ import "src/assets/players/mansur-motorwala.webp" as mansurPhoto
 import "src/assets/players/murtaza-chunia.webp" as chuniaPhoto
 import "src/assets/players/mustafa-painter.webp" as painterPhoto
 import "src/assets/players/raj-makda.webp" as rajPhoto
-import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/players/aziz-khilawala.webp" as azizPhoto
 import "src/assets/players/abdul-kader-kapadia.webp" as abdulPhoto
 import "src/assets/players/hatim-mallu.webp" as hatimMalluPhoto
@@ -31,7 +30,7 @@ import "src/assets/players/murtaza-partapurwala.webp" as partapurwalaPhoto
 import "src/assets/players/mustafa-motiwala.webp" as motiwalaPhoto
 import "src/assets/kings/players/asif-garhi.webp" as asifPhoto
 
-@variants(teamMobile)
+@variants(teamMobile, teamTablet)
 export team = frame {
   meta: {code: "src/pages/team.astro"},
   left: 0px,
@@ -122,23 +121,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: abdulPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "ABDUL KADER KAPADIA"
-            }
+          details {
+            contents: "All-rounder · Right-hand bat · Right-arm fast"
+          }
 
+          nameRow {
             number {
               contents: "#18"
             }
-          }
 
-          details {
-            contents: "All-rounder · Right-hand bat · Right-arm fast"
+            name {
+              contents: "ABDUL KADER KAPADIA"
+            }
           }
         }
       }
@@ -147,23 +145,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: adnanPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "ADNAN PLUMBER"
-            }
+          details {
+            contents: "Batter · Right-hand bat"
+          }
 
+          nameRow {
             number {
               contents: "#10"
             }
-          }
 
-          details {
-            contents: "Batter · Right-hand bat"
+            name {
+              contents: "ADNAN PLUMBER"
+            }
           }
         }
       }
@@ -192,42 +189,24 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: azizPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "AZIZ KHILAWALA"
-            }
-
             number {
               contents: "#26"
+            }
+
+            name {
+              contents: "AZIZ KHILAWALA"
             }
           }
         }
       }
 
       p05 = frame : players.kingsPlayer {
-        width: .auto,
-
-        photo {
-          fill: .nil,
-          fill[0].image.ref: haiderPhoto
-        }
-
-        info {
-          nameRow {
-            name {
-              contents: "HAIDER RAJA"
-            }
-
-            number {
-              contents: "#5"
-            }
-          }
-        }
+        width: .auto
       }
 
       p06 = frame : players.rosterCard {
@@ -252,23 +231,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: hatimKapdawalaPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "HATIM KAPDAWALA"
-            }
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
+          }
 
+          nameRow {
             number {
               contents: "#07"
             }
-          }
 
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm medium"
+            name {
+              contents: "HATIM KAPDAWALA"
+            }
           }
         }
       }
@@ -277,18 +255,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: hatimMalluPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "HATIM MALLU"
-            }
-
             number {
               contents: "#19"
+            }
+
+            name {
+              contents: "HATIM MALLU"
             }
           }
         }
@@ -346,23 +323,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: huzaifaPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "HUZAIFA GALELY"
-            }
+          details {
+            contents: "Wicket-keeper · Right-hand bat"
+          }
 
+          nameRow {
             number {
               contents: "#19"
             }
-          }
 
-          details {
-            contents: "Wicket-keeper · Right-hand bat"
+            name {
+              contents: "HUZAIFA GALELY"
+            }
           }
         }
       }
@@ -371,23 +347,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: huzefaPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "HUZEFA AMRELIWALA"
-            }
+          details {
+            contents: "Wicket-keeper · Right-hand bat · Right-arm leg spin"
+          }
 
+          nameRow {
             number {
               contents: "#21"
             }
-          }
 
-          details {
-            contents: "Wicket-keeper · Right-hand bat · Right-arm leg spin"
+            name {
+              contents: "HUZEFA AMRELIWALA"
+            }
           }
         }
       }
@@ -396,18 +371,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: idreesPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "IDREES HUSAIN MUKADAM"
-            }
-
             number {
               contents: "#3"
+            }
+
+            name {
+              contents: "IDREES HUSAIN MUKADAM"
             }
           }
         }
@@ -417,18 +391,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: khouzemaPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "KHOUZEMA UNCHWANIWALA"
-            }
-
             number {
               contents: "#786"
+            }
+
+            name {
+              contents: "KHOUZEMA UNCHWANIWALA"
             }
           }
         }
@@ -438,18 +411,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: mansurPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "MANSUR MOTORWALA"
-            }
-
             number {
               contents: "#18"
+            }
+
+            name {
+              contents: "MANSUR MOTORWALA"
             }
           }
         }
@@ -459,23 +431,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: mohammedPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "MOHAMMED KHAMBATY"
-            }
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm off spin"
+          }
 
+          nameRow {
             number {
               contents: "#23"
             }
-          }
 
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm off spin"
+            name {
+              contents: "MOHAMMED KHAMBATY"
+            }
           }
         }
       }
@@ -484,18 +455,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: moizPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "MOIZ SONASATH"
-            }
-
             number {
               contents: "#53"
+            }
+
+            name {
+              contents: "MOIZ SONASATH"
             }
           }
         }
@@ -505,18 +475,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: mufaddalPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "MUFADDAL JHAVERI"
-            }
-
             number {
               contents: "#10"
+            }
+
+            name {
+              contents: "MUFADDAL JHAVERI"
             }
           }
         }
@@ -526,18 +495,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: daginawalaPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "MUFFADAL DAGINAWALA"
-            }
-
             number {
               contents: "#02"
+            }
+
+            name {
+              contents: "MUFFADAL DAGINAWALA"
             }
           }
         }
@@ -547,23 +515,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: lakadawalaPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "MUFFADAL LAKADAWALA"
-            }
+          details {
+            contents: "All-rounder · Right-hand bat · Right-arm leg spin"
+          }
 
+          nameRow {
             number {
               contents: "#25"
             }
-          }
 
-          details {
-            contents: "All-rounder · Right-hand bat · Right-arm leg spin"
+            name {
+              contents: "MUFFADAL LAKADAWALA"
+            }
           }
         }
       }
@@ -572,23 +539,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: chuniaPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "MURTAZA CHUNIA"
-            }
+          details {
+            contents: "Wicket-keeper · Right-hand bat"
+          }
 
+          nameRow {
             number {
               contents: "#25"
             }
-          }
 
-          details {
-            contents: "Wicket-keeper · Right-hand bat"
+            name {
+              contents: "MURTAZA CHUNIA"
+            }
           }
         }
       }
@@ -597,23 +563,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: partapurwalaPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "MURTAZA PARTAPURWALA"
-            }
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
+          }
 
+          nameRow {
             number {
               contents: "#92"
             }
-          }
 
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm medium"
+            name {
+              contents: "MURTAZA PARTAPURWALA"
+            }
           }
         }
       }
@@ -622,18 +587,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: motiwalaPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "MUSTAFA MOTIWALA"
-            }
-
             number {
               contents: "#23"
+            }
+
+            name {
+              contents: "MUSTAFA MOTIWALA"
             }
           }
         }
@@ -643,18 +607,17 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: painterPhoto
         }
 
         info {
           nameRow {
-            name {
-              contents: "MUSTAFA PAINTER"
-            }
-
             number {
               contents: "#18"
+            }
+
+            name {
+              contents: "MUSTAFA PAINTER"
             }
           }
         }
@@ -664,23 +627,22 @@ export team = frame {
         width: .auto,
 
         photo {
-          fill: .nil,
           fill[0].image.ref: mustansirPhoto
         }
 
         info {
-          nameRow {
-            name {
-              contents: "MUSTANSIR LOKHANDWALA"
-            }
+          details {
+            contents: "Bowler · Right-hand bat · Right-arm medium"
+          }
 
+          nameRow {
             number {
               contents: "#12"
             }
-          }
 
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm medium"
+            name {
+              contents: "MUSTANSIR LOKHANDWALA"
+            }
           }
         }
       }
@@ -858,5 +820,55 @@ export teamMobile = frame : team {
   }
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export teamTablet = frame : team {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  roster {
+    width: 772px,
+
+    grid {
+      layout.grid.columns: [1fr, 1fr, 1fr]
+    }
+  }
+
+  pageHeader {
+    width: 820px,
+
+    toolbar {
+      count {
+        width: 772px,
+        align: .right
+      }
+
+      filters {
+        width: .auto
+      }
+
+      layout.stack.wrap: .true,
+      layout.stack.line-gap: 12px
+    }
+
+    copy {
+      titles {
+        title {
+          width: 100%
+        }
+      }
+    }
+
+    padding-left: 24px,
+    padding-right: 24px
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }

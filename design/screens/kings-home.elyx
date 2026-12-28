@@ -1,6 +1,5 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/Chip.elyx" as chips
 import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
@@ -10,9 +9,10 @@ import "design/blocks/Footer.elyx" as footers
 import "design/components/Stat.elyx" as stats
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as tournaments
+import "design/components/Chip.elyx" as chips
 import "src/assets/kings/huddle.webp" as huddlePhoto
 
-@variants(kingsHomeMobile)
+@variants(kingsHomeMobile, kingsHomeTablet)
 export kingsHome = frame {
   meta: {code: "src/pages/index.astro"},
   left: 0px,
@@ -711,5 +711,134 @@ export kingsHomeMobile = frame : kingsHome {
   }
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export kingsHomeTablet = frame : kingsHome {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  supportWrap {
+    support {
+      width: 772px
+    }
+  }
+
+  calendar {
+    width: 772px
+  }
+
+  practice {
+    width: 820px,
+
+    copy {
+      width: 366px,
+
+      actions {
+        layout.stack.direction: .column
+      }
+    }
+
+    photo {
+      width: 366px,
+      height: 170px
+    }
+
+    padding-left: 24px,
+    padding-right: 24px
+  }
+
+  record {
+    width: 772px,
+
+    heading {
+      width: 100%
+    }
+  }
+
+  bannerWrap {
+    @with-variant(banners.calcupBannerMobile)
+    banner {
+      width: 772px,
+
+      copy {
+        titles {
+          title {
+            font-size: 60
+          }
+        }
+
+        actions {
+          layout.stack.direction: .row
+        }
+      }
+
+      year {
+        font-size: 208
+      }
+
+      padding-bottom: 96px
+    }
+  }
+
+  hero {
+    crest {
+      glow {
+        left: 136px
+      }
+
+      width: 772px,
+
+      image {
+        width: 320px,
+        height: 363px
+      }
+    }
+
+    width: 820px,
+
+    copy {
+      width: 100%,
+
+      title {
+        width: 690px,
+        font-size: 60
+      }
+    }
+
+    height: .auto,
+    layout.stack.direction: .column,
+    padding-top: 88px,
+    padding-left: 24px,
+    padding-bottom: 97px,
+    padding-right: 24px
+  }
+
+  facts {
+    width: 820px,
+
+    hosted {
+      width: 205px
+    }
+
+    played {
+      width: 205px
+    }
+
+    championships {
+      width: 205px
+    }
+
+    players {
+      width: 205px
+    }
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }

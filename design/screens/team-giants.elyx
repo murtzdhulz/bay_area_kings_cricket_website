@@ -1,12 +1,12 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Crest.elyx" as crests
-import "design/components/PlayerCard.elyx" as players
 import "design/components/SectionHeading.elyx" as headings
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
-import "design/components/Matches.elyx" as matches
 import "design/components/PagerCard.elyx" as pagers
+import "design/components/PlayerCard.elyx" as players
+import "design/components/Matches.elyx" as matches
 import "design/blocks/TeamHero.elyx" as heroes
 import "src/assets/players/khouzema-unchwaniwala.webp" as photo01
 import "src/assets/players/abdulqadir-ahmedabadwala.webp" as photo02
@@ -22,7 +22,7 @@ import "src/assets/players/tahir-kanch.webp" as photo12
 import "design/images/stripes-team-mobile.svg" as phoneStripes
 
 // Bay Area Giants, /calcup/teams/giants/.
-@variants(teamGiantsMobile)
+@variants(teamGiantsMobile, teamGiantsTablet)
 export teamGiants = frame {
   meta: {code: "src/pages/calcup/teams/[slug].astro"},
   left: 0px,
@@ -504,5 +504,79 @@ export teamGiantsMobile = frame : teamGiants {
   }
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export teamGiantsTablet = frame : teamGiants {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  pager {
+    width: 772px,
+
+    next {
+      width: 380px
+    }
+
+    previous {
+      width: 380px
+    }
+  }
+
+  fixtures {
+    width: 772px,
+
+    grid {
+      match5 {
+        width: .auto
+      }
+
+      match4 {
+        width: .auto
+      }
+
+      match3 {
+        width: .auto
+      }
+
+      match2 {
+        width: .auto
+      }
+
+      match1 {
+        width: .auto
+      }
+    }
+
+    headingRow {
+      width: 100%
+    }
+  }
+
+  squad {
+    width: 772px,
+
+    grid {
+      layout.grid.columns: [1fr, 1fr, 1fr]
+    }
+  }
+
+  hero {
+    width: 820px,
+
+    stripeArea {
+      width: 820px
+    }
+
+    padding-left: 24px,
+    padding-right: 24px
+  }
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

@@ -1,22 +1,22 @@
 ---
 title: Check Site Against Design
-description: Compare every page of the site with its design, on desktop and phone, and list every difference before a push.
+description: Compare every page of the site with its design, on desktop, tablet and phone, and list every difference before a push.
 shortPrompt: Check the whole site against the designs
 icon: magnifying-glass
 scopes: project
 requires: has-elyx-files
 ---
 
-Compare every page of the built site with its design in `design/`, on desktop and phone, and report every difference. Change nothing until the user has said which side is right.
+Compare every page of the built site with its design in `design/`, on desktop, tablet and phone, and report every difference. Change nothing until the user has said which side is right.
 
 Never answer from recent edits or `git diff`. An edit that was already committed doesn't show up there, and that is how removed eyebrows once stayed on the live site. Compare the two sides themselves, every page, every time.
 
 ## 1. Find edits left in the overview files
 
-`design/site-overview.elyx` and `design/site-overview-mobile.elyx` only place the screens. An edit made there doesn't reach the page's own file in `design/screens/` or its phone version. This lists any:
+The three `design/site-overview*.elyx` files only place the screens. An edit made there doesn't reach the page's own file in `design/screens/` or its phone version. This lists any:
 
 ```sh
-grep -nvE -e '^$' -e '^(import .*|//.*|[A-Za-z0-9]+ = frame : .*[{]|  (left|top): .*|[}])$' design/site-overview.elyx design/site-overview-mobile.elyx
+grep -nvE -e '^$' -e '^(import .*|//.*|[A-Za-z0-9]+ = frame : .*[{]|  (left|top): .*|[}])$' design/site-overview.elyx design/site-overview-tablet.elyx design/site-overview-mobile.elyx
 ```
 
 Report each one with its page. They are usually the user's newest edits.
@@ -49,16 +49,18 @@ const rgba = (c) => {
   return [g(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), g(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), g(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s), alpha];
 };
 const show = (p) => p.map((v) => Math.round(v * 100) / 100).join(' ');
-const noPage = ['calcupMenu', 'kingsMenu', 'galleryPopup']; // the phone menus and the gallery photo popup, drawn open
+const noPage = ['calcupMenu', 'kingsMenu', 'galleryPopup', 'scheduleFiltered', 'supportCopied']; // the phone menus, the gallery photo popup and states after a tap
 const pages = await read('pages.json');
 const out = [];
 let texts = 0;
-for (const [device, file] of [['desktop', 'design/site-overview.elyx'], ['mobile', 'design/site-overview-mobile.elyx']]) {
-  const { tree } = await tools.elyx_tree({ root: { filePath: file }, depth: 'full' });
+for (const [device, file] of [['desktop', 'design/site-overview.elyx'], ['tablet', 'design/site-overview-tablet.elyx'], ['mobile', 'design/site-overview-mobile.elyx']]) {
+  // One screen at a time: a whole overview is too big to read in one call.
+  const { tree } = await tools.elyx_tree({ root: { filePath: file }, depth: 0 });
   for (const c of tree.children) if (!noPage.includes(c.symbol) && !pages.some((p) => p.device === device && p.layer === c.symbol)) out.push(`${device} ${c.symbol}: no page`);
   for (const page of pages.filter((p) => p.device === device)) {
-    const screen = tree.children.find((c) => c.symbol === page.layer);
-    if (!screen) { out.push(`${device} ${page.layer}: no design`); continue; }
+    const placed = tree.children.find((c) => c.symbol === page.layer);
+    if (!placed) { out.push(`${device} ${page.layer}: no design`); continue; }
+    const { tree: screen } = await tools.elyx_tree({ root: { target: placed.target }, depth: 'full' });
     const design = [];
     const walk = (l, path, opacity) => {
       if (l.hidden) return;
@@ -99,11 +101,11 @@ for (const [device, file] of [['desktop', 'design/site-overview.elyx'], ['mobile
 return [`${pages.length} screens, ${texts} texts compared`, ...out].join('\n');
 ```
 
-Expect 44 screens: 22 pages at two widths, more once pages are added. Fewer means something was missed.
+Expect 66 screens: 22 pages at three widths, more once pages are added. Fewer means something was missed.
 
 ## 4. Compare the pictures
 
-Step 3 can't see photos, buttons, borders, backgrounds or spacing. For each page, read `<layer>-1440.png` and `<layer>-390.png` in that folder, and render the same layer of the matching overview file with `elyx_render`, `annotations` off. Long pages shrink a lot, so for the two home pages and the Schedule also render sections on their own. The six team pages share one template: compare all six heroes and one page in full.
+Step 3 can't see photos, buttons, borders, backgrounds or spacing. For each page, read `<layer>-1440.png`, `<layer>-820.png` and `<layer>-390.png` in that folder, and render the same layer of the matching overview file with `elyx_render`, `annotations` off. Long pages shrink a lot, so for the two home pages and the Schedule also render sections on their own. The six team pages share one template: compare all six heroes and one page in full.
 
 Text drawn slightly heavier or a few pixels off is a normal difference between a browser and the canvas. Anything you'd point out to a designer is a difference.
 

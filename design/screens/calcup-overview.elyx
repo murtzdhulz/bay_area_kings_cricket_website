@@ -17,7 +17,7 @@ import "design/components/Matches.elyx" as matches
 import "design/components/TeamTile.elyx" as tiles
 import "design/components/PartnerCard.elyx" as partners
 
-@variants(calcupOverviewMobile)
+@variants(calcupOverviewMobile, calcupOverviewTablet)
 export calcupOverview = frame {
   meta: {code: "src/pages/calcup/index.astro"},
   left: 0px,
@@ -874,5 +874,145 @@ export calcupOverviewMobile = frame : calcupOverview {
   }
 
   @with-variant(headers.calcupHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export calcupOverviewTablet = frame : calcupOverview {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  hero {
+    bayArea {
+      left: -90px,
+      font-size: 196.8
+    }
+
+    floodRight {
+      left: 443px,
+      top: -180px,
+      width: 492px,
+      height: 492px
+    }
+
+    floodLeft {
+      left: -115px,
+      top: -180px,
+      width: 492px,
+      height: 492px
+    }
+
+    width: 820px,
+    padding-left: 24px,
+    padding-right: 24px
+  }
+
+  thanks {
+    width: 772px,
+
+    grid {
+      width: 772px,
+
+      nacl {
+        width: 772px,
+        height: 335px
+      }
+
+      phizenix {
+        width: 772px,
+        height: 374px
+      }
+
+      layout.stack.direction: .column
+    }
+
+    heading {
+      width: 100%
+    }
+  }
+
+  venue {
+    width: 772px,
+
+    copy {
+      width: 450px,
+
+      body {
+        width: 100%
+      }
+    }
+  }
+
+  format {
+    width: 772px
+  }
+
+  opening {
+    width: 820px,
+
+    grid {
+      match4 {
+        width: .auto
+      }
+
+      match3 {
+        width: .auto
+      }
+
+      match2 {
+        width: .auto
+      }
+
+      match1 {
+        width: .auto
+      }
+    }
+
+    heading {
+      width: 100%
+    }
+
+    padding-left: 24px,
+    padding-right: 24px
+  }
+
+  teams {
+    width: 772px,
+
+    heading {
+      width: 100%
+    }
+
+    grid {
+      layout.grid.columns: [1fr, 1fr, 1fr],
+      layout.grid.row-gap: 16px
+    }
+  }
+
+  facts {
+    width: 820px,
+
+    cup {
+      width: 205px
+    }
+
+    days {
+      width: 205px
+    }
+
+    teamCount {
+      width: 205px
+    }
+
+    overs {
+      width: 205px
+    }
+  }
+
+  @with-variant(headers.calcupHeaderTablet)
   header {}
 }

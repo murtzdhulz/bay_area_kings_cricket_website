@@ -21,6 +21,7 @@ import "design/screens/tournament-chicago-2026.elyx" as chicago2026Screen
 import "design/screens/team-warriors.elyx" as warriorsScreen
 import "design/screens/team-oc-titans.elyx" as titansScreen
 import "design/screens/gallery-popup.elyx" as popupScreen
+import "design/screens/states.elyx" as statesScreen
 
 // Row 1: CalCup 2027, where the site opens.
 calcupOverview = frame : overviewScreen.calcupOverview {
@@ -139,5 +140,15 @@ storyChicago2026 = frame : chicago2026Screen.chicago2026 {
 // Row 5: what opens over a page.
 galleryPopup = frame : popupScreen.galleryPopup {
   left: 7040px,
+  top: 17000px
+}
+
+scheduleFiltered = frame : statesScreen.scheduleFiltered {
+  left: 0px,
+  top: 17000px
+}
+
+supportCopied = frame : statesScreen.supportCopied {
+  left: 1760px,
   top: 17000px
 }

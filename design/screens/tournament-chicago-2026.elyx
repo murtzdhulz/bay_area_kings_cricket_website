@@ -8,7 +8,7 @@ import "src/assets/kings/chicago-2026.webp" as chicagoPhoto
 import "design/blocks/TournamentStory.elyx" as template
 
 // Chicago 2026 story, /tournaments/chicago-2026/.
-@variants(chicago2026Mobile)
+@variants(chicago2026Mobile, chicago2026Tablet)
 export chicago2026 = frame : template.tournamentStory {
   left: 0px,
   top: 0px,
@@ -192,5 +192,73 @@ export chicago2026Mobile = frame : chicago2026 {
   }
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export chicago2026Tablet = frame : chicago2026 {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  pager {
+    width: 772px
+  }
+
+  storyRow {
+    width: 772px,
+
+    awards {
+      width: 100%
+    }
+
+    story {
+      width: 100%
+    }
+
+    layout.stack.direction: .column
+  }
+
+  facts {
+    width: 820px,
+
+    resultFact {
+      width: 273px
+    }
+
+    placeFact {
+      width: 273px
+    }
+
+    dateFact {
+      width: 273px
+    }
+
+    padding-left: 0px,
+    padding-right: 0px
+  }
+
+  hero {
+    width: 820px,
+
+    photo {
+      width: 772px,
+      height: 490px
+    }
+
+    copy {
+      width: 100%
+    }
+
+    layout.stack.direction: .column,
+    padding-left: 24px,
+    layout.stack.align-items: .start,
+    padding-right: 24px
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }

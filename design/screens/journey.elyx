@@ -6,14 +6,14 @@ import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
-import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
-import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
 import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
+import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
 import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/components/JourneyStep.elyx" as steps
 
-@variants(journeyMobile)
+@variants(journeyMobile, journeyTablet)
 export journey = frame {
   meta: {code: "src/pages/journey.astro"},
   left: 0px,
@@ -430,5 +430,118 @@ export journeyMobile = frame : journey {
   pageHeader {}
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export journeyTablet = frame : journey {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  storyWrap {
+    story {
+      width: 772px,
+
+      copy {
+        width: 366px
+      }
+
+      photo {
+        width: 372px,
+        height: 292px
+      }
+    }
+  }
+
+  thanksWrap {
+    thanks {
+      width: 772px
+    }
+  }
+
+  timeline {
+    width: 772px,
+
+    hosting {
+      width: 748px
+    }
+
+    today {
+      width: 748px
+    }
+
+    chicago2026 {
+      width: 748px,
+
+      content {
+        copy {
+          width: 354px,
+
+          body {
+            width: 100%
+          }
+        }
+
+        layout.stack.item-gap: 24px
+      }
+    }
+
+    houston2026 {
+      width: 748px,
+
+      content {
+        copy {
+          width: 354px,
+
+          body {
+            width: 100%
+          }
+        }
+
+        layout.stack.item-gap: 24px
+      }
+    }
+
+    chicago2025 {
+      width: 748px,
+
+      content {
+        copy {
+          width: 354px,
+
+          body {
+            width: 100%
+          }
+        }
+
+        layout.stack.item-gap: 24px
+      }
+    }
+
+    nets {
+      width: 748px
+    }
+
+    handful {
+      width: 748px
+    }
+  }
+
+  @with-variant(pageHeaders.pageHeaderTablet)
+  pageHeader {
+    copy {
+      titles {
+        title {
+          width: 772px
+        }
+      }
+    }
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }

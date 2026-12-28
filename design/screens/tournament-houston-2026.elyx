@@ -8,7 +8,7 @@ import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "design/blocks/TournamentStory.elyx" as template
 
 // Houston 2026 story, /tournaments/houston-2026/.
-@variants(houston2026Mobile)
+@variants(houston2026Mobile, houston2026Tablet)
 export houston2026 = frame : template.tournamentStory {
   left: 0px,
   top: 0px,
@@ -196,5 +196,85 @@ export houston2026Mobile = frame : houston2026 {
   }
 
   @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export houston2026Tablet = frame : houston2026 {
+  left: 3520px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  pager {
+    width: 772px,
+
+    later {
+      width: 380px
+    }
+
+    earlier {
+      width: 380px
+    }
+  }
+
+  storyRow {
+    width: 772px,
+
+    awards {
+      width: 100%
+    }
+
+    story {
+      width: 100%
+    }
+
+    layout.stack.direction: .column
+  }
+
+  facts {
+    width: 820px,
+
+    playedAsFact {
+      width: 205px
+    }
+
+    resultFact {
+      width: 205px
+    }
+
+    placeFact {
+      width: 205px
+    }
+
+    dateFact {
+      width: 205px
+    }
+
+    padding-left: 0px,
+    padding-right: 0px
+  }
+
+  hero {
+    width: 820px,
+
+    photo {
+      width: 772px,
+      height: 515px
+    }
+
+    copy {
+      width: 100%
+    }
+
+    layout.stack.direction: .column,
+    padding-left: 24px,
+    layout.stack.align-items: .start,
+    padding-right: 24px
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
   header {}
 }
