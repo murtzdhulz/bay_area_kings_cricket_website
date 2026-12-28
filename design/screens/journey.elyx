@@ -6,11 +6,11 @@ import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
-import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "src/assets/kings/houston-2026.webp" as houstonPhoto
+import "src/assets/kings/huddle.webp" as huddlePhoto
 import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
-import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/components/JourneyStep.elyx" as steps
 
 @variants(journeyMobile, journeyTablet)
@@ -35,6 +35,10 @@ export journey = frame {
 
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
+      intro {
+        display: .none
+      }
+
       titles {
         eyebrow {
           display: .none
@@ -126,18 +130,18 @@ export journey = frame {
     }
 
     today = frame : steps.journeyStep {
-      date {
-        contents: "TODAY"
-      }
-
       copy {
+        body {
+          contents: "More people ask to join every season."
+        }
+
         title {
           contents: "25+ PLAYERS AND GROWING"
         }
+      }
 
-        body {
-          contents: "From a handful to over 25 players on the roster, with more people asking to join every season."
-        }
+      date {
+        contents: "TODAY"
       }
     }
 
@@ -178,6 +182,7 @@ export journey = frame {
 
       heading = frame : headings.sectionHeadingSmall {
         eyebrow {
+          display: .none,
           contents: "WITH THANKS"
         }
 
@@ -287,11 +292,12 @@ export journey = frame {
 
         heading = frame : headings.sectionHeadingSmall {
           eyebrow {
+            display: .none,
             contents: "HAVE A STORY TO ADD?"
           }
 
           title {
-            contents: "HELP US TELL IT"
+            contents: "HAVE A STORY TO ADD?"
           }
         }
 

@@ -7,10 +7,10 @@ import "design/components/Button.elyx" as buttons
 import "src/assets/kings/logo.png" as kingsLogo
 import "design/blocks/Footer.elyx" as footers
 import "design/components/Stat.elyx" as stats
+import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as tournaments
 import "design/components/Chip.elyx" as chips
-import "src/assets/kings/huddle.webp" as huddlePhoto
 
 @variants(kingsHomeMobile, kingsHomeTablet)
 export kingsHome = frame {
@@ -44,7 +44,7 @@ export kingsHome = frame {
 
   hero = frame {
     width: 1440px,
-    height: 720px,
+    height: 664px,
     layout: {stack: {align-items: .center, item-gap: 40px}},
     fill: [
       {
@@ -86,7 +86,7 @@ export kingsHome = frame {
 
       body = text : t.body18 {
         width: 576px,
-        contents: "From a handful to over 25 passionate players, our weekly nets, fielding drills and practice matches across San Jose and Fremont have built skills and lasting friendships.",
+        contents: "From a handful of friends to over 25 players in San Jose and Fremont.",
         fill[0].color: c.tints.cream-80
       }
 
@@ -131,36 +131,44 @@ export kingsHome = frame {
     children: [players, championships, played, hosted],
 
     players = frame : stats.stat {
-      figure {
-        contents: "26"
-      }
+      width: 368px,
 
       label {
         contents: "PLAYERS"
       }
+
+      figure {
+        contents: "26"
+      }
     }
 
     championships = frame : stats.stat {
-      figure {
-        contents: "2"
-      }
+      width: 368px,
 
       label {
         contents: "CHAMPIONSHIPS"
       }
+
+      figure {
+        contents: "2"
+      }
     }
 
     played = frame : stats.stat {
-      figure {
-        contents: "3"
-      }
+      width: 368px,
+      border[0].visible: .false,
 
       label {
         contents: "TOURNAMENTS PLAYED"
       }
+
+      figure {
+        contents: "3"
+      }
     }
 
     hosted = frame : stats.stat {
+      display: .none,
       border[0]: .nil,
 
       label {
@@ -195,7 +203,7 @@ export kingsHome = frame {
         }
 
         title {
-          contents: "A TEAM WITH MOMENTUM"
+          contents: "RECENT TOURNAMENTS"
         }
       }
 
@@ -258,13 +266,13 @@ export kingsHome = frame {
         }
 
         title {
-          contents: "BUILT AT PRACTICE"
+          contents: "PRACTICE"
         }
       }
 
       body = text : t.body18 {
         width: 100%,
-        contents: "Weekly nets, fielding drills and practice matches give players room to learn together. The friendships formed in San Jose and Fremont travel with the team to every tournament."
+        contents: "Weekly nets, fielding drills and practice matches."
       }
 
       actions = frame {
@@ -460,7 +468,7 @@ export kingsHome = frame {
           }
 
           title {
-            contents: "HELP KEEP CRICKET GROWING"
+            contents: "SUPPORT THE TEAM"
           }
         }
 
@@ -660,13 +668,20 @@ export kingsHomeMobile = frame : kingsHome {
     hosted {}
 
     @with-variant(stats.statMobile)
-    played {}
+    played {
+      border[0].color: .black,
+      width: 178px
+    }
 
     @with-variant(stats.statMobile)
-    championships {}
+    championships {
+      width: 178px
+    }
 
     @with-variant(stats.statMobile)
-    players {}
+    players {
+      width: 178px
+    }
   }
 
   hero {
@@ -827,15 +842,15 @@ export kingsHomeTablet = frame : kingsHome {
     }
 
     played {
-      width: 205px
+      width: 273px
     }
 
     championships {
-      width: 205px
+      width: 273px
     }
 
     players {
-      width: 205px
+      width: 273px
     }
   }
 

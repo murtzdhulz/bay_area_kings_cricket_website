@@ -84,7 +84,7 @@ export journeyStepPhoto = frame {
 
       body = text : t.body18 {
         width: 672px,
-        contents: "Our first tournament away from home. Bay Area Kings won Season 1 of the Saifee Cricket League."
+        contents: "Our first tournament away from home. Bay Area Kings won Season 1 of the Saifee Cricket Championship."
       }
 
       link = text : t.textLink {

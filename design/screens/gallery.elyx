@@ -3,8 +3,8 @@ import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
-import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/components/PhotoCard.elyx" as photos
 import "src/assets/kings/chicago-night.webp" as nightPhoto
@@ -31,6 +31,11 @@ export gallery = frame {
 
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
+      intro {
+        display: .none,
+        contents: "Championship celebrations and the shared work between tournaments. More photos coming."
+      }
+
       titles {
         eyebrow {
           display: .none,
@@ -38,12 +43,8 @@ export gallery = frame {
         }
 
         title {
-          contents: "MOMENTS THAT MADE THE TEAM"
+          contents: "GALLERY"
         }
-      }
-
-      intro {
-        contents: "Championship celebrations and the shared work between tournaments. More photos coming."
       }
     }
   }

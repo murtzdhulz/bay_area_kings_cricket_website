@@ -69,8 +69,7 @@ const initials = (n: string) =>
   </section>
 
   <section class="wrap pt-14">
-    <p class="eyebrow">Squad</p>
-    <h2 class="display mt-2 text-4xl">The players</h2>
+    <h2 class="display text-4xl">The players</h2>
     {
       players.length === 0 ? (
         <p class="card mt-8 p-6 text-cream/75">Squad to be announced.</p>
@@ -127,8 +126,7 @@ const initials = (n: string) =>
   <section class="wrap pt-16">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="eyebrow">Fixtures</p>
-        <h2 class="display mt-2 text-4xl">{name} matches</h2>
+        <h2 class="display text-4xl">{name} matches</h2>
       </div>
       <a href={calcupUrl(`schedule/?team=${team.id}`)} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">In the schedule →</a>
     </div>

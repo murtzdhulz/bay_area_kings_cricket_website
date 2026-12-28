@@ -16,7 +16,7 @@ export const journey: { when: string; title: string; body: string; tournament?: 
   {
     when: 'Sep 2025',
     title: 'Champions in Chicago',
-    body: 'Our first tournament away from home. Bay Area Kings won Season 1 of the Saifee Cricket League.',
+    body: 'Our first tournament away from home. Bay Area Kings won Season 1 of the Saifee Cricket Championship.',
     tournament: 'chicago-2025',
   },
   {
@@ -34,7 +34,7 @@ export const journey: { when: string; title: string; body: string; tournament?: 
   {
     when: 'Today',
     title: '25+ players and growing',
-    body: 'From a handful to over 25 players on the roster, with more people asking to join every season.',
+    body: 'More people ask to join every season.',
   },
   {
     when: 'Mar 2027',

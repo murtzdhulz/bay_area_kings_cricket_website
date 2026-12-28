@@ -16,7 +16,6 @@ const facts = [
   { value: `${players.players.length}`, label: 'Players' },
   { value: String(past.filter((t) => t.data.outcome === 'champions').length), label: 'Championships' },
   { value: String(past.length), label: 'Tournaments played' },
-  { value: '1', label: 'Tournament hosted' },
 ];
 ---
 
@@ -29,7 +28,7 @@ const facts = [
           A small group became a <span class="text-gold">cricket community.</span>
         </h1>
         <p class="mt-6 max-w-xl text-lg text-cream/80">
-          From a handful to over 25 passionate players, our weekly nets, fielding drills and practice matches across San Jose and Fremont have built skills and lasting friendships.
+          From a handful of friends to over 25 players in San Jose and Fremont.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={url('journey/')} class="btn-gold">Our journey</a>
@@ -60,7 +59,7 @@ const facts = [
   <section class="wrap py-20">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <h2 class="display text-5xl">A team with momentum</h2>
+        <h2 class="display text-5xl">Recent tournaments</h2>
       </div>
       <a href={url('tournaments/')} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">All tournaments →</a>
     </div>
@@ -74,9 +73,9 @@ const facts = [
     <div class="wrap grid items-center gap-10 py-20 md:grid-cols-2">
       <Image src={huddle} alt="Cricket players joining hands in a team huddle" width={900} class="rounded-2xl border border-line" />
       <div>
-        <h2 class="display text-5xl">Built at practice</h2>
+        <h2 class="display text-5xl">Practice</h2>
         <p class="mt-5 text-lg text-cream/75">
-          Weekly nets, fielding drills and practice matches give players room to learn together. The friendships formed in San Jose and Fremont travel with the team to every tournament.
+          Weekly nets, fielding drills and practice matches.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={url('journey/')} class="btn-ghost">Read our journey</a>
@@ -117,7 +116,7 @@ const facts = [
   <section class="wrap">
     <div class="glow card grid items-center gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[1.4fr_1fr]">
       <div>
-        <h2 class="display text-5xl">Help keep cricket growing</h2>
+        <h2 class="display text-5xl">Support the team</h2>
         <p class="mt-4 max-w-lg text-cream/75">
           Funding support helps with regular practice, player development, equipment and tournament travel.
         </p>

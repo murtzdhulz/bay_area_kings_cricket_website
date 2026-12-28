@@ -52,7 +52,11 @@ export teamGiants = frame {
     padding: [56px, 0px, 64px],
     children: [heading, grid],
 
-    heading = frame : headings.sectionHeadingSmall {}
+    heading = frame : headings.sectionHeadingSmall {
+      eyebrow {
+        display: .none
+      }
+    }
 
     grid = frame {
       width: 100%,
@@ -332,6 +336,7 @@ export teamGiants = frame {
     headingRow = frame : headings.headingRow {
       heading {
         eyebrow {
+          display: .none,
           contents: "FIXTURES"
         }
 

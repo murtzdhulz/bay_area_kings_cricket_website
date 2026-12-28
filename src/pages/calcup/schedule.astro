@@ -31,7 +31,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
     eyebrow="Fixtures · March 20–21, 2027"
     title="Schedule"
     intro={days.length
-      ? `Every team plays the other five once in the league, across two grounds at ${calcup.venue}, Hayward: ${grounds.join(' and ')}. The top three go through: 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final. All times are Pacific.`
+      ? `Two grounds at ${calcup.venue}, Hayward: ${grounds.join(' and ')}. All times are Pacific.`
       : 'The schedule will be announced once the committee confirms the format and venue.'}
   >
     {days.length > 0 && <div class="mt-8 flex flex-wrap items-center gap-3">
@@ -83,8 +83,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
   }
 
   {groups.length > 0 && <section id="standings" class="wrap pt-20">
-    <p class="eyebrow">Points table</p>
-    <h2 class="display mt-2 text-4xl">{isLeague ? 'League standings' : 'Group standings'}</h2>
+    <h2 class="display text-4xl">{isLeague ? 'League standings' : 'Group standings'}</h2>
     <p class="mt-3 text-muted">Win 2 · Tie or no result 1 · Loss 0. Teams level on points are separated by net run rate, then head-to-head.{isLeague && ' The top three go through to the knockouts.'}</p>
     <div class:list={['mt-8 grid gap-6', !isLeague && 'lg:grid-cols-2']}>
       {

@@ -92,6 +92,7 @@ export calcupBanner = frame {
     }
 
     note = text : t.body14 {
+      display: .none,
       contents: "Registration is closed. All six squads are final.",
       fill[0].color: c.colors.gold
     }

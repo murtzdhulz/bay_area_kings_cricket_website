@@ -4,8 +4,8 @@ import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
 import "design/components/Stat.elyx" as stats
-import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "design/blocks/TournamentStory.elyx" as template
+import "src/assets/kings/houston-2026.webp" as houstonPhoto
 
 // Houston 2026 story, /tournaments/houston-2026/.
 @variants(houston2026Mobile, houston2026Tablet)
@@ -39,6 +39,12 @@ export houston2026 = frame : template.tournamentStory {
           after = template.tournamentStory.storyRow.story.placeholder
         )
       ],
+
+      heading {
+        eyebrow {
+          display: .none
+        }
+      }
 
       placeholder {
         body {

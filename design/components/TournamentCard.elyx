@@ -1,9 +1,9 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 import "src/assets/kings/chicago-2025.webp" as chicago2025Photo
-import "design/images/stripes-card.svg" as stripes
-import "src/assets/kings/houston-2026.webp" as houston2026Photo
 import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "src/assets/kings/houston-2026.webp" as houston2026Photo
+import "design/images/stripes-card.svg" as stripes
 
 // A tournament the team has played or plans to play.
 export tournamentCard = frame {
@@ -72,7 +72,7 @@ export tournamentCard = frame {
 
         league = text {
           fill: c.tints.cream-70,
-          contents: "SAIFEE CRICKET LEAGUE · SEASON 1",
+          contents: "SAIFEE CRICKET CHAMPIONSHIP · SEASON 1",
           font-size: 18,
           font-family: "Barlow Condensed Medium",
           font-style: "Regular",
@@ -97,7 +97,7 @@ export tournamentCard = frame {
     summary = text : t.body16 {
       width: 100%,
       height: 100%,
-      contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket League in Chicago."
+      contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket Championship in Chicago."
     }
 
     more = frame {
@@ -208,7 +208,7 @@ export chicago2026 = frame : tournamentCard {
     heads {
       titles {
         league {
-          contents: "SAIFEE CRICKET LEAGUE · SEASON 2"
+          contents: "SAIFEE CRICKET CHAMPIONSHIP · SEASON 2"
         }
 
         title {

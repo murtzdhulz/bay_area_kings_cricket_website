@@ -326,6 +326,8 @@ export calcupOverview = frame {
     children: [overs, teamCount, days, cup],
 
     overs = frame : stats.stat {
+      width: 368px,
+
       label {
         contents: "TEN OVERS A SIDE"
       }
@@ -336,26 +338,24 @@ export calcupOverview = frame {
     }
 
     teamCount = frame : stats.stat {
-      figure {
-        contents: "6"
-      }
-
-      label {
-        contents: "TEAMS"
-      }
+      width: 368px
     }
 
     days = frame : stats.stat {
-      figure {
-        contents: "2"
-      }
+      width: 368px,
+      border[0].visible: .false,
 
       label {
         contents: "DAYS OF CRICKET"
       }
+
+      figure {
+        contents: "2"
+      }
     }
 
     cup = frame : stats.stat {
+      display: .none,
       border[0]: .nil,
 
       label {
@@ -377,16 +377,8 @@ export calcupOverview = frame {
     heading = frame : headings.headingRow {
       heading {
         eyebrow {
-          contents: "THE FIELD"
+          display: .none
         }
-
-        title {
-          contents: "MEET THE TEAMS"
-        }
-      }
-
-      link {
-        contents: "ALL TEAMS →"
       }
     }
 
@@ -454,22 +446,24 @@ export calcupOverview = frame {
 
   format = frame {
     width: 1104px,
-    layout: {stack: {direction: .column, item-gap: 36px}},
+    layout: {stack: {direction: .column, item-gap: 20px}},
     padding: [80px, 0px],
-    children: [heading, grid, rulesButton],
+    children: [heading, formatLine, grid, rulesButton],
 
     heading = frame : headings.sectionHeading {
       eyebrow {
+        display: .none,
         contents: "HOW IT WORKS"
       }
 
       title {
-        contents: "ROAD TO THE CUP"
+        contents: "FORMAT"
       }
     }
 
     grid = frame {
       width: 100%,
+      display: .none,
       layout: {
         grid: {
           columns: [1fr, 1fr, 1fr],
@@ -584,6 +578,7 @@ export calcupOverview = frame {
     heading = frame : headings.headingRow {
       heading {
         eyebrow {
+          display: .none,
           contents: "WITH THANKS"
         }
 
@@ -709,6 +704,17 @@ export calcupOverview = frame {
         }
       }
     }
+  }
+
+  formatLine = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: body
+  }
+
+  body = text : t.body18 {
+    width: 100%,
+    contents: "Six teams play a league over two days. The top three reach the knockouts."
   }
 }
 
@@ -845,13 +851,20 @@ export calcupOverviewMobile = frame : calcupOverview {
     cup {}
 
     @with-variant(stats.statMobile)
-    days {}
+    days {
+      border[0].color: .black,
+      width: 178px
+    }
 
     @with-variant(stats.statMobile)
-    teamCount {}
+    teamCount {
+      width: 178px
+    }
 
     @with-variant(stats.statMobile)
-    overs {}
+    overs {
+      width: 178px
+    }
   }
 
   hero {
@@ -1092,22 +1105,18 @@ export calcupOverviewTablet = frame : calcupOverview {
     }
 
     days {
-      width: 205px
+      width: 273px
     }
 
     teamCount {
-      width: 205px
+      width: 273px
     }
 
     overs {
-      width: 205px
+      width: 273px
     }
   }
 
   @with-variant(headers.calcupHeaderTablet)
   header {}
-}
-
-__elyxPatchInsert4 = frame {
-  layout: {stack: {direction: .column}}
 }

@@ -13,22 +13,20 @@ const upcoming = tournaments.filter((t) => t.data.status === 'upcoming');
 <Base title="Tournaments" description="Tournaments Bay Area Kings has played, is hosting and will play next.">
   <PageHeader
     title="Tournaments"
-    intro="Where we’ve played, how we did, and where we’re headed next, including the one we’re hosting."
+
   />
 
   <div class="pt-14"><CalcupBanner /></div>
 
   <section class="wrap pt-20">
-    <p class="eyebrow">Results</p>
-    <h2 class="display mt-2 text-5xl">Where we’ve played</h2>
+    <h2 class="display text-5xl">Where we’ve played</h2>
     <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {past.map((t) => <TournamentCard tournament={t} />)}
     </div>
   </section>
 
   <section class="wrap pt-20">
-    <p class="eyebrow">Next up</p>
-    <h2 class="display mt-2 text-5xl">On the road in 2027</h2>
+    <h2 class="display text-5xl">On the road in 2027</h2>
     <div class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {upcoming.map((t) => <TournamentCard tournament={t} />)}
     </div>

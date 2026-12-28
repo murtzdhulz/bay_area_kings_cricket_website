@@ -29,7 +29,7 @@ export support = frame {
         }
 
         title {
-          contents: "HELP SHAPE THE NEXT INNINGS"
+          contents: "SPONSOR BAY AREA KINGS"
         }
       }
 
@@ -52,11 +52,12 @@ export support = frame {
 
       heading = frame : headings.sectionHeadingSmall {
         eyebrow {
+          display: .none,
           contents: "WHY SUPPORT THE TEAM"
         }
 
         title {
-          contents: "CRICKET BRINGS PEOPLE TOGETHER"
+          contents: "WHY SUPPORT US"
         }
       }
 
@@ -68,7 +69,7 @@ export support = frame {
 
         first = text : t.body18 {
           width: 100%,
-          contents: "From a handful to over 25 passionate players, weekly nets, fielding drills and matches across San Jose and Fremont have built skills and friendships. The team has since won championships in Chicago and Houston."
+          contents: "Over 25 players practice in San Jose and Fremont, and the team has won championships in Chicago and Houston."
         }
 
         second = text : t.body18 {
@@ -102,6 +103,7 @@ export support = frame {
 
       heading = frame : headings.sectionHeadingSmall {
         eyebrow {
+          display: .none,
           contents: "WAYS TO HELP"
         }
 
@@ -205,6 +207,7 @@ export support = frame {
 
       heading = frame : headings.sectionHeadingSmall {
         eyebrow {
+          display: .none,
           contents: "PAYMENT"
         }
 

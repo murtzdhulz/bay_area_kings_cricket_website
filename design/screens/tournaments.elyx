@@ -29,6 +29,11 @@ export tournaments = frame {
 
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
+      intro {
+        display: .none,
+        contents: "Where we’ve played, how we did, and where we’re headed next, including the one we’re hosting."
+      }
+
       titles {
         eyebrow {
           display: .none,
@@ -38,10 +43,6 @@ export tournaments = frame {
         title {
           contents: "TOURNAMENTS"
         }
-      }
-
-      intro {
-        contents: "Where we’ve played, how we did, and where we’re headed next, including the one we’re hosting."
       }
     }
   }
@@ -62,6 +63,7 @@ export tournaments = frame {
 
     heading = frame : headings.sectionHeading {
       eyebrow {
+        display: .none,
         contents: "RESULTS"
       }
 
@@ -104,6 +106,7 @@ export tournaments = frame {
 
     heading = frame : headings.sectionHeading {
       eyebrow {
+        display: .none,
         contents: "NEXT UP"
       }
 

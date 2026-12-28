@@ -1,9 +1,9 @@
 import "design/tokens/colors.elyx" as colors
 import "design/components/Type.elyx" as Type
+import "design/components/SectionHeading.elyx" as SectionHeading
 import "design/components/NavItem.elyx" as NavItem
 import "design/blocks/Header.elyx" as Header
 import "design/blocks/Footer.elyx" as Footer
-import "design/components/SectionHeading.elyx" as SectionHeading
 import "design/components/PagerCard.elyx" as PagerCard
 import "design/components/Stat.elyx" as Stat
 import "src/assets/kings/chicago-2025.webp" as chicago-2025
@@ -69,7 +69,7 @@ export tournamentStory = frame {
         children: [league, title],
 
         league = text : Type.eyebrow {
-          contents: "SAIFEE CRICKET LEAGUE (SCL)"
+          contents: "SAIFEE CRICKET CHAMPIONSHIP (SCC)"
         }
 
         title = text : Type.display96 {
@@ -97,7 +97,7 @@ export tournamentStory = frame {
 
       summary = text : Type.body18 {
         width: 100%,
-        contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket League in Chicago.",
+        contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket Championship in Chicago.",
         fill[0].color: colors.tints.cream-80
       }
     }

@@ -1,11 +1,11 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/PointsRow.elyx" as PointsRow
-import "design/components/RuleRow.elyx" as RuleRow
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/PointsRow.elyx" as PointsRow
+import "design/components/RuleRow.elyx" as RuleRow
 import "design/components/StepCard.elyx" as steps
 
 // Format and playing conditions, /calcup/format/.
@@ -70,15 +70,27 @@ export calcupFormat = frame {
       children: [sixTeams, twoDays, oneCup],
 
       sixTeams = frame : steps.stepCard {
-        width: .auto
+        width: .auto,
+
+        step {
+          display: .none
+        }
       }
 
       twoDays = frame : steps.twoDays {
-        width: .auto
+        width: .auto,
+
+        step {
+          display: .none
+        }
       }
 
       oneCup = frame : steps.oneCup {
-        width: .auto
+        width: .auto,
+
+        step {
+          display: .none
+        }
       }
     }
   }

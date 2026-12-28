@@ -8,7 +8,17 @@ import "design/blocks/TournamentStory.elyx" as TournamentStory
 @variants(chicago2025Mobile, chicago2025Tablet)
 export chicago2025 = frame : TournamentStory.tournamentStory {
   left: 0px,
-  top: 0px
+  top: 0px,
+
+  storyRow {
+    story {
+      heading {
+        eyebrow {
+          display: .none
+        }
+      }
+    }
+  }
 }
 
 // Chicago 2025 story on phones.

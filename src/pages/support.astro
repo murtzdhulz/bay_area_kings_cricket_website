@@ -9,17 +9,16 @@ const { contact } = club;
 
 <Base title="Support us" description="Sponsorship opportunities and payment information for Bay Area Kings.">
   <PageHeader
-    title="Help shape the next innings"
+    title="Sponsor Bay Area Kings"
     intro="We’re looking for support for regular practice, player development, equipment and tournament travel."
   />
 
   <section class="wrap grid gap-10 pt-14 lg:grid-cols-[1.2fr_1fr]">
     <div>
-      <p class="eyebrow">Why support the team</p>
-      <h2 class="display mt-2 text-4xl">Cricket brings people together</h2>
+      <h2 class="display text-4xl">Why support us</h2>
       <div class="mt-5 space-y-4 text-lg text-cream/75">
         <p>
-          From a handful to over 25 passionate players, weekly nets, fielding drills and matches across San Jose and Fremont have built skills and friendships. The team has since won championships in Chicago and Houston.
+          Over 25 players practice in San Jose and Fremont, and the team has won championships in Chicago and Houston.
         </p>
         <p>
           We’re exploring a broader Bay Area Dawoodi Bohra cricket association. This is a proposed next step, and support conversations are currently for Bay Area Kings activity.
@@ -32,8 +31,7 @@ const { contact } = club;
     </div>
 
     <div class="card h-fit p-7">
-      <p class="eyebrow">Ways to help</p>
-      <h2 class="display mt-2 text-3xl">Sponsorship levels</h2>
+      <h2 class="display text-3xl">Sponsorship levels</h2>
       <dl class="mt-5 divide-y divide-line border-y border-line">
         {
           club.tiers.map((t) => (
@@ -50,8 +48,7 @@ const { contact } = club;
 
   <section class="wrap grid gap-6 pt-12 md:grid-cols-2">
     <div class="glow card overflow-hidden p-8">
-      <p class="eyebrow">Payment</p>
-      <h2 class="display mt-2 text-3xl">Pay via Zelle</h2>
+      <h2 class="display text-3xl">Pay via Zelle</h2>
       <div class="mt-5 flex flex-wrap items-center gap-3">
         <span id="zelle-id" class="text-xl break-all text-gold">{club.zelle}</span>
         <button type="button" data-copy-zelle class="btn-ghost !py-1.5 !text-sm">Copy</button>

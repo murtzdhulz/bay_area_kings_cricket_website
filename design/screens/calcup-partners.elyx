@@ -36,6 +36,7 @@ export calcupPartners = frame {
     copy {
       titles {
         eyebrow {
+          display: .none,
           contents: "WITH THANKS"
         }
 

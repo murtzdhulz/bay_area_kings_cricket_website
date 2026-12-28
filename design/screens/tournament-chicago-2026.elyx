@@ -50,6 +50,12 @@ export chicago2026 = frame : template.tournamentStory {
         )
       ],
 
+      heading {
+        eyebrow {
+          display: .none
+        }
+      }
+
       placeholder {
         body {
           contents: "Match-by-match highlights, the final, standout performances and what the trip meant to the team. Have a memory or photo from Chicago 2026? Send it to the team."

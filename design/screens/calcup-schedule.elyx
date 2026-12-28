@@ -36,7 +36,7 @@ export calcupSchedule = frame {
 
     copy {
       intro {
-        contents: "Every team plays the other five once in the league, across two grounds at Anthony W. Ochoa Middle School, Hayward: Anthony 1 and Anthony 2. The top three go through: 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final. All times are Pacific."
+        contents: "Two grounds at Anthony W. Ochoa Middle School, Hayward: Anthony 1 and Anthony 2. All times are Pacific."
       }
 
       titles {
@@ -580,6 +580,7 @@ export calcupSchedule = frame {
 
     heading = frame : headings.sectionHeadingSmall {
       eyebrow {
+        display: .none,
         contents: "POINTS TABLE"
       }
 
