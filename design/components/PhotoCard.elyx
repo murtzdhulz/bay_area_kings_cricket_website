@@ -28,7 +28,7 @@ export photoCard = frame {
     children: [title, caption],
 
     title = text : t.nameSemi20 {
-      contents: "CHICAGO · SEPTEMBER 2025"
+      contents: "CHICAGO · AUGUST 2025"
     }
 
     caption = text : t.body14 {

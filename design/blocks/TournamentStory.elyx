@@ -69,7 +69,7 @@ export tournamentStory = frame {
         children: [league, title],
 
         league = text : Type.eyebrow {
-          contents: "SAIFEE CRICKET LEAGUE (SCL)"
+          contents: "SAIFEE CRICKET CHAMPIONSHIP"
         }
 
         title = text : Type.display96 {
@@ -97,7 +97,7 @@ export tournamentStory = frame {
 
       summary = text : Type.body18 {
         width: 100%,
-        contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket League in Chicago.",
+        contents: "Our first trip out of state, and our first trophy. Bay Area Kings won the Saifee Cricket Championship in Chicago.",
         fill[0].color: colors.tints.cream-80
       }
     }
@@ -226,7 +226,7 @@ export tournamentStory = frame {
 
           player = text {
             fill: colors.colors.cream,
-            contents: "MUFFADDAL DAGINAWALA",
+            contents: "MUFFADAL DAGINAWALA",
             font-size: 24,
             font-family: "Barlow Condensed SemiBold",
             font-style: "Regular",
@@ -246,7 +246,7 @@ export tournamentStory = frame {
 
           player = text {
             fill: colors.colors.cream,
-            contents: "MUFFADDAL DAGINAWALA",
+            contents: "MUFFADAL DAGINAWALA",
             font-size: 24,
             font-family: "Barlow Condensed SemiBold",
             font-style: "Regular",

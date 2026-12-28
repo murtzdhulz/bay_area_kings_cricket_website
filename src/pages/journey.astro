@@ -11,7 +11,7 @@ import { calcupUrl, url } from '../lib/url';
 const tournaments = await getTournaments();
 const steps = journey.map((s) => {
   const t = s.tournament ? tournaments.find((x) => x.id === s.tournament) : undefined;
-  return { ...s, href: t && tournamentHref(t), image: t?.data.image, imageAlt: t?.data.imageAlt ?? '' };
+  return { ...s, href: t && tournamentHref(t), image: s.image ?? t?.data.image, imageAlt: s.imageAlt ?? t?.data.imageAlt ?? '' };
 });
 ---
 
@@ -75,7 +75,7 @@ const steps = journey.map((s) => {
         <p class="eyebrow">Have a story to add?</p>
         <h2 class="display mt-2 text-4xl">Help us tell it</h2>
         <p class="mt-4 text-cream/75">
-          This page is a first draft. If you have photos, dates or memories from the early days, send them to the team and we’ll add them here.
+          If you have photos, dates or memories from the early days, send them to the team and we’ll add them here.
         </p>
         <a href={url('team/')} class="btn-ghost mt-6">Meet the players</a>
       </div>

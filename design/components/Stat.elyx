@@ -38,7 +38,7 @@ export fact = frame {
   }
 
   figure = text : t.display30 {
-    contents: "SEPTEMBER 2025"
+    contents: "AUGUST 2025"
   }
 }
 

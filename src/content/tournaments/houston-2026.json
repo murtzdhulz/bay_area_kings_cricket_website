@@ -9,11 +9,115 @@
   "result": "Champions",
   "outcome": "champions",
   "playedAs": "Taheri Royals",
-  "honours": [{ "award": "Best Bowler", "player": "Muffaddal Daginawala" }],
+  "honours": [
+    {
+      "award": "Best Bowler",
+      "player": "Muffadal Daginawala"
+    }
+  ],
   "summary": "A second title in a second city. Playing as Taheri Royals, our players won Season 3 of the Shujaee Premier League in Houston.",
-  "story": [],
-  "notes": ["Bay Area Kings players competed under the Taheri Royals name in Houston."],
+  "story": [
+    "Seven months after Chicago, our players were in Houston under a different name: Taheri Royals, captained by Murtaza Chunia.",
+    "The squad was built before a ball was bowled. The auction committee agreed 14 draft picks. That left Abdul Kader Kapadia, who had to go into the auction, with 55,000 points to spend. It took 50,000, the highest bid of the auction.",
+    "Then they lost. On Friday morning Haideri Knights beat them by four runs, and Burhani Giants beat them by seven wickets soon after. Two matches in, no wins.",
+    "They did not lose again. They put 129 on the board that afternoon and beat Fakhri Tigers by 46 runs. On Saturday Hussaini Warriors went down by nine wickets, then Qutbi Sunrisers were all out for 51 and lost by ten.",
+    "Sunday was three matches, three chases and only three wickets lost all day. Saifee Titans were beaten with two balls left. In the qualifier Haideri Knights made 119 for 1, and the Royals passed it without losing a wicket. Murtaza hit 71 from 27 balls.",
+    "That gave them the Knights again in the final, a third meeting in three days. The Royals kept them to 77 for 4, and the captain finished it quickly: 43 not out from 17 balls, with Abdul Kader 22 not out at the other end. The Royals won by nine wickets with 21 balls to spare. Murtaza’s teammates lifted the captain off the ground, bat still in hand.",
+    "Muffadal Daginawala was Best Bowler again, with 10 wickets, a third individual award in two tournaments. Our players had a second title in a second city."
+  ],
+  "notes": [
+    "Bay Area Kings players competed under the Taheri Royals name in Houston."
+  ],
   "image": "../../assets/kings/houston-2026.webp",
   "imageAlt": "Houston championship group gathered with tournament awards",
-  "cutout": "../../assets/kings/houston-cutout.webp"
+  "cutout": "../../assets/kings/houston-cutout.webp",
+  "venue": "Shipcom Cup. Badri Cricket Ground, Houston, Texas. April 3–5, 2026.",
+  "captain": "Murtaza Chunia",
+  "quote": {
+    "text": "Physically in the Bay Area, but mentally I’m still in Houston.",
+    "by": "Aziz Khilawala, three days after the final"
+  },
+  "scorecard": {
+    "teams": [
+      {
+        "name": "Taheri Royals",
+        "score": "78/1"
+      },
+      {
+        "name": "Haideri Knights",
+        "score": "77/4"
+      }
+    ],
+    "note": "Final, 10 overs a side. Royals won by 9 wickets."
+  },
+  "results": [
+    {
+      "title": "The other matches",
+      "matches": [
+        {
+          "match": "Sun: Qualifier, Haideri Knights 119/1",
+          "result": "Won by 10 wickets, 120/0"
+        },
+        {
+          "match": "Sun: Saifee Titans 97/2",
+          "result": "Won by 8 wickets, 98/2"
+        },
+        {
+          "match": "Sat: Badri Challengers",
+          "result": "Abandoned"
+        },
+        {
+          "match": "Sat: Qutbi Sunrisers 51 all out",
+          "result": "Won by 10 wickets, 52/0"
+        },
+        {
+          "match": "Sat: Hussaini Warriors 88/5",
+          "result": "Won by 9 wickets, 92/1"
+        },
+        {
+          "match": "Fri: Fakhri Tigers 83/7",
+          "result": "Won by 46 runs, 129/4"
+        },
+        {
+          "match": "Fri: Burhani Giants 81/3",
+          "result": "Lost by 7 wickets, 76/5"
+        },
+        {
+          "match": "Fri: Haideri Knights 102/4",
+          "result": "Lost by 4 runs, 98/5"
+        }
+      ],
+      "squad": "Abdul Kader Kapadia, Adnan Plumber, Aziz Khilawala, Hashim Chittalwala, Hatim Kapda, Hussain Ali Ratlamwala, Khouzema Unchwaniwala, Mohammed Khambaty, Mufaddal Lakdawala, Muffadal Daginawala, Murtaza Chunia, Mustafa Garhiwala, Mustansir Lokhandwala, Saifuddin Chunia"
+    }
+  ],
+  "people": [
+    {
+      "name": "Murtaza Chunia",
+      "note": "Captain and wicketkeeper, 236 runs, player of the match in the final",
+      "photo": "../../assets/players/murtaza-chunia.webp"
+    },
+    {
+      "name": "Muffadal Daginawala",
+      "note": "10 wickets",
+      "photo": "../../assets/players/muffadal-daginawala.webp"
+    }
+  ],
+  "photos": [
+    {
+      "image": "../../assets/kings/houston-2026-lift.webp",
+      "alt": "Players in blue lifting Murtaza Chunia, who holds up a bat",
+      "caption": "Murtaza Chunia, lifted after winning the final."
+    },
+    {
+      "image": "../../assets/kings/houston-2026-cheer.webp",
+      "alt": "Players in blue with their arms raised",
+      "caption": "The celebrations begin.",
+      "position": "50% 100%"
+    },
+    {
+      "image": "../../assets/kings/houston-2026-best-bowler.webp",
+      "alt": "Muffadal Daginawala receiving the Best Bowler award",
+      "caption": "Muffadal Daginawala receives the Best Bowler award."
+    }
+  ]
 }
