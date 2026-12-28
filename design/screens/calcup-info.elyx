@@ -82,7 +82,7 @@ export calcupInfo = frame {
 
       body = text : t.body16 {
         width: 576px,
-        contents: "All 17 matches are played on the school’s field, across two grounds: Anthony 1 and Anthony 2. The semi-final and the final are on Anthony 1. Parking and food details will be added here soon."
+        contents: "All 17 matches are played on the school’s field, across two grounds: Anthony 1 and Anthony 2. The semi-final and the final are on Anthony 1."
       }
 
       actions = frame {

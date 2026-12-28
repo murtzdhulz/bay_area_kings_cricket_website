@@ -1,18 +1,168 @@
 {
-  "name": "Saifee Cricket League · Season 2",
+  "name": "Saifee Cricket Championship 2026",
   "short": "Chicago 2026",
-  "league": "Saifee Cricket League (SCL)",
+  "league": "Saifee Cricket Championship",
   "location": "Chicago, IL",
   "date": "September 2026",
   "when": "2026-09",
   "status": "past",
   "result": "Semi-finalists",
   "outcome": "semifinal",
-  "honours": [{ "award": "Best Bowler", "player": "Abdul Kader Kapadia" }],
-  "summary": "Back in Chicago to defend the title. The Bay Area players reached the Season 2 semi-finals.",
-  "story": [],
-  "notes": ["The Chicago 2026 group photo also includes Bay Area Knights players."],
+  "honours": [
+    {
+      "award": "Best Bowler",
+      "player": "Abdul Kader Kapadia"
+    }
+  ],
+  "summary": "Back in Chicago to defend the title. Bay Area Kings reached the semi-finals, with Bay Area Knights alongside.",
+  "story": [
+    "A year after winning it, Bay Area Kings went back to Chicago as defending champions, now captained by Muffadal Daginawala. The tournament had grown to nine teams and 39 matches. One of the nine was also from home: Bay Area Knights, captained by Murtaza Chunia.",
+    "Friday was a win and a loss. Saturday showed how good this team could be, and how fine the margins were. Abdul Kader Kapadia hit 59 from 27 balls against Houston Smashers and still finished on the losing side. The captain made 64 not out from 32 as the Kings beat Burhani Lions by 49 runs.",
+    "The same day they had to play their friends. Mufaddal Lakdawala’s 60 from 26 balls took the Kings to 129 for 4, and they beat the Knights by 40 runs.",
+    "On Sunday they brushed aside Chicago Jaguars but lost to Chicago Panthers with one ball to spare. That left Monday’s last league match, against Chicago Warriors, to decide a place in the last four. Khouzema Unchwaniwala took 3 wickets for 7 runs, two of them in a maiden over, and the Kings won by seven wickets.",
+    "The semi-final was against Shujaee Texans. Hatim Hussain took 3 for 14 and the Texans were kept to 78 for 8. It looked within reach, but wickets kept falling. Lakdawala was still there at the end on 27 not out, with the Kings 24 runs short. The Texans went on to win the title.",
+    "Abdul Kader finished with 10 wickets, more than anyone else in the tournament, and was named Best Bowler, with Hatim right behind on nine. It was the third tournament in a row where that award came home to the Bay Area. Abdul Kader made 141 runs too, and the captain led the Kings’ batting with 201."
+  ],
+  "notes": [
+    "The Chicago 2026 group photo also includes Bay Area Knights players."
+  ],
   "image": "../../assets/kings/chicago-2026.webp",
   "imageAlt": "Bay Area Kings and Bay Area Knights players posing together in Chicago",
-  "cutout": "../../assets/kings/chicago-2026-cutout.webp"
+  "cutout": "../../assets/kings/chicago-2026-cutout.webp",
+  "venue": "Commissioners Park, Naperville, Illinois. September 4–7, 2026.",
+  "captain": "Muffadal Daginawala",
+  "more": [
+    {
+      "title": "Bay Area Knights",
+      "paragraphs": [
+        "The Knights won four of their eight matches and finished sixth. They opened with a ten-wicket win over Chicago Jaguars. The best win came on Sunday against Houston Smashers, who ended the league in second place. Murtaza Chunia made 56 not out, Aziz Khilawala hit 45 from 21 balls, and the Knights won by 22 runs.",
+        "On Monday Murtaza made 62 not out from 34 and took a wicket as they held off Burhani Lions by eight runs. That took Murtaza to 268 runs, the fourth most in the tournament, with three player of the match awards. Aziz added 200."
+      ]
+    }
+  ],
+  "scorecard": {
+    "teams": [
+      {
+        "name": "Shujaee Texans",
+        "score": "78/8"
+      },
+      {
+        "name": "Bay Area Kings",
+        "score": "54/7"
+      }
+    ],
+    "note": "Semi-final, 10 overs a side. Texans won by 24 runs."
+  },
+  "results": [
+    {
+      "title": "Kings: all nine matches",
+      "matches": [
+        {
+          "match": "Mon: Semi-final: Shujaee Texans 78/8",
+          "result": "Lost by 24 runs, 54/7"
+        },
+        {
+          "match": "Mon: Chicago Warriors 71/6",
+          "result": "Won by 7 wickets, 72/3"
+        },
+        {
+          "match": "Sun: Chicago Jaguars 35/7",
+          "result": "Won by 7 wickets, 36/3"
+        },
+        {
+          "match": "Sun: Chicago Panthers 92/5",
+          "result": "Lost by 5 wickets, 90/6"
+        },
+        {
+          "match": "Sat: Bay Area Knights 89/4",
+          "result": "Won by 40 runs, 129/4"
+        },
+        {
+          "match": "Sat: Burhani Lions 72/7",
+          "result": "Won by 49 runs, 121/2"
+        },
+        {
+          "match": "Sat: Houston Smashers 112/6",
+          "result": "Lost by 17 runs, 95/8"
+        },
+        {
+          "match": "Fri: Chicago Tigers 48/5",
+          "result": "Won by 8 wickets, 50/2"
+        },
+        {
+          "match": "Fri: Shujaee Texans 87/5",
+          "result": "Lost by 5 wickets, 86/5"
+        }
+      ],
+      "squad": "Abdul Kader Kapadia, Hakimuddin Neemuchwala, Hatim Hussain, Hussain Ali, Hussain Khandwala, Huzefa Amreliwala, Khouzema Unchwaniwala, Moiz Sonasath, Mufaddal Jhaveri, Mufaddal Lakdawala, Muffadal Daginawala, Tahir Kanchwala"
+    },
+    {
+      "title": "Knights: all eight matches",
+      "matches": [
+        {
+          "match": "Mon: Burhani Lions 96/5",
+          "result": "Won by 8 runs, 104/3"
+        },
+        {
+          "match": "Sun: Houston Smashers 108/2",
+          "result": "Won by 22 runs, 130/2"
+        },
+        {
+          "match": "Sun: Shujaee Texans 141/8",
+          "result": "Lost by 55 runs, 86/5"
+        },
+        {
+          "match": "Sat: Bay Area Kings 129/4",
+          "result": "Lost by 40 runs, 89/4"
+        },
+        {
+          "match": "Sat: Chicago Warriors 75/5",
+          "result": "Lost by 5 wickets, 73/9"
+        },
+        {
+          "match": "Sat: Chicago Tigers 73/5",
+          "result": "Won by 9 wickets, 74/1"
+        },
+        {
+          "match": "Fri: Chicago Panthers 145/3",
+          "result": "Lost by 25 runs, 120/4"
+        },
+        {
+          "match": "Fri: Chicago Jaguars 88/9",
+          "result": "Won by 10 wickets, 89/0"
+        }
+      ],
+      "squad": "Aziz Khilawala, Haider Raja, Hatim Mallu, Huzaifa Galely, Idrees Mukadam, Mansur Motorwala, Mohammed Khambaty, Murtaza Chunia, Murtaza Partapurwala, Mustafa Motiwala, Mustansir Lokhandwala, Raj Makda, Saifuddin Chunia"
+    }
+  ],
+  "people": [
+    {
+      "name": "Abdul Kader Kapadia",
+      "note": "10 wickets, 141 runs",
+      "photo": "../../assets/players/abdul-kader-kapadia.webp"
+    },
+    {
+      "name": "Muffadal Daginawala",
+      "note": "Kings captain, 201 runs, 7 wickets",
+      "photo": "../../assets/players/muffadal-daginawala.webp"
+    },
+    {
+      "name": "Murtaza Chunia",
+      "note": "Knights captain, 268 runs",
+      "photo": "../../assets/players/murtaza-chunia.webp"
+    }
+  ],
+  "photos": [
+    {
+      "image": "../../assets/kings/chicago-2026-huddle.webp",
+      "alt": "Bay Area Kings and Bay Area Knights players in a circle with arms over shoulders",
+      "caption": "Kings and Knights in one huddle."
+    },
+    {
+      "image": "../../assets/kings/chicago-2026-best-bowler.webp",
+      "alt": "Abdul Kader Kapadia receiving the Best Bowler trophy",
+      "caption": "Abdul Kader Kapadia receives the Best Bowler trophy.",
+      "position": "50% 45%"
+    }
+  ]
 }

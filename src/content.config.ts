@@ -74,7 +74,7 @@ const tournaments = defineCollection({
       league: z.string().optional(),
       location: z.string(),
       date: z.string(),
-      // Year-month, used for ordering: "2025-09".
+      // Year-month, used for ordering: "2025-08".
       when: z.string(),
       status: z.enum(['past', 'hosting', 'upcoming']),
       result: z.string().optional(),
@@ -82,8 +82,24 @@ const tournaments = defineCollection({
       playedAs: z.string().optional(),
       honours: z.array(z.object({ award: z.string(), player: z.string() })).default([]),
       summary: z.string(),
-      // Paragraphs for the tournament page. Leave empty to show a "write-up coming" placeholder.
+      // Ground and exact dates, shown under the summary on the tournament page.
+      venue: z.string().optional(),
+      captain: z.string().optional(),
+      // Paragraphs for the tournament page. Leave empty to hide the "How it went" section.
       story: z.array(z.string()).default([]),
+      // Extra headed sections after the story.
+      more: z.array(z.object({ title: z.string(), paragraphs: z.array(z.string()) })).default([]),
+      // Only real words, from someone who agreed to be quoted.
+      quote: z.object({ text: z.string(), by: z.string() }).optional(),
+      // The match that decided it. The winner goes first.
+      scorecard: z.object({ teams: z.array(z.object({ name: z.string(), score: z.string() })).length(2), note: z.string() }).optional(),
+      // Match lists, latest first, from CricClubs. squad: everyone who played.
+      results: z
+        .array(z.object({ title: z.string(), matches: z.array(z.object({ match: z.string(), result: z.string() })), squad: z.string().optional() }))
+        .default([]),
+      people: z.array(z.object({ name: z.string(), note: z.string(), photo: image() })).default([]),
+      // position: CSS object-position, for photos that crop badly from the center.
+      photos: z.array(z.object({ image: image(), alt: z.string(), caption: z.string(), position: z.string().optional() })).default([]),
       notes: z.array(z.string()).default([]),
       image: image().optional(),
       imageAlt: z.string().optional(),
