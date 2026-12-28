@@ -7,10 +7,10 @@ import roster from '../data/players.json';
 import { getTeams } from '../lib/teams';
 
 // CricTrack calls batters "Batsman"; we show "Batter" to match the rest of the site.
-const roleLabel = (role: string) => (role === 'Batsman' ? 'Batter' : role);
+const roleLabel = (role?: string) => (role === 'Batsman' ? 'Batter' : role);
 // Players in a CalCup squad (`calcup` in players.json is their name there) show the photo and details from
 // src/content/teams, so both sites agree. Jersey numbers are left out: they belong to the CalCup teams. The rest show
-// their CricTrack name and role, with the `photo` in players.json (a file in src/assets/kings/players/) or initials.
+// their CricTrack name and role (left out until we know it), with the `photo` in players.json (a file in src/assets/kings/players/) or initials.
 const kingsPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/kings/players/*.webp', { eager: true });
 const squads = (await getTeams()).flatMap((t) => t.data.players);
 const players = roster.players.map((p) => {
@@ -28,7 +28,7 @@ const players = roster.players.map((p) => {
     search: `${calcup?.name ?? ''} ${p.name}`.toLowerCase(),
   };
 });
-const roles = [...new Set(players.map((p) => p.role))].sort();
+const roles = [...new Set(players.flatMap((p) => p.role ?? []))].sort();
 const initials = (n: string) =>
   n
     .split(' ')
@@ -68,7 +68,7 @@ const initials = (n: string) =>
             )}
             <span class="min-w-0 flex-1">
               <span class="block font-display text-xl leading-tight font-semibold uppercase">{p.name}</span>
-              <span class="mt-1 block text-sm leading-snug text-muted">{p.details}</span>
+              {p.details && <span class="mt-1 block text-sm leading-snug text-muted">{p.details}</span>}
             </span>
           </li>
         ))
