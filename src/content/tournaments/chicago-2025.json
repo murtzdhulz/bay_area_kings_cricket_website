@@ -61,7 +61,9 @@
       "logo": "../../assets/opponents/houston-smashers.webp"
     },
     {
-      "name": "Houston Falcons"
+      "name": "Houston Falcons",
+      "logo": "../../assets/opponents/houston-falcons.webp",
+      "tile": true
     }
   ],
   "scorecard": {
