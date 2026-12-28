@@ -303,7 +303,7 @@ export journey = frame {
 
         body = text : t.body16 {
           width: 100%,
-          contents: "This page is a first draft. If you have photos, dates or memories from the early days, send them to the team and we’ll add them here."
+          contents: "If you have photos, dates or memories from the early days, send them to the team and we’ll add them here."
         }
 
         playersButton = frame : buttons.ghost {

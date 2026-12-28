@@ -38,7 +38,7 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 | File | What it controls |
 |---|---|
 | `src/data/site.ts` | Club details (Zelle, contact, sponsor tiers, `preview`, which keeps the site out of search results until launch), CalCup details (name, dates, venue and address, countdown, registration status, soundtrack) and both menus |
-| `src/content/tournaments/<slug>.json` | One file per tournament. `status` is `past`, `hosting` or `upcoming`. Past ones get a page at `/tournaments/<slug>/`. Add paragraphs to `story` to replace the "write-up coming soon" box |
+| `src/content/tournaments/<slug>.json` | One file per tournament. `status` is `past`, `hosting` or `upcoming`. Past ones get a page at `/tournaments/<slug>/`. `story`, `scorecard`, `results`, `people`, `photos` and `quote` fill that page; with an empty `story`, "How it went" is hidden |
 | `src/data/journey.ts` | The Journey timeline. Steps marked `draft: true` show "details to confirm" |
 | `src/data/players.json` | Kings roster (from CricTrack). For a player who is also in a CalCup squad, set `calcup` to their name in `src/content/teams/`, and the Team page shows that photo and details. For anyone else, put a square `.webp` headshot in `src/assets/kings/players/` and set `photo` to its file name; without one they show initials |
 | `src/data/gallery.ts` | Gallery photos and captions. Photos live in `src/assets/kings/` |

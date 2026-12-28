@@ -58,7 +58,7 @@ export galleryPopup = frame {
         children: [title, caption],
 
         title = text : t.name24 {
-          contents: "CHICAGO · SEPTEMBER 2025"
+          contents: "CHICAGO · AUGUST 2025"
         }
 
         caption = text : t.body16 {

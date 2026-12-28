@@ -1,20 +1,121 @@
 {
-  "name": "Saifee Cricket Championship · Season 1",
+  "name": "Saifee Cricket Championship · Zee Signs Cup",
   "short": "Chicago 2025",
-  "league": "Saifee Cricket Championship (SCC)",
+  "league": "Saifee Cricket Championship",
   "location": "Chicago, IL",
-  "date": "September 2025",
-  "when": "2025-09",
+  "date": "August 2025",
+  "when": "2025-08",
   "status": "past",
   "result": "Champions",
   "outcome": "champions",
   "honours": [
-    { "award": "MVP", "player": "Muffaddal Daginawala" },
-    { "award": "Best Bowler", "player": "Muffaddal Daginawala" }
+    {
+      "award": "MVP",
+      "player": "Muffadal Daginawala"
+    },
+    {
+      "award": "Best Bowler",
+      "player": "Muffadal Daginawala"
+    }
   ],
-  "summary": "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket Championship in Chicago.",
-  "story": [],
+  "summary": "Our first trip out of state, and our first trophy. Bay Area Kings won the Saifee Cricket Championship in Chicago.",
+  "story": [
+    "Bay Area Kings came together in spring 2025, when cricket fans from San Jose and Fremont joined up with one goal: a T10 tournament in Chicago at the end of the summer. They practised through July and August. Then came their first tournament away from home.",
+    "The first day set the tone. They beat Houston Smashers by two runs, beat Burhani Lions by 51, and tied with Shujaee Texans on 84 each. Wins over Burhani Warriors and Burhani Jaguars followed. Burhani Panthers were the only team to beat them, by three runs.",
+    "The Panthers came back in the semi-final. This time the Kings held them to 72 for 7 and passed it with five balls left and six wickets in hand.",
+    "That set up the Lions again in the final, and it was far closer than the first meeting. The Kings managed only 68 for 8 from their ten overs and had to defend it. The captain, Abdul Kader Kapadia, bowled the last over. The Lions finished on 62 for 5, six runs short. Abdul Kader was player of the match, and Bay Area Kings were champions at the first attempt.",
+    "Muffadal Daginawala was named both MVP and Best Bowler: 204 runs and 12 wickets in eight matches, with a best of 4 for 5."
+  ],
   "image": "../../assets/kings/chicago-2025.webp",
   "imageAlt": "Bay Area Kings players gathered with trophies in Chicago",
-  "cutout": "../../assets/kings/chicago-cutout.webp"
+  "cutout": "../../assets/kings/chicago-cutout.webp",
+  "venue": "Commissioners Park, Naperville, Illinois, and Indian Boundary Park. August 29–31, 2025.",
+  "captain": "Abdul Kader Kapadia",
+  "scorecard": {
+    "teams": [
+      {
+        "name": "Bay Area Kings",
+        "score": "68/8"
+      },
+      {
+        "name": "Burhani Lions",
+        "score": "62/5"
+      }
+    ],
+    "note": "Final, 10 overs a side. Kings won by 6 runs."
+  },
+  "results": [
+    {
+      "title": "Before the final",
+      "matches": [
+        {
+          "match": "Semi-final: Burhani Panthers 72/7",
+          "result": "Won by 6 wickets, 73/4"
+        },
+        {
+          "match": "Burhani Panthers 91/6",
+          "result": "Lost by 3 runs, 88/3"
+        },
+        {
+          "match": "Burhani Jaguars 52/9",
+          "result": "Won by 31 runs, 83/3"
+        },
+        {
+          "match": "Burhani Warriors 49 all out",
+          "result": "Won by 9 wickets, 50/1"
+        },
+        {
+          "match": "Houston Falcons",
+          "result": "Won by forfeit"
+        },
+        {
+          "match": "Shujaee Texans 84/7",
+          "result": "Tied, 84/4"
+        },
+        {
+          "match": "Burhani Lions 51/8",
+          "result": "Won by 51 runs, 102/2"
+        },
+        {
+          "match": "Houston Smashers 89/2",
+          "result": "Won by 2 runs, 91/5"
+        }
+      ],
+      "squad": "Aamir Poonawala, Abdul Kader Kapadia, Abdullah Abbasi, Adnan Plumber, Aziz Khilawala, Hakimuddin Neemuchwala, Hatim Mallu, Idrees Husain Mukadam, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Murtaza Dhuliawala, Mustafa Motiwala, Saifuddin Chunia"
+    }
+  ],
+  "people": [
+    {
+      "name": "Muffadal Daginawala",
+      "note": "204 runs, 12 wickets",
+      "photo": "../../assets/players/muffadal-daginawala.webp"
+    },
+    {
+      "name": "Abdul Kader Kapadia",
+      "note": "Captain, player of the match in the final",
+      "photo": "../../assets/players/abdul-kader-kapadia.webp"
+    }
+  ],
+  "photos": [
+    {
+      "image": "../../assets/kings/chicago-2025-mvp.webp",
+      "alt": "Muffadal Daginawala crouching behind three gold trophies",
+      "caption": "Muffadal Daginawala with the trophies.",
+      "position": "50% 30%"
+    },
+    {
+      "image": "../../assets/kings/chicago-2025-team.webp",
+      "alt": "Bay Area Kings team selfie on the ground in the sun",
+      "caption": "The team at the ground."
+    },
+    {
+      "image": "../../assets/kings/chicago-night.webp",
+      "alt": "Bay Area Kings players celebrating under a floodlight",
+      "caption": "Celebrating under the lights."
+    }
+  ],
+  "quote": {
+    "text": "Based on our first Chicago tournament, we never took anybody lightly.",
+    "by": "Abdul Kader Kapadia, captain"
+  }
 }

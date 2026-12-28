@@ -59,7 +59,7 @@ export tournamentCard = frame {
       children: [place, titles],
 
       place = text : t.eyebrowSmall {
-        contents: "CHICAGO, IL · SEPTEMBER 2025"
+        contents: "CHICAGO, IL · AUGUST 2025"
       }
 
       titles = frame {
@@ -72,7 +72,7 @@ export tournamentCard = frame {
 
         league = text {
           fill: c.tints.cream-70,
-          contents: "SAIFEE CRICKET CHAMPIONSHIP · SEASON 1",
+          contents: "SAIFEE CRICKET CHAMPIONSHIP · ZEE SIGNS CUP",
           font-size: 18,
           font-family: "Barlow Condensed Medium",
           font-style: "Regular",
@@ -87,7 +87,7 @@ export tournamentCard = frame {
       children: honour,
 
       honour = text : t.body14 {
-        contents: "★ Best Bowler · Muffaddal Daginawala",
+        contents: "★ Best Bowler · Muffadal Daginawala",
         fill[0].color: c.tints.cream-80,
         subrange[0].fill[0].color: c.colors.gold,
         subrange[0].range: [0, 13]
@@ -97,7 +97,7 @@ export tournamentCard = frame {
     summary = text : t.body16 {
       width: 100%,
       height: 100%,
-      contents: "Our first trip out of state, and our first trophy. Bay Area Kings won Season 1 of the Saifee Cricket Championship in Chicago."
+      contents: "Our first trip out of state, and our first trophy. Bay Area Kings won the Saifee Cricket Championship in Chicago."
     }
 
     more = frame {
@@ -125,7 +125,7 @@ export chicago2025 = frame : tournamentCard {
   }
 
   mvp = text : t.body14 {
-    contents: "★ MVP · Muffaddal Daginawala",
+    contents: "★ MVP · Muffadal Daginawala",
     fill[0].color: c.tints.cream-80,
     subrange[0].fill[0].color: c.colors.gold,
     subrange[0].range: [0, 5]
@@ -208,7 +208,7 @@ export chicago2026 = frame : tournamentCard {
     heads {
       titles {
         league {
-          contents: "SAIFEE CRICKET CHAMPIONSHIP · SEASON 2"
+          contents: "SAIFEE CRICKET CHAMPIONSHIP 2026"
         }
 
         title {

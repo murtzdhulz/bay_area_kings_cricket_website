@@ -10,7 +10,7 @@ import chicagoNight from '../assets/kings/chicago-night.webp';
 export const gallery: { image: ImageMetadata; title: string; caption: string; alt: string }[] = [
   {
     image: chicago2025,
-    title: 'Chicago · September 2025',
+    title: 'Chicago · August 2025',
     caption: 'Bay Area Kings championship group with trophies.',
     alt: 'Bay Area Kings players gathered with trophies in Chicago',
   },

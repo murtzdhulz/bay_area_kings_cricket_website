@@ -1,22 +1,25 @@
+import type { ImageMetadata } from 'astro';
+import practice from '../assets/kings/practice-2025.webp';
+
 // The Journey page timeline. Entries marked draft need dates and wording confirmed by the team.
 // `tournament` links a step to its file in src/content/tournaments/.
-export const journey: { when: string; title: string; body: string; tournament?: string; draft?: boolean }[] = [
+export const journey: { when: string; title: string; body: string; tournament?: string; image?: ImageMetadata; imageAlt?: string; draft?: boolean }[] = [
   {
-    when: '2025',
-    title: 'A handful of players',
-    body: 'It started with a few friends who wanted to play cricket together on weekends in the Bay Area.',
-    draft: true,
+    when: 'Spring 2025',
+    title: 'One team, two cities',
+    body: 'Six people started it. Cricket fans from San Jose and Fremont formed one team, with a tournament in Chicago as the goal.',
   },
   {
-    when: '2025',
-    title: 'Weekly nets in San Jose and Fremont',
-    body: 'Regular nets, fielding drills and practice matches gave newer players a way in, and turned a pickup game into a team.',
-    draft: true,
+    when: 'Summer 2025',
+    title: 'Practice for Chicago',
+    body: 'Murtaza Chunia led regular practice through the summer, and a small group turned into a team.',
+    image: practice,
+    imageAlt: 'Bay Area Kings players at practice in August 2025',
   },
   {
-    when: 'Sep 2025',
+    when: 'Aug 2025',
     title: 'Champions in Chicago',
-    body: 'Our first tournament away from home. Bay Area Kings won Season 1 of the Saifee Cricket Championship.',
+    body: 'Our first tournament away from home. Bay Area Kings won the Saifee Cricket Championship.',
     tournament: 'chicago-2025',
   },
   {
