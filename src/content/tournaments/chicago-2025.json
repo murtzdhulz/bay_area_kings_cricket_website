@@ -31,6 +31,39 @@
   "cutout": "../../assets/kings/chicago-cutout.webp",
   "venue": "Commissioners Park, Naperville, Illinois, and Indian Boundary Park. August 29–31, 2025.",
   "captain": "Abdul Kader Kapadia",
+  "teams": [
+    {
+      "name": "Bay Area Kings",
+      "logo": "../../assets/kings/logo.png"
+    },
+    {
+      "name": "Burhani Lions",
+      "logo": "../../assets/opponents/burhani-lions.webp"
+    },
+    {
+      "name": "Burhani Panthers",
+      "logo": "../../assets/opponents/chicago-panthers.webp"
+    },
+    {
+      "name": "Burhani Jaguars",
+      "logo": "../../assets/opponents/chicago-jaguars.webp"
+    },
+    {
+      "name": "Burhani Warriors",
+      "logo": "../../assets/opponents/chicago-warriors.webp"
+    },
+    {
+      "name": "Shujaee Texans",
+      "logo": "../../assets/opponents/shujaee-texans.webp"
+    },
+    {
+      "name": "Houston Smashers",
+      "logo": "../../assets/opponents/houston-smashers.webp"
+    },
+    {
+      "name": "Houston Falcons"
+    }
+  ],
   "scorecard": {
     "teams": [
       {

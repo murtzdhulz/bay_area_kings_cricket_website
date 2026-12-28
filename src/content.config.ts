@@ -91,6 +91,8 @@ const tournaments = defineCollection({
       more: z.array(z.object({ title: z.string(), paragraphs: z.array(z.string()) })).default([]),
       // Only real words, from someone who agreed to be quoted.
       quote: z.object({ text: z.string(), by: z.string() }).optional(),
+      // Every team that played, ours first. Names match the scorecard. Leave out logo until we have the team's own file.
+      teams: z.array(z.object({ name: z.string(), logo: image().optional() })).default([]),
       // The match that decided it. The winner goes first.
       scorecard: z.object({ teams: z.array(z.object({ name: z.string(), score: z.string() })).length(2), note: z.string() }).optional(),
       // Match lists, latest first, from CricClubs. squad: everyone who played.
