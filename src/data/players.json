@@ -4,7 +4,7 @@
   "retrieved": "2026-10-05",
   "players": [
     {"name": "Abdul Kadir Kapadia", "role": "Bowler", "calcup": "Abdul Kader Kapadia"},
-    {"name": "Abdullah Abbasi", "role": "All-rounder", "batting": "Right-hand bat", "bowling": "Right-arm fast"},
+    {"name": "Abdullah Abbasi", "role": "All-rounder", "batting": "Right-hand bat", "bowling": "Right-arm fast", "photo": "abdullah-abbasi.webp"},
     {"name": "Adnan Plumber", "role": "Batsman", "calcup": "Adnan Plumber"},
     {"name": "Asif Garhi", "role": "Batsman", "photo": "asif-garhi.webp"},
     {"name": "Aziz Khilawala", "role": "All-rounder", "calcup": "Aziz Khilawala"},
