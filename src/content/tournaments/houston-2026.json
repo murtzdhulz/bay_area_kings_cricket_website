@@ -74,7 +74,9 @@
       "tile": true
     },
     {
-      "name": "Saifee Titans"
+      "name": "Saifee Titans",
+      "logo": "../../assets/opponents/saifee-titans.webp",
+      "tile": true
     }
   ],
   "scorecard": {
