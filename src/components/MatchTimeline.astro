@@ -1,0 +1,121 @@
+---
+// Matches on a timeline, used by the Schedule page and the CalCup home's opening matches.
+import MatchCard from './MatchCard.astro';
+import type { getMatches, getTeams } from '../lib/teams';
+
+interface Props {
+  matches: Awaited<ReturnType<typeof getMatches>>;
+  teams: Awaited<ReturnType<typeof getTeams>>;
+  grounds: string[];
+}
+const { matches, teams, grounds } = Astro.props;
+
+// The timeline: matches that start together share a time slot, shown side by side, one column per ground.
+// Each slot carries its exact start and end (Pacific time, with the offset for that date) so the page can mark
+// what's on now and what's up next for visitors anywhere.
+const pacificOffset = (date: string) => {
+  const name = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', timeZoneName: 'shortOffset' })
+    .formatToParts(new Date(`${date}T12:00:00Z`))
+    .find((p) => p.type === 'timeZoneName')!.value; // "GMT-7"
+  return `-${String(Math.abs(Number(name.replace('GMT', '')))).padStart(2, '0')}:00`;
+};
+const at = (date: string, time: string) => {
+  const [, h, mm, ap] = time.match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i)!;
+  const hh = (Number(h) % 12) + (ap.toUpperCase() === 'PM' ? 12 : 0);
+  return `${date}T${String(hh).padStart(2, '0')}:${mm}:00${pacificOffset(date)}`;
+};
+// Each ground keeps its own column even when the team picker hides the other ground's match.
+const groundColumn = ['md:col-start-1', 'md:col-start-2'];
+const timelineFor = (list: typeof matches) => {
+  const byTime = new Map<string, typeof matches>();
+  list.forEach((m) => byTime.set(m.data.time, [...(byTime.get(m.data.time) ?? []), m]));
+  return [...byTime.values()]
+    .map((slotMatches) => {
+      const { date, day, time, endTime } = slotMatches[0].data;
+      const start = at(date, time);
+      // A T10 match with breaks runs about 1 hour 50 minutes when no end time is given.
+      const end = endTime ? at(date, endTime) : new Date(Date.parse(start) + 110 * 60_000).toISOString();
+      const [clock, meridiem] = time.split(' ');
+      return {
+        id: `slot-d${day}-${time.replace(/\W/g, '')}`,
+        start,
+        end,
+        clock,
+        meridiem,
+        until: endTime,
+        knockout: slotMatches.some((m) => m.data.stage !== 'League'),
+        matches: slotMatches,
+      };
+    })
+    .sort((a, b) => Date.parse(a.start) - Date.parse(b.start));
+};
+---
+
+<div class="mt-8 hidden lg:grid lg:grid-cols-[7rem_1fr]" aria-hidden="true">
+  <span />
+  <div class="grid grid-cols-2 gap-4 pb-3 pl-8">
+    {grounds.map((g) => <p class="eyebrow">{g}</p>)}
+  </div>
+</div>
+<ol class="mt-6 lg:mt-0" data-match-list>
+  {
+    timelineFor(matches).map((slot) => (
+      <li
+        id={slot.id}
+        class="group/slot grid scroll-mt-28 transition-opacity data-[state=done]:opacity-55 lg:grid-cols-[7rem_1fr]"
+        data-slot
+        data-start={slot.start}
+        data-end={slot.end}
+      >
+        <div class="hidden pt-4 pr-6 text-right lg:block">
+          <p class="font-display text-4xl leading-none font-bold group-data-[state=next]/slot:text-gold group-data-[state=now]/slot:text-gold">
+            {slot.clock}
+            <span class="text-lg">{slot.meridiem}</span>
+          </p>
+          {slot.until && <p class="mt-1 text-sm text-muted">to {slot.until}</p>}
+          <p class="mt-3 hidden justify-end group-data-[state=now]/slot:flex group-data-[state=next]/slot:flex">
+            <span class="chip !border-gold/60 !text-gold" data-status>
+              <span class="hidden group-data-[state=now]/slot:inline">On now</span>
+              <span class="hidden group-data-[state=next]/slot:inline">Up next</span>
+            </span>
+          </p>
+        </div>
+        <div class="relative border-l border-line pb-8 pl-5 group-last/slot:pb-0 lg:pl-8">
+          <span
+            class="absolute top-2 -left-[6px] size-[11px] rounded-full border-2 border-gold/70 bg-ink group-data-[state=now]/slot:animate-pulse group-data-[state=now]/slot:bg-gold group-data-[state=next]/slot:bg-gold lg:top-6"
+            aria-hidden="true"
+          />
+          <div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:hidden">
+            <p class="font-display text-2xl leading-none font-bold group-data-[state=next]/slot:text-gold group-data-[state=now]/slot:text-gold">
+              {slot.clock} <span class="text-base">{slot.meridiem}</span>
+            </p>
+            {slot.until && <p class="text-sm text-muted">to {slot.until}</p>}
+            <span class="chip hidden !border-gold/60 !text-gold group-data-[state=now]/slot:inline-flex">On now</span>
+            <span class="chip hidden !border-gold/60 !text-gold group-data-[state=next]/slot:inline-flex">Up next</span>
+          </div>
+          <div class="grid gap-4 md:grid-cols-2">
+            {slot.knockout
+              ? slot.matches.map((match) => (
+                  <div class="md:col-span-2">
+                    <MatchCard match={match} teams={teams} variant="timeline" />
+                  </div>
+                ))
+              : grounds.map((g, i) => {
+                  const match = slot.matches.find((m) => m.data.ground === g);
+                  return match ? (
+                    <MatchCard match={match} teams={teams} variant="timeline" class={groundColumn[i]} />
+                  ) : (
+                    <p
+                      class:list={['hidden items-center justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-muted md:flex', groundColumn[i]]}
+                      data-free
+                    >
+                      No match on {g}
+                    </p>
+                  );
+                })}
+          </div>
+        </div>
+      </li>
+    ))
+  }
+</ol>

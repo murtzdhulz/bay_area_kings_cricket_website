@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Crest from '../../components/Crest.astro';
-import MatchCard from '../../components/MatchCard.astro';
+import MatchTimeline from '../../components/MatchTimeline.astro';
 import HeroLogo from '../../components/HeroLogo.astro';
 import Countdown from '../../components/Countdown.astro';
 import { Image } from 'astro:assets';
@@ -19,6 +19,7 @@ import { calcupUrl, url } from '../../lib/url';
 const teams = await getTeams();
 const matches = await getMatches();
 const opening = matches.slice(0, 4);
+const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
 
 const facts = [
   { value: 'T 10', label: 'Ten overs a side' },
@@ -144,8 +145,8 @@ const stages = format;
       </div>
       {
         opening.length ? (
-          <div class="mt-10 grid gap-4 md:grid-cols-2">
-            {opening.map((match) => <MatchCard match={match} teams={teams} />)}
+          <div class="mt-10">
+            <MatchTimeline matches={opening} teams={teams} grounds={grounds} />
           </div>
         ) : (
           <div class="card mt-10 p-8 text-center">

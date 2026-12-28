@@ -13,9 +13,10 @@ import "src/assets/brand/nacl-sports-center.png" as naclLogo
 import "design/components/Stat.elyx" as stats
 import "design/components/Countdown.elyx" as timer
 import "design/components/StepCard.elyx" as steps
-import "design/components/Matches.elyx" as matches
+import "design/components/TeamSide.elyx" as sides
 import "design/components/TeamTile.elyx" as tiles
 import "design/components/PartnerCard.elyx" as partners
+import "design/components/ScheduleSlot.elyx" as slots
 
 @variants(calcupOverviewMobile, calcupOverviewTablet)
 export calcupOverview = frame {
@@ -432,7 +433,7 @@ export calcupOverview = frame {
     fill: rgb(10.9804%, 6.6667%, 3.9216%, 40%),
     border: {color: c.colors.line, sides: [.top, .bottom]},
     padding: [81px, 168px],
-    children: [heading, grid],
+    children: [heading, matchTimes],
 
     heading = frame : headings.headingRow {
       heading {
@@ -448,27 +449,6 @@ export calcupOverview = frame {
       link {
         contents: "FULL SCHEDULE →"
       }
-    }
-
-    grid = frame {
-      width: 100%,
-      layout: {
-        grid: {
-          columns: [1fr, 1fr],
-          column-gap: 16px,
-          row-gap: 16px,
-          justify-items: .stretch
-        }
-      },
-      children: [match1, match2, match3, match4],
-
-      match1 = frame : matches.m01 {}
-
-      match2 = frame : matches.m02 {}
-
-      match3 = frame : matches.m03 {}
-
-      match4 = frame : matches.m04 {}
     }
   }
 
@@ -630,6 +610,106 @@ export calcupOverview = frame {
   }
 
   footer = frame : footers.siteFooter {}
+
+  matchTimes = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [matchGrounds, matchSlots]
+  }
+
+  matchGrounds = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 16px}},
+    padding: [0px, 0px, 12px, 144px],
+    children: [groundOne, groundTwo]
+  }
+
+  matchSlots = frame {
+    layout: {stack: {direction: .column}},
+    children: [earlySlot, lateSlot]
+  }
+
+  groundOne = text : t.eyebrow {
+    width: 472px,
+    contents: "ANTHONY 1"
+  }
+
+  groundTwo = text : t.eyebrow {
+    width: 472px,
+    contents: "ANTHONY 2"
+  }
+
+  earlySlot = frame : slots.slot {
+    rail {
+      matches {
+        second {
+          teams {
+            @with-variant(sides.awayTitans)
+            teamB {}
+          }
+        }
+
+        first {
+          teams {
+            @with-variant(sides.awayValkyries)
+            teamB {}
+
+            @with-variant(sides.homeWarriors)
+            teamA {}
+          }
+        }
+      }
+    }
+  }
+
+  lateSlot = frame : slots.slot {
+    padding-bottom: 0px,
+
+    rail {
+      matches {
+        second {
+          teams {
+            @with-variant(sides.awaySharks)
+            teamB {}
+
+            @with-variant(sides.homeWarriors)
+            teamA {}
+          }
+
+          header {
+            number {
+              contents: "MATCH 4"
+            }
+          }
+        }
+
+        first {
+          teams {
+            @with-variant(sides.awayRoyals)
+            teamB {}
+          }
+
+          header {
+            number {
+              contents: "MATCH 3"
+            }
+          }
+        }
+      }
+    }
+
+    clockColumn {
+      until {
+        contents: "to 11:55 AM"
+      }
+
+      clock {
+        hour {
+          contents: "10:05"
+        }
+      }
+    }
+  }
 }
 
 // The CalCup home on phones.
@@ -719,25 +799,20 @@ export calcupOverviewMobile = frame : calcupOverview {
   opening {
     width: 390px,
 
-    grid {
-      match4 {
-        width: .auto
+    matchTimes {
+      matchSlots {
+        width: 358px,
+
+        @with-variant(slots.slotMobile)
+        lateSlot {}
+
+        @with-variant(slots.slotMobile)
+        earlySlot {}
       }
 
-      match3 {
-        width: .auto
+      matchGrounds {
+        display: .none
       }
-
-      match2 {
-        width: .auto
-      }
-
-      match1 {
-        width: .auto
-      }
-
-      layout.grid.columns: 1fr,
-      layout.grid.column-gap: 0
     }
 
     padding-left: 16px,
@@ -886,31 +961,6 @@ export calcupOverviewTablet = frame : calcupOverview {
   @with-variant(footers.siteFooterTablet)
   footer {}
 
-  hero {
-    bayArea {
-      left: -90px,
-      font-size: 196.8
-    }
-
-    floodRight {
-      left: 443px,
-      top: -180px,
-      width: 492px,
-      height: 492px
-    }
-
-    floodLeft {
-      left: -115px,
-      top: -180px,
-      width: 492px,
-      height: 492px
-    }
-
-    width: 820px,
-    padding-left: 24px,
-    padding-right: 24px
-  }
-
   thanks {
     width: 772px,
 
@@ -954,28 +1004,69 @@ export calcupOverviewTablet = frame : calcupOverview {
   opening {
     width: 820px,
 
-    grid {
-      match4 {
-        width: .auto
+    matchTimes {
+      matchSlots {
+        width: 772px,
+
+        @with-variant(slots.slotMobile)
+        lateSlot {
+          width: 772px,
+
+          rail {
+            matches {
+              layout.grid.columns: [1fr, 1fr],
+              layout.grid.column-gap: 16px
+            }
+          }
+        }
+
+        @with-variant(slots.slotMobile)
+        earlySlot {
+          width: 772px,
+
+          rail {
+            matches {
+              layout.grid.columns: [1fr, 1fr],
+              layout.grid.column-gap: 16px
+            }
+          }
+        }
       }
 
-      match3 {
-        width: .auto
-      }
-
-      match2 {
-        width: .auto
-      }
-
-      match1 {
-        width: .auto
+      matchGrounds {
+        display: .none
       }
     }
+
+    padding-left: 24px,
+    padding-right: 24px,
 
     heading {
       width: 100%
     }
+  }
 
+  hero {
+    bayArea {
+      left: -90px,
+      font-size: 196.8
+    }
+
+    floodRight {
+      left: 443px,
+      top: -180px,
+      width: 492px,
+      height: 492px
+    }
+
+    floodLeft {
+      left: -115px,
+      top: -180px,
+      width: 492px,
+      height: 492px
+    }
+
+    width: 820px,
     padding-left: 24px,
     padding-right: 24px
   }
@@ -1015,4 +1106,8 @@ export calcupOverviewTablet = frame : calcupOverview {
 
   @with-variant(headers.calcupHeaderTablet)
   header {}
+}
+
+__elyxPatchInsert4 = frame {
+  layout: {stack: {direction: .column}}
 }
