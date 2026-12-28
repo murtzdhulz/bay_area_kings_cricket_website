@@ -9,8 +9,10 @@ interface Props {
   // 'timeline' is the schedule page's version: the time sits on the timeline beside it, so the card leaves it out.
   variant?: 'card' | 'timeline';
   class?: string;
+  // Keeps the ground's name on wide screens, where no column heading gives it.
+  showGround?: boolean;
 }
-const { match, teams, variant = 'card', class: className } = Astro.props;
+const { match, teams, variant = 'card', class: className, showGround = false } = Astro.props;
 const timeline = variant === 'timeline';
 const m = match.data;
 const side = (key: string) => teams.find((t) => t.id === key);
@@ -35,7 +37,7 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
     timeline && !knockout ? (
       // Below 1024px wide the card names its ground. On wider screens the timeline's ground columns do that.
       <div class="flex items-center justify-between gap-3 text-sm">
-        <span class="font-display tracking-wider text-gold uppercase lg:hidden">{m.ground}</span>
+        <span class:list={['font-display tracking-wider text-gold uppercase', !showGround && 'lg:hidden']}>{m.ground}</span>
         <span class="font-display tracking-wider text-muted uppercase">Match {m.number}</span>
       </div>
     ) : (

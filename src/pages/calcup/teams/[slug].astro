@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Crest from '../../../components/Crest.astro';
-import MatchCard from '../../../components/MatchCard.astro';
-import { getMatches, getTeams, type Team } from '../../../lib/teams';
+import MatchTimeline from '../../../components/MatchTimeline.astro';
+import { formatDay, getMatches, getTeams, type Team } from '../../../lib/teams';
 import { calcupUrl, url } from '../../../lib/url';
 import { calcup } from '../../../data/site';
 
@@ -23,7 +23,14 @@ interface Props {
 const { team, prev, next } = Astro.props;
 const { name, fullName, region, group, colours, players, placeholder, clubPage } = team.data;
 const teams = await getTeams();
-const fixtures = (await getMatches()).filter((m) => m.data.teamA === team.id || m.data.teamB === team.id);
+const allMatches = await getMatches();
+const grounds = [...new Set(allMatches.map((m) => m.data.ground))].sort();
+const fixtures = allMatches.filter((m) => m.data.teamA === team.id || m.data.teamB === team.id);
+// The team's matches on each day, for the same timeline as the Schedule page.
+const fixtureDays = [...new Set(fixtures.map((m) => m.data.day))].map((day) => {
+  const list = fixtures.filter((m) => m.data.day === day);
+  return { day, date: formatDay(list[0].data.date), matches: list };
+});
 // One list in the approved flyer order, with the captain first.
 const captain = players.find((p) => p.captain);
 const squad = [{ label: '', players: captain ? [captain, ...players.filter((p) => p !== captain)] : players }];
@@ -127,9 +134,15 @@ const initials = (n: string) =>
     </div>
     {
       fixtures.length ? (
-        <div class="mt-6 grid gap-4 md:grid-cols-2">
-          {fixtures.map((match) => <MatchCard match={match} teams={teams} />)}
-        </div>
+        fixtureDays.map((d) => (
+          <div class="mt-8">
+            <div class="flex items-baseline gap-4 border-b border-line pb-3">
+              <h3 class="display text-3xl">Day {d.day}</h3>
+              <p class="font-display text-lg tracking-wider text-gold uppercase">{d.date}</p>
+            </div>
+            <MatchTimeline matches={d.matches} teams={teams} grounds={grounds} single />
+          </div>
+        ))
       ) : (
         <p class="card mt-6 p-6 text-cream/75">Fixtures will be posted once the schedule is announced.</p>
       )

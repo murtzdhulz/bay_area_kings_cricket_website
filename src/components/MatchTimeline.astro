@@ -7,8 +7,10 @@ interface Props {
   matches: Awaited<ReturnType<typeof getMatches>>;
   teams: Awaited<ReturnType<typeof getTeams>>;
   grounds: string[];
+  // One column, each card naming its ground: for a team's page, where ground columns would be mostly empty.
+  single?: boolean;
 }
-const { matches, teams, grounds } = Astro.props;
+const { matches, teams, grounds, single = false } = Astro.props;
 
 // The timeline: matches that start together share a time slot, shown side by side, one column per ground.
 // Each slot carries its exact start and end (Pacific time, with the offset for that date) so the page can mark
@@ -51,13 +53,15 @@ const timelineFor = (list: typeof matches) => {
 };
 ---
 
-<div class="mt-8 hidden lg:grid lg:grid-cols-[7rem_1fr]" aria-hidden="true">
-  <span />
-  <div class="grid grid-cols-2 gap-4 pb-3 pl-8">
-    {grounds.map((g) => <p class="eyebrow">{g}</p>)}
+{!single && (
+  <div class="mt-8 hidden lg:grid lg:grid-cols-[7rem_1fr]" aria-hidden="true">
+    <span />
+    <div class="grid grid-cols-2 gap-4 pb-3 pl-8">
+      {grounds.map((g) => <p class="eyebrow">{g}</p>)}
+    </div>
   </div>
-</div>
-<ol class="mt-6 lg:mt-0" data-match-list>
+)}
+<ol class:list={['mt-6', !single && 'lg:mt-0']} data-match-list>
   {
     timelineFor(matches).map((slot) => (
       <li
@@ -93,8 +97,10 @@ const timelineFor = (list: typeof matches) => {
             <span class="chip hidden !border-gold/60 !text-gold group-data-[state=now]/slot:inline-flex">On now</span>
             <span class="chip hidden !border-gold/60 !text-gold group-data-[state=next]/slot:inline-flex">Up next</span>
           </div>
-          <div class="grid gap-4 md:grid-cols-2">
-            {slot.knockout
+          <div class:list={['grid gap-4', !single && 'md:grid-cols-2']}>
+            {single
+              ? slot.matches.map((match) => <MatchCard match={match} teams={teams} variant="timeline" showGround />)
+              : slot.knockout
               ? slot.matches.map((match) => (
                   <div class="md:col-span-2">
                     <MatchCard match={match} teams={teams} variant="timeline" />
