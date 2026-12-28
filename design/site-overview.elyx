@@ -1,6 +1,7 @@
+import "design/screens/tournament-chicago-2025.elyx" as chicago2025Screen
+import "design/screens/tournament-houston-2026.elyx" as houston2026Screen
 import "design/screens/tournament-chicago-2026.elyx" as chicago2026Screen
 import "design/screens/gallery.elyx" as galleryScreen
-import "design/screens/tournament-houston-2026.elyx" as houston2026Screen
 import "design/screens/journey.elyx" as journeyScreen
 import "design/screens/kings-home.elyx" as homeScreen
 import "design/screens/tournaments.elyx" as tournamentsScreen
@@ -17,7 +18,6 @@ import "design/screens/calcup-info.elyx" as infoScreen
 import "design/screens/calcup-partners.elyx" as partnersScreen
 import "design/screens/calcup-register.elyx" as registerScreen
 import "design/screens/calcup-schedule.elyx" as scheduleScreen
-import "design/screens/tournament-chicago-2025.elyx" as chicago2025Screen
 import "design/screens/team-warriors.elyx" as warriorsScreen
 import "design/screens/team-oc-titans.elyx" as titansScreen
 import "design/screens/states.elyx" as statesScreen

@@ -1,3 +1,5 @@
+import "design/blocks/StoryBody.elyx" as recaps
+import "design/components/Type.elyx" as t
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
@@ -9,8 +11,11 @@ import "design/blocks/TournamentStory.elyx" as TournamentStory
 export chicago2025 = frame : TournamentStory.tournamentStory {
   left: 0px,
   top: 0px,
+  overrides: [insert(recap, after = TournamentStory.tournamentStory.storyRow)],
 
   storyRow {
+    display: .none,
+
     story {
       heading {
         eyebrow {
@@ -18,6 +23,47 @@ export chicago2025 = frame : TournamentStory.tournamentStory {
         }
       }
     }
+  }
+
+  pager {
+    padding-top: 64px
+  }
+
+  facts {
+    overrides: [
+      insert(captain, after = TournamentStory.tournamentStory.facts.resultFact)
+    ]
+  }
+
+  hero {
+    copy {
+      overrides: [
+        insert(
+          venueLine,
+          after = TournamentStory.tournamentStory.hero.copy.summary
+        )
+      ]
+    }
+  }
+
+  recap = frame : recaps.storyBody {}
+
+  captain = frame : stats.fact {
+    border[0].visible: .false,
+
+    figure {
+      contents: "ABDUL KADER KAPADIA"
+    }
+
+    label {
+      contents: "CAPTAIN"
+    }
+  }
+
+  venueLine = text : t.body16 {
+    width: 100%,
+    contents: "Commissioners Park, Naperville, Illinois, and Indian Boundary Park. August 29–31, 2025.",
+    fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%, 70%)
   }
 }
 
@@ -41,6 +87,9 @@ export chicago2025Mobile = frame : chicago2025 {
     earlier {}
   }
 
+  @with-variant(recaps.storyBodyMobile)
+  recap {}
+
   storyRow {
     width: 358px,
 
@@ -60,6 +109,11 @@ export chicago2025Mobile = frame : chicago2025 {
     layout.stack.wrap: .true,
     padding-left: 16px,
     padding-right: 16px,
+
+    @with-variant(stats.factMobile)
+    captain {
+      border[0].color: .black
+    }
 
     @with-variant(stats.factMobile)
     resultFact {}
@@ -115,6 +169,11 @@ export chicago2025Tablet = frame : chicago2025 {
     width: 772px
   }
 
+  @with-variant(recaps.storyBodyTablet)
+  recap {
+    padding-top: 133px
+  }
+
   storyRow {
     width: 772px,
 
@@ -132,16 +191,20 @@ export chicago2025Tablet = frame : chicago2025 {
   facts {
     width: 820px,
 
+    captain {
+      width: 205px
+    }
+
     resultFact {
-      width: 273px
+      width: 205px
     }
 
     placeFact {
-      width: 273px
+      width: 205px
     }
 
     dateFact {
-      width: 273px
+      width: 205px
     }
 
     padding-left: 0px,

@@ -12,6 +12,7 @@ import "src/assets/kings/huddle.webp" as huddlePhoto
 import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
 import "design/components/JourneyStep.elyx" as steps
+import "src/assets/kings/practice-2025.webp" as practicePhoto
 
 @variants(journeyMobile, journeyTablet)
 export journey = frame {
@@ -63,25 +64,50 @@ export journey = frame {
 
     handful = frame : steps.journeyStep {
       copy {
-        overrides: [insert(draft, after = steps.journeyStep.copy.body)]
+        overrides: [insert(draft, after = steps.journeyStep.copy.body)],
+
+        body {
+          contents: "Six people started it. Cricket fans from San Jose and Fremont formed one team, with a tournament in Chicago as the goal."
+        }
+
+        title {
+          contents: "ONE TEAM, TWO CITIES"
+        }
+      }
+
+      date {
+        contents: "SPRING 2025"
       }
     }
 
     nets = frame : steps.journeyStep {
+      height: 317px,
+
       copy {
-        overrides: [insert(draftNets, after = steps.journeyStep.copy.body)],
+        overrides: [
+          insert(draftNets, after = steps.journeyStep.copy.body),
+          insert(netsPhoto, after = draftNets)
+        ],
 
         body {
-          contents: "Regular nets, fielding drills and practice matches gave newer players a way in, and turned a pickup game into a team."
+          contents: "Murtaza Chunia led regular practice through the summer, and a small group turned into a team."
         }
 
         title {
-          contents: "WEEKLY NETS IN SAN JOSE AND FREMONT"
+          contents: "PRACTICE FOR CHICAGO"
         }
+      }
+
+      date {
+        contents: "SUMMER 2025"
       }
     }
 
-    chicago2025 = frame : steps.journeyStepPhoto {}
+    chicago2025 = frame : steps.journeyStepPhoto {
+      date {
+        contents: "AUG 2025"
+      }
+    }
 
     houston2026 = frame : steps.journeyStepPhoto {
       content {
@@ -318,6 +344,7 @@ export journey = frame {
   footer = frame : footers.siteFooter {}
 
   draft = text {
+    display: .none,
     fill: c.colors.muted,
     contents: "DRAFT · DETAILS TO CONFIRM",
     font-size: 12,
@@ -328,6 +355,7 @@ export journey = frame {
   }
 
   draftNets = text {
+    display: .none,
     fill: c.colors.muted,
     contents: "DRAFT · DETAILS TO CONFIRM",
     font-size: 12,
@@ -340,6 +368,16 @@ export journey = frame {
   calcupLink = text : t.textLink {
     contents: "GO TO CALCUP 2027 →",
     letter-spacing: 10%
+  }
+
+  netsPhoto = frame {
+    left: 704px,
+    top: 28px,
+    width: 320px,
+    height: 240px,
+    ignore-stack: .true,
+    fill: {image: {ref: practicePhoto}},
+    corner-radius: 16px
   }
 }
 
@@ -426,7 +464,16 @@ export journeyMobile = frame : journey {
     chicago2025 {}
 
     @with-variant(steps.journeyStepMobile)
-    nets {}
+    nets {
+      height: .auto,
+
+      copy {
+        netsPhoto {
+          height: 213px,
+          ignore-stack: .nil
+        }
+      }
+    }
 
     @with-variant(steps.journeyStepMobile)
     handful {}
@@ -448,28 +495,22 @@ export journeyTablet = frame : journey {
   @with-variant(footers.siteFooterTablet)
   footer {}
 
-  storyWrap {
-    story {
-      width: 772px,
-
-      copy {
-        width: 366px
-      }
-
-      photo {
-        width: 372px,
-        height: 292px
-      }
-    }
-  }
-
-  thanksWrap {
-    thanks {
-      width: 772px
-    }
-  }
-
   timeline {
+    nets {
+      copy {
+        netsPhoto {
+          left: 378px
+        }
+
+        body {
+          width: 354px
+        }
+      }
+
+      width: 748px,
+      height: 278px
+    }
+
     width: 772px,
 
     hosting {
@@ -528,12 +569,29 @@ export journeyTablet = frame : journey {
       }
     }
 
-    nets {
-      width: 748px
-    }
-
     handful {
       width: 748px
+    }
+  }
+
+  storyWrap {
+    story {
+      width: 772px,
+
+      copy {
+        width: 366px
+      }
+
+      photo {
+        width: 372px,
+        height: 292px
+      }
+    }
+  }
+
+  thanksWrap {
+    thanks {
+      width: 772px
     }
   }
 

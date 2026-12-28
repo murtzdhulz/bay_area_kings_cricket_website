@@ -174,12 +174,16 @@ export calcupInfo = frame {
       }
 
       parking = frame : FaqRow.faqRow {
+        display: .none,
+
         question {
           contents: "IS THERE PARKING?"
         }
       }
 
       food = frame : FaqRow.faqRow {
+        display: .none,
+
         question {
           contents: "WILL FOOD BE AVAILABLE?"
         }
@@ -192,6 +196,8 @@ export calcupInfo = frame {
       }
 
       contact = frame : FaqRow.faqRow {
+        display: .none,
+
         question {
           contents: "WHO DO I CONTACT WITH QUESTIONS?"
         }

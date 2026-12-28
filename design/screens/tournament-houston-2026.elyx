@@ -1,31 +1,28 @@
+import "design/blocks/StoryBody.elyx" as recaps
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "src/assets/players/muffadal-daginawala.webp" as daginawala
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
 import "design/components/Stat.elyx" as stats
 import "design/blocks/TournamentStory.elyx" as template
 import "src/assets/kings/houston-2026.webp" as houstonPhoto
+import "src/assets/players/murtaza-chunia.webp" as chunia
+import "src/assets/kings/houston-2026-lift.webp" as liftPhoto
+import "src/assets/kings/houston-2026-cheer.webp" as cheerPhoto
+import "src/assets/kings/houston-2026-best-bowler.webp" as bowlerPhoto
 
 // Houston 2026 story, /tournaments/houston-2026/.
 @variants(houston2026Mobile, houston2026Tablet)
 export houston2026 = frame : template.tournamentStory {
   left: 0px,
   top: 0px,
-
-  pager {
-    later {
-      name {
-        contents: "CHICAGO 2026"
-      }
-    }
-
-    earlier {
-      display: .visible
-    }
-  }
+  overrides: [insert(recap, after = template.tournamentStory.storyRow)],
 
   storyRow {
+    display: .none,
+
     awards {
       list {
         overrides: [remove(template.tournamentStory.storyRow.awards.list.mvp)]
@@ -54,23 +51,43 @@ export houston2026 = frame : template.tournamentStory {
     }
   }
 
+  pager {
+    later {
+      name {
+        contents: "CHICAGO 2026"
+      }
+    }
+
+    padding-top: 64px,
+
+    earlier {
+      display: .visible
+    }
+  }
+
   facts {
     overrides: [
-      insert(playedAsFact, after = template.tournamentStory.facts.resultFact)
+      insert(playedAsFact, after = template.tournamentStory.facts.resultFact),
+      insert(captain, after = playedAsFact)
     ],
 
     resultFact {
       border[0].color: c.colors.line,
-      border[0].sides: .right
+      border[0].sides: .right,
+      width: 220px
     }
 
     placeFact {
+      width: 220px,
+
       figure {
         contents: "HOUSTON, TX"
       }
     }
 
     dateFact {
+      width: 220px,
+
       figure {
         contents: "APRIL 2026"
       }
@@ -84,6 +101,10 @@ export houston2026 = frame : template.tournamentStory {
     }
 
     copy {
+      overrides: [
+        insert(venueLine, after = template.tournamentStory.hero.copy.summary)
+      ],
+
       summary {
         contents: "A second title in a second city. Playing as Taheri Royals, our players won Season 3 of the Shujaee Premier League in Houston."
       }
@@ -101,6 +122,7 @@ export houston2026 = frame : template.tournamentStory {
   }
 
   playedAsFact = frame : stats.fact {
+    width: 220px,
     border[0]: .nil,
 
     figure {
@@ -114,6 +136,160 @@ export houston2026 = frame : template.tournamentStory {
 
   note = text : t.body14 {
     contents: "Bay Area Kings players competed under the Taheri Royals name in Houston."
+  }
+
+  recap = frame : recaps.storyBody {
+    gallery {
+      shots {
+        shotThree {
+          pictureThree {
+            fill[0].image.ref: bowlerPhoto
+          }
+
+          captionThree {
+            contents: "Muffadal Daginawala receives the Best Bowler award."
+          }
+        }
+
+        shotTwo {
+          pictureTwo {
+            fill[0].image.ref: cheerPhoto
+          }
+
+          captionTwo {
+            contents: "The celebrations begin."
+          }
+        }
+
+        shotOne {
+          pictureOne {
+            fill[0].image.ref: liftPhoto
+          }
+
+          captionOne {
+            contents: "Murtaza Chunia, lifted after winning the final."
+          }
+        }
+      }
+    }
+
+    upper {
+      aside {
+        awardsCard {
+          personTwo {
+            faceTwo {
+              fill[0].image.ref: daginawala
+            }
+
+            wordsTwo {
+              contents: "MUFFADAL DAGINAWALA\n10 wickets"
+            }
+          }
+
+          personOne {
+            faceOne {
+              fill[0].image.ref: chunia
+            }
+
+            wordsOne {
+              contents: "MURTAZA CHUNIA\nCaptain and wicketkeeper, 236 runs, player of the match in the final"
+            }
+          }
+
+          honours {
+            contents: "BEST BOWLER\nMUFFADAL DAGINAWALA"
+          }
+        }
+
+        scoreCard {
+          scoreNote {
+            contents: "Final, 10 overs a side. Royals won by 9 wickets."
+          }
+
+          awayRow {
+            awayScore {
+              contents: "77/4"
+            }
+
+            awayName {
+              contents: "HAIDERI KNIGHTS"
+            }
+          }
+
+          homeRow {
+            homeScore {
+              contents: "78/1"
+            }
+
+            homeName {
+              contents: "TAHERI ROYALS"
+            }
+          }
+        }
+      }
+
+      story {
+        note {
+          contents: "Bay Area Kings players competed under the Taheri Royals name in Houston.",
+          display: .visible
+        }
+
+        quoteBy {
+          contents: "Aziz Khilawala, three days after the final"
+        }
+
+        quote {
+          contents: "“PHYSICALLY IN THE BAY AREA, BUT MENTALLY I’M STILL IN HOUSTON.”"
+        }
+
+        body {
+          contents: "Seven months after Chicago, our players were in Houston under a different name: Taheri Royals, captained by Murtaza Chunia.\n\nThe squad was built before a ball was bowled. The auction committee agreed 14 draft picks. That left Abdul Kader Kapadia, who had to go into the auction, with 55,000 points to spend. It took 50,000, the highest bid of the auction.\n\nThen they lost. On Friday morning Haideri Knights beat them by four runs, and Burhani Giants beat them by seven wickets soon after. Two matches in, no wins.\n\nThey did not lose again. They put 129 on the board that afternoon and beat Fakhri Tigers by 46 runs. On Saturday Hussaini Warriors went down by nine wickets, then Qutbi Sunrisers were all out for 51 and lost by ten.\n\nSunday was three matches, three chases and only three wickets lost all day. Saifee Titans were beaten with two balls left. In the qualifier Haideri Knights made 119 for 1, and the Royals passed it without losing a wicket. Murtaza hit 71 from 27 balls.\n\nThat gave them the Knights again in the final, a third meeting in three days. The Royals kept them to 77 for 4, and the captain finished it quickly: 43 not out from 17 balls, with Abdul Kader 22 not out at the other end. The Royals won by nine wickets with 21 balls to spare. Murtaza’s teammates lifted the captain off the ground, bat still in hand.\n\nMuffadal Daginawala was Best Bowler again, with 10 wickets, a third individual award in two tournaments. Our players had a second title in a second city."
+        }
+      }
+    }
+
+    results {
+      tables {
+        tableOne {
+          squadOne {
+            contents: "Played: Abdul Kader Kapadia, Adnan Plumber, Aziz Khilawala, Hashim Chittalwala, Hatim Kapda, Hussain Ali Ratlamwala, Khouzema Unchwaniwala, Mohammed Khambaty, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Mustafa Garhiwala, Mustansir Lokhandwala, Saifuddin Chunia."
+          }
+
+          rowsOne {
+            outcomesOne {
+              contents: "Won by 10 wickets, 120/0\nWon by 8 wickets, 98/2\nAbandoned\nWon by 10 wickets, 52/0\nWon by 9 wickets, 92/1\nWon by 46 runs, 129/4\nLost by 7 wickets, 76/5\nLost by 4 runs, 98/5"
+            }
+
+            matchesOne {
+              contents: "Sun: Qualifier, Haideri Knights 119/1\nSun: Saifee Titans 97/2\nSat: Badri Challengers\nSat: Qutbi Sunrisers 51 all out\nSat: Hussaini Warriors 88/5\nFri: Fakhri Tigers 83/7\nFri: Burhani Giants 81/3\nFri: Haideri Knights 102/4"
+            }
+          }
+
+          tableOneTitle {
+            contents: "THE OTHER MATCHES"
+          }
+        }
+      }
+    }
+  }
+
+  captain = frame : stats.fact {
+    width: 220px,
+    border[0].visible: .false,
+
+    figure {
+      contents: "MURTAZA CHUNIA"
+    }
+
+    label {
+      contents: "CAPTAIN"
+    }
+  }
+
+  venueLine = text : t.body16 {
+    width: 100%,
+    contents: "Shipcom Cup. Badri Cricket Ground, Houston, Texas. April 3–5, 2026.",
+    fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%, 70%)
   }
 }
 
@@ -135,6 +311,25 @@ export houston2026Mobile = frame : houston2026 {
 
     @with-variant(pagers.earlierTournamentMobile)
     earlier {}
+  }
+
+  @with-variant(recaps.storyBodyMobile)
+  recap {
+    results {
+      tables {
+        tableOne {
+          rowsOne {
+            outcomesOne {
+              line-height: 1.6
+            }
+
+            matchesOne {
+              line-height: 1.6
+            }
+          }
+        }
+      }
+    }
   }
 
   storyRow {
@@ -160,6 +355,11 @@ export houston2026Mobile = frame : houston2026 {
     layout.stack.wrap: .true,
     padding-left: 16px,
     padding-right: 16px,
+
+    @with-variant(stats.factMobile)
+    captain {
+      border[0].color: .black
+    }
 
     @with-variant(stats.factMobile)
     playedAsFact {}
@@ -226,6 +426,11 @@ export houston2026Tablet = frame : houston2026 {
     }
   }
 
+  @with-variant(recaps.storyBodyTablet)
+  recap {
+    padding-top: 138px
+  }
+
   storyRow {
     width: 772px,
 
@@ -243,20 +448,24 @@ export houston2026Tablet = frame : houston2026 {
   facts {
     width: 820px,
 
+    captain {
+      width: 164px
+    }
+
     playedAsFact {
-      width: 205px
+      width: 164px
     }
 
     resultFact {
-      width: 205px
+      width: 164px
     }
 
     placeFact {
-      width: 205px
+      width: 164px
     }
 
     dateFact {
-      width: 205px
+      width: 164px
     }
 
     padding-left: 0px,

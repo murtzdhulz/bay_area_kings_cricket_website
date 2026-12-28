@@ -196,7 +196,7 @@ export chicago2026 = frame : tournamentCard {
 
   body {
     summary {
-      contents: "Back in Chicago to defend the title. The Bay Area players reached the Season 2 semi-finals."
+      contents: "Back in Chicago to defend the title. Bay Area Kings reached the semi-finals, with Bay Area Knights alongside."
     }
 
     honours {

@@ -1,0 +1,491 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/kings/chicago-night.webp" as photoThreeImage
+import "src/assets/players/muffadal-daginawala.webp" as daginawala
+import "src/assets/players/abdul-kader-kapadia.webp" as kapadia
+import "src/assets/kings/chicago-2025-mvp.webp" as photoOneImage
+import "src/assets/kings/chicago-2025-team.webp" as photoTwoImage
+
+// What follows the facts on a tournament story: write-up, score, awards, photos and results. Shows Chicago 2025.
+@variants(storyBodyMobile, storyBodyTablet)
+export storyBody = frame {
+  left: 0px,
+  top: 0px,
+  width: 1104px,
+  layout: {stack: {direction: .column, item-gap: 56px}},
+  padding: [56px, 0px, 0px],
+  children: [upper, gallery, results],
+
+  upper = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 40px}},
+    children: [story, aside],
+
+    story = frame {
+      width: 680px,
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      children: [heading, body, moreHeading, moreBody, quote, quoteBy, note],
+
+      heading = text : t.display36 {
+        contents: "HOW IT WENT"
+      }
+
+      body = text : t.body18 {
+        width: 100%,
+        contents: "Bay Area Kings came together in spring 2025, when cricket fans from San Jose and Fremont joined up with one goal: a T10 tournament in Chicago at the end of the summer. They practised through July and August. Then came their first tournament away from home.\n\nThe first day set the tone. They beat Houston Smashers by two runs, beat Burhani Lions by 51, and tied with Shujaee Texans on 84 each. Wins over Burhani Warriors and Burhani Jaguars followed. Burhani Panthers were the only team to beat them, by three runs.\n\nThe Panthers came back in the semi-final. This time the Kings held them to 72 for 7 and passed it with five balls left and six wickets in hand.\n\nThat set up the Lions again in the final, and it was far closer than the first meeting. The Kings managed only 68 for 8 from their ten overs and had to defend it. The captain, Abdul Kader Kapadia, bowled the last over. The Lions finished on 62 for 5, six runs short. Abdul Kader was player of the match, and Bay Area Kings were champions at the first attempt.\n\nMuffadal Daginawala was named both MVP and Best Bowler: 204 runs and 12 wickets in eight matches, with a best of 4 for 5."
+      }
+
+      moreHeading = text : t.display36 {
+        display: .none,
+        contents: "BAY AREA KNIGHTS"
+      }
+
+      moreBody = text : t.body18 {
+        width: 100%,
+        display: .none,
+        contents: "-"
+      }
+
+      quote = text : t.display36 {
+        width: 100%,
+        contents: "“BASED ON OUR FIRST CHICAGO TOURNAMENT, WE NEVER TOOK ANYBODY LIGHTLY.”",
+        fill[0].color: c.colors.gold
+      }
+
+      quoteBy = text : t.body16 {
+        contents: "Abdul Kader Kapadia, captain",
+        fill[0].color: c.tints.cream-70
+      }
+
+      note = text : t.body14 {
+        width: 100%,
+        display: .none,
+        contents: "-"
+      }
+    }
+
+    aside = frame {
+      width: 384px,
+      layout: {stack: {direction: .column, item-gap: 32px}},
+      children: [scoreCard, awardsCard],
+
+      scoreCard = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        fill: c.colors.panel,
+        border: c.colors.line,
+        corner-radius: 16px,
+        padding: 24px,
+        children: [homeRow, awayRow, scoreNote],
+
+        homeRow = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: [homeName, homeScore],
+
+          homeName = text : t.display24 {
+            contents: "BAY AREA KINGS",
+            font-size: 20
+          }
+
+          homeScore = text : t.display48 {
+            contents: "68/8",
+            fill[0].color: c.colors.gold
+          }
+        }
+
+        awayRow = frame {
+          width: 100%,
+          layout: {
+            stack: {justify-content: .space-between, align-items: .center}
+          },
+          children: [awayName, awayScore],
+
+          awayName = text : t.display24 {
+            contents: "BURHANI LIONS",
+            font-size: 20
+          }
+
+          awayScore = text : t.display48 {
+            contents: "62/5",
+            fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%, 60%)
+          }
+        }
+
+        scoreNote = text : t.body14 {
+          width: 100%,
+          contents: "Final, 10 overs a side. Kings won by 6 runs."
+        }
+      }
+
+      awardsCard = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 16px}},
+        fill: c.colors.panel,
+        border: c.colors.line,
+        corner-radius: 16px,
+        padding: 24px,
+        children: [awardsTitle, honours, personOne, personTwo, personThree],
+
+        awardsTitle = text : t.display30 {
+          contents: "AWARDS"
+        }
+
+        honours = text : t.name20 {
+          width: 100%,
+          contents: "MVP\nMUFFADAL DAGINAWALA\n\nBEST BOWLER\nMUFFADAL DAGINAWALA"
+        }
+
+        personOne = frame {
+          width: 100%,
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          children: [faceOne, wordsOne],
+
+          faceOne = frame {
+            width: 64px,
+            height: 64px,
+            fill: {image: {ref: daginawala}},
+            corner-radius: 999px
+          }
+
+          wordsOne = text : t.body14 {
+            width: 250px,
+            contents: "MUFFADAL DAGINAWALA\n204 runs, 12 wickets"
+          }
+        }
+
+        personTwo = frame {
+          width: 100%,
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          children: [faceTwo, wordsTwo],
+
+          faceTwo = frame {
+            width: 64px,
+            height: 64px,
+            fill: {image: {ref: kapadia}},
+            corner-radius: 999px
+          }
+
+          wordsTwo = text : t.body14 {
+            width: 250px,
+            contents: "ABDUL KADER KAPADIA\nCaptain, player of the match in the final"
+          }
+        }
+
+        personThree = frame {
+          width: 100%,
+          display: .none,
+          layout: {stack: {align-items: .center, item-gap: 16px}},
+          children: [faceThree, wordsThree],
+
+          faceThree = frame {
+            width: 64px,
+            height: 64px,
+            fill: {image: {ref: kapadia}},
+            corner-radius: 999px
+          }
+
+          wordsThree = text : t.body14 {
+            width: 250px,
+            contents: "-"
+          }
+        }
+      }
+    }
+  }
+
+  gallery = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [photosTitle, shots],
+
+    photosTitle = text : t.display36 {
+      contents: "PHOTOS"
+    }
+
+    shots = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 20px}},
+      children: [shotOne, shotTwo, shotThree],
+
+      shotOne = frame {
+        width: 354px,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [pictureOne, captionOne],
+
+        pictureOne = frame {
+          width: 100%,
+          height: 266px,
+          fill: {image: {ref: photoOneImage}},
+          corner-radius: 16px
+        }
+
+        captionOne = text : t.body14 {
+          width: 100%,
+          contents: "Muffadal Daginawala with the trophies.",
+          fill[0].color: c.tints.cream-70
+        }
+      }
+
+      shotTwo = frame {
+        width: 354px,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [pictureTwo, captionTwo],
+
+        pictureTwo = frame {
+          width: 100%,
+          height: 266px,
+          fill: {image: {ref: photoTwoImage}},
+          corner-radius: 16px
+        }
+
+        captionTwo = text : t.body14 {
+          width: 100%,
+          contents: "The team at the ground.",
+          fill[0].color: c.tints.cream-70
+        }
+      }
+
+      shotThree = frame {
+        width: 354px,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [pictureThree, captionThree],
+
+        pictureThree = frame {
+          width: 100%,
+          height: 266px,
+          fill: {image: {ref: photoThreeImage}},
+          corner-radius: 16px
+        }
+
+        captionThree = text : t.body14 {
+          width: 100%,
+          contents: "Celebrating under the lights.",
+          fill[0].color: c.tints.cream-70
+        }
+      }
+    }
+  }
+
+  results = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [resultsTitle, tables],
+
+    resultsTitle = text : t.display36 {
+      contents: "RESULTS"
+    }
+
+    tables = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 40px}},
+      children: [tableOne, tableTwo],
+
+      tableOne = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [tableOneTitle, rowsOne, squadOne],
+
+        tableOneTitle = text : t.display24 {
+          contents: "BEFORE THE FINAL",
+          font-size: 20,
+          fill[0].color: c.colors.gold
+        }
+
+        rowsOne = frame {
+          width: 100%,
+          layout: {stack: {justify-content: .space-between, item-gap: 16px}},
+          children: [matchesOne, outcomesOne],
+
+          matchesOne = text : t.body16 {
+            contents: "Semi-final: Burhani Panthers 72/7\nBurhani Panthers 91/6\nBurhani Jaguars 52/9\nBurhani Warriors 49 all out\nHouston Falcons\nShujaee Texans 84/7\nBurhani Lions 51/8\nHouston Smashers 89/2",
+            line-height: 3
+          }
+
+          outcomesOne = text : t.body16 {
+            contents: "Won by 6 wickets, 73/4\nLost by 3 runs, 88/3\nWon by 31 runs, 83/3\nWon by 9 wickets, 50/1\nWon by forfeit\nTied, 84/4\nWon by 51 runs, 102/2\nWon by 2 runs, 91/5",
+            line-height: 3,
+            align: .right
+          }
+        }
+
+        squadOne = text : t.body14 {
+          width: 100%,
+          contents: "Played: Aamir Poonawala, Abdul Kader Kapadia, Abdullah Abbasi, Adnan Plumber, Aziz Khilawala, Hakimuddin Neemuchwala, Hatim Mallu, Idrees Husain Mukadam, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Murtaza Dhuliawala, Mustafa Motiwala, Saifuddin Chunia."
+        }
+      }
+
+      tableTwo = frame {
+        width: 100%,
+        display: .none,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        children: [tableTwoTitle, rowsTwo, squadTwo],
+
+        tableTwoTitle = text : t.display24 {
+          contents: "-",
+          font-size: 20,
+          fill[0].color: c.colors.gold
+        }
+
+        rowsTwo = frame {
+          width: 100%,
+          layout: {stack: {justify-content: .space-between, item-gap: 16px}},
+          children: [matchesTwo, outcomesTwo],
+
+          matchesTwo = text : t.body16 {
+            contents: "-",
+            line-height: 3
+          }
+
+          outcomesTwo = text : t.body16 {
+            contents: "-",
+            line-height: 3,
+            align: .right
+          }
+        }
+
+        squadTwo = text : t.body14 {
+          width: 100%,
+          contents: "-"
+        }
+      }
+    }
+  }
+}
+
+@context(media="mobile")
+export storyBodyMobile = frame : storyBody {
+  left: 1300px,
+  top: 0px,
+  width: 358px,
+
+  results {
+    tables {
+      tableTwo {
+        rowsTwo {
+          outcomesTwo {
+            width: 140px,
+            line-height: 2.9
+          }
+
+          matchesTwo {
+            width: 200px,
+            line-height: 2.9
+          }
+        }
+      }
+
+      tableOne {
+        rowsOne {
+          outcomesOne {
+            width: 140px,
+            line-height: 2.9
+          }
+
+          matchesOne {
+            width: 200px,
+            line-height: 2.9
+          }
+        }
+      }
+
+      layout.stack.direction: .column
+    }
+  }
+
+  gallery {
+    shots {
+      shotThree {
+        width: 100%
+      }
+
+      shotTwo {
+        width: 100%
+      }
+
+      shotOne {
+        width: 100%
+      }
+
+      layout.stack.direction: .column
+    }
+  }
+
+  upper {
+    aside {
+      width: 100%,
+
+      awardsCard {
+        personThree {
+          wordsThree {
+            width: 220px
+          }
+        }
+
+        personTwo {
+          wordsTwo {
+            width: 220px
+          }
+        }
+
+        personOne {
+          wordsOne {
+            width: 220px
+          }
+        }
+      }
+    }
+
+    story {
+      width: 100%
+    }
+
+    layout.stack.direction: .column
+  }
+}
+
+@context(media="tablet")
+export storyBodyTablet = frame : storyBody {
+  left: 1800px,
+  top: 0px,
+  width: 772px,
+
+  gallery {
+    shots {
+      shotThree {
+        width: 376px
+      }
+
+      shotTwo {
+        width: 376px
+      }
+
+      shotOne {
+        width: 376px
+      }
+
+      layout.stack.wrap: .true,
+      layout.stack.line-gap: 20px
+    }
+  }
+
+  upper {
+    aside {
+      width: 100%
+    }
+
+    story {
+      width: 672px
+    }
+
+    layout.stack.direction: .column
+  }
+
+  results {
+    tables {
+      layout.stack.direction: .column
+    }
+  }
+}

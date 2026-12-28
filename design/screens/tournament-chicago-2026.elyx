@@ -1,17 +1,24 @@
+import "design/blocks/StoryBody.elyx" as recaps
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "src/assets/players/muffadal-daginawala.webp" as daginawala
+import "src/assets/players/abdul-kader-kapadia.webp" as kapadia
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
 import "design/components/Stat.elyx" as stats
-import "src/assets/kings/chicago-2026.webp" as chicagoPhoto
 import "design/blocks/TournamentStory.elyx" as template
+import "src/assets/players/murtaza-chunia.webp" as chunia
+import "src/assets/kings/chicago-2026.webp" as chicagoPhoto
+import "src/assets/kings/chicago-2026-huddle.webp" as huddleShot
+import "src/assets/kings/chicago-2026-best-bowler.webp" as bowlerShot
 
 // Chicago 2026 story, /tournaments/chicago-2026/.
 @variants(chicago2026Mobile, chicago2026Tablet)
 export chicago2026 = frame : template.tournamentStory {
   left: 0px,
   top: 0px,
+  overrides: [insert(recap, after = template.tournamentStory.storyRow)],
 
   pager {
     later {
@@ -26,10 +33,13 @@ export chicago2026 = frame : template.tournamentStory {
       display: .visible
     }
 
-    layout.stack.justify-content: .start
+    layout.stack.justify-content: .start,
+    padding-top: 82px
   }
 
   storyRow {
+    display: .none,
+
     awards {
       list {
         overrides: [remove(template.tournamentStory.storyRow.awards.list.mvp)],
@@ -64,6 +74,24 @@ export chicago2026 = frame : template.tournamentStory {
     }
   }
 
+  facts {
+    overrides: [
+      insert(captain, after = template.tournamentStory.facts.resultFact)
+    ],
+
+    resultFact {
+      figure {
+        contents: "SEMI-FINALISTS"
+      }
+    }
+
+    dateFact {
+      figure {
+        contents: "SEPTEMBER 2026"
+      }
+    }
+  }
+
   hero {
     photo {
       fill[0].image.ref: chicagoPhoto,
@@ -71,6 +99,10 @@ export chicago2026 = frame : template.tournamentStory {
     }
 
     copy {
+      overrides: [
+        insert(venueLine, after = template.tournamentStory.hero.copy.summary)
+      ],
+
       result {
         border[0].color: c.tints.gold-60,
         padding-top: 7px,
@@ -86,7 +118,7 @@ export chicago2026 = frame : template.tournamentStory {
       }
 
       summary {
-        contents: "Back in Chicago to defend the title. The Bay Area players reached the Season 2 semi-finals."
+        contents: "Back in Chicago to defend the title. Bay Area Kings reached the semi-finals, with Bay Area Knights alongside."
       }
 
       titles {
@@ -97,22 +129,208 @@ export chicago2026 = frame : template.tournamentStory {
     }
   }
 
-  facts {
-    resultFact {
-      figure {
-        contents: "SEMI-FINALISTS"
+  note = text : t.body14 {
+    contents: "The Chicago 2026 group photo also includes Bay Area Knights players."
+  }
+
+  recap = frame : recaps.storyBody {
+    gallery {
+      shots {
+        shotTwo {
+          pictureTwo {
+            fill[0].image.ref: bowlerShot,
+            height: 406px
+          }
+
+          width: 542px,
+
+          captionTwo {
+            contents: "Abdul Kader Kapadia receives the Best Bowler trophy."
+          }
+        }
+
+        shotOne {
+          pictureOne {
+            fill[0].image.ref: huddleShot,
+            height: 406px
+          }
+
+          width: 542px,
+
+          captionOne {
+            contents: "Kings and Knights in one huddle."
+          }
+        }
+
+        shotThree {
+          display: .none
+        }
       }
     }
 
-    dateFact {
-      figure {
-        contents: "SEPTEMBER 2026"
+    upper {
+      aside {
+        awardsCard {
+          personThree {
+            faceThree {
+              fill[0].image.ref: chunia
+            }
+
+            wordsThree {
+              contents: "MURTAZA CHUNIA\nKnights captain, 268 runs"
+            }
+
+            display: .visible
+          }
+
+          personTwo {
+            faceTwo {
+              fill[0].image.ref: daginawala
+            }
+
+            wordsTwo {
+              contents: "MUFFADAL DAGINAWALA\nKings captain, 201 runs, 7 wickets"
+            }
+          }
+
+          personOne {
+            faceOne {
+              fill[0].image.ref: kapadia
+            }
+
+            wordsOne {
+              contents: "ABDUL KADER KAPADIA\n10 wickets, 141 runs"
+            }
+          }
+
+          honours {
+            contents: "BEST BOWLER\nABDUL KADER KAPADIA"
+          }
+        }
+
+        scoreCard {
+          scoreNote {
+            contents: "Semi-final, 10 overs a side. Texans won by 24 runs."
+          }
+
+          awayRow {
+            awayScore {
+              contents: "54/7"
+            }
+
+            awayName {
+              contents: "BAY AREA KINGS"
+            }
+          }
+
+          homeRow {
+            homeScore {
+              contents: "78/8"
+            }
+
+            homeName {
+              contents: "SHUJAEE TEXANS"
+            }
+          }
+        }
+      }
+
+      story {
+        note {
+          contents: "The Chicago 2026 group photo also includes Bay Area Knights players.",
+          display: .visible
+        }
+
+        quoteBy {
+          contents: "Murtaza Chunia, Bay Area Knights captain"
+        }
+
+        quote {
+          contents: "“NO MATTER WHERE YOU ARE IN THE GAME, JUST DON’T GIVE UP.”"
+        }
+
+        moreBody {
+          contents: "The Knights won four of their eight matches and finished sixth. They opened with a ten-wicket win over Chicago Jaguars. The best win came on Sunday against Houston Smashers, who ended the league in second place. Murtaza Chunia made 56 not out, Aziz Khilawala hit 45 from 21 balls, and the Knights won by 22 runs.\n\nOn Monday Murtaza made 62 not out from 34 and took a wicket as they held off Burhani Lions by eight runs. That took Murtaza to 268 runs, the fourth most in the tournament, with three player of the match awards. Aziz added 200.",
+          display: .visible
+        }
+
+        body {
+          contents: "A year after winning it, Bay Area Kings went back to Chicago as defending champions, now captained by Muffadal Daginawala. The tournament had grown to nine teams and 39 matches. One of the nine was also from home: Bay Area Knights, captained by Murtaza Chunia.\n\nFriday was a win and a loss. Saturday showed how good this team could be, and how fine the margins were. Abdul Kader Kapadia hit 59 from 27 balls against Houston Smashers and still finished on the losing side. The captain made 64 not out from 32 as the Kings beat Burhani Lions by 49 runs.\n\nThe same day they had to play their friends. Muffadal Lakadawala’s 60 from 26 balls took the Kings to 129 for 4, and they beat the Knights by 40 runs.\n\nOn Sunday they brushed aside Chicago Jaguars but lost to Chicago Panthers with one ball to spare. That left Monday’s last league match, against Chicago Warriors, to decide a place in the last four. Khouzema Unchwaniwala took 3 wickets for 7 runs, two of them in a maiden over, and the Kings won by seven wickets.\n\nThe semi-final was against Shujaee Texans. Hatim Hussain took 3 for 14 and the Texans were kept to 78 for 8. It looked within reach, but wickets kept falling. Lakadawala was still there at the end on 27 not out, with the Kings 24 runs short. The Texans went on to win the title.\n\nAbdul Kader finished with 10 wickets, more than anyone else in the tournament, and was named Best Bowler, with Hatim right behind on nine. It was the third tournament in a row where that award came home to the Bay Area. Abdul Kader made 141 runs too, and the captain led the Kings’ batting with 201."
+        }
+
+        moreHeading {
+          display: .visible
+        }
+      }
+    }
+
+    results {
+      tables {
+        tableTwo {
+          width: 532px,
+
+          squadTwo {
+            contents: "Played: Aziz Khilawala, Haider Raja, Hatim Mallu, Huzaifa Galely, Idrees Mukadam, Mansur Motorwala, Mohammed Khambaty, Murtaza Chunia, Murtaza Partapurwala, Mustafa Motiwala, Mustansir Lokhandwala, Raj Makda, Saifuddin Chunia."
+          }
+
+          rowsTwo {
+            outcomesTwo {
+              contents: "Won by 8 runs, 104/3\nWon by 22 runs, 130/2\nLost by 55 runs, 86/5\nLost by 40 runs, 89/4\nLost by 5 wickets, 73/9\nWon by 9 wickets, 74/1\nLost by 25 runs, 120/4\nWon by 10 wickets, 89/0"
+            }
+
+            matchesTwo {
+              contents: "Mon: Burhani Lions 96/5\nSun: Houston Smashers 108/2\nSun: Shujaee Texans 141/8\nSat: Bay Area Kings 129/4\nSat: Chicago Warriors 75/5\nSat: Chicago Tigers 73/5\nFri: Chicago Panthers 145/3\nFri: Chicago Jaguars 88/9"
+            }
+          }
+
+          tableTwoTitle {
+            contents: "KNIGHTS: ALL EIGHT MATCHES"
+          }
+
+          display: .visible
+        }
+
+        tableOne {
+          width: 532px,
+
+          squadOne {
+            contents: "Played: Abdul Kader Kapadia, Hakimuddin Neemuchwala, Hatim Hussain, Hussain Ali, Hussain Khandwala, Huzefa Amreliwala, Khouzema Unchwaniwala, Moiz Sonasath, Mufaddal Jhaveri, Muffadal Lakadawala, Muffadal Daginawala, Tahir Kanchwala."
+          }
+
+          rowsOne {
+            outcomesOne {
+              contents: "Lost by 24 runs, 54/7\nWon by 7 wickets, 72/3\nWon by 7 wickets, 36/3\nLost by 5 wickets, 90/6\nWon by 40 runs, 129/4\nWon by 49 runs, 121/2\nLost by 17 runs, 95/8\nWon by 8 wickets, 50/2\nLost by 5 wickets, 86/5"
+            }
+
+            matchesOne {
+              contents: "Mon: Semi-final: Shujaee Texans 78/8\nMon: Chicago Warriors 71/6\nSun: Chicago Jaguars 35/7\nSun: Chicago Panthers 92/5\nSat: Bay Area Knights 89/4\nSat: Burhani Lions 72/7\nSat: Houston Smashers 112/6\nFri: Chicago Tigers 48/5\nFri: Shujaee Texans 87/5"
+            }
+          }
+
+          tableOneTitle {
+            contents: "KINGS: ALL NINE MATCHES"
+          }
+        }
       }
     }
   }
 
-  note = text : t.body14 {
-    contents: "The Chicago 2026 group photo also includes Bay Area Knights players."
+  captain = frame : stats.fact {
+    border[0].visible: .false,
+
+    figure {
+      contents: "MUFFADAL DAGINAWALA"
+    }
+
+    label {
+      contents: "CAPTAIN"
+    }
+  }
+
+  venueLine = text : t.body16 {
+    width: 100%,
+    contents: "Commissioners Park, Naperville, Illinois. September 4–7, 2026.",
+    fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%, 70%)
   }
 }
 
@@ -134,6 +352,53 @@ export chicago2026Mobile = frame : chicago2026 {
 
     @with-variant(pagers.earlierTournamentMobile)
     earlier {}
+  }
+
+  @with-variant(recaps.storyBodyMobile)
+  recap {
+    gallery {
+      shots {
+        shotTwo {
+          pictureTwo {
+            height: 268px
+          }
+        }
+
+        shotOne {
+          pictureOne {
+            height: 268px
+          }
+        }
+      }
+    }
+
+    results {
+      tables {
+        tableTwo {
+          rowsTwo {
+            outcomesTwo {
+              line-height: 2.2
+            }
+
+            matchesTwo {
+              line-height: 2.2
+            }
+          }
+        }
+
+        tableOne {
+          rowsOne {
+            outcomesOne {
+              line-height: 2.2
+            }
+
+            matchesOne {
+              line-height: 2.2
+            }
+          }
+        }
+      }
+    }
   }
 
   storyRow {
@@ -159,6 +424,11 @@ export chicago2026Mobile = frame : chicago2026 {
     layout.stack.wrap: .true,
     padding-left: 16px,
     padding-right: 16px,
+
+    @with-variant(stats.factMobile)
+    captain {
+      border[0].color: .black
+    }
 
     @with-variant(stats.factMobile)
     resultFact {}
@@ -214,6 +484,29 @@ export chicago2026Tablet = frame : chicago2026 {
     width: 772px
   }
 
+  @with-variant(recaps.storyBodyTablet)
+  recap {
+    gallery {
+      shots {
+        shotTwo {
+          width: 375px,
+
+          pictureTwo {
+            height: 282px
+          }
+        }
+
+        shotOne {
+          width: 375px,
+
+          pictureOne {
+            height: 282px
+          }
+        }
+      }
+    }
+  }
+
   storyRow {
     width: 772px,
 
@@ -231,16 +524,20 @@ export chicago2026Tablet = frame : chicago2026 {
   facts {
     width: 820px,
 
+    captain {
+      width: 205px
+    }
+
     resultFact {
-      width: 273px
+      width: 205px
     }
 
     placeFact {
-      width: 273px
+      width: 205px
     }
 
     dateFact {
-      width: 273px
+      width: 205px
     }
 
     padding-left: 0px,
