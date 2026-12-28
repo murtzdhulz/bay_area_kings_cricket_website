@@ -37,6 +37,46 @@
     "text": "Physically in the Bay Area, but mentally I’m still in Houston.",
     "by": "Aziz Khilawala, three days after the final"
   },
+  "teams": [
+    {
+      "name": "Taheri Royals",
+      "logo": "../../assets/opponents/taheri-royals.webp",
+      "tile": true
+    },
+    {
+      "name": "Haideri Knights",
+      "logo": "../../assets/opponents/haideri-knights.webp",
+      "tile": true
+    },
+    {
+      "name": "Fakhri Tigers",
+      "logo": "../../assets/opponents/fakhri-tigers.webp",
+      "tile": true
+    },
+    {
+      "name": "Hussaini Warriors",
+      "logo": "../../assets/opponents/hussaini-warriors.webp",
+      "tile": true
+    },
+    {
+      "name": "Qutbi Sunrisers",
+      "logo": "../../assets/opponents/qutbi-sunrisers.webp",
+      "tile": true
+    },
+    {
+      "name": "Burhani Giants",
+      "logo": "../../assets/opponents/burhani-giants.webp",
+      "tile": true
+    },
+    {
+      "name": "Badri Challengers",
+      "logo": "../../assets/opponents/badri-challengers.webp",
+      "tile": true
+    },
+    {
+      "name": "Saifee Titans"
+    }
+  ],
   "scorecard": {
     "teams": [
       {

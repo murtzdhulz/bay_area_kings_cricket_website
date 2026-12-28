@@ -22,7 +22,7 @@ const { tournament, prev, next } = Astro.props;
 const t = tournament.data;
 const champions = t.outcome === 'champions';
 const hasStory = t.story.length > 0;
-const logoOf = (name: string) => t.teams.find((team) => team.name === name)?.logo;
+const teamOf = (name: string) => t.teams.find((team) => team.name === name);
 const initials = (name: string) => name.split(' ').map((w) => w[0]).join('');
 const facts = [
   { k: 'When', v: t.date },
@@ -91,11 +91,11 @@ const facts = [
         t.scorecard && (
           <div data-reveal class="card p-6">
             {t.scorecard.teams.map((team, i) => {
-              const logo = logoOf(team.name);
+              const { logo, tile } = teamOf(team.name) ?? {};
               return (
                 <p class:list={['flex justify-between gap-4', logo ? 'items-center py-1' : 'items-baseline']}>
                   <span class="flex items-center gap-3 font-display text-xl font-semibold uppercase">
-                    {logo && <Image src={logo} alt="" height={112} class="size-14 shrink-0 object-contain" />}
+                    {logo && <Image src={logo} alt="" height={112} class:list={['size-14 shrink-0 object-contain', tile && 'rounded-lg']} />}
                     {team.name}
                   </span>
                   <span class:list={['display text-5xl', i === 0 ? 'text-gold' : 'text-cream/60']}>{team.score}</span>
@@ -149,7 +149,7 @@ const facts = [
           {t.teams.map((team) => (
             <li class="text-center">
               {team.logo ? (
-                <Image src={team.logo} alt="" height={256} class="mx-auto h-24 w-full object-contain sm:h-32" />
+                <Image src={team.logo} alt="" height={256} class:list={['mx-auto h-24 object-contain sm:h-32', team.tile ? 'w-auto rounded-2xl' : 'w-full']} />
               ) : (
                 <span class="mx-auto grid size-24 place-items-center rounded-full border border-line font-display text-3xl font-semibold text-muted sm:size-32" aria-hidden="true">{initials(team.name)}</span>
               )}
