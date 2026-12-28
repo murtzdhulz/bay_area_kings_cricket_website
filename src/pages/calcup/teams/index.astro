@@ -20,14 +20,14 @@ const groups = regionOrder.map((r) => ({ name: regionLabel[r], teams: teams.filt
   {
     groups.map((g) => (
       <section class="wrap pt-14">
-        <h2 class="display border-b border-line pb-4 text-4xl">{g.name}</h2>
+        <h2 data-reveal class="display border-b border-line pb-4 text-4xl">{g.name}</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          {g.teams.map((team, i) => (
+          {g.teams.map((team) => (
             <a
               href={calcupUrl(`teams/${team.id}/`)}
               data-reveal
               class="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-line p-5 transition hover:-translate-y-1 hover:border-gold/60"
-              style={`background: linear-gradient(120deg, ${team.data.colours.primary}55 0%, var(--color-panel) 60%);--i:${i}`}
+              style={`background: linear-gradient(120deg, ${team.data.colours.primary}55 0%, var(--color-panel) 60%)`}
             >
               <Crest team={team} variant="full" class="size-28 shrink-0 transition group-hover:scale-105" />
               <div>

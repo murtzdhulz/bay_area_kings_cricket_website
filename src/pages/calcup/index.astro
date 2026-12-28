@@ -92,8 +92,8 @@ const facts = [
   <section class="border-b border-line bg-espresso/50">
     <div class="wrap grid grid-cols-2 divide-line md:grid-cols-3 md:divide-x">
       {
-        facts.map((f, i) => (
-          <div class="px-4 py-8 text-center last:col-span-2 md:last:col-span-1" data-reveal style={`--i:${i}`}>
+        facts.map((f) => (
+          <div class="px-4 py-8 text-center last:col-span-2 md:last:col-span-1" data-reveal>
             <p class="display text-5xl text-gold">{f.value}</p>
             <p class="mt-1 font-display tracking-[0.2em] text-muted uppercase">{f.label}</p>
           </div>
@@ -104,7 +104,7 @@ const facts = [
 
   <!-- Teams -->
   <section class="wrap py-20">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Meet the teams</h2>
       </div>
@@ -112,12 +112,12 @@ const facts = [
     </div>
     <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
       {
-        teams.map((team, i) => (
+        teams.map((team) => (
           <a
             href={calcupUrl(`teams/${team.id}/`)}
             data-reveal
             class="card group flex flex-col items-center gap-3 p-6 transition hover:-translate-y-1 hover:border-gold/60"
-            style={`--team:${team.data.colours.primary};--i:${i}`}
+            style={`--team:${team.data.colours.primary}`}
           >
             <Crest team={team} variant="full" class="size-28 transition group-hover:scale-105" />
             <span class="display text-2xl">{team.data.name}</span>
@@ -131,7 +131,7 @@ const facts = [
   <!-- Opening matches -->
   <section class="border-y border-line bg-espresso/40">
     <div class="wrap py-20">
-      <div class="flex flex-wrap items-end justify-between gap-4">
+      <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p class="eyebrow">Saturday, March 20</p>
           <h2 class="display mt-2 text-5xl">Opening matches</h2>
@@ -154,27 +154,26 @@ const facts = [
   </section>
 
   <!-- Format -->
-  <section class="wrap py-20">
+  <section data-reveal class="wrap py-20">
     <h2 class="display text-5xl">Format</h2>
     <p class="mt-4 max-w-2xl text-lg text-cream/75">Six teams play a league over two days. The top three reach the knockouts.</p>
     <a href={calcupUrl('format/')} class="btn-ghost mt-6">Format & rules</a>
   </section>
 
-  <!-- Venue / registration band -->
+  <!-- Venue band -->
   <section class="wrap">
-    <div class="glow card grid items-center gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[1.4fr_1fr]" data-reveal>
-      <div>
+    <div class="flex flex-col items-start gap-8 border-t border-line pt-8 md:flex-row md:items-center md:justify-between" data-reveal>
+      <div class="flex flex-col gap-3 md:max-w-[28.125rem] lg:max-w-[35.5rem]">
         <p class="eyebrow">Venue</p>
-        <h2 class="display mt-2 text-5xl">{calcup.venue}</h2>
-        <p class="mt-3 font-display text-xl font-semibold tracking-wide text-gold uppercase">{calcup.address}</p>
-        <p class="mt-4 max-w-lg text-cream/75">
+        <h2 class="display text-4xl sm:text-5xl">{calcup.venue}</h2>
+        <p class="font-display text-xl font-semibold tracking-wide text-gold uppercase">{calcup.address}</p>
+        <p class="max-w-lg text-cream/75">
           Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days.
         </p>
       </div>
-      <div class="flex flex-col gap-3 md:items-end">
-        <a href={calcup.directions.google} class="btn-ghost justify-center" target="_blank" rel="noopener">Get directions</a>
-        <a href={calcupUrl('info/')} class="btn-ghost justify-center">Venue & FAQ</a>
-        <a href={calcupUrl('teams/')} class="btn-gold justify-center">Meet the squads</a>
+      <div class="flex shrink-0 flex-col items-start gap-1 md:items-end">
+        <a href={calcup.directions.google} class="btn-gold" target="_blank" rel="noopener">Get directions</a>
+        <a href={calcupUrl('info/')} class="inline-flex min-h-11 items-center gap-2 font-display font-semibold tracking-wider text-gold uppercase hover:underline">Venue & FAQ <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
@@ -183,14 +182,14 @@ const facts = [
   <InstagramFeed />
 
   <!-- With thanks: the presenting sponsor and partner (src/data/partners.ts) -->
-  <section class="wrap pt-20" data-reveal>
-    <div class="flex flex-wrap items-end justify-between gap-4">
+  <section class="wrap pt-20">
+    <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Backing CalCup 2027</h2>
       </div>
       <a href={calcupUrl('partners/')} class="font-display text-sm font-semibold tracking-[0.25em] text-gold uppercase hover:underline">About our partners →</a>
     </div>
-    <div class="mt-8 grid gap-6 xl:grid-cols-2">
+    <div data-reveal-items class="mt-8 grid gap-6 xl:grid-cols-2">
       {partners.map((p) => <PartnerCard partner={p} />)}
     </div>
   </section>

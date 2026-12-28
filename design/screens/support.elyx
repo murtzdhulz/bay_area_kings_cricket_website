@@ -1,9 +1,9 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/Header.elyx" as headers
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/TierRow.elyx" as TierRow
 
@@ -22,6 +22,10 @@ export support = frame {
 
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
+      overrides: [
+        insert(paymentJump, after = pageHeaders.pageHeader.copy.intro)
+      ],
+
       titles {
         eyebrow {
           display: .none,
@@ -29,24 +33,25 @@ export support = frame {
         }
 
         title {
-          contents: "SPONSOR BAY AREA KINGS"
+          contents: "SUPPORT BAY AREA KINGS"
         }
       }
 
       intro {
-        contents: "We’re looking for support for regular practice, player development, equipment and tournament travel."
+        contents: "Your contribution helps pay for practice, equipment and tournament travel."
       }
     }
   }
 
   why = frame {
-    width: 1104px,
+    width: 772px,
     layout: {stack: {item-gap: 40px}},
-    padding: [56px, 0px, 0px],
+    padding: [40px, 0px, 0px],
     children: [reasons, levels],
 
     reasons = frame {
       width: 580px,
+      display: .none,
       layout: {stack: {direction: .column, item-gap: 20px}},
       children: [heading, paragraphs, resultsButton],
 
@@ -93,7 +98,7 @@ export support = frame {
     }
 
     levels = frame {
-      width: 484px,
+      width: 100%,
       layout: {stack: {direction: .column, item-gap: 20px}},
       fill: c.colors.panel,
       border: c.colors.line,
@@ -102,14 +107,17 @@ export support = frame {
       children: [heading, list, note],
 
       heading = frame : headings.sectionHeadingSmall {
+        width: 100%,
+
+        title {
+          width: 100%,
+          contents: "SUGGESTED CONTRIBUTIONS",
+          font-size: 30
+        }
+
         eyebrow {
           display: .none,
           contents: "WAYS TO HELP"
-        }
-
-        title {
-          contents: "SPONSORSHIP LEVELS",
-          font-size: 30
         }
       }
 
@@ -119,9 +127,13 @@ export support = frame {
         border: {color: c.colors.line, sides: .top},
         children: [titleTier, gold, silver, bronze, friend],
 
-        titleTier = frame : TierRow.tierRow {}
+        titleTier = frame : TierRow.tierRow {
+          width: 100%
+        }
 
         gold = frame : TierRow.tierRow {
+          width: 100%,
+
           amount {
             contents: "$2,500"
           }
@@ -132,6 +144,8 @@ export support = frame {
         }
 
         silver = frame : TierRow.tierRow {
+          width: 100%,
+
           amount {
             contents: "$1,000"
           }
@@ -142,6 +156,8 @@ export support = frame {
         }
 
         bronze = frame : TierRow.tierRow {
+          width: 100%,
+
           amount {
             contents: "$500"
           }
@@ -152,6 +168,8 @@ export support = frame {
         }
 
         friend = frame : TierRow.tierRow {
+          width: 100%,
+
           amount {
             contents: "$100"
           }
@@ -170,7 +188,7 @@ export support = frame {
   }
 
   cards = frame {
-    width: 1104px,
+    width: 772px,
     layout: {
       grid: {
         columns: [1fr, 1fr],
@@ -179,7 +197,7 @@ export support = frame {
         align-items: .stretch
       }
     },
-    padding: [48px, 0px, 96px],
+    padding: [24px, 0px, 96px],
     children: [payment, contact],
 
     payment = frame {
@@ -218,7 +236,7 @@ export support = frame {
       }
 
       zelle = frame {
-        layout: {stack: {align-items: .center, item-gap: 12px}},
+        layout: {stack: {direction: .column, item-gap: 12px}},
         children: [account, copyButton],
 
         account = text : t.body18 {
@@ -241,11 +259,13 @@ export support = frame {
       }
 
       note = frame {
+        width: 100%,
         layout: {stack: {}},
         padding: [16px, 0px, 0px],
         children: caution,
 
         caution = text : t.body14 {
+          width: 100%,
           contents: "Confirm the recipient shown in your Zelle app before sending."
         }
       }
@@ -268,7 +288,7 @@ export support = frame {
       details = frame {
         width: 100%,
         layout: {stack: {direction: .column, item-gap: 8px}},
-        children: [heading, credit],
+        children: [heading, credit, sponsorNote],
 
         heading = frame : headings.sectionHeadingSmall {
           eyebrow {
@@ -290,6 +310,18 @@ export support = frame {
   }
 
   footer = frame : footers.siteFooter {}
+
+  paymentJump = frame : buttons.button {
+    label {
+      contents: "PAY VIA ZELLE ↓"
+    }
+  }
+
+  sponsorNote = text : t.body16 {
+    width: 100%,
+    contents: "Interested in sponsoring CalCup 2027? Call Jumana to discuss.",
+    fill[0].color: c.tints.cream-80
+  }
 }
 
 // The Support page on phones.
@@ -304,22 +336,6 @@ export supportMobile = frame : support {
 
   cards {
     width: 358px,
-
-    payment {
-      note {
-        width: 100%,
-
-        caution {
-          width: 100%
-        }
-      }
-
-      zelle {
-        layout.stack.direction: .column,
-        layout.stack.align-items: .start
-      }
-    }
-
     layout.grid.columns: 1fr,
     layout.grid.column-gap: 0,
     layout.grid.row-gap: 24px,
@@ -328,32 +344,6 @@ export supportMobile = frame : support {
 
   why {
     width: 358px,
-
-    levels {
-      width: 100%,
-
-      list {
-        friend {
-          width: 100%
-        }
-
-        bronze {
-          width: 100%
-        }
-
-        silver {
-          width: 100%
-        }
-
-        gold {
-          width: 100%
-        }
-
-        titleTier {
-          width: 100%
-        }
-      }
-    }
 
     reasons {
       width: 100%,
@@ -371,7 +361,9 @@ export supportMobile = frame : support {
   }
 
   @with-variant(pageHeaders.pageHeaderMobile)
-  pageHeader {}
+  pageHeader {
+    padding-bottom: 41px
+  }
 
   @with-variant(headers.kingsHeaderMobile)
   header {}
@@ -379,57 +371,14 @@ export supportMobile = frame : support {
 
 @context(media="tablet")
 export supportTablet = frame : support {
-  left: 3520px,
+  left: 2470px,
   top: 0px,
   width: 820px,
 
   @with-variant(footers.siteFooterTablet)
   footer {}
 
-  cards {
-    width: 772px,
-
-    payment {
-      note {
-        width: 100%
-      }
-
-      zelle {
-        layout.stack.direction: .column,
-        layout.stack.align-items: .start
-      }
-    }
-  }
-
   why {
-    width: 772px,
-
-    levels {
-      width: 100%,
-
-      list {
-        friend {
-          width: 100%
-        }
-
-        bronze {
-          width: 100%
-        }
-
-        silver {
-          width: 100%
-        }
-
-        gold {
-          width: 100%
-        }
-
-        titleTier {
-          width: 100%
-        }
-      }
-    }
-
     reasons {
       width: 100%
     }

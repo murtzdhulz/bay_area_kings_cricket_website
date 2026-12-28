@@ -1,18 +1,19 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/blocks/PageHeader.elyx" as pageHeaders
-import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "design/components/SectionHeading.elyx" as headings
 import "src/assets/kings/houston-2026.webp" as houstonPhoto
+import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/kings/huddle.webp" as huddlePhoto
 import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
 import "design/components/JourneyStep.elyx" as steps
 import "src/assets/kings/practice-2025.webp" as practicePhoto
+import "design/screens/calcup-partners.elyx" as partnerScreen
 
 @variants(journeyMobile, journeyTablet)
 export journey = frame {
@@ -43,6 +44,10 @@ export journey = frame {
       titles {
         eyebrow {
           display: .none
+        }
+
+        title {
+          contents: "OUR JOURNEY"
         }
       }
     }
@@ -81,7 +86,7 @@ export journey = frame {
     }
 
     nets = frame : steps.journeyStep {
-      height: 317px,
+      height: 325px,
 
       copy {
         overrides: [
@@ -158,11 +163,11 @@ export journey = frame {
     today = frame : steps.journeyStep {
       copy {
         body {
-          contents: "More people ask to join every season."
+          contents: "Weekly nets, fielding drills and practice matches."
         }
 
         title {
-          contents: "25+ PLAYERS AND GROWING"
+          contents: "PRACTICE TODAY"
         }
       }
 
@@ -178,7 +183,7 @@ export journey = frame {
         overrides: [insert(calcupLink, after = steps.journeyStep.copy.body)],
 
         body {
-          contents: "After travelling to play, we’re bringing a tournament home. Four Bay Area teams and two from Southern California meet here for CalCup."
+          contents: "We’re hosting CalCup in Hayward on March 20–21, 2027."
         }
 
         title {
@@ -194,17 +199,15 @@ export journey = frame {
 
   thanksWrap = frame {
     layout: {stack: {direction: .column}},
-    padding: [0px, 0px, 80px],
+    padding: [0px, 0px, 96px],
     children: thanks,
 
     thanks = frame {
       width: 1104px,
-      layout: {stack: {direction: .column, item-gap: 28px}},
-      fill: c.colors.panel,
-      border: c.colors.line,
-      corner-radius: 16px,
-      padding: 41px,
-      children: [heading, people, thanksButton],
+      layout: {stack: {direction: .column, item-gap: 24px}},
+      border: {color: c.colors.line, sides: .top},
+      padding: [33px, 0px, 0px],
+      children: [heading, people, thanksLink],
 
       heading = frame : headings.sectionHeadingSmall {
         eyebrow {
@@ -219,7 +222,14 @@ export journey = frame {
 
       people = frame {
         width: 100%,
-        layout: {stack: {item-gap: 24px}},
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: 24px,
+            row-gap: 24px,
+            align-items: .center
+          }
+        },
         children: [jumana, reza],
 
         jumana = frame {
@@ -280,16 +290,11 @@ export journey = frame {
           }
         }
       }
-
-      thanksButton = frame : buttons.ghost {
-        label {
-          contents: "READ OUR THANK-YOU"
-        }
-      }
     }
   }
 
   storyWrap = frame {
+    display: .none,
     layout: {stack: {direction: .column}},
     padding: [0px, 0px, 96px],
     children: story,
@@ -372,12 +377,23 @@ export journey = frame {
 
   netsPhoto = frame {
     left: 704px,
-    top: 28px,
+    top: 0px,
     width: 320px,
-    height: 240px,
+    height: 241px,
     ignore-stack: .true,
     fill: {image: {ref: practicePhoto}},
     corner-radius: 16px
+  }
+
+  thanksLink = frame {
+    layout: {stack: {align-items: .center}},
+    padding: [10px, 0px],
+    connections: {target: partnerScreen.calcupPartners},
+    children: label,
+
+    label = text : t.textLink {
+      contents: "READ OUR THANK-YOU →"
+    }
   }
 }
 
@@ -390,6 +406,28 @@ export journeyMobile = frame : journey {
 
   @with-variant(footers.siteFooterMobile)
   footer {}
+
+  thanksWrap {
+    thanks {
+      thanksLink {
+        connections[0].target: partnerScreen.calcupPartnersMobile
+      }
+
+      width: 358px,
+
+      heading {
+        width: 100%,
+
+        title {
+          width: 100%
+        }
+      }
+
+      people {
+        layout.grid.columns: 1fr
+      }
+    }
+  }
 
   storyWrap {
     story {
@@ -406,29 +444,6 @@ export journeyMobile = frame : journey {
 
       layout.stack.direction: .column,
       layout.stack.align-items: .start
-    }
-  }
-
-  thanksWrap {
-    thanks {
-      width: 358px,
-
-      heading {
-        width: 100%,
-
-        title {
-          width: 100%
-        }
-      }
-
-      people {
-        layout.stack.direction: .column
-      }
-
-      padding-top: 33px,
-      padding-left: 33px,
-      padding-bottom: 33px,
-      padding-right: 33px
     }
   }
 
@@ -465,14 +480,15 @@ export journeyMobile = frame : journey {
 
     @with-variant(steps.journeyStepMobile)
     nets {
-      height: .auto,
-
       copy {
         netsPhoto {
-          height: 213px,
+          width: 312px,
+          height: 235px,
           ignore-stack: .nil
         }
       }
+
+      height: .auto
     }
 
     @with-variant(steps.journeyStepMobile)
@@ -488,12 +504,22 @@ export journeyMobile = frame : journey {
 
 @context(media="tablet")
 export journeyTablet = frame : journey {
-  left: 3520px,
+  left: 2470px,
   top: 0px,
   width: 820px,
 
   @with-variant(footers.siteFooterTablet)
   footer {}
+
+  thanksWrap {
+    thanks {
+      thanksLink {
+        connections[0].target: partnerScreen.calcupPartnersTablet
+      }
+
+      width: 772px
+    }
+  }
 
   timeline {
     nets {
@@ -507,8 +533,7 @@ export journeyTablet = frame : journey {
         }
       }
 
-      width: 748px,
-      height: 278px
+      width: 748px
     }
 
     width: 772px,
@@ -583,15 +608,9 @@ export journeyTablet = frame : journey {
       }
 
       photo {
-        width: 372px,
-        height: 292px
+        width: 369px,
+        height: 264px
       }
-    }
-  }
-
-  thanksWrap {
-    thanks {
-      width: 772px
     }
   }
 

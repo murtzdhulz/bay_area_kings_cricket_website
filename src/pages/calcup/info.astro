@@ -8,7 +8,7 @@ import { calcup } from '../../data/site';
 <Base title="Venue & FAQ" description={`Venue, getting there and frequently asked questions for ${calcup.name}.`}>
   <PageHeader eyebrow={calcup.location} title="Venue & FAQ" />
 
-  <section class="wrap grid gap-4 pt-14 md:grid-cols-3">
+  <section data-reveal-items class="wrap grid gap-4 pt-14 md:grid-cols-3">
     <div class="card p-7 md:col-span-2">
       <p class="eyebrow">Venue</p>
       <h2 class="display mt-2 text-4xl">{calcup.venue}</h2>
@@ -38,7 +38,7 @@ import { calcup } from '../../data/site';
     </div>
   </section>
 
-  <section class="wrap pt-16">
+  <section data-reveal class="wrap pt-16">
     <h2 class="display text-4xl">Frequently asked questions</h2>
     <div class="mt-6 divide-y divide-line border-y border-line">
       {

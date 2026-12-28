@@ -36,13 +36,13 @@ export const journey: { when: string; title: string; body: string; tournament?: 
   },
   {
     when: 'Today',
-    title: '25+ players and growing',
-    body: 'More people ask to join every season.',
+    title: 'Practice today',
+    body: 'Weekly nets, fielding drills and practice matches.',
   },
   {
     when: 'Mar 2027',
     title: 'Hosting CalCup 2027',
-    body: 'After travelling to play, we’re bringing a tournament home. Four Bay Area teams and two from Southern California meet here for CalCup.',
+    body: 'We’re hosting CalCup in Hayward on March 20–21, 2027.',
     tournament: 'calcup-2027',
   },
 ];

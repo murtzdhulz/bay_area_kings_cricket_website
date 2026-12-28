@@ -18,7 +18,7 @@ const base = '/';
 const calcup = 'calcup/';
 const widths = { desktop: 1440, tablet: 820, mobile: 390 };
 
-// Each page and the layer that shows it in design/site-overview.elyx and design/site-overview-mobile.elyx.
+// Each page and the layer that shows it in the desktop, tablet and phone overview boards.
 const pages = {
   [calcup]: 'calcupOverview',
   [`${calcup}schedule/`]: 'calcupSchedule',
@@ -26,7 +26,6 @@ const pages = {
   [`${calcup}format/`]: 'calcupFormat',
   [`${calcup}info/`]: 'calcupInfo',
   [`${calcup}partners/`]: 'calcupPartners',
-  [`${calcup}register/`]: 'calcupRegister',
   [`${calcup}teams/giants/`]: 'teamGiants',
   [`${calcup}teams/sharks/`]: 'teamSharks',
   [`${calcup}teams/valkyries/`]: 'teamValkyries',
@@ -53,10 +52,11 @@ if (build.status !== 0) {
   process.exit(1);
 }
 
-// A page with no design, or a design with no page.
+// A page with no design, or a design with no page. Astro's static redirects aren't screens.
 const built = fs
   .readdirSync(site, { recursive: true })
   .filter((f) => path.basename(f) === 'index.html')
+  .filter((f) => !/<meta\s+http-equiv="refresh"\s+content="0;url=/i.test(fs.readFileSync(path.join(site, f), 'utf8')))
   .map((f) => f.slice(0, -'index.html'.length).split(path.sep).join('/'));
 const noDesign = built.filter((p) => !pages[p]);
 const noPage = Object.keys(pages).filter((p) => !built.includes(p));

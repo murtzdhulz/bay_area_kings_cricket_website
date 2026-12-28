@@ -1,0 +1,80 @@
+import "design/screens/kings-home.elyx" as home
+
+before = frame : home.kingsHomeMobile {
+  left: 0px,
+  top: 0px,
+
+  record {
+    grid {
+      previousResults {
+        display: .none
+      }
+
+      layout.grid.row-gap: 20px,
+      layout.grid.align-items: .stretch,
+
+      third {
+        display: .visible
+      }
+
+      second {
+        display: .visible
+      }
+    }
+
+    layout.stack.item-gap: 40px
+  }
+
+  bannerWrap {
+    banner {
+      copy {
+        actions {
+          explorePrimary {
+            display: .none
+          }
+
+          exploreButton {
+            display: .visible
+          }
+
+          teamsButton {
+            display: .visible
+          }
+        }
+      }
+    }
+  }
+
+  supportWrap {
+    support {
+      layout.stack.item-gap: 32px,
+
+      copy {
+        body {
+          contents: "Funding support helps with regular practice, player development, equipment and tournament travel."
+        }
+      }
+    }
+  }
+
+  calendar {
+    layout.stack.item-gap: 32px,
+    padding-top: 80px,
+    padding-bottom: 80px,
+
+    list {
+      march {
+        display: .visible
+      }
+    }
+  }
+
+  practice {
+    display: .visible
+  }
+}
+
+approved = frame : home.kingsHomeMobile {
+  left: 510px,
+  top: 0px
+}

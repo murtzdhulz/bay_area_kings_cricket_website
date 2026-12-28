@@ -1,11 +1,11 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/Crest.elyx" as crests
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
+import "design/components/Crest.elyx" as crests
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/TeamSide.elyx" as sides
 import "design/components/ScheduleSlot.elyx" as slots
@@ -1284,6 +1284,8 @@ export calcupScheduleTablet = frame : calcupSchedule {
             width: 100%
           }
         }
+
+        padding-bottom: 0px
       }
 
       @with-variant(slots.knockoutSlotMobile)
@@ -1360,6 +1362,8 @@ export calcupScheduleTablet = frame : calcupSchedule {
             layout.grid.column-gap: 16px
           }
         }
+
+        padding-bottom: 0px
       }
 
       @with-variant(slots.slotMobile)

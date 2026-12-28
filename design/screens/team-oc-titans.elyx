@@ -1,24 +1,23 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/Crest.elyx" as crests
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
+import "design/components/Crest.elyx" as crests
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/PlayerCard.elyx" as players
 import "design/components/TeamSide.elyx" as sides
 import "design/blocks/TeamHero.elyx" as heroes
 import "design/images/stripes-team-mobile.svg" as phoneStripes
 import "design/components/ScheduleSlot.elyx" as slots
+import "design/components/FixtureDay.elyx" as days
 import "src/assets/players/huzefa-bagdadi.webp" as photo01
 import "src/assets/players/adnan-ezzi.webp" as photo02
 import "src/assets/players/aziz-rangwala.webp" as photo03
 import "src/assets/players/imran-zulfiquarwala.webp" as photo04
 import "src/assets/players/mohammed-nomani.webp" as photo05
 import "src/assets/players/mustafa-samiwala.webp" as photo06
-import "design/components/FixtureDay.elyx" as days
 
-// OC Titans, /calcup/teams/oc-titans/.
 @variants(teamTitansMobile, teamTitansTablet)
 export teamTitans = frame {
   meta: {code: "src/pages/calcup/teams/[slug].astro"},
@@ -530,96 +529,28 @@ export teamTitansMobile = frame : teamTitans {
 
       secondDay {
         @with-variant(slots.slotMobile)
-        slotE {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotE {}
 
         @with-variant(slots.slotMobile)
-        slotD {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotD {}
 
         secondHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
 
       firstDay {
         @with-variant(slots.slotMobile)
-        slotC {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotC {}
 
         @with-variant(slots.slotMobile)
-        slotB {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotB {}
 
         @with-variant(slots.slotMobile)
-        slotA {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotA {}
 
         firstHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
     }
@@ -689,7 +620,7 @@ export teamTitansMobile = frame : teamTitans {
 
 @context(media="tablet")
 export teamTitansTablet = frame : teamTitans {
-  left: 3520px,
+  left: 2470px,
   top: 0px,
   width: 820px,
 

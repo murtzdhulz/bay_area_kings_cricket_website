@@ -6,10 +6,15 @@ import nacl from '../assets/brand/nacl-sports-center.png';
 import Countdown from './Countdown.astro';
 import { calcup } from '../data/site';
 import { calcupUrl } from '../lib/url';
+
+interface Props {
+  exploreOnly?: boolean;
+}
+const { exploreOnly = false } = Astro.props;
 ---
 
 <section class="wrap" aria-labelledby="calcup-banner-title">
-  <div class="glow card relative grid items-center gap-10 overflow-hidden border-gold/40 p-8 sm:p-12 lg:grid-cols-[auto_1fr_auto]">
+  <div data-reveal class="glow card relative grid items-center gap-10 overflow-hidden border-gold/40 p-8 sm:p-12 lg:grid-cols-[auto_1fr_auto]">
     <div
       aria-hidden="true"
       class="pointer-events-none absolute -right-6 -bottom-10 font-display text-[9rem] leading-none font-extrabold tracking-tight text-cream/[0.04] uppercase select-none sm:text-[13rem]"
@@ -25,8 +30,8 @@ import { calcupUrl } from '../lib/url';
         A two-day T10 tournament: four Bay Area teams and two visiting teams from Southern California. {calcup.tagline}
       </p>
       <div class="mt-6 flex flex-wrap gap-3">
-        <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>
-        <a href={calcupUrl()} class="btn-ghost">Explore CalCup</a>
+        {!exploreOnly && <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>}
+        <a href={calcupUrl()} class={exploreOnly ? 'btn-gold' : 'btn-ghost'}>Explore CalCup</a>
       </div>
     </div>
     <div class="relative flex flex-col items-center gap-5">

@@ -2,11 +2,10 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import huddle from '../assets/kings/huddle.webp';
 import { journey } from '../data/journey';
 import { partners } from '../data/partners';
 import { getTournaments, tournamentHref } from '../lib/tournaments';
-import { calcupUrl, url } from '../lib/url';
+import { calcupUrl } from '../lib/url';
 
 const tournaments = await getTournaments();
 const steps = journey.map((s) => {
@@ -16,15 +15,13 @@ const steps = journey.map((s) => {
 ---
 
 <Base title="Our Journey" description="How Bay Area Kings grew from a handful of players into a cricket community, and now a tournament host.">
-  <PageHeader
-    title="From a handful to a home team"
-  />
+  <PageHeader title="Our Journey" />
 
   <section class="wrap pt-16">
     <ol class="relative ml-3 border-l-2 border-gold/30 sm:ml-6">
       {
         steps.map((s) => (
-          <li class="relative pb-14 pl-8 last:pb-0 sm:pl-12">
+          <li data-reveal class="relative pb-14 pl-8 last:pb-0 sm:pl-12">
             <span class="absolute top-1 -left-[0.6rem] size-4 rounded-full border-2 border-gold bg-ink" aria-hidden="true" />
             <p class="eyebrow">{s.when}</p>
             <div class:list={['mt-2 grid gap-6', s.image && 'md:grid-cols-[1fr_20rem]']}>
@@ -47,7 +44,7 @@ const steps = journey.map((s) => {
   </section>
 
   <section class="wrap pt-20">
-    <div class="card p-8 sm:p-10">
+    <div data-reveal class="border-t border-line pt-8">
       <h2 class="display text-4xl">The people who backed our journey</h2>
       <div class="mt-6 grid gap-6 md:grid-cols-2">
         {
@@ -62,20 +59,8 @@ const steps = journey.map((s) => {
           ))
         }
       </div>
-      <a href={calcupUrl('partners/')} class="btn-ghost mt-8">Read our thank-you</a>
+      <a href={calcupUrl('partners/')} class="mt-4 inline-flex min-h-11 items-center gap-2 font-display font-semibold tracking-wider text-gold uppercase hover:underline">Read our thank-you <span aria-hidden="true">→</span></a>
     </div>
   </section>
 
-  <section class="wrap pt-20">
-    <div class="card grid items-center gap-8 overflow-hidden md:grid-cols-2">
-      <Image src={huddle} alt="Cricket players joining hands in a team huddle" width={900} class="h-full object-cover" />
-      <div class="p-8">
-        <h2 class="display text-4xl">Have a story to add?</h2>
-        <p class="mt-4 text-cream/75">
-          If you have photos, dates or memories from the early days, send them to the team and we’ll add them here.
-        </p>
-        <a href={url('team/')} class="btn-ghost mt-6">Meet the players</a>
-      </div>
-    </div>
-  </section>
 </Base>

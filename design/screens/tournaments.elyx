@@ -1,8 +1,8 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as cards
@@ -162,6 +162,18 @@ export tournamentsMobile = frame : tournaments {
     }
 
     grid {
+      second {
+        photo {
+          height: 223px
+        }
+      }
+
+      first {
+        photo {
+          height: 223px
+        }
+      }
+
       layout.grid.columns: 1fr,
       layout.grid.row-gap: 20px,
       layout.grid.column-gap: 0
@@ -180,6 +192,24 @@ export tournamentsMobile = frame : tournaments {
     }
 
     grid {
+      third {
+        photo {
+          height: 223px
+        }
+      }
+
+      second {
+        photo {
+          height: 223px
+        }
+      }
+
+      first {
+        photo {
+          height: 223px
+        }
+      }
+
       layout.grid.columns: 1fr,
       layout.grid.row-gap: 20px,
       layout.grid.column-gap: 0
@@ -211,6 +241,18 @@ export tournamentsTablet = frame : tournaments {
     width: 772px,
 
     grid {
+      second {
+        photo {
+          height: 234px
+        }
+      }
+
+      first {
+        photo {
+          height: 234px
+        }
+      }
+
       layout.grid.columns: [1fr, 1fr],
       layout.grid.row-gap: 20px
     }
@@ -220,34 +262,32 @@ export tournamentsTablet = frame : tournaments {
     width: 772px,
 
     grid {
+      third {
+        photo {
+          height: 234px
+        }
+      }
+
+      second {
+        photo {
+          height: 234px
+        }
+      }
+
+      first {
+        photo {
+          height: 234px
+        }
+      }
+
       layout.grid.columns: [1fr, 1fr],
       layout.grid.row-gap: 20px
     }
   }
 
   bannerWrap {
-    @with-variant(banners.calcupBannerMobile)
-    banner {
-      width: 772px,
-
-      copy {
-        titles {
-          title {
-            font-size: 60
-          }
-        }
-
-        actions {
-          layout.stack.direction: .row
-        }
-      }
-
-      year {
-        font-size: 208
-      }
-
-      padding-bottom: 96px
-    }
+    @with-variant(banners.calcupBannerTablet)
+    banner {}
   }
 
   @with-variant(pageHeaders.pageHeaderTablet)

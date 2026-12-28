@@ -3,7 +3,6 @@ import "design/components/Type.elyx" as t
 import "design/screens/support.elyx" as support
 import "design/screens/calcup-schedule.elyx" as schedule
 
-// The Schedule filtered to the Giants.
 export scheduleFiltered = frame : schedule.calcupSchedule {
   left: 0px,
   top: 0px,
@@ -194,9 +193,8 @@ export scheduleFilteredMobile = frame : schedule.calcupScheduleMobile {
   }
 }
 
-// The Support page just after "Copy" is tapped.
 export supportCopied = frame : support.support {
-  left: 2400px,
+  left: 2150px,
   top: 0px,
 
   cards {
@@ -219,7 +217,7 @@ export supportCopied = frame : support.support {
 }
 
 export supportCopiedMobile = frame : support.supportMobile {
-  left: 4000px,
+  left: 3750px,
   top: 0px,
 
   cards {

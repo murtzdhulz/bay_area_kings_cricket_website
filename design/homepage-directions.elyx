@@ -1,0 +1,411 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/screens/kings-home.elyx" as home
+
+clubIdentity = frame {
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, item-gap: 40px}},
+  children: [label, desktop, devices],
+
+  label = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 24px}},
+    fill: c.colors.panel,
+    padding: [24px, 36px],
+    children: [letter, name],
+
+    letter = text : t.display48 {
+      contents: "A",
+      fill[0].color: c.colors.gold
+    }
+
+    name = text : t.nameSemi20 {
+      contents: "CLUB IDENTITY",
+      font-size: 30,
+      letter-spacing: 8%
+    }
+  }
+
+  desktop = frame : home.kingsHome {
+    footer {
+      display: .none
+    }
+
+    supportWrap {
+      display: .none
+    }
+
+    calendar {
+      display: .none
+    }
+
+    practice {
+      display: .none
+    }
+
+    record {
+      display: .none
+    }
+
+    bannerWrap {
+      display: .none
+    }
+  }
+
+  devices = frame {
+    layout: {stack: {item-gap: 80px}},
+    children: [tablet, phone],
+
+    tablet = frame : home.kingsHomeTablet {
+      footer {
+        display: .none
+      }
+
+      supportWrap {
+        display: .none
+      }
+
+      calendar {
+        display: .none
+      }
+
+      practice {
+        display: .none
+      }
+
+      record {
+        display: .none
+      }
+
+      bannerWrap {
+        display: .none
+      }
+    }
+
+    phone = frame : home.kingsHomeMobile {
+      footer {
+        display: .none
+      }
+
+      supportWrap {
+        display: .none
+      }
+
+      calendar {
+        display: .none
+      }
+
+      practice {
+        display: .none
+      }
+
+      record {
+        display: .none
+      }
+
+      bannerWrap {
+        display: .none
+      }
+    }
+  }
+}
+
+ourOrigins = frame {
+  left: 1740px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, item-gap: 40px}},
+  children: [label, desktop, devices],
+
+  label = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 24px}},
+    fill: c.colors.panel,
+    padding: [24px, 36px],
+    children: [letter, name],
+
+    letter = text : t.display48 {
+      contents: "B",
+      fill[0].color: c.colors.gold
+    }
+
+    name = text : t.nameSemi20 {
+      contents: "OUR ORIGINS",
+      font-size: 30,
+      letter-spacing: 8%
+    }
+  }
+
+  desktop = frame : home.kingsHome {
+    hero {
+      copy {
+        title {
+          subrange[0].range: [13, 22],
+          contents: "SIX FRIENDS.\nONE TEAM."
+        }
+
+        body {
+          contents: "Bay Area Kings started in 2025 with a trip to Chicago in mind."
+        }
+      }
+    }
+
+    footer {
+      display: .none
+    }
+
+    supportWrap {
+      display: .none
+    }
+
+    calendar {
+      display: .none
+    }
+
+    practice {
+      display: .none
+    }
+
+    record {
+      display: .none
+    }
+
+    bannerWrap {
+      display: .none
+    }
+  }
+
+  devices = frame {
+    layout: {stack: {item-gap: 80px}},
+    children: [tablet, phone],
+
+    tablet = frame : home.kingsHomeTablet {
+      hero {
+        copy {
+          title {
+            subrange[0].range: [13, 22],
+            contents: "SIX FRIENDS. ONE TEAM."
+          }
+
+          body {
+            contents: "Bay Area Kings started in 2025 with a trip to Chicago in mind."
+          }
+        }
+      }
+
+      footer {
+        display: .none
+      }
+
+      supportWrap {
+        display: .none
+      }
+
+      calendar {
+        display: .none
+      }
+
+      practice {
+        display: .none
+      }
+
+      record {
+        display: .none
+      }
+
+      bannerWrap {
+        display: .none
+      }
+    }
+
+    phone = frame : home.kingsHomeMobile {
+      hero {
+        copy {
+          title {
+            subrange[0].range: [13, 22],
+            contents: "SIX FRIENDS.\nONE TEAM."
+          }
+
+          body {
+            contents: "Bay Area Kings started in 2025 with a trip to Chicago in mind."
+          }
+        }
+      }
+
+      footer {
+        display: .none
+      }
+
+      supportWrap {
+        display: .none
+      }
+
+      calendar {
+        display: .none
+      }
+
+      practice {
+        display: .none
+      }
+
+      record {
+        display: .none
+      }
+
+      bannerWrap {
+        display: .none
+      }
+    }
+  }
+}
+
+localPride = frame {
+  left: 3480px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, item-gap: 40px}},
+  children: [label, desktop, devices],
+
+  label = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 24px}},
+    fill: c.colors.panel,
+    padding: [24px, 36px],
+    children: [letter, name],
+
+    letter = text : t.display48 {
+      contents: "C",
+      fill[0].color: c.colors.gold
+    }
+
+    name = text : t.nameSemi20 {
+      contents: "LOCAL PRIDE",
+      font-size: 30,
+      letter-spacing: 8%
+    }
+  }
+
+  desktop = frame : home.kingsHome {
+    hero {
+      copy {
+        title {
+          subrange[0].range: [9, 14],
+          contents: "BAY AREA\nKINGS"
+        }
+
+        body {
+          contents: "San Jose & Fremont, California · Est. 2025"
+        }
+      }
+    }
+
+    footer {
+      display: .none
+    }
+
+    supportWrap {
+      display: .none
+    }
+
+    calendar {
+      display: .none
+    }
+
+    practice {
+      display: .none
+    }
+
+    record {
+      display: .none
+    }
+
+    bannerWrap {
+      display: .none
+    }
+  }
+
+  devices = frame {
+    layout: {stack: {item-gap: 80px}},
+    children: [tablet, phone],
+
+    tablet = frame : home.kingsHomeTablet {
+      hero {
+        copy {
+          title {
+            subrange[0].range: [9, 14],
+            contents: "BAY AREA KINGS"
+          }
+
+          body {
+            contents: "San Jose & Fremont, California · Est. 2025"
+          }
+        }
+      }
+
+      footer {
+        display: .none
+      }
+
+      supportWrap {
+        display: .none
+      }
+
+      calendar {
+        display: .none
+      }
+
+      practice {
+        display: .none
+      }
+
+      record {
+        display: .none
+      }
+
+      bannerWrap {
+        display: .none
+      }
+    }
+
+    phone = frame : home.kingsHomeMobile {
+      hero {
+        copy {
+          title {
+            subrange[0].range: [9, 14],
+            contents: "BAY AREA\nKINGS"
+          }
+
+          body {
+            contents: "San Jose & Fremont, California · Est. 2025"
+          }
+        }
+      }
+
+      footer {
+        display: .none
+      }
+
+      supportWrap {
+        display: .none
+      }
+
+      calendar {
+        display: .none
+      }
+
+      practice {
+        display: .none
+      }
+
+      record {
+        display: .none
+      }
+
+      bannerWrap {
+        display: .none
+      }
+    }
+  }
+}

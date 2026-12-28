@@ -4,13 +4,14 @@ import Base from '../layouts/Base.astro';
 import CalcupBanner from '../components/CalcupBanner.astro';
 import TournamentCard from '../components/TournamentCard.astro';
 import logo from '../assets/kings/logo.png';
-import huddle from '../assets/kings/huddle.webp';
 import players from '../data/players.json';
-import { getTournaments } from '../lib/tournaments';
-import { calcupUrl, url } from '../lib/url';
+import { getTournaments, tournamentHref } from '../lib/tournaments';
+import { url } from '../lib/url';
 
 const tournaments = await getTournaments();
 const past = tournaments.filter((t) => t.data.status === 'past');
+const [featured, ...earlier] = past.toReversed();
+const upcoming = tournaments.filter((t) => t.data.status === 'upcoming');
 
 const facts = [
   { value: `${players.players.length}`, label: 'Players' },
@@ -22,13 +23,13 @@ const facts = [
 <Base>
   <!-- Hero -->
   <section class="glow relative overflow-hidden border-b border-line">
-    <div class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
+    <div data-reveal class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
       <div>
         <h1 class="display text-6xl sm:text-7xl lg:text-8xl">
           A small group became a <span class="text-gold">cricket community.</span>
         </h1>
         <p class="mt-6 max-w-xl text-lg text-cream/80">
-          From a handful of friends to over 25 players in San Jose and Fremont.
+          Dawoodi Bohra cricket in San Jose and Fremont, California.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={url('journey/')} class="btn-gold">Our journey</a>
@@ -41,7 +42,7 @@ const facts = [
 
   <!-- Quick facts -->
   <section class="border-b border-line bg-espresso/50">
-    <div class="wrap grid grid-cols-2 divide-line md:grid-cols-3 md:divide-x">
+    <div data-reveal-items class="wrap grid grid-cols-2 divide-line md:grid-cols-3 md:divide-x">
       {
         facts.map((f) => (
           <div class="px-4 py-8 text-center last:col-span-2 md:last:col-span-1">
@@ -53,59 +54,53 @@ const facts = [
     </div>
   </section>
 
-  <div class="pt-16"><CalcupBanner /></div>
+  <div class="pt-16"><CalcupBanner exploreOnly /></div>
 
   <!-- Tournament record -->
   <section class="wrap py-20">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+    <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Recent tournaments</h2>
       </div>
       <a href={url('tournaments/')} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">All tournaments →</a>
     </div>
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
-      {past.toReversed().map((t) => <TournamentCard tournament={t} />)}
-    </div>
-  </section>
-
-  <!-- Practice -->
-  <section class="border-y border-line bg-espresso/40">
-    <div class="wrap grid items-center gap-10 py-20 md:grid-cols-2">
-      <Image src={huddle} alt="Cricket players joining hands in a team huddle" width={900} class="rounded-2xl border border-line" />
-      <div>
-        <h2 class="display text-5xl">Practice</h2>
-        <p class="mt-5 text-lg text-cream/75">
-          Weekly nets, fielding drills and practice matches.
-        </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={url('journey/')} class="btn-ghost">Read our journey</a>
-          <a href={url('gallery/')} class="btn-ghost">View the gallery</a>
-        </div>
+    {featured && (
+      <div data-reveal-items class:list={['mt-6 grid items-start gap-6 sm:mt-10', earlier.length > 0 && 'md:grid-cols-2']}>
+        <TournamentCard tournament={featured} />
+        {earlier.length > 0 && (
+          <ul class="divide-y divide-line border-y border-line">
+            {earlier.map((t) => (
+              <li>
+                <a href={tournamentHref(t)} class="group flex items-center justify-between gap-4 py-4">
+                  <span class="min-w-0">
+                    <span class="block font-display text-2xl font-bold uppercase">{t.data.short}</span>
+                    <span class="mt-1 block text-sm text-muted">{t.data.result}{t.data.playedAs && ` · as ${t.data.playedAs}`}</span>
+                  </span>
+                  <span aria-hidden="true" class="shrink-0 font-display font-semibold tracking-widest text-gold uppercase group-hover:underline">Read story →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
-    </div>
+    )}
   </section>
 
   <!-- Upcoming -->
-  <section class="wrap py-20">
-    <h2 class="display text-5xl">2027 on the calendar</h2>
-    <div class="mt-8 divide-y divide-line border-y border-line">
+  <section class="wrap pb-14 sm:pb-20">
+    <h2 data-reveal class="display text-5xl">2027 on the calendar</h2>
+    <div data-reveal-items class="mt-6 divide-y divide-line border-y border-line sm:mt-8">
       {
-        tournaments
-          .filter((t) => t.data.status !== 'past')
-          .map((t) => (
+        upcoming.map((t) => (
             <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-5">
               <span class="display w-40 text-2xl text-gold">{t.data.date.replace(/\d+–\d+, /, '')}</span>
               <span class="flex-1">
                 <span class="block font-display text-2xl font-bold uppercase">{t.data.name}</span>
                 <span class="text-muted">{t.data.location}</span>
               </span>
-              {t.data.status === 'hosting' ? (
-                <a href={calcupUrl()} class="chip !border-gold !text-gold">Hosting · Details →</a>
-              ) : (
-                <span class:list={['chip', t.data.participation === 'confirmed' && '!border-gold/60 !text-gold']}>
-                  Participation {t.data.participation}
-                </span>
-              )}
+              <span class:list={['chip', t.data.participation === 'confirmed' && '!border-gold/60 !text-gold']}>
+                Participation {t.data.participation}
+              </span>
             </div>
           ))
       }
@@ -114,16 +109,14 @@ const facts = [
 
   <!-- Support -->
   <section class="wrap">
-    <div class="glow card grid items-center gap-8 overflow-hidden p-8 sm:p-12 md:grid-cols-[1.4fr_1fr]">
-      <div>
-        <h2 class="display text-5xl">Support the team</h2>
-        <p class="mt-4 max-w-lg text-cream/75">
-          Funding support helps with regular practice, player development, equipment and tournament travel.
+    <div data-reveal class="flex flex-col items-start gap-6 border-t border-line pt-8 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-lg">
+        <h2 class="display text-4xl">Support the team</h2>
+        <p class="mt-4 text-cream/75">
+          Your contribution helps pay for practice, equipment and tournament travel.
         </p>
       </div>
-      <div class="flex flex-col gap-3 md:items-end">
-        <a href={url('support/')} class="btn-gold justify-center">Ways to support</a>
-      </div>
+      <a href={url('support/')} class="btn-gold shrink-0">Ways to support</a>
     </div>
   </section>
 </Base>

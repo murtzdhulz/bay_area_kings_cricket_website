@@ -1,13 +1,13 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/NavItem.elyx" as nav
+import "src/assets/kings/chicago-night.webp" as nightPhoto
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
-import "design/blocks/PageHeader.elyx" as pageHeaders
-import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
 import "src/assets/kings/houston-2026.webp" as houstonPhoto
+import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/components/PhotoCard.elyx" as photos
-import "src/assets/kings/chicago-night.webp" as nightPhoto
 
 @variants(galleryMobile, galleryTablet)
 export gallery = frame {
@@ -159,11 +159,19 @@ export galleryMobile = frame : gallery {
 
     third {
       night {
-        width: 358px
+        width: 358px,
+
+        photo {
+          height: 266px
+        }
       }
 
       practice {
-        width: 358px
+        width: 358px,
+
+        photo {
+          height: 165px
+        }
       }
     }
 
@@ -173,19 +181,28 @@ export galleryMobile = frame : gallery {
       }
 
       houston2026 {
-        width: 358px
+        width: 358px,
+
+        photo {
+          height: 237px
+        }
       }
     }
 
     first {
       chicago2025 {
-        width: 358px
+        width: 358px,
+
+        photo {
+          height: 268px
+        }
       }
     }
 
     layout.stack.direction: .column,
     layout.stack.justify-content: .start,
-    layout.stack.item-gap: 16px
+    layout.stack.item-gap: 16px,
+    padding-bottom: 112px
   }
 
   @with-variant(pageHeaders.pageHeaderMobile)

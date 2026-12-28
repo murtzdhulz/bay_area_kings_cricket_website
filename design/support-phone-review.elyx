@@ -1,0 +1,59 @@
+import "design/screens/support.elyx" as pages
+
+before = frame : pages.supportMobile {
+  left: 0px,
+  top: 0px,
+
+  cards {
+    contact {
+      details {
+        sponsorNote {
+          display: .none
+        }
+      }
+    }
+
+    padding-top: 48px
+  }
+
+  pageHeader {
+    copy {
+      paymentJump {
+        display: .none
+      }
+
+      intro {
+        contents: "We’re looking for support for regular practice, player development, equipment and tournament travel."
+      }
+
+      titles {
+        title {
+          contents: "SPONSOR BAY AREA KINGS"
+        }
+      }
+    }
+
+    padding-bottom: 57px
+  }
+
+  why {
+    levels {
+      heading {
+        title {
+          contents: "SPONSORSHIP LEVELS"
+        }
+      }
+    }
+
+    padding-top: 56px,
+
+    reasons {
+      display: .visible
+    }
+  }
+}
+
+approved = frame : pages.supportMobile {
+  left: 510px,
+  top: 0px
+}

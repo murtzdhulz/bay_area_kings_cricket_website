@@ -187,17 +187,21 @@ export houston2026 = frame : template.tournamentStory {
           }
 
           personOne {
+            wordsOne {
+              subrange[0].range: [0, 14],
+              contents: "MURTAZA CHUNIA\nCaptain and wicketkeeper, 236 runs, player of the match in the final",
+              subrange[0].fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%)
+            }
+
             faceOne {
               fill[0].image.ref: chunia
             }
-
-            wordsOne {
-              contents: "MURTAZA CHUNIA\nCaptain and wicketkeeper, 236 runs, player of the match in the final"
-            }
           }
 
-          honours {
-            contents: "BEST BOWLER\nMUFFADAL DAGINAWALA"
+          prizes {
+            firstAward {
+              display: .none
+            }
           }
         }
 
@@ -242,8 +246,40 @@ export houston2026 = frame : template.tournamentStory {
           contents: "“PHYSICALLY IN THE BAY AREA, BUT MENTALLY I’M STILL IN HOUSTON.”"
         }
 
+        paragraphs {
+          seventh {
+            contents: "Muffadal Daginawala was Best Bowler again, with 10 wickets, a third individual award in two tournaments. Our players had a second title in a second city.",
+            display: .visible
+          }
+
+          sixth {
+            contents: "That gave them the Knights again in the final, a third meeting in three days. The Royals kept them to 77 for 4, and the captain finished it quickly: 43 not out from 17 balls, with Abdul Kader 22 not out at the other end. The Royals won by nine wickets with 21 balls to spare. Murtaza’s teammates lifted the captain off the ground, bat still in hand.",
+            display: .visible
+          }
+
+          fifth {
+            contents: "Sunday was three matches, three chases and only three wickets lost all day. Saifee Titans were beaten with two balls left. In the qualifier Haideri Knights made 119 for 1, and the Royals passed it without losing a wicket. Murtaza hit 71 from 27 balls."
+          }
+
+          fourth {
+            contents: "They did not lose again. They put 129 on the board that afternoon and beat Fakhri Tigers by 46 runs. On Saturday Hussaini Warriors went down by nine wickets, then Qutbi Sunrisers were all out for 51 and lost by ten."
+          }
+
+          third {
+            contents: "Then they lost. On Friday morning Haideri Knights beat them by four runs, and Burhani Giants beat them by seven wickets soon after. Two matches in, no wins."
+          }
+
+          second {
+            contents: "The squad was built before a ball was bowled. The auction committee agreed 14 draft picks. That left Abdul Kader Kapadia, who had to go into the auction, with 55,000 points to spend. It took 50,000, the highest bid of the auction."
+          }
+        }
+
         body {
-          contents: "Seven months after Chicago, our players were in Houston under a different name: Taheri Royals, captained by Murtaza Chunia.\n\nThe squad was built before a ball was bowled. The auction committee agreed 14 draft picks. That left Abdul Kader Kapadia, who had to go into the auction, with 55,000 points to spend. It took 50,000, the highest bid of the auction.\n\nThen they lost. On Friday morning Haideri Knights beat them by four runs, and Burhani Giants beat them by seven wickets soon after. Two matches in, no wins.\n\nThey did not lose again. They put 129 on the board that afternoon and beat Fakhri Tigers by 46 runs. On Saturday Hussaini Warriors went down by nine wickets, then Qutbi Sunrisers were all out for 51 and lost by ten.\n\nSunday was three matches, three chases and only three wickets lost all day. Saifee Titans were beaten with two balls left. In the qualifier Haideri Knights made 119 for 1, and the Royals passed it without losing a wicket. Murtaza hit 71 from 27 balls.\n\nThat gave them the Knights again in the final, a third meeting in three days. The Royals kept them to 77 for 4, and the captain finished it quickly: 43 not out from 17 balls, with Abdul Kader 22 not out at the other end. The Royals won by nine wickets with 21 balls to spare. Murtaza’s teammates lifted the captain off the ground, bat still in hand.\n\nMuffadal Daginawala was Best Bowler again, with 10 wickets, a third individual award in two tournaments. Our players had a second title in a second city."
+          contents: "Seven months after Chicago, our players were in Houston under a different name: Taheri Royals, captained by Murtaza Chunia."
+        }
+
+        noteGapStory {
+          display: .visible
         }
       }
     }
@@ -256,12 +292,84 @@ export houston2026 = frame : template.tournamentStory {
           }
 
           rowsOne {
-            outcomesOne {
-              contents: "Won by 10 wickets, 120/0\nWon by 8 wickets, 98/2\nAbandoned\nWon by 10 wickets, 52/0\nWon by 9 wickets, 92/1\nWon by 46 runs, 129/4\nLost by 7 wickets, 76/5\nLost by 4 runs, 98/5"
+            j {
+              outcome {
+                contents: "Lost by 4 runs, 98/5"
+              }
+
+              opponent {
+                contents: "Fri: Haideri Knights 102/4"
+              }
             }
 
-            matchesOne {
-              contents: "Sun: Qualifier, Haideri Knights 119/1\nSun: Saifee Titans 97/2\nSat: Badri Challengers\nSat: Qutbi Sunrisers 51 all out\nSat: Hussaini Warriors 88/5\nFri: Fakhri Tigers 83/7\nFri: Burhani Giants 81/3\nFri: Haideri Knights 102/4"
+            h {
+              outcome {
+                contents: "Lost by 7 wickets, 76/5"
+              }
+
+              opponent {
+                contents: "Fri: Burhani Giants 81/3"
+              }
+            }
+
+            g {
+              outcome {
+                contents: "Won by 46 runs, 129/4"
+              }
+
+              opponent {
+                contents: "Fri: Fakhri Tigers 83/7"
+              }
+            }
+
+            f {
+              outcome {
+                contents: "Won by 9 wickets, 92/1"
+              }
+
+              opponent {
+                contents: "Sat: Hussaini Warriors 88/5"
+              }
+            }
+
+            e {
+              outcome {
+                contents: "Won by 10 wickets, 52/0"
+              }
+
+              opponent {
+                contents: "Sat: Qutbi Sunrisers 51 all out"
+              }
+            }
+
+            d {
+              outcome {
+                contents: "Abandoned"
+              }
+
+              opponent {
+                contents: "Sat: Badri Challengers"
+              }
+            }
+
+            b {
+              outcome {
+                contents: "Won by 8 wickets, 98/2"
+              }
+
+              opponent {
+                contents: "Sun: Saifee Titans 97/2"
+              }
+            }
+
+            a {
+              outcome {
+                contents: "Won by 10 wickets, 120/0"
+              }
+
+              opponent {
+                contents: "Sun: Qualifier, Haideri Knights 119/1"
+              }
             }
           }
 
@@ -319,12 +427,34 @@ export houston2026Mobile = frame : houston2026 {
       tables {
         tableOne {
           rowsOne {
-            outcomesOne {
-              line-height: 1.6
+            h {
+              outcome {
+                width: 46%
+              }
+
+              opponent {
+                width: 47.5%
+              }
             }
 
-            matchesOne {
-              line-height: 1.6
+            g {
+              outcome {
+                width: 44%
+              }
+
+              opponent {
+                width: 49%
+              }
+            }
+
+            b {
+              outcome {
+                width: 46%
+              }
+
+              opponent {
+                width: 47%
+              }
             }
           }
         }
@@ -358,20 +488,29 @@ export houston2026Mobile = frame : houston2026 {
 
     @with-variant(stats.factMobile)
     captain {
-      border[0].color: .black
+      border[0].color: .black,
+      width: 50%
     }
 
     @with-variant(stats.factMobile)
-    playedAsFact {}
+    playedAsFact {
+      width: 50%
+    }
 
     @with-variant(stats.factMobile)
-    resultFact {}
+    resultFact {
+      width: 50%
+    }
 
     @with-variant(stats.factMobile)
-    placeFact {}
+    placeFact {
+      width: 50%
+    }
 
     @with-variant(stats.factMobile)
-    dateFact {}
+    dateFact {
+      width: 50%
+    }
   }
 
   hero {
@@ -427,9 +566,7 @@ export houston2026Tablet = frame : houston2026 {
   }
 
   @with-variant(recaps.storyBodyTablet)
-  recap {
-    padding-top: 138px
-  }
+  recap {}
 
   storyRow {
     width: 772px,
@@ -449,27 +586,43 @@ export houston2026Tablet = frame : houston2026 {
     width: 820px,
 
     captain {
-      width: 164px
+      width: 155px,
+
+      figure {
+        width: 122px,
+        align: .center
+      }
     }
 
     playedAsFact {
-      width: 164px
+      width: 154px,
+
+      figure {
+        width: 121px,
+        align: .center
+      }
     }
 
     resultFact {
-      width: 164px
+      width: 154px
     }
 
     placeFact {
-      width: 164px
+      width: 154px,
+
+      figure {
+        width: 121px,
+        align: .center
+      }
     }
 
     dateFact {
-      width: 164px
+      width: 154px
     }
 
-    padding-left: 0px,
-    padding-right: 0px
+    layout.stack.align-items: .stretch,
+    padding-left: 24px,
+    padding-right: 24px
   }
 
   hero {
@@ -486,8 +639,8 @@ export houston2026Tablet = frame : houston2026 {
 
     layout.stack.direction: .column,
     padding-left: 24px,
-    layout.stack.align-items: .start,
-    padding-right: 24px
+    padding-right: 24px,
+    layout.stack.align-items: .start
   }
 
   @with-variant(headers.kingsHeaderTablet)

@@ -33,7 +33,7 @@ const facts = [
 
 <Base title={t.short} description={`${t.name}, ${t.location}, ${t.date}: ${t.result}. ${t.summary}`}>
   <section class="glow relative overflow-hidden border-b border-line">
-    <div class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1.1fr]">
+    <div data-reveal class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1.1fr]">
       <div>
         <a href={url('tournaments/')} class="font-display text-sm font-semibold tracking-[0.25em] text-cream/70 uppercase hover:text-cream">← All tournaments</a>
         <p class="eyebrow mt-6">{t.league ?? t.name}</p>
@@ -49,7 +49,7 @@ const facts = [
   </section>
 
   <section class="border-b border-line bg-espresso/50">
-    <dl class="wrap grid grid-cols-2 divide-line md:auto-cols-fr md:grid-flow-col md:grid-cols-none md:divide-x">
+    <dl data-reveal-items class="wrap grid grid-cols-2 divide-line md:auto-cols-fr md:grid-flow-col md:grid-cols-none md:divide-x">
       {
         facts.map((f) => (
           <div class="px-4 py-6 text-center">
@@ -65,21 +65,21 @@ const facts = [
     {
       hasStory && (
         <div>
-          <h2 class="display text-4xl">How it went</h2>
-          <div class="mt-6 max-w-2xl space-y-5 text-lg text-cream/80">{t.story.map((p) => <p>{p}</p>)}</div>
+          <h2 data-reveal class="display text-4xl">How it went</h2>
+          <div data-reveal-items class="mt-6 max-w-2xl space-y-5 text-lg text-cream/80">{t.story.map((p) => <p>{p}</p>)}</div>
           {t.more.map((m) => (
             <>
-              <h2 class="display mt-12 text-4xl">{m.title}</h2>
-              <div class="mt-6 max-w-2xl space-y-5 text-lg text-cream/80">{m.paragraphs.map((p) => <p>{p}</p>)}</div>
+              <h2 data-reveal class="display mt-12 text-4xl">{m.title}</h2>
+              <div data-reveal-items class="mt-6 max-w-2xl space-y-5 text-lg text-cream/80">{m.paragraphs.map((p) => <p>{p}</p>)}</div>
             </>
           ))}
           {t.quote && (
-            <figure class="mt-12 max-w-2xl">
+            <figure data-reveal class="mt-12 max-w-2xl">
               <blockquote class="display text-4xl text-gold">“{t.quote.text}”</blockquote>
               <figcaption class="mt-3 text-cream/70">{t.quote.by}</figcaption>
             </figure>
           )}
-          {t.notes.map((n) => <p class="mt-8 text-sm text-muted">{n}</p>)}
+          {t.notes.map((n) => <p data-reveal class="mt-8 text-sm text-muted">{n}</p>)}
         </div>
       )
     }
@@ -87,7 +87,7 @@ const facts = [
     <aside class="min-w-0 space-y-8">
       {
         t.scorecard && (
-          <div class="card p-6">
+          <div data-reveal class="card p-6">
             {t.scorecard.teams.map((team, i) => (
               <p class="flex items-baseline justify-between gap-4">
                 <span class="font-display text-xl font-semibold uppercase">{team.name}</span>
@@ -98,7 +98,7 @@ const facts = [
           </div>
         )
       }
-      <div class="card p-6">
+      <div data-reveal class="card p-6">
         <h2 class="display text-3xl">Awards</h2>
         {
           t.honours.length ? (
@@ -136,10 +136,10 @@ const facts = [
   {
     t.photos.length > 0 && (
       <section class="wrap pt-14">
-        <h2 class="display text-4xl">Photos</h2>
+        <h2 data-reveal class="display text-4xl">Photos</h2>
         <div class:list={['mt-6 grid gap-5 sm:grid-cols-2', t.photos.length > 2 && 'lg:grid-cols-3']}>
           {t.photos.map((p) => (
-            <figure>
+            <figure data-reveal>
               <Image src={p.image} alt={p.alt} width={1000} class="aspect-[4/3] w-full rounded-2xl border border-line object-cover" style={p.position && `object-position:${p.position}`} />
               <figcaption class="mt-2 text-sm text-cream/70">{p.caption}</figcaption>
             </figure>
@@ -152,12 +152,12 @@ const facts = [
   {
     t.results.length > 0 && (
       <section class="wrap pt-14">
-        <h2 class="display text-4xl">Results</h2>
+        <h2 data-reveal class="display text-4xl">Results</h2>
         <div class:list={['mt-6 grid gap-10', t.results.length > 1 && 'lg:grid-cols-2']}>
           {t.results.map((r) => (
             <div>
-              <h3 class="font-display text-xl font-semibold tracking-wide text-gold uppercase">{r.title}</h3>
-              <ul class="mt-3 divide-y divide-line border-y border-line">
+              <h3 data-reveal class="font-display text-xl font-semibold tracking-wide text-gold uppercase">{r.title}</h3>
+              <ul data-reveal class="mt-3 divide-y divide-line border-y border-line">
                 {r.matches.map((m) => (
                   <li class="flex justify-between gap-6 py-3">
                     <span>{m.match}</span>
@@ -165,7 +165,7 @@ const facts = [
                   </li>
                 ))}
               </ul>
-              {r.squad && <p class="mt-4 text-sm text-muted"><strong class="text-cream/80">Played:</strong> {r.squad}.</p>}
+              {r.squad && <p data-reveal class="mt-4 text-sm text-muted"><strong class="text-cream/80">Played:</strong> {r.squad}.</p>}
             </div>
           ))}
         </div>
@@ -173,7 +173,7 @@ const facts = [
     )
   }
 
-  <nav class="wrap mt-16 grid grid-cols-2 gap-4" aria-label="Other tournaments">
+  <nav data-reveal class="wrap mt-16 grid grid-cols-2 gap-4" aria-label="Other tournaments">
     {
       prev ? (
         <a href={tournamentHref(prev)} class="card p-4 hover:border-gold/60">

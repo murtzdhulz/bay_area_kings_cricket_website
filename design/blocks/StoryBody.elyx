@@ -5,6 +5,7 @@ import "src/assets/players/muffadal-daginawala.webp" as daginawala
 import "src/assets/players/abdul-kader-kapadia.webp" as kapadia
 import "src/assets/kings/chicago-2025-mvp.webp" as photoOneImage
 import "src/assets/kings/chicago-2025-team.webp" as photoTwoImage
+import "design/components/ResultRow.elyx" as r
 
 // What follows the facts on a tournament story: write-up, score, awards, photos and results. Shows Chicago 2025.
 @variants(storyBodyMobile, storyBodyTablet)
@@ -18,13 +19,28 @@ export storyBody = frame {
 
   upper = frame {
     width: 100%,
-    layout: {stack: {item-gap: 40px}},
+    layout: {stack: {item-gap: 48px}},
     children: [story, aside],
 
     story = frame {
-      width: 680px,
-      layout: {stack: {direction: .column, item-gap: 24px}},
-      children: [heading, body, moreHeading, moreBody, quote, quoteBy, note],
+      width: 672px,
+      layout: {stack: {direction: .column}},
+      children: [
+        heading,
+        leadGap,
+        body,
+        paragraphs,
+        extraGap,
+        moreHeading,
+        extraLead,
+        moreBody,
+        quoteGap,
+        quote,
+        byGap,
+        quoteBy,
+        noteGapStory,
+        note
+      ],
 
       heading = text : t.display36 {
         contents: "HOW IT WENT"
@@ -32,7 +48,8 @@ export storyBody = frame {
 
       body = text : t.body18 {
         width: 100%,
-        contents: "Bay Area Kings came together in spring 2025, when cricket fans from San Jose and Fremont joined up with one goal: a T10 tournament in Chicago at the end of the summer. They practised through July and August. Then came their first tournament away from home.\n\nThe first day set the tone. They beat Houston Smashers by two runs, beat Burhani Lions by 51, and tied with Shujaee Texans on 84 each. Wins over Burhani Warriors and Burhani Jaguars followed. Burhani Panthers were the only team to beat them, by three runs.\n\nThe Panthers came back in the semi-final. This time the Kings held them to 72 for 7 and passed it with five balls left and six wickets in hand.\n\nThat set up the Lions again in the final, and it was far closer than the first meeting. The Kings managed only 68 for 8 from their ten overs and had to defend it. The captain, Abdul Kader Kapadia, bowled the last over. The Lions finished on 62 for 5, six runs short. Abdul Kader was player of the match, and Bay Area Kings were champions at the first attempt.\n\nMuffadal Daginawala was named both MVP and Best Bowler: 204 runs and 12 wickets in eight matches, with a best of 4 for 5."
+        contents: "Bay Area Kings came together in spring 2025, when cricket fans from San Jose and Fremont joined up with one goal: a T10 tournament in Chicago at the end of the summer. They practised through July and August. Then came their first tournament away from home.",
+        fill[0].color: c.tints.cream-80
       }
 
       moreHeading = text : t.display36 {
@@ -43,7 +60,8 @@ export storyBody = frame {
       moreBody = text : t.body18 {
         width: 100%,
         display: .none,
-        contents: "-"
+        contents: "-",
+        fill[0].color: c.tints.cream-80
       }
 
       quote = text : t.display36 {
@@ -71,23 +89,24 @@ export storyBody = frame {
 
       scoreCard = frame {
         width: 100%,
-        layout: {stack: {direction: .column, item-gap: 8px}},
+        layout: {stack: {direction: .column}},
         fill: c.colors.panel,
         border: c.colors.line,
         corner-radius: 16px,
-        padding: 24px,
-        children: [homeRow, awayRow, scoreNote],
+        padding: 25px,
+        children: [homeRow, awayRow, noteGap, scoreNote],
 
         homeRow = frame {
           width: 100%,
-          layout: {
-            stack: {justify-content: .space-between, align-items: .center}
-          },
+          height: 47px,
+          layout: {stack: {justify-content: .space-between, align-items: .end}},
           children: [homeName, homeScore],
 
           homeName = text : t.display24 {
             contents: "BAY AREA KINGS",
-            font-size: 20
+            font-size: 20,
+            font-family: "Barlow Condensed SemiBold",
+            line-height: 1.4
           }
 
           homeScore = text : t.display48 {
@@ -98,14 +117,15 @@ export storyBody = frame {
 
         awayRow = frame {
           width: 100%,
-          layout: {
-            stack: {justify-content: .space-between, align-items: .center}
-          },
+          height: 47px,
+          layout: {stack: {justify-content: .space-between, align-items: .end}},
           children: [awayName, awayScore],
 
           awayName = text : t.display24 {
             contents: "BURHANI LIONS",
-            font-size: 20
+            font-size: 20,
+            font-family: "Barlow Condensed SemiBold",
+            line-height: 1.4
           }
 
           awayScore = text : t.display48 {
@@ -126,21 +146,18 @@ export storyBody = frame {
         fill: c.colors.panel,
         border: c.colors.line,
         corner-radius: 16px,
-        padding: 24px,
-        children: [awardsTitle, honours, personOne, personTwo, personThree],
+        padding: 25px,
+        children: [awardsTitle, prizes, personOne, personTwo, personThree],
 
         awardsTitle = text : t.display30 {
           contents: "AWARDS"
         }
 
-        honours = text : t.name20 {
-          width: 100%,
-          contents: "MVP\nMUFFADAL DAGINAWALA\n\nBEST BOWLER\nMUFFADAL DAGINAWALA"
-        }
-
         personOne = frame {
           width: 100%,
           layout: {stack: {align-items: .center, item-gap: 16px}},
+          border: {color: c.colors.line, sides: .top},
+          padding-top: 21px,
           children: [faceOne, wordsOne],
 
           faceOne = frame {
@@ -151,8 +168,14 @@ export storyBody = frame {
           }
 
           wordsOne = text : t.body14 {
-            width: 250px,
-            contents: "MUFFADAL DAGINAWALA\n204 runs, 12 wickets"
+            width: 100%,
+            contents: "MUFFADAL DAGINAWALA\n204 runs, 12 wickets",
+            subrange[0].fill[0].color: c.colors.cream,
+            subrange[0].font-family: "Barlow Condensed SemiBold",
+            subrange[0].font-size: 18,
+            subrange[0].font-style: "Regular",
+            subrange[0].line-height: 1.5556,
+            subrange[0].range: [0, 19]
           }
         }
 
@@ -169,8 +192,14 @@ export storyBody = frame {
           }
 
           wordsTwo = text : t.body14 {
-            width: 250px,
-            contents: "ABDUL KADER KAPADIA\nCaptain, player of the match in the final"
+            width: 100%,
+            contents: "ABDUL KADER KAPADIA\nCaptain, player of the match in the final",
+            subrange[0].fill[0].color: c.colors.cream,
+            subrange[0].font-family: "Barlow Condensed SemiBold",
+            subrange[0].font-size: 18,
+            subrange[0].font-style: "Regular",
+            subrange[0].line-height: 1.5556,
+            subrange[0].range: [0, 19]
           }
         }
 
@@ -188,7 +217,7 @@ export storyBody = frame {
           }
 
           wordsThree = text : t.body14 {
-            width: 250px,
+            width: 100%,
             contents: "-"
           }
         }
@@ -291,24 +320,18 @@ export storyBody = frame {
         tableOneTitle = text : t.display24 {
           contents: "BEFORE THE FINAL",
           font-size: 20,
+          font-family: "Barlow Condensed SemiBold",
+          line-height: 1.4,
+          letter-spacing: 2.5%,
           fill[0].color: c.colors.gold
         }
 
         rowsOne = frame {
           width: 100%,
-          layout: {stack: {justify-content: .space-between, item-gap: 16px}},
-          children: [matchesOne, outcomesOne],
-
-          matchesOne = text : t.body16 {
-            contents: "Semi-final: Burhani Panthers 72/7\nBurhani Panthers 91/6\nBurhani Jaguars 52/9\nBurhani Warriors 49 all out\nHouston Falcons\nShujaee Texans 84/7\nBurhani Lions 51/8\nHouston Smashers 89/2",
-            line-height: 3
-          }
-
-          outcomesOne = text : t.body16 {
-            contents: "Won by 6 wickets, 73/4\nLost by 3 runs, 88/3\nWon by 31 runs, 83/3\nWon by 9 wickets, 50/1\nWon by forfeit\nTied, 84/4\nWon by 51 runs, 102/2\nWon by 2 runs, 91/5",
-            line-height: 3,
-            align: .right
-          }
+          layout: {stack: {direction: .column}},
+          border: {color: c.colors.line, sides: .top},
+          padding: [1px, 0px, 4px],
+          children: [a, b, d, e, f, g, h, j, k]
         }
 
         squadOne = text : t.body14 {
@@ -326,24 +349,18 @@ export storyBody = frame {
         tableTwoTitle = text : t.display24 {
           contents: "-",
           font-size: 20,
+          font-family: "Barlow Condensed SemiBold",
+          line-height: 1.4,
+          letter-spacing: 2.5%,
           fill[0].color: c.colors.gold
         }
 
         rowsTwo = frame {
           width: 100%,
-          layout: {stack: {justify-content: .space-between, item-gap: 16px}},
-          children: [matchesTwo, outcomesTwo],
-
-          matchesTwo = text : t.body16 {
-            contents: "-",
-            line-height: 3
-          }
-
-          outcomesTwo = text : t.body16 {
-            contents: "-",
-            line-height: 3,
-            align: .right
-          }
+          layout: {stack: {direction: .column}},
+          border: {color: c.colors.line, sides: .top},
+          padding: [1px, 0px, 4px],
+          children: [ka, kb, kd, ke, kf, kg, kh, kj]
         }
 
         squadTwo = text : t.body14 {
@@ -351,6 +368,319 @@ export storyBody = frame {
           contents: "-"
         }
       }
+    }
+  }
+
+  a = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Semi-final: Burhani Panthers 72/7"
+    }
+
+    outcome {
+      contents: "Won by 6 wickets, 73/4"
+    }
+  }
+
+  b = frame : r.resultRow {
+    width: 100%
+  }
+
+  d = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Burhani Jaguars 52/9"
+    }
+
+    outcome {
+      contents: "Won by 31 runs, 83/3"
+    }
+  }
+
+  e = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Burhani Warriors 49 all out"
+    }
+
+    outcome {
+      contents: "Won by 9 wickets, 50/1"
+    }
+  }
+
+  f = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Houston Falcons"
+    }
+
+    outcome {
+      contents: "Won by forfeit"
+    }
+  }
+
+  g = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Shujaee Texans 84/7"
+    }
+
+    outcome {
+      contents: "Tied, 84/4"
+    }
+  }
+
+  h = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Burhani Lions 51/8"
+    }
+
+    outcome {
+      contents: "Won by 51 runs, 102/2"
+    }
+  }
+
+  j = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Houston Smashers 89/2"
+    }
+
+    outcome {
+      contents: "Won by 2 runs, 91/5"
+    }
+  }
+
+  k = frame : r.resultRow {
+    width: 100%,
+    display: .none
+  }
+
+  ka = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Mon: Burhani Lions 96/5"
+    }
+
+    outcome {
+      contents: "Won by 8 runs, 104/3"
+    }
+  }
+
+  kb = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Sun: Houston Smashers 108/2"
+    }
+
+    outcome {
+      contents: "Won by 22 runs, 130/2"
+    }
+  }
+
+  kd = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Sun: Shujaee Texans 141/8"
+    }
+
+    outcome {
+      contents: "Lost by 55 runs, 86/5"
+    }
+  }
+
+  ke = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Sat: Bay Area Kings 129/4"
+    }
+
+    outcome {
+      contents: "Lost by 40 runs, 89/4"
+    }
+  }
+
+  kf = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Sat: Chicago Warriors 75/5"
+    }
+
+    outcome {
+      contents: "Lost by 5 wickets, 73/9"
+    }
+  }
+
+  kg = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Sat: Chicago Tigers 73/5"
+    }
+
+    outcome {
+      contents: "Won by 9 wickets, 74/1"
+    }
+  }
+
+  kh = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Fri: Chicago Panthers 145/3"
+    }
+
+    outcome {
+      contents: "Lost by 25 runs, 120/4"
+    }
+  }
+
+  kj = frame : r.resultRow {
+    width: 100%,
+
+    opponent {
+      contents: "Fri: Chicago Jaguars 88/9"
+    }
+
+    outcome {
+      contents: "Won by 10 wickets, 89/0"
+    }
+  }
+
+  noteGap = frame {
+    width: 1px,
+    height: 12px
+  }
+
+  prizes = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [firstAward, lastAward],
+
+    firstAward = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      border: {color: c.colors.line, sides: .bottom},
+      padding: [12px, 0px, 13px],
+      children: [firstLabel, firstName],
+
+      firstLabel = text : t.eyebrowSmall {
+        contents: "MVP"
+      }
+
+      firstName = text : t.nameSemi20 {
+        contents: "MUFFADAL DAGINAWALA",
+        font-size: 24,
+        line-height: 1.3333
+      }
+    }
+
+    lastAward = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      padding: [12px, 0px],
+      children: [lastLabel, lastName],
+
+      lastLabel = text : t.eyebrowSmall {
+        contents: "BEST BOWLER"
+      }
+
+      lastName = text : t.nameSemi20 {
+        contents: "MUFFADAL DAGINAWALA",
+        font-size: 24,
+        line-height: 1.3333
+      }
+    }
+  }
+
+  leadGap = frame {
+    width: 1px,
+    height: 24px
+  }
+
+  quoteGap = frame {
+    width: 1px,
+    height: 48px
+  }
+
+  byGap = frame {
+    width: 1px,
+    height: 12px
+  }
+
+  noteGapStory = frame {
+    width: 1px,
+    height: 32px,
+    display: .none
+  }
+
+  extraGap = frame {
+    width: 1px,
+    height: 48px,
+    display: .none
+  }
+
+  extraLead = frame {
+    width: 1px,
+    height: 24px,
+    display: .none
+  }
+
+  paragraphs = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    padding-top: 20px,
+    children: [second, third, fourth, fifth, sixth, seventh],
+
+    second = text : t.body18 {
+      width: 100%,
+      contents: "The first day set the tone. They beat Houston Smashers by two runs, beat Burhani Lions by 51, and tied with Shujaee Texans on 84 each. Wins over Burhani Warriors and Burhani Jaguars followed. Burhani Panthers were the only team to beat them, by three runs.",
+      fill[0].color: c.tints.cream-80
+    }
+
+    third = text : t.body18 {
+      width: 100%,
+      contents: "The Panthers came back in the semi-final. This time the Kings held them to 72 for 7 and passed it with five balls left and six wickets in hand.",
+      fill[0].color: c.tints.cream-80
+    }
+
+    fourth = text : t.body18 {
+      width: 100%,
+      contents: "That set up the Lions again in the final, and it was far closer than the first meeting. The Kings managed only 68 for 8 from their ten overs and had to defend it. The captain, Abdul Kader Kapadia, bowled the last over. The Lions finished on 62 for 5, six runs short. Abdul Kader was player of the match, and Bay Area Kings were champions at the first attempt.",
+      fill[0].color: c.tints.cream-80
+    }
+
+    fifth = text : t.body18 {
+      width: 100%,
+      contents: "Muffadal Daginawala was named both MVP and Best Bowler: 204 runs and 12 wickets in eight matches, with a best of 4 for 5.",
+      fill[0].color: c.tints.cream-80
+    }
+
+    sixth = text : t.body18 {
+      width: 100%,
+      display: .none,
+      contents: "",
+      fill[0].color: c.tints.cream-80
+    }
+
+    seventh = text : t.body18 {
+      width: 100%,
+      display: .none,
+      contents: "",
+      fill[0].color: c.tints.cream-80
     }
   }
 }
@@ -361,52 +691,30 @@ export storyBodyMobile = frame : storyBody {
   top: 0px,
   width: 358px,
 
-  results {
-    tables {
-      tableTwo {
-        rowsTwo {
-          outcomesTwo {
-            width: 140px,
-            line-height: 2.9
-          }
-
-          matchesTwo {
-            width: 200px,
-            line-height: 2.9
-          }
-        }
-      }
-
-      tableOne {
-        rowsOne {
-          outcomesOne {
-            width: 140px,
-            line-height: 2.9
-          }
-
-          matchesOne {
-            width: 200px,
-            line-height: 2.9
-          }
-        }
-      }
-
-      layout.stack.direction: .column
-    }
-  }
-
   gallery {
     shots {
       shotThree {
-        width: 100%
+        width: 100%,
+
+        pictureThree {
+          height: 269px
+        }
       }
 
       shotTwo {
-        width: 100%
+        width: 100%,
+
+        pictureTwo {
+          height: 269px
+        }
       }
 
       shotOne {
-        width: 100%
+        width: 100%,
+
+        pictureOne {
+          height: 269px
+        }
       }
 
       layout.stack.direction: .column
@@ -420,19 +728,19 @@ export storyBodyMobile = frame : storyBody {
       awardsCard {
         personThree {
           wordsThree {
-            width: 220px
+            width: 228px
           }
         }
 
         personTwo {
           wordsTwo {
-            width: 220px
+            width: 228px
           }
         }
 
         personOne {
           wordsOne {
-            width: 220px
+            width: 228px
           }
         }
       }
@@ -442,7 +750,14 @@ export storyBodyMobile = frame : storyBody {
       width: 100%
     }
 
-    layout.stack.direction: .column
+    layout.stack.direction: .column,
+    layout.stack.item-gap: 40px
+  }
+
+  results {
+    tables {
+      layout.stack.direction: .column
+    }
   }
 }
 
@@ -455,15 +770,27 @@ export storyBodyTablet = frame : storyBody {
   gallery {
     shots {
       shotThree {
-        width: 376px
+        width: 376px,
+
+        pictureThree {
+          height: 282px
+        }
       }
 
       shotTwo {
-        width: 376px
+        width: 376px,
+
+        pictureTwo {
+          height: 282px
+        }
       }
 
       shotOne {
-        width: 376px
+        width: 376px,
+
+        pictureOne {
+          height: 282px
+        }
       }
 
       layout.stack.wrap: .true,
@@ -476,11 +803,8 @@ export storyBodyTablet = frame : storyBody {
       width: 100%
     }
 
-    story {
-      width: 672px
-    }
-
-    layout.stack.direction: .column
+    layout.stack.direction: .column,
+    layout.stack.item-gap: 40px
   }
 
   results {

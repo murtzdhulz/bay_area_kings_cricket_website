@@ -1,11 +1,10 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 import "src/assets/kings/chicago-2025.webp" as chicago2025Photo
-import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
 import "src/assets/kings/houston-2026.webp" as houston2026Photo
+import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
 import "design/images/stripes-card.svg" as stripes
 
-// A tournament the team has played or plans to play.
 export tournamentCard = frame {
   meta: {code: "src/components/TournamentCard.astro"},
   left: 0px,
@@ -59,10 +58,12 @@ export tournamentCard = frame {
       children: [place, titles],
 
       place = text : t.eyebrowSmall {
+        width: 100%,
         contents: "CHICAGO, IL · AUGUST 2025"
       }
 
       titles = frame {
+        width: 100%,
         layout: {stack: {direction: .column, item-gap: 4px}},
         children: [title, league],
 
@@ -71,6 +72,7 @@ export tournamentCard = frame {
         }
 
         league = text {
+          width: 100%,
           fill: c.tints.cream-70,
           contents: "SAIFEE CRICKET CHAMPIONSHIP · ZEE SIGNS CUP",
           font-size: 18,
@@ -83,10 +85,12 @@ export tournamentCard = frame {
     }
 
     honours = frame {
+      width: 100%,
       layout: {stack: {direction: .column, item-gap: 4px}},
       children: honour,
 
       honour = text : t.body14 {
+        width: 100%,
         contents: "★ Best Bowler · Muffadal Daginawala",
         fill[0].color: c.tints.cream-80,
         subrange[0].fill[0].color: c.colors.gold,
@@ -113,7 +117,6 @@ export tournamentCard = frame {
   }
 }
 
-// The cards below are the tournaments themselves. Change one here and it changes on every page that shows it.
 export chicago2025 = frame : tournamentCard {
   left: 0px,
   top: 640px,
@@ -125,6 +128,7 @@ export chicago2025 = frame : tournamentCard {
   }
 
   mvp = text : t.body14 {
+    width: 100%,
     contents: "★ MVP · Muffadal Daginawala",
     fill[0].color: c.tints.cream-80,
     subrange[0].fill[0].color: c.colors.gold,
@@ -182,15 +186,16 @@ export chicago2026 = frame : tournamentCard {
     badge {
       border[0].color: c.tints.gold-50,
       fill[0].color: rgb(5.8824%, 3.5294%, 1.9608%, 80%),
-      padding-top: 5px,
-      padding-left: 13px,
-      padding-bottom: 5px,
-      padding-right: 13px,
 
       label {
         fill[0].color: c.colors.gold,
         contents: "SEMI-FINALISTS"
       }
+
+      padding-top: 5px,
+      padding-left: 13px,
+      padding-bottom: 5px,
+      padding-right: 13px
     }
   }
 

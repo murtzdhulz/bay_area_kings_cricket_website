@@ -112,7 +112,12 @@ export chicago2025Mobile = frame : chicago2025 {
 
     @with-variant(stats.factMobile)
     captain {
-      border[0].color: .black
+      border[0].color: .black,
+
+      figure {
+        width: 147px,
+        align: .center
+      }
     }
 
     @with-variant(stats.factMobile)
@@ -170,9 +175,7 @@ export chicago2025Tablet = frame : chicago2025 {
   }
 
   @with-variant(recaps.storyBodyTablet)
-  recap {
-    padding-top: 133px
-  }
+  recap {}
 
   storyRow {
     width: 772px,
@@ -192,23 +195,29 @@ export chicago2025Tablet = frame : chicago2025 {
     width: 820px,
 
     captain {
-      width: 205px
+      width: 193px,
+
+      figure {
+        width: 161px,
+        align: .center
+      }
     }
 
     resultFact {
-      width: 205px
+      width: 193px
     }
 
     placeFact {
-      width: 205px
+      width: 193px
     }
 
     dateFact {
-      width: 205px
+      width: 193px
     }
 
-    padding-left: 0px,
-    padding-right: 0px
+    layout.stack.align-items: .stretch,
+    padding-left: 24px,
+    padding-right: 24px
   }
 
   hero {
@@ -225,8 +234,8 @@ export chicago2025Tablet = frame : chicago2025 {
 
     layout.stack.direction: .column,
     padding-left: 24px,
-    layout.stack.align-items: .start,
-    padding-right: 24px
+    padding-right: 24px,
+    layout.stack.align-items: .start
   }
 
   @with-variant(headers.kingsHeaderTablet)

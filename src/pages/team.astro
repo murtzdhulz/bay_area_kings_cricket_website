@@ -57,7 +57,7 @@ const initials = (n: string) =>
   </PageHeader>
 
   <section class="wrap pt-12">
-    <ul class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    <ul data-reveal-items class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
       {
         players.map((p) => (
           <li class="card flex items-center gap-4 p-4" data-player data-name={p.search} data-role={p.role}>

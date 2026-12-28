@@ -9,11 +9,11 @@ import { format, points, rules } from '../../data/rules';
   <PageHeader eyebrow="T10 · Ten overs a side" title="Format & Rules" intro="The tournament format is confirmed. The playing conditions below are still a draft for the organizing committee." />
 
   <section class="wrap pt-14">
-    <h2 class="display text-4xl">Tournament format</h2>
+    <h2 data-reveal class="display text-4xl">Tournament format</h2>
     <ol class="mt-8 grid gap-4 md:grid-cols-3">
       {
         format.map((s) => (
-          <li class="card relative overflow-hidden p-7">
+          <li data-reveal class="card relative overflow-hidden p-7">
             <h3 class="display text-3xl text-gold">{s.title}</h3>
             <p class="mt-3 text-cream/75">{s.body}</p>
           </li>
@@ -24,11 +24,11 @@ import { format, points, rules } from '../../data/rules';
 
   <section class="wrap grid gap-10 pt-16 lg:grid-cols-[1fr_20rem]">
     <div>
-      <h2 class="display text-4xl">Playing conditions</h2>
+      <h2 data-reveal class="display text-4xl">Playing conditions</h2>
       <dl class="mt-6 divide-y divide-line border-y border-line">
         {
           rules.map((r) => (
-            <div class="grid gap-1 py-5 sm:grid-cols-[10rem_1fr]">
+            <div data-reveal class="grid gap-1 py-5 sm:grid-cols-[10rem_1fr]">
               <dt class="font-display text-lg font-bold tracking-wider text-gold uppercase">{r.title}</dt>
               <dd class="text-cream/80">{r.body}</dd>
             </div>
@@ -36,7 +36,7 @@ import { format, points, rules } from '../../data/rules';
         }
       </dl>
     </div>
-    <aside class="card h-fit p-6">
+    <aside data-reveal class="card h-fit p-6">
       <h2 class="display text-3xl">Points</h2>
       <table class="mt-4 w-full">
         <tbody>

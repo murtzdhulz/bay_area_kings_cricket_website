@@ -11,6 +11,7 @@ import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as tournaments
 import "design/components/Chip.elyx" as chips
+import "design/screens/support.elyx" as supportScreen
 
 @variants(kingsHomeMobile, kingsHomeTablet)
 export kingsHome = frame {
@@ -86,7 +87,7 @@ export kingsHome = frame {
 
       body = text : t.body18 {
         width: 576px,
-        contents: "From a handful of friends to over 25 players in San Jose and Fremont.",
+        contents: "Dawoodi Bohra cricket in San Jose and Fremont, California.",
         fill[0].color: c.tints.cream-80
       }
 
@@ -186,7 +187,23 @@ export kingsHome = frame {
     padding: [64px, 0px, 0px],
     children: banner,
 
-    banner = frame : banners.calcupBanner {}
+    banner = frame : banners.calcupBanner {
+      copy {
+        actions {
+          exploreButton {
+            display: .none
+          }
+
+          teamsButton {
+            display: .none
+          }
+
+          explorePrimary {
+            display: .visible
+          }
+        }
+      }
+    }
   }
 
   record = frame {
@@ -215,31 +232,42 @@ export kingsHome = frame {
     grid = frame {
       width: 100%,
       layout: {
-        grid: {
-          columns: [1fr, 1fr, 1fr],
-          column-gap: 20px,
-          justify-items: .stretch,
-          align-items: .stretch
-        }
+        grid: {columns: [1fr, 1fr], column-gap: 24px, justify-items: .stretch}
       },
-      children: [first, second, third],
+      children: [first, second, third, previousResults],
 
       first = frame : tournaments.chicago2026 {
-        width: .auto
+        width: .auto,
+        height: .auto,
+
+        body {
+          height: .auto,
+
+          summary {
+            height: .auto
+          }
+        }
+
+        photo {
+          height: 336px
+        }
       }
 
       second = frame : tournaments.houston2026 {
-        width: .auto
+        width: .auto,
+        display: .none
       }
 
       third = frame : tournaments.chicago2025 {
-        width: .auto
+        width: .auto,
+        display: .none
       }
     }
   }
 
   practice = frame {
     width: 1440px,
+    display: .none,
     layout: {stack: {align-items: .center, item-gap: 40px}},
     fill: rgb(10.9804%, 6.6667%, 3.9216%, 40%),
     border: {color: c.colors.line, sides: [.top, .bottom]},
@@ -298,7 +326,7 @@ export kingsHome = frame {
   calendar = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 32px}},
-    padding: [80px, 0px],
+    padding: [0px, 0px, 80px],
     children: [heading, list],
 
     heading = frame : headings.sectionHeading {
@@ -320,6 +348,7 @@ export kingsHome = frame {
 
       march = frame {
         width: 100%,
+        display: .none,
         layout: {stack: {align-items: .center, item-gap: 24px}},
         border: {color: c.colors.line, sides: .bottom},
         padding: [20px, 0px, 21px],
@@ -434,27 +463,15 @@ export kingsHome = frame {
 
     support = frame {
       width: 1104px,
-      layout: {stack: {justify-content: .space-between, align-items: .center}},
-      fill: [
-        {
-          linear-gradient: {
-            angle: 180deg,
-            stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
-          }
-        },
-        {
-          radial-gradient: {
-            at: point(50%, 0%),
-            angle: 180deg,
-            radius: [60%, 281%],
-            stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
-          }
+      layout: {
+        stack: {
+          justify-content: .space-between,
+          align-items: .center,
+          item-gap: 24px
         }
-      ],
-      border: c.colors.line,
-      corner-radius: 16px,
-      overflow: .clip,
-      padding: 49px,
+      },
+      border: {color: c.colors.line, sides: .top},
+      padding: [33px, 0px, 0px],
       children: [copy, waysButton],
 
       copy = frame {
@@ -468,17 +485,20 @@ export kingsHome = frame {
           }
 
           title {
-            contents: "SUPPORT THE TEAM"
+            contents: "SUPPORT THE TEAM",
+            font-size: 36
           }
         }
 
         body = text : t.body16 {
           width: 512px,
-          contents: "Funding support helps with regular practice, player development, equipment and tournament travel."
+          contents: "Your contribution helps pay for practice, equipment and tournament travel."
         }
       }
 
       waysButton = frame : buttons.button {
+        connections[0].target: supportScreen.support,
+
         label {
           contents: "WAYS TO SUPPORT"
         }
@@ -508,6 +528,65 @@ export kingsHome = frame {
       }
     }
   }
+
+  previousResults = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    border: {color: c.colors.line, sides: .top},
+    children: [houston, chicago],
+
+    houston = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      border: {color: c.colors.line, sides: .bottom},
+      padding: [16px, 0px, 17px],
+      children: [houstonCopy, houstonArrow],
+
+      houstonCopy = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [houstonTitle, houstonResult],
+
+        houstonTitle = text : t.name24 {
+          contents: "HOUSTON 2026"
+        }
+
+        houstonResult = text : t.body14 {
+          contents: "Champions · as Taheri Royals"
+        }
+      }
+
+      houstonArrow = text : t.textLink {
+        contents: "READ STORY →",
+        letter-spacing: 10%
+      }
+    }
+
+    chicago = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      border: {color: c.colors.line, sides: .bottom},
+      padding: [16px, 0px, 17px],
+      children: [chicagoCopy, chicagoArrow],
+
+      chicagoCopy = frame {
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [chicagoTitle, chicagoResult],
+
+        chicagoTitle = text : t.name24 {
+          contents: "CHICAGO 2025"
+        }
+
+        chicagoResult = text : t.body14 {
+          contents: "Champions"
+        }
+      }
+
+      chicagoArrow = text : t.textLink {
+        contents: "READ STORY →",
+        letter-spacing: 10%
+      }
+    }
+  }
 }
 
 // The Kings home on phones.
@@ -522,12 +601,11 @@ export kingsHomeMobile = frame : kingsHome {
 
   supportWrap {
     support {
-      fill[1].radial-gradient.ellipse-scale: 0.8833,
-      width: 358px,
-
       waysButton {
-        width: 100%
+        connections[0].target: supportScreen.supportMobile
       }
+
+      width: 358px,
 
       copy {
         width: 100%,
@@ -546,11 +624,6 @@ export kingsHomeMobile = frame : kingsHome {
       }
 
       layout.stack.direction: .column,
-      layout.stack.item-gap: 32px,
-      padding-top: 33px,
-      padding-left: 33px,
-      padding-bottom: 33px,
-      padding-right: 33px,
       layout.stack.justify-content: .start,
       layout.stack.align-items: .start
     }
@@ -607,6 +680,9 @@ export kingsHomeMobile = frame : kingsHome {
         width: 100%
       }
     }
+
+    layout.stack.item-gap: 24px,
+    padding-bottom: 56px
   }
 
   practice {
@@ -643,10 +719,30 @@ export kingsHomeMobile = frame : kingsHome {
     width: 358px,
 
     grid {
+      third {
+        photo {
+          height: 223px
+        }
+      }
+
+      second {
+        photo {
+          height: 223px
+        }
+      }
+
+      first {
+        photo {
+          height: 223px
+        }
+      }
+
       layout.grid.columns: 1fr,
-      layout.grid.row-gap: 20px,
+      layout.grid.row-gap: 24px,
       layout.grid.column-gap: 0
     }
+
+    layout.stack.item-gap: 24px,
 
     @with-variant(headings.headingRowMobile)
     heading {}
@@ -731,7 +827,7 @@ export kingsHomeMobile = frame : kingsHome {
 
 @context(media="tablet")
 export kingsHomeTablet = frame : kingsHome {
-  left: 3520px,
+  left: 2470px,
   top: 0px,
   width: 820px,
 
@@ -740,6 +836,10 @@ export kingsHomeTablet = frame : kingsHome {
 
   supportWrap {
     support {
+      waysButton {
+        connections[0].target: supportScreen.supportTablet
+      }
+
       width: 772px
     }
   }
@@ -774,31 +874,31 @@ export kingsHomeTablet = frame : kingsHome {
     heading {
       width: 100%
     }
+
+    grid {
+      third {
+        photo {
+          height: 151px
+        }
+      }
+
+      second {
+        photo {
+          height: 151px
+        }
+      }
+
+      first {
+        photo {
+          height: 233px
+        }
+      }
+    }
   }
 
   bannerWrap {
-    @with-variant(banners.calcupBannerMobile)
-    banner {
-      width: 772px,
-
-      copy {
-        titles {
-          title {
-            font-size: 60
-          }
-        }
-
-        actions {
-          layout.stack.direction: .row
-        }
-      }
-
-      year {
-        font-size: 208
-      }
-
-      padding-bottom: 96px
-    }
+    @with-variant(banners.calcupBannerTablet)
+    banner {}
   }
 
   hero {

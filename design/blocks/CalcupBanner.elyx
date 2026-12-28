@@ -7,7 +7,7 @@ import "src/assets/brand/nacl-sports-center.png" as naclLogo
 import "design/components/Countdown.elyx" as timer
 
 // Invites Kings visitors to CalCup 2027. On the Kings home and Tournaments pages.
-@variants(calcupBannerMobile)
+@variants(calcupBannerMobile, calcupBannerTablet)
 export calcupBanner = frame {
   meta: {code: "src/components/CalcupBanner.astro"},
   left: 0px,
@@ -100,7 +100,7 @@ export calcupBanner = frame {
     actions = frame {
       layout: {stack: {direction: .column, item-gap: 12px}},
       padding: [8px, 0px, 0px],
-      children: [teamsButton, exploreButton],
+      children: [teamsButton, exploreButton, explorePrimary],
 
       teamsButton = frame : buttons.button {
         label {
@@ -161,6 +161,14 @@ export calcupBanner = frame {
       }
     }
   }
+
+  explorePrimary = frame : buttons.button {
+    display: .none,
+
+    label {
+      contents: "EXPLORE CALCUP"
+    }
+  }
 }
 
 @context(media="mobile")
@@ -197,5 +205,24 @@ export calcupBannerMobile = frame : calcupBanner {
 
   year {
     font-size: 144
+  }
+}
+
+@context(media="tablet")
+export calcupBannerTablet = frame : calcupBanner {
+  left: 1850px,
+  top: 0px,
+  width: 772px,
+  fill[1].radial-gradient.ellipse-scale: 0.8,
+  layout.stack.direction: .column,
+
+  copy {
+    body {
+      width: 512px
+    }
+
+    actions {
+      layout.stack.direction: .row
+    }
   }
 }

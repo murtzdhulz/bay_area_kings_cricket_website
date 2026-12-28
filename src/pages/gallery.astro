@@ -12,7 +12,7 @@ const items = await Promise.all(gallery.map(async (g) => ({ ...g, full: (await g
   <PageHeader title="Gallery" />
 
   <section class="wrap pt-12">
-    <div class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+    <div data-reveal-items class="columns-1 gap-4 sm:columns-2 lg:columns-3">
       {
         items.map((g) => (
           <button

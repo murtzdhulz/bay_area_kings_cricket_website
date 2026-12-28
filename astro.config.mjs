@@ -6,6 +6,10 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   site: 'https://bayareakings.anjuman-e-jamali.com',
   trailingSlash: 'always',
+  // Keep old registration links working without a separate Registration page.
+  redirects: {
+    '/calcup/register/': '/calcup/teams/',
+  },
   vite: {
     plugins: [tailwindcss()],
   },

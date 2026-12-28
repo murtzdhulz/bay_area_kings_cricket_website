@@ -101,7 +101,7 @@ for (const [device, file] of [['desktop', 'design/site-overview.elyx'], ['tablet
 return [`${pages.length} screens, ${texts} texts compared`, ...out].join('\n');
 ```
 
-Expect 66 screens: 22 pages at three widths, more once pages are added. Fewer means something was missed.
+Expect 63 screens: 21 pages at three widths. Redirect-only routes are not screens. Update the expected count when pages are added or removed.
 
 ## 4. Compare the pictures
 

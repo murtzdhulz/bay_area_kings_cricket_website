@@ -51,12 +51,6 @@ export const calcup = {
   // CalCup's own Instagram account (run by Mustafa Motiwala). Linked from the CalCup home and the footer.
   instagram: { handle: '@bayareacalcup', url: 'https://www.instagram.com/bayareacalcup/' },
 
-  // Registration closed once the squads were finalized (November 2026).
-  registration: {
-    open: false,
-    closedNote: 'Registration is closed. All six squads are final.',
-  },
-
   // The CalCup soundtrack (the Team Hero score). The player is on every page of the site and starts by itself
   // (see Soundtrack.astro).
   soundtrack: {

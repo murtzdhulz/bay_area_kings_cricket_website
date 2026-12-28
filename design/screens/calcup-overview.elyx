@@ -12,11 +12,12 @@ import "src/assets/brand/nacl-sports-center.png" as naclLogo
 import "design/components/Stat.elyx" as stats
 import "design/components/SectionHeading.elyx" as headings
 import "design/components/Countdown.elyx" as timer
-import "design/components/StepCard.elyx" as steps
 import "design/components/TeamSide.elyx" as sides
 import "design/components/ScheduleSlot.elyx" as slots
+import "design/components/StepCard.elyx" as steps
 import "design/components/TeamTile.elyx" as tiles
 import "design/components/PartnerCard.elyx" as partners
+import "design/screens/calcup-info.elyx" as infoScreen
 
 @variants(calcupOverviewMobile, calcupOverviewTablet)
 export calcupOverview = frame {
@@ -496,27 +497,15 @@ export calcupOverview = frame {
 
   venue = frame {
     width: 1104px,
-    layout: {stack: {justify-content: .space-between, align-items: .center}},
-    fill: [
-      {
-        linear-gradient: {
-          angle: 180deg,
-          stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
-        }
-      },
-      {
-        radial-gradient: {
-          at: point(50%, 0%),
-          angle: 180deg,
-          radius: [60%, 206%],
-          stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
-        }
+    layout: {
+      stack: {
+        justify-content: .space-between,
+        align-items: .center,
+        item-gap: 32px
       }
-    ],
-    border: c.colors.line,
-    corner-radius: 16px,
-    overflow: .clip,
-    padding: 49px,
+    },
+    border: {color: c.colors.line, sides: .top},
+    padding: [33px, 0px, 0px],
     children: [copy, actions],
 
     copy = frame {
@@ -546,24 +535,12 @@ export calcupOverview = frame {
     }
 
     actions = frame {
-      layout: {stack: {direction: .column, align-items: .end, item-gap: 12px}},
-      children: [directions, info, squads],
+      layout: {stack: {direction: .column, align-items: .end, item-gap: 4px}},
+      children: [directions, faqLink],
 
-      directions = frame : buttons.ghost {
+      directions = frame : buttons.button {
         label {
           contents: "GET DIRECTIONS"
-        }
-      }
-
-      info = frame : buttons.ghost {
-        label {
-          contents: "VENUE & FAQ"
-        }
-      }
-
-      squads = frame : buttons.button {
-        label {
-          contents: "MEET THE SQUADS"
         }
       }
     }
@@ -661,6 +638,8 @@ export calcupOverview = frame {
     padding-bottom: 0px,
 
     rail {
+      padding-bottom: 0px,
+
       matches {
         second {
           teams {
@@ -716,6 +695,17 @@ export calcupOverview = frame {
     width: 100%,
     contents: "Six teams play a league over two days. The top three reach the knockouts."
   }
+
+  faqLink = frame {
+    layout: {stack: {align-items: .center}},
+    padding: [10px, 0px],
+    connections: {target: infoScreen.calcupInfo},
+    children: label,
+
+    label = text : t.textLink {
+      contents: "VENUE & FAQ →"
+    }
+  }
 }
 
 // The CalCup home on phones.
@@ -746,24 +736,15 @@ export calcupOverviewMobile = frame : calcupOverview {
   }
 
   venue {
-    fill[1].radial-gradient.ellipse-scale: 0.6167,
-    width: 358px,
-
     actions {
-      width: 100%,
-
-      squads {
-        width: 100%
+      faqLink {
+        connections[0].target: infoScreen.calcupInfoMobile
       }
 
-      info {
-        width: 100%
-      }
-
-      directions {
-        width: 100%
-      }
+      layout.stack.align-items: .start
     }
+
+    width: 358px,
 
     copy {
       width: 100%,
@@ -771,14 +752,17 @@ export calcupOverviewMobile = frame : calcupOverview {
       body {
         width: 100%
       }
+
+      address {
+        width: 100%
+      }
+
+      title {
+        font-size: 36
+      }
     }
 
     layout.stack.direction: .column,
-    layout.stack.item-gap: 32px,
-    padding-top: 33px,
-    padding-left: 33px,
-    padding-bottom: 33px,
-    padding-right: 33px,
     layout.stack.justify-content: .start,
     layout.stack.align-items: .start
   }
@@ -974,31 +958,13 @@ export calcupOverviewTablet = frame : calcupOverview {
   @with-variant(footers.siteFooterTablet)
   footer {}
 
-  thanks {
-    width: 772px,
-
-    grid {
-      width: 772px,
-
-      nacl {
-        width: 772px,
-        height: 335px
-      }
-
-      phizenix {
-        width: 772px,
-        height: 374px
-      }
-
-      layout.stack.direction: .column
-    }
-
-    heading {
-      width: 100%
-    }
-  }
-
   venue {
+    actions {
+      faqLink {
+        connections[0].target: infoScreen.calcupInfoTablet
+      }
+    }
+
     width: 772px,
 
     copy {
@@ -1007,6 +973,30 @@ export calcupOverviewTablet = frame : calcupOverview {
       body {
         width: 100%
       }
+    }
+  }
+
+  thanks {
+    width: 772px,
+
+    grid {
+      width: 772px,
+
+      nacl {
+        width: 772px,
+        height: 352px
+      }
+
+      phizenix {
+        width: 772px,
+        height: 392px
+      }
+
+      layout.stack.direction: .column
+    }
+
+    heading {
+      width: 100%
     }
   }
 

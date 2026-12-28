@@ -1,0 +1,47 @@
+import "design/screens/journey.elyx" as journeys
+
+before = frame : journeys.journeyMobile {
+  left: 0px,
+  top: 0px,
+
+  timeline {
+    hosting {
+      copy {
+        body {
+          contents: "After travelling to play, we’re bringing a tournament home. Four Bay Area teams and two from Southern California meet here for CalCup."
+        }
+      }
+    }
+
+    today {
+      copy {
+        title {
+          contents: "25+ PLAYERS AND GROWING"
+        }
+      }
+    }
+  }
+
+  pageHeader {
+    copy {
+      titles {
+        title {
+          contents: "FROM A HANDFUL TO A HOME TEAM"
+        }
+      }
+    }
+  }
+
+  thanksWrap {
+    padding-bottom: 80px
+  }
+
+  storyWrap {
+    display: .visible
+  }
+}
+
+approved = frame : journeys.journeyMobile {
+  left: 510px,
+  top: 0px
+}
