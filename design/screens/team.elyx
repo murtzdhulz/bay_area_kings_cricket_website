@@ -529,7 +529,7 @@ export team = frame {
             }
 
             name {
-              contents: "MUFFADAL LAKADAWALA"
+              contents: "MUFFADAL LAKDAWALA"
             }
           }
         }

@@ -121,7 +121,7 @@ export valkyriesHero = frame : teamHero {
     tags {
       captain {
         label {
-          contents: "CAPTAIN · MUFFADAL LAKADAWALA"
+          contents: "CAPTAIN · MUFFADAL LAKDAWALA"
         }
       }
     }
