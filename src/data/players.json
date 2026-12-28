@@ -9,7 +9,7 @@
     {"name": "Asif Garhi", "role": "Batsman", "photo": "asif-garhi.webp"},
     {"name": "Aziz Khilawala", "role": "All-rounder", "calcup": "Aziz Khilawala"},
     {"name": "Haider Raja", "role": "Batsman", "calcup": "Haider Raja"},
-    {"name": "Hakim Neemuchwala", "role": "Batsman"},
+    {"name": "Hakim Neemuchwala", "role": "Wicket-keeper", "batting": "Right-hand bat"},
     {"name": "Hatim Kapda", "role": "Bowler", "calcup": "Hatim Kapdawala"},
     {"name": "Hatim Mallu", "role": "Batsman", "calcup": "Hatim Mallu"},
     {"name": "Husain Ali Ratlamwala", "role": "Bowler", "calcup": "Hussain Ali"},
