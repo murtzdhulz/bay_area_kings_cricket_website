@@ -1,12 +1,12 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "src/assets/kings/logo.png" as kingsLogo
 import "design/blocks/Footer.elyx" as footers
 import "design/components/Stat.elyx" as stats
+import "design/components/SectionHeading.elyx" as headings
 import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as tournaments
@@ -670,7 +670,7 @@ export kingsHomeMobile = frame : kingsHome {
     @with-variant(stats.statMobile)
     played {
       border[0].color: .black,
-      width: 178px
+      width: 357px
     }
 
     @with-variant(stats.statMobile)

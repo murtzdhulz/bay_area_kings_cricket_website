@@ -1,8 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
 import "design/images/play.svg" as playIcon
@@ -11,12 +10,13 @@ import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
 import "src/assets/brand/phizenix.png" as phizenixLogo
 import "src/assets/brand/nacl-sports-center.png" as naclLogo
 import "design/components/Stat.elyx" as stats
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/Countdown.elyx" as timer
 import "design/components/StepCard.elyx" as steps
 import "design/components/TeamSide.elyx" as sides
+import "design/components/ScheduleSlot.elyx" as slots
 import "design/components/TeamTile.elyx" as tiles
 import "design/components/PartnerCard.elyx" as partners
-import "design/components/ScheduleSlot.elyx" as slots
 
 @variants(calcupOverviewMobile, calcupOverviewTablet)
 export calcupOverview = frame {
@@ -853,7 +853,7 @@ export calcupOverviewMobile = frame : calcupOverview {
     @with-variant(stats.statMobile)
     days {
       border[0].color: .black,
-      width: 178px
+      width: 357px
     }
 
     @with-variant(stats.statMobile)
