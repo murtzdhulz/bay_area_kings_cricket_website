@@ -309,7 +309,7 @@ export calcupInfoMobile = frame : calcupInfo {
 
 @context(media="tablet")
 export calcupInfoTablet = frame : calcupInfo {
-  left: 3520px,
+  left: 2470px,
   top: 0px,
   width: 820px,
 

@@ -413,8 +413,8 @@ export calcupPartnersMobile = frame : calcupPartners {
 
 @context(media="tablet")
 export calcupPartnersTablet = frame : calcupPartners {
-  left: 3520px,
-  top: 0px,
+  left: 2470px,
+  top: 36px,
   width: 820px,
 
   @with-variant(footers.siteFooterTablet)
