@@ -1351,6 +1351,10 @@ export calcupScheduleTablet = frame : calcupSchedule {
 
         rail {
           matches {
+            freeGround {
+              height: 168px
+            }
+
             layout.grid.columns: [1fr, 1fr],
             layout.grid.column-gap: 16px
           }
