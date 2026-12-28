@@ -4,11 +4,12 @@
   "retrieved": "2026-10-05",
   "players": [
     {"name": "Abdul Kadir Kapadia", "role": "Bowler", "calcup": "Abdul Kader Kapadia"},
+    {"name": "Abdullah Abbasi", "role": "All-rounder", "batting": "Right-hand bat", "bowling": "Right-arm fast", "photo": "abdullah-abbasi.webp"},
     {"name": "Adnan Plumber", "role": "Batsman", "calcup": "Adnan Plumber"},
     {"name": "Asif Garhi", "role": "Batsman", "photo": "asif-garhi.webp"},
     {"name": "Aziz Khilawala", "role": "All-rounder", "calcup": "Aziz Khilawala"},
     {"name": "Haider Raja", "role": "Batsman", "calcup": "Haider Raja"},
-    {"name": "Hakim Neemuchwala", "role": "Batsman"},
+    {"name": "Hakim Neemuchwala", "role": "Wicket-keeper", "batting": "Right-hand bat"},
     {"name": "Hatim Kapda", "role": "Bowler", "calcup": "Hatim Kapdawala"},
     {"name": "Hatim Mallu", "role": "Batsman", "calcup": "Hatim Mallu"},
     {"name": "Husain Ali Ratlamwala", "role": "Bowler", "calcup": "Hussain Ali"},
@@ -24,10 +25,14 @@
     {"name": "Muffadal Daginawala", "role": "All-rounder", "calcup": "Muffadal Daginawala"},
     {"name": "Muffadal Lakadawala", "role": "Bowler", "calcup": "Muffadal Lakadawala"},
     {"name": "Murtaza Chunnia", "role": "Batsman", "calcup": "Murtaza Chunia"},
+    {"name": "Murtaza Dhuliawala", "role": "Batsman", "calcup": "Murtaza Dhuliawala"},
     {"name": "Murtaza Partapurwala", "role": "Batsman", "calcup": "Murtaza Partapurwala"},
+    {"name": "Murtaza Pitalwala", "role": "All-rounder", "calcup": "Murtaza Pitalwala"},
     {"name": "Mustafa Motiwala", "role": "Batsman", "calcup": "Mustafa Motiwala"},
     {"name": "Mustafa Painter", "role": "Bowler", "calcup": "Mustafa Painter"},
     {"name": "Mustansir Lokhandwala", "role": "Bowler", "calcup": "Mustansir Lokhandwala"},
-    {"name": "Raj Makda", "role": "Bowler", "calcup": "Raj Makda"}
+    {"name": "Raj Makda", "role": "Bowler", "calcup": "Raj Makda"},
+    {"name": "Saifuddin Chunia", "role": "All-rounder", "calcup": "Saifuddin Chunia"},
+    {"name": "Tahir Kanch", "role": "All-rounder", "calcup": "Tahir Kanch"}
   ]
 }

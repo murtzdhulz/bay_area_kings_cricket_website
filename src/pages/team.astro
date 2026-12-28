@@ -10,7 +10,7 @@ import { getTeams } from '../lib/teams';
 const roleLabel = (role: string) => (role === 'Batsman' ? 'Batter' : role);
 // Players in a CalCup squad (`calcup` in players.json is their name there) show the photo and details from
 // src/content/teams, so both sites agree. Jersey numbers are left out: they belong to the CalCup teams. The rest show
-// their CricTrack name and role, with the `photo` in players.json (a file in src/assets/kings/players/) or initials.
+// their name and role from players.json (plus `batting` and `bowling` if set), with the `photo` in players.json (a file in src/assets/kings/players/) or initials.
 const kingsPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/kings/players/*.webp', { eager: true });
 const squads = (await getTeams()).flatMap((t) => t.data.players);
 const players = roster.players.map((p) => {
@@ -23,7 +23,7 @@ const players = roster.players.map((p) => {
     name: calcup?.name ?? p.name,
     role,
     photo: calcup?.photo ?? kingsPhoto,
-    details: [role, calcup?.batting, calcup?.bowling].filter(Boolean).join(' · '),
+    details: [role, calcup?.batting ?? p.batting, calcup?.bowling ?? p.bowling].filter(Boolean).join(' · '),
     // Search finds a player by either spelling.
     search: `${calcup?.name ?? ''} ${p.name}`.toLowerCase(),
   };
