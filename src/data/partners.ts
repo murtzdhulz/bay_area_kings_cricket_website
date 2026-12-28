@@ -45,9 +45,7 @@ export const partners = [
     company: 'NACL',
     logo: naclLogo,
     // The round NACL Sports Center badge: the only NACL logo used on the site, at the size given, never recolored.
-    // Phones get a bigger badge, with `logoName` in text beside it, because its lettering is too small to read there.
-    logoClass: 'h-20 w-auto sm:h-14',
-    logoName: 'NACL Sports Center',
+    logoClass: 'h-14 w-auto',
     about:
       'What began as pandemic-era pickup cricket organized by Reza in 2020 with just six teams has grown into a thriving league of nearly 50 teams. Located at 1111 Felipe Avenue in San Jose, the 6,000-square-foot NACL Sports Center features three cricket lanes built for training sessions and box tournaments.',
     website: 'https://naclsportscenter.com/',
