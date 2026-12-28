@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import { calcupUrl, url } from '../lib/url';
+
+// GitHub Pages serves this page for any address that does not exist.
+// "Lost ball" is the cricket call for a ball nobody can find: the zero is the ball, sitting in the long grass.
+
+// Grass blades. The same seed every time, so each build draws the same grass.
+let seed = 53;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const blades = (count: number, height: number, width: number) =>
+  Array.from({ length: count }, (_, i) => {
+    const x = -1000 + (3000 * (i + random())) / count;
+    const h = height * (0.45 + 0.55 * random());
+    const lean = (random() - 0.5) * h * 0.7;
+    const w = width * (0.7 + 0.6 * random());
+    const n = (v: number) => v.toFixed(1);
+    return `M${n(x - w)} 470Q${n(x + lean * 0.15 - w * 0.6)} ${n(470 - h * 0.6)} ${n(x + lean)} ${n(470 - h)}Q${n(x + lean * 0.15 + w * 0.6)} ${n(470 - h * 0.6)} ${n(x + w)} 470Z`;
+  }).join('');
+const back = blades(330, 120, 6);
+const front = blades(300, 105, 7);
+---
+
+<Base title="Page not found" description="This page could not be found.">
+  <section class="glow relative flex h-full flex-col overflow-hidden">
+    <div class="hero-flood pointer-events-none absolute inset-0" aria-hidden="true"></div>
+    <div class="wrap relative pt-12 sm:pt-14">
+      <svg viewBox="0 0 1000 460" class="mx-auto block w-full max-w-3xl overflow-visible" role="img" aria-label="404">
+        <defs>
+          <linearGradient id="nf-gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f7e7bf" />
+            <stop offset="0.45" stop-color="#ddb96f" />
+            <stop offset="1" stop-color="#9c7130" />
+          </linearGradient>
+          <radialGradient id="nf-leather" cx="0.36" cy="0.28" r="0.8">
+            <stop offset="0" stop-color="#d4483a" />
+            <stop offset="0.45" stop-color="#9f231d" />
+            <stop offset="1" stop-color="#3d0a09" />
+          </radialGradient>
+          <linearGradient id="nf-back" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="0" y2="462">
+            <stop offset="0" stop-color="#7d5a28" />
+            <stop offset="1" stop-color="#24160c" />
+          </linearGradient>
+          <linearGradient id="nf-front" gradientUnits="userSpaceOnUse" x1="0" y1="365" x2="0" y2="458">
+            <stop offset="0" stop-color="#9c7130" />
+            <stop offset="0.5" stop-color="#4a3118" />
+            <stop offset="1" stop-color="#0f0905" />
+          </linearGradient>
+          <clipPath id="nf-ball"><circle cx="500" cy="235" r="176" /></clipPath>
+        </defs>
+
+        <path d={back} fill="url(#nf-back)" />
+        <g class="font-display font-extrabold" font-size="530" fill="url(#nf-gold)">
+          <text x="304" y="411" text-anchor="end">4</text>
+          <text x="696" y="411">4</text>
+        </g>
+
+        <g class="nf-travel">
+          <g class="nf-bounce">
+            <circle cx="500" cy="235" r="176" fill="url(#nf-leather)" />
+            <g clip-path="url(#nf-ball)">
+              <g class="nf-spin" fill="none" stroke="#f0dcb4" stroke-linecap="round">
+                <g transform="rotate(24 500 235)">
+                  <path d="M500 55Q452 235 500 415" stroke-width="5" opacity="0.75" />
+                  <path d="M482 55Q434 235 482 415" stroke-width="13" stroke-dasharray="4 13" stroke-linecap="butt" />
+                  <path d="M518 55Q470 235 518 415" stroke-width="13" stroke-dasharray="4 13" stroke-linecap="butt" />
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <path class="nf-sway" d={front} fill="url(#nf-front)" />
+      </svg>
+    </div>
+
+    <div class="relative flex-1 bg-ink">
+      <div class="wrap pt-6 pb-24 text-center sm:pt-8">
+        <h1 class="display text-6xl sm:text-7xl">Lost ball</h1>
+        <p class="mx-auto mt-4 max-w-md text-lg text-cream/80">
+          We can't find that page. The link may be old, or the address may have a typo.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={url('')} class="btn-gold">Back to home</a>
+          <a href={calcupUrl()} class="btn-ghost">CalCup 2027</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The ball is hit in from the left, bounces twice and rolls to rest as the zero. */
+  @media (prefers-reduced-motion: no-preference) {
+    .nf-travel { animation: nf-travel 1.7s cubic-bezier(0.25, 0.6, 0.4, 1) both 0.3s; }
+    .nf-bounce { animation: nf-bounce 1.7s both 0.3s; }
+    .nf-spin { transform-origin: 500px 235px; animation: nf-spin 1.7s cubic-bezier(0.25, 0.6, 0.4, 1) both 0.3s; }
+    .nf-sway { transform-origin: 500px 470px; animation: nf-sway 1.6s ease-out 1.1s; }
+  }
+  @keyframes nf-travel { from { transform: translateX(-1300px); } }
+  @keyframes nf-spin { from { transform: rotate(-420deg); } }
+  @keyframes nf-bounce {
+    0% { transform: translateY(-420px); animation-timing-function: ease-in; }
+    32% { transform: none; animation-timing-function: ease-out; }
+    48% { transform: translateY(-120px); animation-timing-function: ease-in; }
+    64% { transform: none; animation-timing-function: ease-out; }
+    73% { transform: translateY(-28px); animation-timing-function: ease-in; }
+    82%, 100% { transform: none; }
+  }
+  @keyframes nf-sway {
+    25% { transform: skewX(-5deg); }
+    55% { transform: skewX(3deg); }
+    80% { transform: skewX(-1deg); }
+  }
+</style>
