@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CalcupBanner from '../components/CalcupBanner.astro';
 import TournamentCard from '../components/TournamentCard.astro';
-import heroPhoto from '../assets/kings/chicago-2025.webp';
+import logo from '../assets/kings/logo.png';
 import chicagoNight from '../assets/kings/chicago-night.webp';
 import houstonLift from '../assets/kings/houston-2026-lift.webp';
 import players from '../data/players.json';
@@ -21,7 +21,7 @@ const facts = [
   { value: String(past.length), label: 'Tournaments' },
 ];
 
-// Action shots for the smaller tournament cards, so they don't repeat the hero photo. Others use their main photo.
+// Action shots for the smaller tournament cards. Any other tournament uses its main photo.
 const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
   'chicago-2025': { src: chicagoNight, alt: 'Bay Area Kings players celebrating under a floodlight' },
   'houston-2026': { src: houstonLift, alt: 'Players in blue lifting Murtaza Chunia, who holds up a bat' },
@@ -29,32 +29,22 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
 ---
 
 <Base>
-  <!-- Hero: the photo sits beside the words on wide screens and above them on small ones, so no text covers a face -->
+  <!-- Hero -->
   <section class="glow relative overflow-hidden border-b border-line">
-    <figure class="hero-photo relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[60%]">
-      <Image
-        src={heroPhoto}
-        alt="Bay Area Kings players cheering around three trophies after winning in Chicago"
-        widths={[480, 800, 1200, 1800]}
-        sizes="(min-width: 1024px) 60vw, 100vw"
-        class="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-auto lg:h-full"
-        loading="eager"
-        fetchpriority="high"
-      />
-    </figure>
-    <div data-reveal class="wrap relative pt-2 pb-12 sm:pb-16 lg:flex lg:min-h-[min(45vw,42rem)] lg:items-center lg:py-10">
-      <div class="lg:w-[42%]">
-        <h1 class="display text-6xl sm:text-7xl lg:text-6xl xl:text-[5rem]">
+    <div data-reveal class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
+      <div>
+        <h1 class="display text-6xl sm:text-7xl lg:text-8xl">
           A small group became a <span class="text-gold">cricket community.</span>
         </h1>
-        <p class="mt-5 max-w-xl text-lg text-balance text-cream/80 lg:max-w-sm">
-          Dawoodi Bohra cricket in San&nbsp;Jose and Fremont, California.
+        <p class="mt-6 max-w-xl text-lg text-cream/80">
+          Dawoodi Bohra cricket in San Jose and Fremont, California.
         </p>
-        <div class="mt-7 flex flex-wrap gap-3">
+        <div class="mt-8 flex flex-wrap gap-3">
           <a href={url('journey/')} class="btn-gold">Our journey</a>
           <a href={url('team/')} class="btn-ghost">Meet the team</a>
         </div>
       </div>
+      <Image src={logo} alt="Bay Area Kings crest" width={520} class="mx-auto w-64 drop-shadow-[0_20px_50px_rgba(221,185,111,0.25)] sm:w-80 lg:w-[26rem]" loading="eager" />
     </div>
   </section>
 
