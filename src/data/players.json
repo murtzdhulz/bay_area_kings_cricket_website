@@ -9,7 +9,7 @@
     {"name": "Asif Garhi", "role": "All-rounder", "batting": "Right-hand bat", "bowling": "Right-arm medium", "photo": "asif-garhi.webp"},
     {"name": "Aziz Khilawala", "role": "All-rounder", "calcup": "Aziz Khilawala"},
     {"name": "Haider Raja", "role": "Batsman", "calcup": "Haider Raja"},
-    {"name": "Hakim Neemuchwala", "role": "Wicket-keeper", "batting": "Right-hand bat"},
+    {"name": "Hakimuddin Neemuchwala", "role": "Wicket-keeper", "batting": "Right-hand bat"},
     {"name": "Hatim Kapda", "role": "Bowler", "calcup": "Hatim Kapdawala"},
     {"name": "Hatim Mallu", "role": "Batsman", "calcup": "Hatim Mallu"},
     {"name": "Husain Ali Ratlamwala", "role": "Bowler", "calcup": "Hussain Ali"},
@@ -33,6 +33,6 @@
     {"name": "Mustansir Lokhandwala", "role": "Bowler", "calcup": "Mustansir Lokhandwala"},
     {"name": "Raj Makda", "role": "Bowler", "calcup": "Raj Makda"},
     {"name": "Saifuddin Chunia", "role": "All-rounder", "calcup": "Saifuddin Chunia"},
-    {"name": "Tahir Kanch", "role": "All-rounder", "calcup": "Tahir Kanch"}
+    {"name": "Tahir Kanchwala", "role": "All-rounder", "calcup": "Tahir Kanchwala"}
   ]
 }

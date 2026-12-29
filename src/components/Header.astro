@@ -84,7 +84,7 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
     </nav>
 
     <div class="flex items-center gap-2 lg:hidden">
-      <details class="group relative">
+      <details class="group relative" data-menu>
         <summary class="flex cursor-pointer list-none items-center gap-2 rounded-full border border-line px-4 py-2 font-display font-semibold tracking-wider uppercase [&::-webkit-details-marker]:hidden">
           Menu
           <svg class="size-4 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4Z" /></svg>
@@ -118,3 +118,18 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
     </div>
   </div>
 </header>
+
+<script>
+  // The phone menu closes on a tap outside it, a tap on one of its links, or Escape.
+  const openMenu = () => document.querySelector<HTMLDetailsElement>('[data-menu][open]');
+  document.addEventListener('click', ({ target }) => {
+    const menu = openMenu();
+    if (menu && target instanceof Element && (!menu.contains(target) || target.closest('a'))) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    const menu = openMenu();
+    if (event.key !== 'Escape' || !menu) return;
+    if (menu.contains(document.activeElement)) menu.querySelector('summary')?.focus();
+    menu.open = false;
+  });
+</script>

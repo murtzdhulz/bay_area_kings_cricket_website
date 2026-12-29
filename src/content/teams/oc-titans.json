@@ -9,6 +9,7 @@
   },
   "colourNames": "Navy, red and gold",
   "crest": "../../assets/teams/oc-titans-crest.svg",
+  "squadPending": true,
   "players": [
     {
       "name": "Adnan Ezzi",

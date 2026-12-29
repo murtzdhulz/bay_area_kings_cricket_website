@@ -66,8 +66,13 @@ Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), 
 - **Soundtrack**: `public/audio/calcup-soundtrack.mp3` is the CalCup Team Hero score (MP3, 128 kbps). The player (`src/components/Soundtrack.astro`) is on every page, Bay Area Kings and CalCup. The music starts when a visitor opens the site, or on their first tap, click or key press where the browser blocks sound until then. Pausing it is remembered on that device, so it doesn't start by itself again. The whole site uses Astro's `ClientRouter`, so the music keeps playing from page to page.
 - **Instagram feed**: the "Latest from CalCup" section on the CalCup home shows the 8 newest posts from @bayareacalcup (6 on phones). See [Instagram feed](#instagram-feed).
 - **Motion** follows the Team Hero video: the hero logo builds itself (`src/components/HeroLogo.astro`, the approved logo split into letters, geometry unchanged), and sections fade up with `data-reveal`. It lives in the Motion section of `src/styles/global.css`, applies to CalCup pages only, and switches off for visitors who prefer reduced motion.
+- **Add to calendar**: the Schedule page links to `/calcup/calcup-2027.ics` and Google Calendar, and each team page to its own file (`/calcup/teams/giants.ics`). They are built from `src/content/matches.json` (`src/lib/calendar.ts`). A calendar that already saved the matches doesn't update by itself if the schedule changes.
 - **Page scripts** run once per visit because the whole site uses `ClientRouter`. Put page code inside `document.addEventListener('astro:page-load', ...)`, as the schedule filter, team search, gallery and Zelle copy button do.
 - **Link previews**: CalCup pages use `public/og-calcup.png` (Saifee Burhani CalCup logo and dates); the rest of the site keeps `public/og.png`.
+
+## Gallery
+
+`src/data/gallery.ts` lists the group and practice photos. Each tournament's other photos come from its file in `src/content/tournaments/`, so a photo added there shows up in the gallery too.
 
 ## Content rules carried over from the Kings site
 

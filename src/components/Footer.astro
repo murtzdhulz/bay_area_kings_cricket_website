@@ -8,6 +8,8 @@ import { calcup, club, nav } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
 import InstagramIcon from './InstagramIcon.astro';
 
+// The site is rebuilt every few hours, so the year keeps itself up to date.
+const year = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' });
 ---
 
 <footer class="mt-24 border-t border-line bg-espresso/60">
@@ -50,6 +52,6 @@ import InstagramIcon from './InstagramIcon.astro';
     </div>
   </div>
   <div class="border-t border-line/60">
-    <div class="wrap pt-5 pb-24 text-sm text-muted sm:pb-5">{/* room under the soundtrack player docked on phones */}© 2026 Bay Area Kings</div>
+    <div class="wrap pt-5 pb-24 text-sm text-muted sm:pb-5">{/* room under the soundtrack player docked on phones */}© {year} Bay Area Kings</div>
   </div>
 </footer>

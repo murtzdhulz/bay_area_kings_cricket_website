@@ -8,12 +8,11 @@ import { calcupUrl } from '../../lib/url';
 ---
 
 <Base title="Venue & FAQ" description={`Venue, getting there and frequently asked questions for ${calcup.name}, at ${calcup.venue}, ${calcup.address}.`} schema={[faqSchema(faqs), crumbs(['CalCup 2027', calcupUrl()], ['Venue & FAQ', calcupUrl('info/')])]}>
-  <PageHeader eyebrow={calcup.location} title="Venue & FAQ" />
+  <PageHeader title="Venue & FAQ" />
 
   <section data-reveal-items class="wrap grid gap-4 pt-14 md:grid-cols-3">
     <div class="card p-7 md:col-span-2">
-      <p class="eyebrow">Venue</p>
-      <h2 class="display mt-2 text-4xl">{calcup.venue}</h2>
+      <h2 class="display text-4xl">{calcup.venue}</h2>
       <address class="mt-3 font-display text-xl font-semibold tracking-wide text-gold uppercase not-italic">{calcup.address}</address>
       <p class="mt-4 max-w-xl text-cream/75">
         All 17 matches are played on the school’s field, across two grounds: Anthony 1 and Anthony 2. The semi-final and the final are on Anthony 1.
@@ -32,7 +31,7 @@ import { calcupUrl } from '../../lib/url';
           { k: 'Final', v: 'Sun 4:30 PM' },
         ].map((f) => (
           <div class="card p-6">
-            <p class="eyebrow !text-xs">{f.k}</p>
+            <p class="label">{f.k}</p>
             <p class="display mt-1 text-3xl">{f.v}</p>
           </div>
         ))
