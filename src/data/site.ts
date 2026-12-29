@@ -1,10 +1,8 @@
 // Club-wide details. Facts come from the approved Bay Area Kings sponsor flyer v4.1 (bay-area-kings repo).
 export const club = {
   name: 'Bay Area Kings',
-  tagline: 'A small group became a cricket community.',
   description:
     'Bay Area Kings is a community cricket team from San Jose and Fremont, California: our players, our tournament journey, and CalCup 2027.',
-  location: 'San Jose & Fremont, CA',
   scorer: 'https://calcup-scorer-76028449753.us-west1.run.app/',
 
   // Keeps the site out of search results (noindex) while content is still being reviewed. Set it to false at the public launch.
