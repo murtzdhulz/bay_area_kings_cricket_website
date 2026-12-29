@@ -2,12 +2,11 @@
 import Base from '../../../layouts/Base.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import Crest from '../../../components/Crest.astro';
-import { getTeams, regionLabel, regionOrder } from '../../../lib/teams';
+import { getTeams } from '../../../lib/teams';
 import { calcup } from '../../../data/site';
 import { calcupUrl } from '../../../lib/url';
 
 const teams = await getTeams();
-const groups = regionOrder.map((r) => ({ name: regionLabel[r], teams: teams.filter((t) => t.data.region === r) }));
 ---
 
 <Base title="Teams" description={`The six teams playing ${calcup.name}: ${teams.map((t) => t.data.fullName).join(', ')}.`}>
@@ -16,27 +15,22 @@ const groups = regionOrder.map((r) => ({ name: regionLabel[r], teams: teams.filt
     intro="Four Bay Area squads, drafted and final, and two visiting teams from Southern California."
   />
 
-  {
-    groups.map((g) => (
-      <section class="wrap pt-14">
-        <h2 data-reveal class="display pb-4 text-4xl">{g.name}</h2>
-        <div class="mt-6 grid gap-4 sm:grid-cols-2">
-          {g.teams.map((team) => (
-            <a
-              href={calcupUrl(`teams/${team.id}/`)}
-              data-reveal
-              class="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-line p-5 transition hover:-translate-y-1 hover:border-gold/60"
-              style={`background: linear-gradient(120deg, ${team.data.colours.primary}55 0%, var(--color-panel) 60%)`}
-            >
-              <Crest team={team} variant="full" class="size-28 shrink-0 transition group-hover:scale-105" />
-              <div>
-                <p class="display text-3xl">{team.data.fullName}</p>
-                <p class="mt-2 font-display text-sm font-semibold tracking-widest text-gold uppercase">{team.data.players.length ? `View squad · ${team.data.players.length}` : 'Squad to be announced'} →</p>
-              </div>
-            </a>
-          ))}
-        </div>
-      </section>
-    ))
-  }
+  <section class="wrap grid gap-4 pt-14 sm:grid-cols-2">
+    {
+      teams.map((team) => (
+        <a
+          href={calcupUrl(`teams/${team.id}/`)}
+          data-reveal
+          class="group relative flex items-center gap-5 overflow-hidden rounded-2xl border border-line p-5 transition hover:-translate-y-1 hover:border-gold/60"
+          style={`background: linear-gradient(120deg, ${team.data.colours.primary}55 0%, var(--color-panel) 60%)`}
+        >
+          <Crest team={team} variant="full" class="size-28 shrink-0 transition group-hover:scale-105" />
+          <div>
+            <h2 class="display text-3xl">{team.data.fullName}</h2>
+            <p class="mt-2 font-display text-sm font-semibold tracking-widest text-gold uppercase">{team.data.players.length ? `View squad · ${team.data.players.length}` : 'Squad to be announced'} →</p>
+          </div>
+        </a>
+      ))
+    }
+  </section>
 </Base>

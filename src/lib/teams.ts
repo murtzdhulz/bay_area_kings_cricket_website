@@ -15,10 +15,6 @@ export async function getMatches(): Promise<Match[]> {
 }
 
 export const regionOrder = ['Bay Area', 'Visiting'] as const;
-export const regionLabel: Record<(typeof regionOrder)[number], string> = {
-  'Bay Area': 'Bay Area teams',
-  Visiting: 'Visiting teams',
-};
 
 export const roleOrder = ['Batter', 'Wicket-keeper', 'All-rounder', 'Bowler'] as const;
 export const rolePlural: Record<(typeof roleOrder)[number], string> = {
