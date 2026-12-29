@@ -12,7 +12,8 @@ const items = await Promise.all((await getGallery()).map(async (g) => ({ ...g, f
   <PageHeader title="Gallery" />
 
   <section class="wrap pt-12">
-    <div data-reveal-items class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+    {/* On phones: two photos per row, all the same shape, with the full photo and its caption one tap away. */}
+    <div data-reveal-items class="grid grid-cols-2 gap-3 sm:block sm:columns-2 sm:gap-4 lg:columns-3">
       {
         items.map((g) => (
           <button
@@ -22,13 +23,13 @@ const items = await Promise.all((await getGallery()).map(async (g) => ({ ...g, f
             data-alt={g.alt}
             data-title={g.title}
             data-caption={g.caption}
-            class="card group mb-4 block w-full break-inside-avoid overflow-hidden text-left transition hover:border-gold/60"
+            class="card group block max-sm:flex max-sm:flex-col sm:mb-4 w-full break-inside-avoid overflow-hidden text-left transition hover:border-gold/60"
             aria-label={`Enlarge: ${g.title}`}
           >
-            <Image src={g.image} alt={g.alt} width={720} class="w-full transition duration-500 group-hover:scale-[1.03]" />
-            <span class="block p-4">
-              <span class="block font-display text-xl font-semibold uppercase">{g.title}</span>
-              <span class="text-sm text-muted">{g.caption}</span>
+            <Image src={g.image} alt={g.alt} width={720} class="w-full max-sm:aspect-4/3 max-sm:object-cover max-sm:object-[50%_30%] transition duration-500 group-hover:scale-[1.03]" />
+            <span class="block p-4 max-sm:px-2.5 max-sm:py-2">
+              <span class="block font-display text-xl font-semibold uppercase max-sm:text-[0.95rem] max-sm:leading-tight">{g.title}</span>
+              <span class="text-sm text-muted max-sm:hidden">{g.caption}</span>
             </span>
           </button>
         ))

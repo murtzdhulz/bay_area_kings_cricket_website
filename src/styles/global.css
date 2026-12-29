@@ -189,6 +189,9 @@ html[data-matchday] .matchday-off {
 .soundtrack-eq-phone { display: none; }
 @media (width < 40rem) {
   .soundtrack.is-playing .soundtrack-eq-phone { display: inline-flex; }
+  /* Out of the way while the page scrolls, unless someone is on it with a keyboard. */
+  .soundtrack { transition: transform 0.25s ease, opacity 0.25s ease; }
+  .soundtrack.is-scrolling:not(:has(:focus-visible)) { opacity: 0; transform: translateY(1rem); pointer-events: none; }
 }
 .soundtrack.is-playing .soundtrack-eq i { animation: cc-eq 0.9s ease-in-out infinite; }
 .soundtrack.is-playing .soundtrack-eq i:nth-child(2) { animation-delay: -0.3s; }
@@ -196,4 +199,5 @@ html[data-matchday] .matchday-off {
 .soundtrack.is-playing .soundtrack-eq i:nth-child(4) { animation-delay: -0.15s; }
 @media (prefers-reduced-motion: reduce) {
   .soundtrack.is-playing .soundtrack-eq i { animation: none; transform: scaleY(0.7); }
+  .soundtrack { transition: none; }
 }
