@@ -10,7 +10,7 @@ const teams = await getTeams();
 const groups = regionOrder.map((r) => ({ name: regionLabel[r], teams: teams.filter((t) => t.data.region === r) }));
 ---
 
-<Base title="Teams" description={`The six teams playing ${calcup.name}.`}>
+<Base title="Teams" description={`The six teams playing ${calcup.name}: ${teams.map((t) => t.data.fullName).join(', ')}.`}>
   <PageHeader
     eyebrow={`${teams.length} teams · ${calcup.datesShort}`}
     title="Teams"

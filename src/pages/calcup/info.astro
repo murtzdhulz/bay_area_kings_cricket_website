@@ -3,9 +3,11 @@ import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { faqs } from '../../data/faqs';
 import { calcup } from '../../data/site';
+import { crumbs, faqSchema } from '../../lib/schema';
+import { calcupUrl } from '../../lib/url';
 ---
 
-<Base title="Venue & FAQ" description={`Venue, getting there and frequently asked questions for ${calcup.name}.`}>
+<Base title="Venue & FAQ" description={`Venue, getting there and frequently asked questions for ${calcup.name}, at ${calcup.venue}, ${calcup.address}.`} schema={[faqSchema(faqs), crumbs(['CalCup 2027', calcupUrl()], ['Venue & FAQ', calcupUrl('info/')])]}>
   <PageHeader eyebrow={calcup.location} title="Venue & FAQ" />
 
   <section data-reveal-items class="wrap grid gap-4 pt-14 md:grid-cols-3">

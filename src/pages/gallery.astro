@@ -8,7 +8,7 @@ import { gallery } from '../data/gallery';
 const items = await Promise.all(gallery.map(async (g) => ({ ...g, full: (await getImage({ src: g.image, width: 1600 })).src })));
 ---
 
-<Base title="Gallery" description="Bay Area Kings moments: championship celebrations and time at practice.">
+<Base title="Gallery" description="Photos of Bay Area Kings cricket: the Chicago and Houston championship celebrations, tournament nights and practice.">
   <PageHeader title="Gallery" />
 
   <section class="wrap pt-12">

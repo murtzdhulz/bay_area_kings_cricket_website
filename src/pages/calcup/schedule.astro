@@ -4,6 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
 import Crest from '../../components/Crest.astro';
 import { formatDay, getMatches, getTeams } from '../../lib/teams';
+import { calcupSchema, crumbs, matchesSchema } from '../../lib/schema';
 import { calcupUrl } from '../../lib/url';
 import { calcup } from '../../data/site';
 
@@ -26,7 +27,7 @@ const groups = isLeague
 const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
 ---
 
-<Base title="Schedule" description={`${calcup.name} match schedule, March 20–21, 2027.`}>
+<Base title="Schedule" description={`Match times, grounds and league standings for ${calcup.name}, ${calcup.dates}, at ${calcup.venue} in Hayward, California.`} schema={[calcupSchema(matches, teams), ...matchesSchema(matches, teams), crumbs(['CalCup 2027', calcupUrl()], ['Schedule', calcupUrl('schedule/')])]}>
   <PageHeader
     eyebrow="Fixtures · March 20–21, 2027"
     title="Schedule"

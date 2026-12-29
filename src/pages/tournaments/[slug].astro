@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { getTournaments, tournamentHref, type Tournament } from '../../lib/tournaments';
+import { crumbs } from '../../lib/schema';
 import { url } from '../../lib/url';
 
 // One page per past tournament. CalCup has its own section and upcoming events have no page yet.
@@ -33,7 +34,7 @@ const facts = [
 ];
 ---
 
-<Base title={t.short} description={`${t.name}, ${t.location}, ${t.date}: ${t.result}. ${t.summary}`}>
+<Base title={t.short} description={`${t.name}, ${t.location}, ${t.date}: ${t.result}. ${t.summary}`} image={t.image} imageAlt={t.imageAlt} schema={[crumbs(['Tournaments', url('tournaments/')], [t.short, url(`tournaments/${tournament.id}/`)])]}>
   <section class="glow relative overflow-hidden border-b border-line">
     <div data-reveal class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1.1fr]">
       <div>
