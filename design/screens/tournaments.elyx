@@ -1,8 +1,8 @@
 import "design/tokens/colors.elyx" as c
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as cards
@@ -16,7 +16,7 @@ export tournaments = frame {
   layout: {stack: {direction: .column, align-items: .center}},
   fill: c.colors.ink,
   overflow: .clip,
-  children: [header, pageHeader, bannerWrap, results, upcoming, footer],
+  children: [header, pageHeader, results, bannerWrap, upcoming, footer],
 
   header = frame : headers.kingsHeader {
     bar {
@@ -44,7 +44,7 @@ export tournaments = frame {
 
   bannerWrap = frame {
     layout: {stack: {direction: .column}},
-    padding: [56px, 0px, 0px],
+    padding: [80px, 0px, 0px],
     children: banner,
 
     banner = frame : banners.calcupBanner {}
@@ -53,7 +53,7 @@ export tournaments = frame {
   results = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 28px}},
-    padding: [80px, 0px, 0px],
+    padding: [56px, 0px, 0px],
     children: [heading, grid],
 
     heading = frame : headings.sectionHeading {

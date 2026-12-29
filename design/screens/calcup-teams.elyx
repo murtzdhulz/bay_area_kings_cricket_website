@@ -1,5 +1,4 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/Type.elyx" as t
 import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
@@ -16,7 +15,7 @@ export calcupTeams = frame {
   layout: {stack: {direction: .column, align-items: .center}},
   fill: c.colors.ink,
   overflow: .clip,
-  children: [header, pageHeader, bayArea, visiting, footer],
+  children: [header, pageHeader, squads, footer],
 
   header = frame : headers.calcupHeader {
     barRow {
@@ -30,7 +29,7 @@ export calcupTeams = frame {
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
       intro {
-        contents: "Four Bay Area squads, drafted and final, and two visiting teams from Southern California."
+        contents: "Four from the Bay Area, two from Southern California."
       }
 
       titles {
@@ -41,23 +40,11 @@ export calcupTeams = frame {
     }
   }
 
-  bayArea = frame {
+  squads = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [56px, 0px, 0px],
-    children: [titleRow, grid],
-
-    titleRow = frame {
-      width: 100%,
-      layout: {stack: {}},
-      border: {color: c.colors.line, visible: .false, sides: .bottom},
-      padding: [0px, 0px, 17px],
-      children: title,
-
-      title = text : t.display36 {
-        contents: "BAY AREA TEAMS"
-      }
-    }
+    padding: [56px, 0px, 96px],
+    children: grid,
 
     grid = frame {
       width: 100%,
@@ -69,7 +56,7 @@ export calcupTeams = frame {
           justify-items: .stretch
         }
       },
-      children: [giants, sharks, valkyries, warriors],
+      children: [giants, sharks, valkyries, warriors, royals, titans],
 
       giants = frame : tiles.row {}
 
@@ -81,43 +68,11 @@ export calcupTeams = frame {
     }
   }
 
-  visiting = frame {
-    width: 1104px,
-    layout: {stack: {direction: .column, item-gap: 24px}},
-    padding: [56px, 0px, 96px],
-    children: [titleRow, grid],
-
-    titleRow = frame {
-      width: 100%,
-      layout: {stack: {}},
-      border: {color: c.colors.line, visible: .false, sides: .bottom},
-      padding: [0px, 0px, 17px],
-      children: title,
-
-      title = text : t.display36 {
-        contents: "VISITING TEAMS"
-      }
-    }
-
-    grid = frame {
-      width: 100%,
-      layout: {
-        grid: {
-          columns: [1fr, 1fr],
-          column-gap: 16px,
-          row-gap: 16px,
-          justify-items: .stretch
-        }
-      },
-      children: [royals, titans],
-
-      royals = frame : tiles.royalsRow {}
-
-      titans = frame : tiles.titansRow {}
-    }
-  }
-
   footer = frame : footers.siteFooter {}
+
+  royals = frame : tiles.royalsRow {}
+
+  titans = frame : tiles.titansRow {}
 }
 
 // The Teams page on phones.
@@ -130,7 +85,7 @@ export calcupTeamsMobile = frame : calcupTeams {
   @with-variant(footers.siteFooterMobile)
   footer {}
 
-  visiting {
+  squads {
     grid {
       titans {
         fill[1].linear-gradient.from: [3.52%, -12.39%],
@@ -160,15 +115,6 @@ export calcupTeamsMobile = frame : calcupTeams {
         }
       }
 
-      layout.grid.columns: 1fr,
-      layout.grid.column-gap: 0
-    }
-
-    width: 358px
-  }
-
-  bayArea {
-    grid {
       warriors {
         fill[1].linear-gradient.from: [3.52%, -12.39%],
         fill[1].linear-gradient.to: [96.48%, 112.39%],
@@ -248,7 +194,7 @@ export calcupTeamsTablet = frame : calcupTeams {
   @with-variant(footers.siteFooterTablet)
   footer {}
 
-  bayArea {
+  squads {
     grid {
       giants {
         fill[1].linear-gradient.from: [1%, -20%],
@@ -257,6 +203,14 @@ export calcupTeamsTablet = frame : calcupTeams {
       }
 
       width: 772px,
+
+      titans {
+        width: .auto
+      }
+
+      royals {
+        width: .auto
+      }
 
       warriors {
         width: .auto,
@@ -288,22 +242,6 @@ export calcupTeamsTablet = frame : calcupTeams {
     }
 
     width: 772px
-  }
-
-  visiting {
-    width: 772px,
-
-    grid {
-      width: 772px,
-
-      titans {
-        width: .auto
-      }
-
-      royals {
-        width: .auto
-      }
-    }
   }
 
   @with-variant(pageHeaders.pageHeaderTablet)

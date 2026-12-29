@@ -1,7 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "src/assets/kings/logo.png" as kingsLogo
 import "design/components/Soundtrack.elyx" as player
+import "src/assets/kings/logo.png" as kingsLogo
 import "design/images/instagram.svg" as instagramIcon
 import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
 import "src/assets/brand/phizenix.png" as phizenixLogo
@@ -220,22 +220,37 @@ export siteFooterMobile = frame : siteFooter {
   top: 0px,
   width: 390px,
 
+  soundtrack {
+    fill[0].visible: .false,
+    border[0].visible: .false,
+
+    playButton {
+      width: 44px,
+      height: 44px
+    }
+
+    copy {
+      display: .none
+    }
+
+    bars {
+      display: .none
+    }
+
+    padding-top: 0px,
+    padding-left: 0px,
+    padding-bottom: 0px,
+    padding-right: 0px
+  }
+
   columns {
     width: 358px,
     layout.grid.columns: 1fr,
     layout.grid.row-gap: 40px,
-    layout.grid.flow: .row,
     layout.grid.column-gap: 0
   }
 
-  soundtrack {
-    copy {
-      display: .none
-    }
-  }
-
   legalRow {
-    padding-top: 21px,
     padding-left: 16px,
     padding-bottom: 96px,
     padding-right: 16px
