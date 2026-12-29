@@ -1,13 +1,12 @@
 import type { APIRoute } from 'astro';
 import { faqs } from '../data/faqs';
-import { format, points } from '../data/rules';
+import { format, points, rules } from '../data/rules';
 import { calcup, club } from '../data/site';
 import { formatDay, getMatches, getTeams } from '../lib/teams';
 import { getTournaments, tournamentHref } from '../lib/tournaments';
 import { calcupUrl, url } from '../lib/url';
 
 // A plain-text guide to the site for AI tools (llmstxt.org), built from the same data as the pages so it never goes stale.
-// The draft playing conditions are left out until the committee confirms them.
 export const GET: APIRoute = async ({ site }) => {
   const link = (name: string, path: string, note = '') => `- [${name}](${new URL(path, site)})${note && `: ${note}`}`;
   const teams = await getTeams();
@@ -34,7 +33,10 @@ ${calcup.description}
 
 ${format.map((f) => `- ${f.title}: ${f.body}`).join('\n')}
 - Points: ${points.map((p) => `${p.result} ${p.pts}`).join(', ')}
-- Ball: white cricket ball
+
+### Playing conditions
+
+${rules.map((r) => `- ${r.title}: ${r.body}`).join('\n')}
 
 ### Teams
 

@@ -10,18 +10,21 @@ interface Props {
 const { partner: p } = Astro.props;
 ---
 
-<article class="card grid overflow-hidden sm:grid-cols-[13rem_1fr]">
+<article class="card grid content-start overflow-hidden sm:grid-cols-[auto_1fr] sm:grid-rows-[auto_1fr] sm:gap-x-6 sm:p-7">
+  {/* On phones the photo runs across the top. From tablets up it is the whole portrait, beside the name. */}
   <Image
     src={p.photo}
     alt={p.photoAlt}
     width={520}
-    class:list={['aspect-[4/3] h-full w-full object-cover sm:aspect-auto', p.photoPosition]}
+    class:list={['aspect-[4/3] w-full object-cover sm:aspect-[5/6] sm:w-40 sm:rounded-xl', p.photoPosition]}
   />
-  <div class="flex flex-col p-6 sm:p-7">
+  <div class="px-6 pt-6 sm:self-center sm:p-0">
     <p class="eyebrow">{p.role}</p>
     <h3 class="display mt-2 text-3xl">{p.person}</h3>
     <p class="mt-1 font-display text-sm font-semibold tracking-wider text-muted uppercase">{p.title}</p>
-    <p class="mt-4 text-cream/75">{p.thanks}</p>
+  </div>
+  <div class="flex flex-col px-6 pb-6 sm:col-span-2 sm:p-0">
+    <p class="mt-4 text-cream/75 sm:mt-6">{p.thanks}</p>
     <div class="mt-auto pt-6">
       <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
         <Image src={p.logo} alt={p.company} width={240} class={p.logoClass} />

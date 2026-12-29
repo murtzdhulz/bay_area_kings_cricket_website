@@ -5,7 +5,7 @@ export const format = [
   { step: '03', title: 'One cup', body: 'The top three go through. 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final.' },
 ];
 
-// DRAFT until the planning committee finalizes the format and rules. The ball is settled: white (Aziz, December 2026).
+// Points and playing conditions, confirmed by the organizers in December 2026.
 
 export const points = [
   { result: 'Win', pts: 2 },
