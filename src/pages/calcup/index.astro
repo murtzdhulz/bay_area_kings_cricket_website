@@ -94,12 +94,12 @@ const facts = [
 
   <!-- Quick facts -->
   <section class="border-b border-line bg-espresso/50">
-    <div class="wrap grid grid-cols-2 divide-line md:grid-cols-3 md:divide-x">
+    <div data-reveal-items class="wrap grid grid-cols-3 divide-x divide-line">
       {
         facts.map((f) => (
-          <div class="px-4 py-8 text-center last:col-span-2 md:last:col-span-1" data-reveal>
+          <div class="px-1 py-6 text-center sm:px-4 sm:py-8">
             <p class="display text-5xl text-gold">{f.value}</p>
-            <p class="mt-1 font-display tracking-[0.2em] text-muted uppercase">{f.label}</p>
+            <p class="mt-1 font-display text-sm tracking-wider text-muted uppercase sm:text-base sm:tracking-[0.2em]">{f.label}</p>
           </div>
         ))
       }
