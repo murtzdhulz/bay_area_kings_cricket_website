@@ -5,8 +5,8 @@ export const club = {
     'Bay Area Kings is a community cricket team from San Jose and Fremont, California: our players, our tournament journey, and CalCup 2027.',
   scorer: 'https://calcup-scorer-76028449753.us-west1.run.app/',
 
-  // Keeps the site out of search results (noindex) while content is still being reviewed. Set it to false at the public launch.
-  preview: true,
+  // Keeps the site out of search results (noindex) when true. Off since the public launch in December 2026.
+  preview: false,
 
   zelle: 'bayareakings53@gmail.com',
   contact: {
