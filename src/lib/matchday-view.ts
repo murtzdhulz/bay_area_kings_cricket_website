@@ -137,7 +137,7 @@ async function render(waiting: boolean) {
     if (m.stage !== 'League') el.dataset.teams = `${m.a} ${m.b}`;
     fill(el.querySelector('[data-result]'), s ? (s.done ? resultLine(m, s, name) : liveLine(m, s, name)) : '');
   }
-  if (connected && document.getElementById('jump-now')) {
+  if (connected && document.querySelector('[data-jump-now]')) {
     const has = (el: Element, list: DayMatch[]) => list.some((m) => el.querySelector(`[data-match="${m.id}"]`));
     let target: HTMLElement | undefined;
     document.querySelectorAll<HTMLElement>('[data-slot]').forEach((el) => {
@@ -145,11 +145,12 @@ async function render(waiting: boolean) {
       el.dataset.state = has(el, live) ? 'now' : !live.length && has(el, next) ? 'next' : state !== 'finished' && inSlot.every((m) => finished.includes(m)) ? 'done' : '';
       if (!target && (el.dataset.state === 'now' || el.dataset.state === 'next')) target = el;
     });
-    const jump = document.getElementById('jump-now') as HTMLAnchorElement;
-    jump.hidden = !target || time < matches[0].start - 12 * 3_600_000;
-    if (target) {
-      jump.href = `#${target.id}`;
-      jump.textContent = target.dataset.state === 'now' ? 'On now ↓' : 'Up next ↓';
+    for (const jump of document.querySelectorAll<HTMLAnchorElement>('[data-jump-now]')) {
+      jump.hidden = !target || time < matches[0].start - 12 * 3_600_000;
+      if (target) {
+        jump.href = `#${target.id}`;
+        jump.textContent = target.dataset.state === 'now' ? 'On now ↓' : 'Up next ↓';
+      }
     }
   }
   const body = document.querySelector('[data-league-table]');

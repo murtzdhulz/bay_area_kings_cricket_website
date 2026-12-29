@@ -71,6 +71,11 @@
   @apply btn border border-gold/50 text-gold hover:border-gold hover:bg-gold/10;
 }
 
+/* The jump buttons under the header on the Schedule page (phones). */
+@utility schedule-tab {
+  @apply inline-flex min-h-11 flex-1 items-center justify-center rounded-full border px-2 font-display text-lg font-semibold tracking-wide whitespace-nowrap uppercase;
+}
+
 @utility card {
   @apply rounded-2xl border border-line bg-panel;
 }
