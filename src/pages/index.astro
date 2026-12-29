@@ -3,7 +3,9 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import CalcupBanner from '../components/CalcupBanner.astro';
 import TournamentCard from '../components/TournamentCard.astro';
-import logo from '../assets/kings/logo.png';
+import heroPhoto from '../assets/kings/chicago-2025.webp';
+import chicagoNight from '../assets/kings/chicago-night.webp';
+import houstonLift from '../assets/kings/houston-2026-lift.webp';
 import players from '../data/players.json';
 import { getTournaments, tournamentHref } from '../lib/tournaments';
 import { url } from '../lib/url';
@@ -16,38 +18,54 @@ const upcoming = tournaments.filter((t) => t.data.status === 'upcoming');
 const facts = [
   { value: `${players.players.length}`, label: 'Players' },
   { value: String(past.filter((t) => t.data.outcome === 'champions').length), label: 'Championships' },
-  { value: String(past.length), label: 'Tournaments played' },
+  { value: String(past.length), label: 'Tournaments' },
 ];
+
+// Action shots for the smaller tournament cards, so they don't repeat the hero photo. Others use their main photo.
+const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
+  'chicago-2025': { src: chicagoNight, alt: 'Bay Area Kings players celebrating under a floodlight' },
+  'houston-2026': { src: houstonLift, alt: 'Players in blue lifting Murtaza Chunia, who holds up a bat' },
+};
 ---
 
 <Base>
-  <!-- Hero -->
+  <!-- Hero: the photo sits beside the words on wide screens and above them on small ones, so no text covers a face -->
   <section class="glow relative overflow-hidden border-b border-line">
-    <div data-reveal class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
-      <div>
-        <h1 class="display text-6xl sm:text-7xl lg:text-8xl">
+    <figure class="hero-photo relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[60%]">
+      <Image
+        src={heroPhoto}
+        alt="Bay Area Kings players cheering around three trophies after winning in Chicago"
+        widths={[480, 800, 1200, 1800]}
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        class="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-auto lg:h-full"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </figure>
+    <div data-reveal class="wrap relative pt-2 pb-12 sm:pb-16 lg:flex lg:min-h-[min(45vw,42rem)] lg:items-center lg:py-10">
+      <div class="lg:w-[42%]">
+        <h1 class="display text-6xl sm:text-7xl lg:text-6xl xl:text-[5rem]">
           A small group became a <span class="text-gold">cricket community.</span>
         </h1>
-        <p class="mt-6 max-w-xl text-lg text-cream/80">
-          Dawoodi Bohra cricket in San Jose and Fremont, California.
+        <p class="mt-5 max-w-xl text-lg text-balance text-cream/80 lg:max-w-sm">
+          Dawoodi Bohra cricket in San&nbsp;Jose and Fremont, California.
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
+        <div class="mt-7 flex flex-wrap gap-3">
           <a href={url('journey/')} class="btn-gold">Our journey</a>
           <a href={url('team/')} class="btn-ghost">Meet the team</a>
         </div>
       </div>
-      <Image src={logo} alt="Bay Area Kings crest" width={520} class="mx-auto w-64 drop-shadow-[0_20px_50px_rgba(221,185,111,0.25)] sm:w-80 lg:w-[26rem]" loading="eager" />
     </div>
   </section>
 
   <!-- Quick facts -->
   <section class="border-b border-line bg-espresso/50">
-    <div data-reveal-items class="wrap grid grid-cols-2 divide-line md:grid-cols-3 md:divide-x">
+    <div data-reveal-items class="wrap grid grid-cols-3 divide-x divide-line">
       {
         facts.map((f) => (
-          <div class="px-4 py-8 text-center last:col-span-2 md:last:col-span-1">
+          <div class="px-1 py-6 text-center sm:px-4 sm:py-8">
             <p class="display text-5xl text-gold">{f.value}</p>
-            <p class="mt-1 font-display tracking-[0.2em] text-muted uppercase">{f.label}</p>
+            <p class="mt-1 font-display text-sm tracking-wider text-muted uppercase sm:text-base sm:tracking-[0.2em]">{f.label}</p>
           </div>
         ))
       }
@@ -65,21 +83,31 @@ const facts = [
       <a href={url('tournaments/')} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">All tournaments →</a>
     </div>
     {featured && (
-      <div data-reveal-items class:list={['mt-6 grid items-start gap-6 sm:mt-10', earlier.length > 0 && 'md:grid-cols-2']}>
+      <div data-reveal-items class:list={['mt-6 grid gap-6 sm:mt-10', earlier.length > 0 && 'md:grid-cols-[1.35fr_1fr]']}>
         <TournamentCard tournament={featured} />
         {earlier.length > 0 && (
-          <ul class="divide-y divide-line border-y border-line">
-            {earlier.map((t) => (
-              <li>
-                <a href={tournamentHref(t)} class="group flex items-center justify-between gap-4 py-4">
-                  <span class="min-w-0">
-                    <span class="block font-display text-2xl font-bold uppercase">{t.data.short}</span>
-                    <span class="mt-1 block text-sm text-muted">{t.data.result}{t.data.playedAs && ` · as ${t.data.playedAs}`}</span>
-                  </span>
-                  <span aria-hidden="true" class="shrink-0 font-display font-semibold tracking-widest text-gold uppercase group-hover:underline">Read story →</span>
-                </a>
-              </li>
-            ))}
+          <ul class="grid gap-4 md:gap-6">
+            {earlier.map((t) => {
+              const photo = cardPhotos[t.id] ?? (t.data.image && { src: t.data.image, alt: t.data.imageAlt ?? '' });
+              return (
+                <li class="flex">
+                  <a href={tournamentHref(t)} class="card group flex w-full items-stretch overflow-hidden transition hover:border-gold/60 md:flex-col">
+                    {photo && (
+                      <span class="relative w-32 shrink-0 overflow-hidden md:min-h-44 md:w-full md:flex-1">
+                        <Image src={photo.src} alt={photo.alt} width={900} class="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                      </span>
+                    )}
+                    <span class="flex min-w-0 flex-1 flex-col justify-center gap-1 p-4 md:flex-none md:flex-row md:items-center md:justify-between md:gap-4 md:px-5">
+                      <span class="min-w-0">
+                        <span class="block font-display text-2xl font-bold uppercase">{t.data.short}</span>
+                        <span class="block text-sm text-muted">{t.data.result}{t.data.playedAs && ` · as ${t.data.playedAs}`}</span>
+                      </span>
+                      <span aria-hidden="true" class="mt-1 shrink-0 font-display font-semibold tracking-widest text-gold uppercase group-hover:underline md:mt-0">Read story →</span>
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>
