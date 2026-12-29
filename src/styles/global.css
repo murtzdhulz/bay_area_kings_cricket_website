@@ -174,6 +174,11 @@
 }
 .soundtrack-eq { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
 .soundtrack-eq i { width: 3px; height: 100%; border-radius: 1px; background: currentColor; transform: scaleY(0.25); transform-origin: bottom; }
+/* Phones: the bars take the play icon's place inside the round button. */
+.soundtrack-eq-phone { display: none; }
+@media (width < 40rem) {
+  .soundtrack.is-playing .soundtrack-eq-phone { display: inline-flex; }
+}
 .soundtrack.is-playing .soundtrack-eq i { animation: cc-eq 0.9s ease-in-out infinite; }
 .soundtrack.is-playing .soundtrack-eq i:nth-child(2) { animation-delay: -0.3s; }
 .soundtrack.is-playing .soundtrack-eq i:nth-child(3) { animation-delay: -0.6s; }
