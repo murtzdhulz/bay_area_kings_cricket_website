@@ -10,8 +10,8 @@ import { calcupUrl } from '../../lib/url';
 <Base title="Venue & FAQ" description={`Venue, getting there and frequently asked questions for ${calcup.name}, at ${calcup.venue}, ${calcup.address}.`} schema={[faqSchema(faqs), crumbs(['CalCup 2027', calcupUrl()], ['Venue & FAQ', calcupUrl('info/')])]}>
   <PageHeader title="Venue & FAQ" />
 
-  <section data-reveal-items class="wrap grid gap-4 pt-14 md:grid-cols-3">
-    <div class="card p-7 md:col-span-2">
+  <section data-reveal-items class="wrap grid gap-4 pt-14 lg:grid-cols-2">
+    <div class="card p-7">
       <h2 class="display text-4xl">{calcup.venue}</h2>
       <address class="mt-3 font-display text-xl font-semibold tracking-wide text-gold uppercase not-italic">{calcup.address}</address>
       <p class="mt-4 max-w-xl text-cream/75">
@@ -22,7 +22,7 @@ import { calcupUrl } from '../../lib/url';
         <a href={calcup.directions.apple} class="btn-ghost" target="_blank" rel="noopener">Apple Maps</a>
       </div>
     </div>
-    <div class="grid gap-4">
+    <div class="grid gap-4 md:grid-cols-2">
       {
         [
           { k: 'Dates', v: calcup.dates },
@@ -30,9 +30,9 @@ import { calcupUrl } from '../../lib/url';
           { k: 'Grounds', v: '2' },
           { k: 'Final', v: 'Sun 4:30 PM' },
         ].map((f) => (
-          <div class="card p-6">
+          <div class="card flex flex-col justify-center p-6">
             <p class="label">{f.k}</p>
-            <p class="display mt-1 text-3xl">{f.v}</p>
+            <p class="display mt-1 text-3xl lg:text-2xl xl:text-3xl">{f.v}</p>
           </div>
         ))
       }
