@@ -86,6 +86,12 @@
     linear-gradient(180deg, #2a1a0e 0%, var(--color-ink) 85%);
 }
 
+/* Match day (see MatchDay.astro): the page is marked over the tournament weekend, and the two versions swap. */
+html:not([data-matchday]) .matchday-only,
+html[data-matchday] .matchday-off {
+  display: none;
+}
+
 /* ---------- Motion ----------
    Borrowed from the Team Hero video: floodlights flicker on, the BAY AREA lettering settles, Phizenix fades up,
    then the logo builds (stumps rise, bails drop, deck and cables draw, letters land) and a gold streak sweeps past.

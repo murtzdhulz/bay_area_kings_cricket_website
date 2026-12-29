@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import MatchDay from '../components/MatchDay.astro';
 import CalcupBanner from '../components/CalcupBanner.astro';
 import TournamentCard from '../components/TournamentCard.astro';
 import logo from '../assets/kings/logo.png';
@@ -29,6 +30,8 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
 ---
 
 <Base>
+  <MatchDay compact />
+
   <!-- Hero -->
   <section class="glow relative overflow-hidden border-b border-line">
     <div data-reveal class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
@@ -62,7 +65,7 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
     </div>
   </section>
 
-  <div class="pt-16"><CalcupBanner exploreOnly /></div>
+  <div class="matchday-off pt-16"><CalcupBanner exploreOnly /></div>
 
   <!-- Tournament record -->
   <section class="wrap py-20">

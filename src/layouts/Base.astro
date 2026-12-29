@@ -44,6 +44,7 @@ const card = image
 const ogImage = new URL(card, Astro.site).href;
 const ogAlt = (image && imageAlt) || `${brand.name} logo`;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const sample = Boolean(import.meta.env.PUBLIC_MATCHDAY_SAMPLE);
 const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [clubSchema, siteSchema, ...schema] }).replace(/</g, '\\u003c');
 ---
 
@@ -74,11 +75,29 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [clu
     {/* Page changes fade instead of reloading, so the soundtrack keeps playing across the Kings and CalCup pages.
         Page scripts must run on astro:page-load (see README). */}
     <ClientRouter />
+    {sample && (
+      <script is:inline>
+        // Previews with made-up scores: ?at=2027-03-20T11:20 sets the time in California.
+        const at = new URLSearchParams(location.search).get('at');
+        if (at) sessionStorage.setItem('at', at);
+        window.matchdayNow = Date.parse(`${sessionStorage.getItem('at') || '2027-03-20T11:20'}:00-07:00`);
+      </script>
+    )}
+    {/* Match day: marks the page before it is drawn, so it never shows the everyday version first. */}
+    <script is:inline define:vars={{ from: Date.parse(calcup.matchDays.from), to: Date.parse(calcup.matchDays.to) }}>
+      const mark = () => {
+        const time = window.matchdayNow ?? Date.now();
+        document.documentElement.toggleAttribute('data-matchday', time >= from && time < to);
+      };
+      mark();
+      document.addEventListener('astro:after-swap', mark);
+    </script>
     {/* Umami visitor counts, page speed and errors (no cookies). Taps are in lib/track.ts. data-exclude-hash stops a jump down the page counting as a new view. data-domains keeps local previews out of the numbers. */}
     <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="71436e26-e4e4-47d2-b1e4-b90cc1dd41a6" data-domains="bayareakings.anjuman-e-jamali.com" data-exclude-hash="true" data-performance="true" data-errors="true"></script>
   </head>
   <body class="flex min-h-screen flex-col" data-calcup={inCalcup ? '' : undefined}>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-gold focus:px-5 focus:py-2 focus:font-display focus:font-bold focus:text-espresso">Skip to content</a>
+    {sample && <p class="bg-gold py-1 text-center text-sm font-semibold text-espresso">Preview with made-up scores</p>}
     <Header />
     <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />

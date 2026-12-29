@@ -37,6 +37,8 @@ export const calcup = {
   location: 'Hayward, CA',
   // First ball, Pacific time. Drives the countdowns.
   startsAt: '2027-03-20T08:00:00-07:00',
+  // When the site switches to match day: from the evening before the first match until the end of the Monday after.
+  matchDays: { from: '2027-03-19T18:00:00-07:00', to: '2027-03-23T00:00:00-07:00' },
   // Both grounds in the CalCup Schedule sheet (Anthony 1 and Anthony 2) are on this school's field.
   venue: 'Anthony W. Ochoa Middle School',
   address: '2121 Depot Rd, Hayward, CA 94545',

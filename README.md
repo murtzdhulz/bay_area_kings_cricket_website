@@ -49,6 +49,20 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 
 If a content file has a mistake (missing field, misspelt status), `npm run build` stops and says which file and field.
 
+### Match day
+
+From the evening of March 19 until the end of March 22, 2027 (`calcup.matchDays` in `src/data/site.ts`), the home page and the CalCup home open with what's on now, what's next, results and the league table. It follows the visitor's clock, so nothing needs switching on. After that the pages go back to normal, and the Schedule page keeps the scores.
+
+Scores come from `src/data/scores.json`, by match id. Without them the pages still show who is playing and link to CalCup Scorer. One finished match looks like this:
+
+```json
+{ "m01": { "first": "a", "a": [84, 5, "10"], "b": [79, 7, "10"], "done": true } }
+```
+
+`first` is the side that batted first, and each side has runs, wickets and overs. The result, the table and the teams in the semi-final and final are worked out from these. After a Super Over add `"winner": "a"` or `"b"`; for a match called off use `"winner": "none"`.
+
+To try it with made-up scores, run `PUBLIC_MATCHDAY_SAMPLE=1 npm run dev` and add a time to the address, such as `/calcup/?at=2027-03-20T11:20`. The made-up scores are never part of the live site.
+
 ### Checking the site against the designs
 
 `design/` holds an Elyx design of every page, desktop and phone. Before pushing, run the **Check site against design** workflow in Elyx (`.agents/elyx/workflows/check-site-against-design.md`). It captures the built site with `scripts/capture-site.mjs` and lists every difference in wording, text size, color and layout. When you add a page, add it to the list at the top of that script and to both overview files in `design/`.
