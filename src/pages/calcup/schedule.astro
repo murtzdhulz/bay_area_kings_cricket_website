@@ -136,6 +136,7 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
 
 <script>
   import { now as matchDayNow } from '../../lib/matchday';
+  import { isConnected } from '../../lib/matchday-view';
   // With page transitions this script runs once, so it wires the filter on every visit to the schedule.
   document.addEventListener('astro:page-load', () => {
   const select = document.getElementById('team-filter') as HTMLSelectElement | null;
@@ -181,6 +182,8 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
     const first = Math.min(...slots.map((s) => s.start));
     const last = Math.max(...slots.map((s) => s.end));
     const update = () => {
+      // With live scores, lib/matchday-view.ts does this from the scores instead.
+      if (isConnected()) return;
       const now = matchDayNow();
       const live = now >= first - 12 * 3_600_000 && now < last;
       const current = live ? slots.find((s) => s.start <= now && now < s.end) : undefined;

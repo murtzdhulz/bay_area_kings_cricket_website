@@ -53,13 +53,19 @@ If a content file has a mistake (missing field, misspelt status), `npm run build
 
 From the evening of March 19 until the end of March 22, 2027 (`calcup.matchDays` in `src/data/site.ts`), the home page and the CalCup home open with what's on now, what's next, results and the league table. It follows the visitor's clock, so nothing needs switching on. After that the pages go back to normal, and the Schedule page keeps the scores.
 
-Scores come from `src/data/scores.json`, by match id. Without them the pages still show who is playing and link to CalCup Scorer. One finished match looks like this:
+Scores come from [CalCup Scorer](https://github.com/mustansirlokhandwala/CalCupScorer) on their own. The app keeps a small public summary of every match (`matchSummaries` in its `calcup-2027` database), and `src/lib/scorer.ts` reads it every 30 seconds while the page is open, only for matches that could have changed. The site only reads; it can't change anything in the app. If the app's match ids or summary fields change, update that file. If scores can't be reached, the pages still show who is playing, by the schedule.
+
+You only need `src/data/scores.json` to correct or add something. It goes on top of what the app says, by match id. For a semi-final or final decided by a Super Over, which the app records as a tie:
+
+```json
+{ "final": { "winner": "a" } }
+```
+
+`a` is the first team listed in the match. Use `"none"` for a match called off. If the app isn't used at all, a whole match looks like this, where `first` is the side that batted first and each side has runs, wickets and overs:
 
 ```json
 { "m01": { "first": "a", "a": [84, 5, "10"], "b": [79, 7, "10"], "done": true } }
 ```
-
-`first` is the side that batted first, and each side has runs, wickets and overs. The result, the table and the teams in the semi-final and final are worked out from these. After a Super Over add `"winner": "a"` or `"b"`; for a match called off use `"winner": "none"`.
 
 To try it with made-up scores, run `PUBLIC_MATCHDAY_SAMPLE=1 npm run dev` and add a time to the address, such as `/calcup/?at=2027-03-20T11:20`. The made-up scores are never part of the live site.
 

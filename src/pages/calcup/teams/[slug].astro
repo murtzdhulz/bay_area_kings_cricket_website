@@ -1,4 +1,5 @@
 ---
+import MatchDayData from '../../../components/MatchDayData.astro';
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Crest from '../../../components/Crest.astro';
@@ -161,4 +162,5 @@ const initials = (n: string) =>
       <span><span class="block text-sm text-muted">Next →</span><span class="display text-2xl">{next.data.name}</span></span>
     </a>
   </nav>
+  <MatchDayData />
 </Base>
