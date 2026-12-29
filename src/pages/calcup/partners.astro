@@ -33,12 +33,11 @@ import { calcupUrl } from '../../lib/url';
           <div>
             <p class="eyebrow">{p.role}</p>
             <h2 class="display mt-2 text-5xl">{p.person}</h2>
-            <p class="mt-2 font-display text-base font-semibold tracking-[0.2em] text-muted uppercase">{p.title}</p>
+            <p class="mt-2 font-display text-base font-semibold tracking-wider text-muted uppercase">{p.title}</p>
             <p class="mt-6 max-w-2xl text-lg text-cream/80">{p.thanks}</p>
             <div class="card mt-8 max-w-2xl p-6 sm:p-7">
               <div class="flex flex-wrap items-center gap-5">
                 <Image src={p.logo} alt={p.company} width={240} class={p.logoClass} />
-                <p class="eyebrow">About {p.company}</p>
               </div>
               <p class="mt-4 text-cream/75">{p.about}</p>
               <a href={p.website} target="_blank" rel="noopener noreferrer" class="btn-ghost mt-6">
@@ -54,8 +53,8 @@ import { calcupUrl } from '../../lib/url';
   <section data-reveal class="wrap pt-20">
     <div class="glow card flex flex-col items-start gap-6 p-8 sm:flex-row sm:items-center sm:justify-between sm:p-10">
       <div>
-        <p class="eyebrow">See you on the field</p>
-        <h2 class="display mt-2 text-4xl">{calcup.dates}</h2>
+        <h2 class="display text-4xl">See you on the field</h2>
+        <p class="mt-2 text-lg text-cream/75">{calcup.dates}</p>
       </div>
       <div class="flex flex-wrap gap-3">
         <a href={calcupUrl('schedule/')} class="btn-ghost">Schedule</a>

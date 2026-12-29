@@ -8,7 +8,14 @@ export function revealPage() {
   const { signal } = controller;
   const running = new Map<Element, Animation>();
   const targets = document.querySelectorAll('main [data-reveal], main [data-reveal-items] > *, body > footer');
+  let opening = true;
   const observer = new IntersectionObserver((entries) => {
+    // Whatever is on screen when the page opens has already been seen. Fading it in now would make it blink.
+    if (opening) {
+      opening = false;
+      entries.forEach(({ isIntersecting, target }) => isIntersecting && observer.unobserve(target));
+      return;
+    }
     const rowIndex = new Map<Element, Map<number, number>>();
     for (const { isIntersecting, target, boundingClientRect } of entries) {
       if (!isIntersecting || signal.aborted) continue;

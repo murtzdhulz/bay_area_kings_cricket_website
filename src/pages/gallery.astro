@@ -2,10 +2,10 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { gallery } from '../data/gallery';
+import { getGallery } from '../data/gallery';
 
 // A larger copy of each photo for the lightbox.
-const items = await Promise.all(gallery.map(async (g) => ({ ...g, full: (await getImage({ src: g.image, width: 1600 })).src })));
+const items = await Promise.all((await getGallery()).map(async (g) => ({ ...g, full: (await getImage({ src: g.image, width: 1600 })).src })));
 ---
 
 <Base title="Gallery" description="Photos of Bay Area Kings cricket: the Chicago and Houston championship celebrations, tournament nights and practice.">
@@ -36,14 +36,20 @@ const items = await Promise.all(gallery.map(async (g) => ({ ...g, full: (await g
     </div>
   </section>
 
-  <dialog id="gallery-dialog" class="m-auto max-h-[92vh] w-[min(92vw,72rem)] overflow-hidden rounded-2xl border border-line bg-panel p-0 text-cream backdrop:bg-black/80">
-    <img id="dialog-image" src="" alt="" class="max-h-[75vh] w-full object-contain" />
-    <div class="flex items-start justify-between gap-4 p-5">
-      <div>
+  <dialog id="gallery-dialog" aria-label="Photos" class="m-auto w-[min(94vw,72rem)] max-w-none overflow-hidden rounded-2xl border border-line bg-panel p-0 text-cream backdrop:bg-black/85">
+    {/* A fixed height, so the buttons stay put from one photo to the next. */}
+    <img id="dialog-image" src="" alt="" draggable="false" class="h-[58svh] w-full touch-pan-y bg-ink object-contain select-none sm:h-[70svh]" />
+    <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div class="min-h-[4.75rem] sm:min-h-0" aria-live="polite">
         <h2 id="dialog-title" class="font-display text-2xl font-semibold uppercase"></h2>
         <p id="dialog-caption" class="text-muted"></p>
       </div>
-      <form method="dialog"><button class="btn-ghost !py-2 !text-base">Close</button></form>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" data-gallery-step="-1" class="btn-ghost size-11 justify-center !p-0" aria-label="Previous photo">←</button>
+        <span id="dialog-count" class="min-w-16 text-center text-sm text-muted tabular-nums"></span>
+        <button type="button" data-gallery-step="1" class="btn-ghost size-11 justify-center !p-0" aria-label="Next photo">→</button>
+        <form method="dialog" class="ml-auto sm:ml-3"><button class="btn-ghost !py-2 !text-base">Close</button></form>
+      </div>
     </div>
   </dialog>
 </Base>
@@ -53,18 +59,54 @@ const items = await Promise.all(gallery.map(async (g) => ({ ...g, full: (await g
   document.addEventListener('astro:page-load', () => {
     const dialog = document.getElementById('gallery-dialog') as HTMLDialogElement | null;
     const img = document.getElementById('dialog-image') as HTMLImageElement | null;
-    document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]').forEach((btn) =>
+    const items = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]')];
+    if (!dialog || !img || !items.length) return;
+    const wrap = (i: number) => (i + items.length) % items.length;
+    let current = 0;
+
+    const show = (index: number, direction = 0) => {
+      current = wrap(index);
+      const { full, alt, title, caption } = items[current].dataset;
+      img.src = full!;
+      img.alt = alt!;
+      document.getElementById('dialog-title')!.textContent = title!;
+      document.getElementById('dialog-caption')!.textContent = caption!;
+      document.getElementById('dialog-count')!.textContent = `${current + 1} of ${items.length}`;
+      if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        img.animate([{ opacity: 0, translate: `${direction * 24}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+      // Load the photos on either side, so the next one is ready.
+      [current - 1, current + 1].forEach((i) => (new Image().src = items[wrap(i)].dataset.full!));
+    };
+
+    items.forEach((btn, i) =>
       btn.addEventListener('click', () => {
-        if (!dialog || !img) return;
-        img.src = btn.dataset.full!;
-        img.alt = btn.dataset.alt!;
-        document.getElementById('dialog-title')!.textContent = btn.dataset.title!;
-        document.getElementById('dialog-caption')!.textContent = btn.dataset.caption!;
+        show(i);
         dialog.showModal();
       }),
     );
-    dialog?.addEventListener('click', (e) => {
+    dialog.querySelectorAll<HTMLButtonElement>('[data-gallery-step]').forEach((btn) => {
+      const step = Number(btn.dataset.galleryStep);
+      btn.addEventListener('click', () => show(current + step, step));
+    });
+    dialog.addEventListener('keydown', ({ key }) => {
+      if (key === 'ArrowLeft') show(current - 1, -1);
+      if (key === 'ArrowRight') show(current + 1, 1);
+    });
+    dialog.addEventListener('click', (e) => {
       if (e.target === dialog) dialog.close();
+    });
+    // Closing returns to the photo that was open last.
+    dialog.addEventListener('close', () => items[current].focus());
+
+    // Swipe with one finger. Two fingers still zoom, and up and down is ignored.
+    let from: Touch | null = null;
+    img.addEventListener('touchstart', ({ touches }) => (from = touches.length === 1 ? touches[0] : null), { passive: true });
+    img.addEventListener('touchend', ({ changedTouches: [to] }) => {
+      if (!from) return;
+      const x = to.clientX - from.clientX;
+      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(to.clientY - from.clientY) * 1.5) show(current - Math.sign(x), -Math.sign(x));
+      from = null;
     });
   });
 </script>

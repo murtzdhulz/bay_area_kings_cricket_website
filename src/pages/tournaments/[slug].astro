@@ -56,7 +56,7 @@ const facts = [
       {
         facts.map((f) => (
           <div class="px-4 py-6 text-center">
-            <dt class="eyebrow !text-xs">{f.k}</dt>
+            <dt class="label">{f.k}</dt>
             <dd class="display mt-1 text-2xl sm:text-3xl">{f.v}</dd>
           </div>
         ))
@@ -114,7 +114,7 @@ const facts = [
             <ul class="mt-4 divide-y divide-line">
               {t.honours.map((h) => (
                 <li class="py-3">
-                  <p class="eyebrow !mb-0 !text-xs">{h.award}</p>
+                  <p class="label">{h.award}</p>
                   <p class="font-display text-2xl font-semibold uppercase">{h.player}</p>
                 </li>
               ))}

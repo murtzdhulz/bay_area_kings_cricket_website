@@ -14,6 +14,8 @@ function trackLink(link: HTMLAnchorElement) {
   const { protocol, origin, hostname, hash, pathname } = link;
   if (protocol === 'tel:') return track('Call to sponsor');
   if (!protocol.startsWith('http')) return;
+  if (hostname === 'calendar.google.com') return track('Add to calendar', { what: 'CalCup', app: 'Google' });
+  if (pathname.endsWith('.ics')) return track('Add to calendar', { what: pathname.split('/').at(-1)!.replace('.ics', ''), app: 'Calendar file' });
   if (origin !== location.origin) {
     if (hostname.startsWith('calcup-scorer')) return track('Open live scorer');
     if (hostname.endsWith('instagram.com')) return track('Open Instagram', { link: pathname });
@@ -38,6 +40,7 @@ function onClick(event: MouseEvent) {
   if (el.matches('[data-soundtrack-toggle]')) return track(el.getAttribute('aria-pressed') === 'true' ? 'Pause soundtrack' : 'Play soundtrack');
   if (el.matches('[data-copy-zelle]')) return track('Copy Zelle ID');
   if (el.matches('[data-gallery-item]')) return track('Open photo', { photo: el.dataset.title ?? '' });
+  if (el.matches('[data-gallery-step]')) return track('Next photo');
   if (el.matches('[data-role-filter]')) return track('Filter players', { role: label(el) });
 }
 

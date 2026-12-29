@@ -128,7 +128,10 @@ const initials = (n: string) =>
       <div>
         <h2 class="display text-4xl">{name} matches</h2>
       </div>
-      <a href={calcupUrl(`schedule/?team=${team.id}`)} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">In the schedule →</a>
+      <div class="flex flex-wrap items-center gap-x-6">
+        {fixtures.length > 0 && <a href={calcupUrl(`teams/${team.id}.ics`)} data-astro-reload class="inline-flex min-h-11 items-center font-display font-semibold tracking-wider text-gold uppercase hover:underline">Add to calendar</a>}
+        <a href={calcupUrl(`schedule/?team=${team.id}`)} class="inline-flex min-h-11 items-center font-display font-semibold tracking-wider text-gold uppercase hover:underline">In the schedule →</a>
+      </div>
     </div>
     {
       fixtures.length ? (

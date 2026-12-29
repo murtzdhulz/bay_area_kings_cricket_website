@@ -42,8 +42,7 @@ const { contact } = club;
       <p class="mt-2 text-sm text-muted">Confirm the recipient shown in your Zelle app before sending.</p>
     </div>
     <div class="card p-8">
-      <p class="eyebrow">Contact</p>
-      <h2 class="display mt-2 text-3xl">{contact.name}</h2>
+      <h2 class="display text-3xl">{contact.name}</h2>
       <p class="mt-2 text-cream/75">{contact.credit}</p>
       <p class="mt-2 text-cream/80">Interested in sponsoring CalCup 2027? Call Jumana to discuss.</p>
       <a href={`tel:${contact.tel}`} class="mt-5 inline-block font-display text-2xl font-bold tracking-wide text-gold hover:underline">{contact.phone}</a>
