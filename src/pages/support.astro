@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { club } from '../data/site';
+import jumanaPhoto from '../assets/partners/jumana-ghadiali.jpg';
 
 const { contact } = club;
 ---
@@ -36,14 +38,19 @@ const { contact } = club;
       <h2 class="display text-3xl">Pay via Zelle</h2>
       <div class="mt-5 flex flex-col items-start gap-3">
         <span id="zelle-id" class="text-xl break-all text-gold">{club.zelle}</span>
-        <button type="button" data-copy-zelle class="btn-ghost !py-1.5 !text-sm">Copy</button>
+        <div class="flex items-center gap-3">
+          <button type="button" data-copy-zelle class="btn-ghost shrink-0 !py-1.5 !text-sm">Copy</button>
+          <p id="copy-feedback" class="text-sm text-gold" role="status" aria-live="polite"></p>
+        </div>
       </div>
-      <p id="copy-feedback" class="mt-2 min-h-5 text-sm text-gold" role="status" aria-live="polite"></p>
-      <p class="mt-2 text-sm text-muted">Confirm the recipient shown in your Zelle app before sending.</p>
+      <p class="mt-4 text-sm text-muted">Confirm the recipient shown in your Zelle app before sending.</p>
     </div>
     <div class="card p-8">
-      <h2 class="display text-3xl">{contact.name}</h2>
-      <p class="mt-2 text-cream/75">{contact.credit}</p>
+      <div class="flex items-center gap-4">
+        <Image src={jumanaPhoto} alt={`Portrait of ${contact.name}`} width={216} height={216} class="size-18 shrink-0 rounded-full border border-gold/40 object-cover" />
+        <h2 class="display text-3xl">{contact.name}</h2>
+      </div>
+      <p class="mt-4 text-cream/75">{contact.credit}</p>
       <p class="mt-2 text-cream/80">Interested in sponsoring CalCup 2027? Call Jumana to discuss.</p>
       <a href={`tel:${contact.tel}`} class="mt-5 inline-block font-display text-2xl font-bold tracking-wide text-gold hover:underline">{contact.phone}</a>
     </div>
