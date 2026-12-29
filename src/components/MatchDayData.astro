@@ -1,0 +1,36 @@
+---
+// The schedule and teams as data, for the match day script (lib/matchday-view.ts). One per page.
+import { calcup } from '../data/site';
+import { matchTimes } from '../lib/calendar';
+import type { DayData } from '../lib/matchday';
+import { getMatches, getTeams } from '../lib/teams';
+import { calcupUrl } from '../lib/url';
+
+const teams = await getTeams();
+const matches = await getMatches();
+const data: DayData = {
+  teams: teams.map((t) => ({ id: t.id, name: t.data.name, full: t.data.fullName, crest: t.data.crest?.src ?? '', href: calcupUrl(`teams/${t.id}/`) })),
+  matches: matches.map((m) => {
+    const { start, end } = matchTimes(m);
+    const { number, day, date, time, ground, stage, teamA, teamB } = m.data;
+    return { id: m.id, number, day, date, time, ground, stage, start: Date.parse(start), end: Date.parse(end), a: teamA, b: teamB };
+  }),
+};
+---
+
+<script is:inline type="application/json" id="matchday-data" data-from={Date.parse(calcup.matchDays.from)} set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+<script>
+  import { showMatchDay } from '../lib/matchday-view';
+  let timer: number | undefined;
+  document.addEventListener('astro:page-load', () => {
+    window.clearInterval(timer);
+    showMatchDay();
+    // Every 30 seconds, but only over the tournament weekend.
+    if (document.documentElement.hasAttribute('data-matchday') && document.getElementById('matchday-data')) timer = window.setInterval(showMatchDay, 30_000);
+  });
+  // Back from the background: catch up straight away.
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && document.documentElement.hasAttribute('data-matchday')) showMatchDay();
+  });
+  document.addEventListener('astro:before-swap', () => window.clearInterval(timer));
+</script>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Crest from '../../components/Crest.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
 import HeroLogo from '../../components/HeroLogo.astro';
+import MatchDay from '../../components/MatchDay.astro';
 import Countdown from '../../components/Countdown.astro';
 import { Image } from 'astro:assets';
 import PartnerCard from '../../components/PartnerCard.astro';
@@ -30,8 +31,10 @@ const facts = [
 ---
 
 <Base schema={[calcupSchema(matches, teams)]}>
+  <MatchDay />
+
   <!-- Hero -->
-  <section class="glow hero-flood relative overflow-hidden border-b border-line">
+  <section class="matchday-off glow hero-flood relative overflow-hidden border-b border-line">
     <div class="hero-streak" aria-hidden="true"></div>
     <div class="wrap relative flex flex-col items-center py-16 text-center sm:py-24">
       <!-- "BAY AREA" is centred on the Presented by block, so Phizenix sits mid-lettering on every screen width. -->
@@ -133,7 +136,7 @@ const facts = [
   </section>
 
   <!-- Opening matches -->
-  <section class="border-y border-line bg-espresso/40">
+  <section class="matchday-off border-y border-line bg-espresso/40">
     <div class="wrap py-20">
       <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
         <div>

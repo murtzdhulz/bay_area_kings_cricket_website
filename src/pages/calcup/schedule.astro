@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
+import MatchDayData from '../../components/MatchDayData.astro';
 import Crest from '../../components/Crest.astro';
 import { formatDay, getMatches, getTeams } from '../../lib/teams';
 import { calcupSchema, crumbs, matchesSchema } from '../../lib/schema';
@@ -110,9 +111,9 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
                   {['P', 'W', 'L', 'NR', 'NRR', 'Pts'].map((h) => <th class="px-1 py-3 text-center font-semibold last:pr-3 sm:px-2 sm:last:pr-2">{h}</th>)}
                 </tr>
               </thead>
-              <tbody>
+              <tbody data-league-table>
                 {g.teams.map((t) => (
-                  <tr class="border-t border-line/60">
+                  <tr class="border-t border-line/60" data-team-row={t.id}>
                     <td class="py-3 pr-1 pl-4 sm:px-5">
                       <a href={calcupUrl(`teams/${t.id}/`)} class="flex items-center gap-2.5 hover:text-gold sm:gap-3">
                         <Crest team={t} class="size-7 shrink-0 sm:size-8" />
@@ -130,9 +131,12 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
       }
     </div>
   </section>}
+  <MatchDayData />
 </Base>
 
 <script>
+  import { now as matchDayNow } from '../../lib/matchday';
+  import { isConnected } from '../../lib/matchday-view';
   // With page transitions this script runs once, so it wires the filter on every visit to the schedule.
   document.addEventListener('astro:page-load', () => {
   const select = document.getElementById('team-filter') as HTMLSelectElement | null;
@@ -178,7 +182,9 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
     const first = Math.min(...slots.map((s) => s.start));
     const last = Math.max(...slots.map((s) => s.end));
     const update = () => {
-      const now = Date.now();
+      // With live scores, lib/matchday-view.ts does this from the scores instead.
+      if (isConnected()) return;
+      const now = matchDayNow();
       const live = now >= first - 12 * 3_600_000 && now < last;
       const current = live ? slots.find((s) => s.start <= now && now < s.end) : undefined;
       const next = live && !current ? slots.find((s) => s.start > now) : undefined;
