@@ -19,7 +19,7 @@ const groups = regionOrder.map((r) => ({ name: regionLabel[r], teams: teams.filt
   {
     groups.map((g) => (
       <section class="wrap pt-14">
-        <h2 data-reveal class="display border-b border-line pb-4 text-4xl">{g.name}</h2>
+        <h2 data-reveal class="display pb-4 text-4xl">{g.name}</h2>
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
           {g.teams.map((team) => (
             <a

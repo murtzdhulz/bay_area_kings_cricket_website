@@ -42,10 +42,6 @@ export journey = frame {
       }
 
       titles {
-        eyebrow {
-          display: .none
-        }
-
         title {
           contents: "OUR JOURNEY"
         }

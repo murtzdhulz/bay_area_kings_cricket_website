@@ -248,7 +248,7 @@ export calcupOverview = frame {
         border: {color: c.tints.gold-40, sides: .right},
         children: [label, figure],
 
-        label = text : t.eyebrowSmall {
+        label = text : t.label14 {
           contents: "TOURNAMENT WEEKEND"
         }
 
@@ -264,7 +264,7 @@ export calcupOverview = frame {
         },
         children: [label, figure],
 
-        label = text : t.eyebrowSmall {
+        label = text : t.label14 {
           contents: "LOCATION"
         }
 
@@ -429,18 +429,21 @@ export calcupOverview = frame {
     children: [heading, matchTimes],
 
     heading = frame : headings.headingRow {
+      link {
+        contents: "FULL SCHEDULE →"
+      }
+
       heading {
+        overrides: [insert(openingDate, after = headings.sectionHeading.title)],
+
         eyebrow {
+          display: .none,
           contents: "SATURDAY, MARCH 20"
         }
 
         title {
           contents: "OPENING MATCHES"
         }
-      }
-
-      link {
-        contents: "FULL SCHEDULE →"
       }
     }
   }
@@ -511,11 +514,7 @@ export calcupOverview = frame {
     copy = frame {
       width: 568px,
       layout: {stack: {direction: .column, item-gap: 12px}},
-      children: [eyebrow, title, address, body],
-
-      eyebrow = text : t.eyebrow {
-        contents: "VENUE"
-      }
+      children: [title, address, body],
 
       title = text : t.display48 {
         width: 100%,
@@ -565,9 +564,7 @@ export calcupOverview = frame {
       }
 
       link {
-        contents: "ABOUT OUR PARTNERS →",
-        font-size: 14,
-        letter-spacing: 25%
+        contents: "ABOUT OUR PARTNERS →"
       }
     }
 
@@ -705,6 +702,10 @@ export calcupOverview = frame {
     label = text : t.textLink {
       contents: "VENUE & FAQ →"
     }
+  }
+
+  openingDate = text : t.body18 {
+    contents: "Saturday, March 20"
   }
 }
 

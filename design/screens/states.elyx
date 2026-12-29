@@ -87,10 +87,12 @@ export scheduleFiltered = frame : schedule.calcupSchedule {
 
   pageHeader {
     toolbar {
-      teamFilter {
-        select {
-          choice {
-            contents: "GIANTS"
+      controls {
+        teamFilter {
+          select {
+            choice {
+              contents: "GIANTS"
+            }
           }
         }
       }
@@ -182,10 +184,12 @@ export scheduleFilteredMobile = frame : schedule.calcupScheduleMobile {
 
   pageHeader {
     toolbar {
-      teamFilter {
-        select {
-          choice {
-            contents: "GIANTS"
+      controls {
+        teamFilter {
+          select {
+            choice {
+              contents: "GIANTS"
+            }
           }
         }
       }

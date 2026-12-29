@@ -1,13 +1,13 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/components/Crest.elyx" as crests
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/TeamSide.elyx" as sides
+import "design/components/Crest.elyx" as crests
 import "design/components/ScheduleSlot.elyx" as slots
 
 @variants(calcupScheduleMobile, calcupScheduleTablet)
@@ -31,7 +31,7 @@ export calcupSchedule = frame {
   }
 
   pageHeader = frame : pageHeaders.pageHeader {
-    fill[1].radial-gradient.ellipse-scale: 3.0833,
+    fill[1].radial-gradient.ellipse-scale: 1.93,
     overrides: [insert(toolbar, after = pageHeaders.pageHeader.copy)],
 
     copy {
@@ -42,10 +42,6 @@ export calcupSchedule = frame {
       titles {
         title {
           contents: "SCHEDULE"
-        }
-
-        eyebrow {
-          contents: "FIXTURES · MARCH 20–21, 2027"
         }
       }
     }
@@ -60,8 +56,7 @@ export calcupSchedule = frame {
     titleRow = frame {
       width: 100%,
       layout: {stack: {align-items: .end, item-gap: 16px}},
-      border: {color: c.colors.line, sides: .bottom},
-      padding: [0px, 0px, 17px],
+      padding: [0px, 0px, 16px],
       children: [title, date],
 
       title = text : t.display36 {
@@ -331,8 +326,7 @@ export calcupSchedule = frame {
     titleRow = frame {
       width: 100%,
       layout: {stack: {align-items: .end, item-gap: 16px}},
-      border: {color: c.colors.line, sides: .bottom},
-      padding: [0px, 0px, 17px],
+      padding: [0px, 0px, 16px],
       children: [title, date],
 
       title = text : t.display36 {
@@ -762,8 +756,8 @@ export calcupSchedule = frame {
 
   toolbar = frame {
     width: 100%,
-    layout: {stack: {justify-content: .space-between, align-items: .center}},
-    children: [jumps, teamFilter],
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [controls, calendar],
 
     jumps = frame {
       layout: {stack: {item-gap: 12px}},
@@ -834,6 +828,52 @@ export calcupSchedule = frame {
     freeLabel = text : t.body14 {
       contents: "No match on Anthony 2"
     }
+  }
+
+  controls = frame {
+    width: 100%,
+    height: 42px,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [toolbar.jumps, toolbar.teamFilter]
+  }
+
+  calendar = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 20px}},
+    children: [calendarLabel, calendarLinks],
+
+    calendarLabel = text : t.body16 {
+      contents: "Add CalCup to your calendar:"
+    }
+
+    appleLink = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center}},
+      children: appleLabel,
+
+      appleLabel = text : t.body16 {
+        contents: "Apple or Outlook",
+        font-family: "Barlow SemiBold",
+        fill[0].color: c.colors.gold
+      }
+    }
+
+    googleLink = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center}},
+      children: googleLabel,
+
+      googleLabel = text : t.body16 {
+        contents: "Google",
+        font-family: "Barlow SemiBold",
+        fill[0].color: c.colors.gold
+      }
+    }
+  }
+
+  calendarLinks = frame {
+    layout: {stack: {align-items: .center, item-gap: 20px}},
+    children: [calendar.appleLink, calendar.googleLink]
   }
 }
 
@@ -1001,21 +1041,32 @@ export calcupScheduleMobile = frame : calcupSchedule {
 
   @with-variant(pageHeaders.pageHeaderMobile)
   pageHeader {
+    fill[1].radial-gradient.ellipse-scale: 0.485,
+
     toolbar {
-      teamFilter {
-        right: 0px,
-        bottom: 2px,
-        ignore-stack: .true
+      controls {
+        teamFilter {
+          right: 0px,
+          bottom: 2px,
+          ignore-stack: .true
+        }
+
+        jumps {
+          width: 100%,
+          layout.stack.wrap: .true,
+          layout.stack.line-gap: 12px
+        }
+
+        height: .auto,
+        layout.stack.justify-content: .start,
+        layout.stack.align-items: .start
       }
 
-      jumps {
-        width: 100%,
-        layout.stack.wrap: .true,
-        layout.stack.line-gap: 12px
+      calendar {
+        layout.stack.direction: .column,
+        layout.stack.align-items: .start,
+        layout.stack.item-gap: 0
       }
-
-      layout.stack.justify-content: .start,
-      layout.stack.align-items: .start
     }
   }
 
@@ -1421,7 +1472,9 @@ export calcupScheduleTablet = frame : calcupSchedule {
   }
 
   @with-variant(pageHeaders.pageHeaderTablet)
-  pageHeader {}
+  pageHeader {
+    fill[1].radial-gradient.ellipse-scale: 1.1
+  }
 
   @with-variant(headers.calcupHeaderTablet)
   header {}

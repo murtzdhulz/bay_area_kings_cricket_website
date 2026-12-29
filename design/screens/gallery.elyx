@@ -1,5 +1,4 @@
 import "design/tokens/colors.elyx" as c
-import "src/assets/kings/chicago-night.webp" as nightPhoto
 import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
@@ -7,6 +6,15 @@ import "src/assets/kings/houston-2026.webp" as houstonPhoto
 import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/kings/huddle.webp" as huddlePhoto
+import "src/assets/kings/practice-2025.webp" as practicePhoto
+import "src/assets/kings/chicago-night.webp" as nightPhoto
+import "src/assets/kings/chicago-2025-mvp.webp" as mvpPhoto
+import "src/assets/kings/chicago-2025-team.webp" as groundPhoto
+import "src/assets/kings/houston-2026-lift.webp" as liftPhoto
+import "src/assets/kings/houston-2026-cheer.webp" as cheerPhoto
+import "src/assets/kings/houston-2026-best-bowler.webp" as houstonBowlerPhoto
+import "src/assets/kings/chicago-2026-huddle.webp" as knightsPhoto
+import "src/assets/kings/chicago-2026-best-bowler.webp" as chicagoBowlerPhoto
 import "design/components/PhotoCard.elyx" as photos
 
 @variants(galleryMobile, galleryTablet)
@@ -18,7 +26,7 @@ export gallery = frame {
   layout: {stack: {direction: .column, align-items: .center}},
   fill: c.colors.ink,
   overflow: .clip,
-  children: [header, pageHeader, columns, footer],
+  children: [header, pageHeader, photoColumns, footer],
 
   header = frame : headers.kingsHeader {
     bar {
@@ -37,11 +45,6 @@ export gallery = frame {
       }
 
       titles {
-        eyebrow {
-          display: .none,
-          contents: "GALLERY"
-        }
-
         title {
           contents: "GALLERY"
         }
@@ -49,80 +52,56 @@ export gallery = frame {
     }
   }
 
-  columns = frame {
+  footer = frame : footers.siteFooter {}
+
+  photoColumns = frame {
     width: 1104px,
     layout: {stack: {justify-content: .space-between}},
     padding: [48px, 0px, 96px],
     children: [first, second, third],
 
     first = frame {
+      width: 357px,
       layout: {stack: {direction: .column, item-gap: 16px}},
-      children: chicago2025,
+      children: [chicago2025, mvp, ground, night],
 
-      chicago2025 = frame : photos.photoCard {}
-    }
+      chicago2025 = frame : photos.photoCard {
+        width: 100%
+      }
 
-    second = frame {
-      layout: {stack: {direction: .column, item-gap: 16px}},
-      children: [houston2026, chicago2026],
+      mvp = frame : photos.photoCard {
+        width: 100%,
 
-      houston2026 = frame : photos.photoCard {
         photo {
-          fill[0].image.ref: houstonPhoto,
-          height: 236px
+          fill[0].image.ref: mvpPhoto,
+          height: 472px
         }
 
         copy {
           caption {
-            contents: "The Houston championship group, which competed under the Taheri Royals name."
-          }
-
-          title {
-            contents: "HOUSTON · APRIL 2026"
+            contents: "Muffadal Daginawala with the trophies."
           }
         }
       }
 
-      chicago2026 = frame : photos.photoCard {
+      ground = frame : photos.photoCard {
+        width: 100%,
+
         photo {
-          fill[0].image.ref: chicago2026Photo,
-          height: 200px
+          fill[0].image.ref: groundPhoto,
+          height: 266px
         }
 
         copy {
           caption {
-            contents: "Players from Bay Area Kings and Bay Area Knights together in Chicago."
-          }
-
-          title {
-            contents: "CHICAGO · SEPTEMBER 2026"
-          }
-        }
-      }
-    }
-
-    third = frame {
-      layout: {stack: {direction: .column, item-gap: 16px}},
-      children: [practice, night],
-
-      practice = frame : photos.photoCard {
-        photo {
-          fill[0].image.ref: huddlePhoto,
-          height: 164px
-        }
-
-        copy {
-          caption {
-            contents: "The team joins hands before cricket."
-          }
-
-          title {
-            contents: "TOGETHER AT PRACTICE"
+            contents: "The team at the ground."
           }
         }
       }
 
       night = frame : photos.photoCard {
+        width: 100%,
+
         photo {
           fill[0].image.ref: nightPhoto,
           height: 265px
@@ -130,18 +109,195 @@ export gallery = frame {
 
         copy {
           caption {
-            contents: "Team celebration during a Chicago tournament."
+            contents: "Celebrating under the lights."
+          }
+        }
+      }
+    }
+
+    second = frame {
+      width: 357px,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [houston2026, lift, cheer, houstonBowler, chicago2026],
+
+      houston2026 = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: houstonPhoto,
+          height: 236px
+        }
+
+        copy {
+          title {
+            contents: "HOUSTON · APRIL 2026"
           }
 
+          caption {
+            contents: "The Houston championship group, which competed under the Taheri Royals name."
+          }
+        }
+      }
+
+      lift = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: liftPhoto,
+          height: 232px
+        }
+
+        copy {
           title {
-            contents: "A CHICAGO CRICKET NIGHT"
+            contents: "HOUSTON · APRIL 2026"
+          }
+
+          caption {
+            contents: "Murtaza Chunia, lifted after winning the final."
+          }
+        }
+      }
+
+      cheer = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: cheerPhoto,
+          height: 234px
+        }
+
+        copy {
+          title {
+            contents: "HOUSTON · APRIL 2026"
+          }
+
+          caption {
+            contents: "The celebrations begin."
+          }
+        }
+      }
+
+      houstonBowler = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: houstonBowlerPhoto,
+          height: 237px
+        }
+
+        copy {
+          title {
+            contents: "HOUSTON · APRIL 2026"
+          }
+
+          caption {
+            contents: "Muffadal Daginawala receives the Best Bowler award."
+          }
+        }
+      }
+
+      chicago2026 = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: chicago2026Photo,
+          height: 200px
+        }
+
+        copy {
+          title {
+            contents: "CHICAGO · SEPTEMBER 2026"
+          }
+
+          caption {
+            contents: "Players from Bay Area Kings and Bay Area Knights together in Chicago."
+          }
+        }
+      }
+    }
+
+    third = frame {
+      width: 357px,
+      layout: {stack: {direction: .column, item-gap: 16px}},
+      children: [knights, chicagoBowler, together, practice],
+
+      knights = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: knightsPhoto,
+          height: 164px
+        }
+
+        copy {
+          title {
+            contents: "CHICAGO · SEPTEMBER 2026"
+          }
+
+          caption {
+            contents: "Kings and Knights in one huddle."
+          }
+        }
+      }
+
+      chicagoBowler = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: chicagoBowlerPhoto,
+          height: 474px
+        }
+
+        copy {
+          title {
+            contents: "CHICAGO · SEPTEMBER 2026"
+          }
+
+          caption {
+            contents: "Abdul Kader Kapadia receives the Best Bowler trophy."
+          }
+        }
+      }
+
+      together = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: huddlePhoto,
+          height: 164px
+        }
+
+        copy {
+          title {
+            contents: "TOGETHER AT PRACTICE"
+          }
+
+          caption {
+            contents: "The team joins hands before cricket."
+          }
+        }
+      }
+
+      practice = frame : photos.photoCard {
+        width: 100%,
+
+        photo {
+          fill[0].image.ref: practicePhoto,
+          height: 266px
+        }
+
+        copy {
+          title {
+            contents: "PRACTICE · AUGUST 2025"
+          }
+
+          caption {
+            contents: "Getting ready for Chicago."
           }
         }
       }
     }
   }
-
-  footer = frame : footers.siteFooter {}
 }
 
 // The Gallery on phones.
@@ -154,21 +310,31 @@ export galleryMobile = frame : gallery {
   @with-variant(footers.siteFooterMobile)
   footer {}
 
-  columns {
+  photoColumns {
     width: 358px,
 
     third {
-      night {
-        width: 358px,
+      width: 100%,
 
+      practice {
         photo {
-          height: 266px
+          height: 267px
         }
       }
 
-      practice {
-        width: 358px,
+      together {
+        photo {
+          height: 165px
+        }
+      }
 
+      chicagoBowler {
+        photo {
+          height: 475px
+        }
+      }
+
+      knights {
         photo {
           height: 165px
         }
@@ -176,13 +342,15 @@ export galleryMobile = frame : gallery {
     }
 
     second {
-      chicago2026 {
-        width: 358px
+      width: 100%,
+
+      lift {
+        photo {
+          height: 233px
+        }
       }
 
       houston2026 {
-        width: 358px,
-
         photo {
           height: 237px
         }
@@ -190,9 +358,21 @@ export galleryMobile = frame : gallery {
     }
 
     first {
-      chicago2025 {
-        width: 358px,
+      width: 100%,
 
+      ground {
+        photo {
+          height: 267px
+        }
+      }
+
+      mvp {
+        photo {
+          height: 473px
+        }
+      }
+
+      chicago2025 {
         photo {
           height: 268px
         }
@@ -201,8 +381,7 @@ export galleryMobile = frame : gallery {
 
     layout.stack.direction: .column,
     layout.stack.justify-content: .start,
-    layout.stack.item-gap: 16px,
-    padding-bottom: 112px
+    layout.stack.item-gap: 16px
   }
 
   @with-variant(pageHeaders.pageHeaderMobile)
@@ -221,43 +400,77 @@ export galleryTablet = frame : gallery {
   @with-variant(footers.siteFooterTablet)
   footer {}
 
-  columns {
+  photoColumns {
     width: 772px,
 
     third {
-      overrides: [
-        remove(gallery.columns.third.night),
-        remove(gallery.columns.third.practice)
-      ],
       display: .none
     }
 
     second {
       overrides: [
-        insert(practice, after = gallery.columns.second.chicago2026),
-        insert(night, after = practice),
-        remove(gallery.columns.second.houston2026)
+        insert(knightsWide, after = gallery.photoColumns.second.chicago2026),
+        insert(chicagoBowlerWide, after = knightsWide),
+        insert(togetherWide, after = chicagoBowlerWide),
+        insert(practiceWide, after = togetherWide)
       ],
+      width: 378px,
 
       chicago2026 {
-        width: 378px,
-
         photo {
-          height: 236px
+          height: 212px
         }
+      }
+
+      houstonBowler {
+        photo {
+          height: 251px
+        }
+      }
+
+      cheer {
+        photo {
+          height: 248px
+        }
+      }
+
+      lift {
+        display: .none
+      }
+
+      houston2026 {
+        display: .none
       }
     }
 
     first {
       overrides: [
-        insert(houston2026, after = gallery.columns.first.chicago2025)
+        insert(houstonWide, after = gallery.photoColumns.first.night),
+        insert(liftWide, after = houstonWide)
       ],
+      width: 378px,
+
+      night {
+        photo {
+          height: 280px
+        }
+      }
+
+      ground {
+        photo {
+          height: 282px
+        }
+      }
+
+      mvp {
+        photo {
+          height: 500px
+        }
+      }
 
       chicago2025 {
-        width: 378px,
-
         photo {
-          height: 284px
+          height: 283px
         }
       }
     }
@@ -277,59 +490,116 @@ export galleryTablet = frame : gallery {
   @with-variant(headers.kingsHeaderTablet)
   header {}
 
-  houston2026 = frame : photos.photoCard {
-    width: 378px,
+  houstonWide = frame : photos.photoCard {
+    width: 100%,
 
     photo {
       fill[0].image.ref: houstonPhoto,
-      height: 236px
+      height: 250px
     }
 
     copy {
-      caption {
-        contents: "The Houston championship group, which competed under the Taheri Royals name."
-      }
-
       title {
         contents: "HOUSTON · APRIL 2026"
       }
+
+      caption {
+        contents: "The Houston championship group, which competed under the Taheri Royals name."
+      }
     }
   }
 
-  practice = frame : photos.photoCard {
-    width: 378px,
+  liftWide = frame : photos.photoCard {
+    width: 100%,
+
+    photo {
+      fill[0].image.ref: liftPhoto,
+      height: 246px
+    }
+
+    copy {
+      title {
+        contents: "HOUSTON · APRIL 2026"
+      }
+
+      caption {
+        contents: "Murtaza Chunia, lifted after winning the final."
+      }
+    }
+  }
+
+  knightsWide = frame : photos.photoCard {
+    width: 100%,
+
+    photo {
+      fill[0].image.ref: knightsPhoto,
+      height: 174px
+    }
+
+    copy {
+      title {
+        contents: "CHICAGO · SEPTEMBER 2026"
+      }
+
+      caption {
+        contents: "Kings and Knights in one huddle."
+      }
+    }
+  }
+
+  chicagoBowlerWide = frame : photos.photoCard {
+    width: 100%,
+
+    photo {
+      fill[0].image.ref: chicagoBowlerPhoto,
+      height: 501px
+    }
+
+    copy {
+      title {
+        contents: "CHICAGO · SEPTEMBER 2026"
+      }
+
+      caption {
+        contents: "Abdul Kader Kapadia receives the Best Bowler trophy."
+      }
+    }
+  }
+
+  togetherWide = frame : photos.photoCard {
+    width: 100%,
 
     photo {
       fill[0].image.ref: huddlePhoto,
-      height: 164px
+      height: 174px
     }
 
     copy {
-      caption {
-        contents: "The team joins hands before cricket."
-      }
-
       title {
         contents: "TOGETHER AT PRACTICE"
+      }
+
+      caption {
+        contents: "The team joins hands before cricket."
       }
     }
   }
 
-  night = frame : photos.photoCard {
-    width: 378px,
+  practiceWide = frame : photos.photoCard {
+    width: 100%,
 
     photo {
-      fill[0].image.ref: nightPhoto,
-      height: 265px
+      fill[0].image.ref: practicePhoto,
+      height: 282px
     }
 
     copy {
-      caption {
-        contents: "Team celebration during a Chicago tournament."
+      title {
+        contents: "PRACTICE · AUGUST 2025"
       }
 
-      title {
-        contents: "A CHICAGO CRICKET NIGHT"
+      caption {
+        contents: "Getting ready for Chicago."
       }
     }
   }

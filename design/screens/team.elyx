@@ -1,34 +1,39 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/PlayerCard.elyx" as players
+import "src/assets/players/muffadal-daginawala.webp" as daginawalaPhoto
+import "src/assets/players/abdul-kader-kapadia.webp" as abdulPhoto
+import "src/assets/players/murtaza-chunia.webp" as chuniaPhoto
 import "src/assets/players/khouzema-unchwaniwala.webp" as khouzemaPhoto
 import "src/assets/players/hussain-ali.webp" as hussainAliPhoto
 import "src/assets/players/huzaifa-galely.webp" as huzaifaPhoto
 import "src/assets/players/moiz-sonasath.webp" as moizPhoto
 import "src/assets/players/mufaddal-jhaveri.webp" as mufaddalPhoto
+import "src/assets/players/murtaza-pitalwala.webp" as pitalwalaPhoto
 import "src/assets/players/mustansir-lokhandwala.webp" as mustansirPhoto
+import "src/assets/players/tahir-kanch.webp" as tahirPhoto
 import "src/assets/players/hatim-kapdawala.webp" as hatimKapdawalaPhoto
 import "src/assets/players/adnan-plumber.webp" as adnanPhoto
 import "src/assets/players/huzefa-amreliwala.webp" as huzefaPhoto
 import "src/assets/players/idrees-husain-mukadam.webp" as idreesPhoto
-import "src/assets/players/muffadal-daginawala.webp" as daginawalaPhoto
 import "src/assets/players/muffadal-lakadawala.webp" as lakadawalaPhoto
 import "src/assets/players/hussain-khandwala.webp" as hussainKhandwalaPhoto
 import "src/assets/players/mansur-motorwala.webp" as mansurPhoto
-import "src/assets/players/murtaza-chunia.webp" as chuniaPhoto
 import "src/assets/players/mustafa-painter.webp" as painterPhoto
 import "src/assets/players/raj-makda.webp" as rajPhoto
+import "src/assets/players/saifuddin-chunia.webp" as saifuddinPhoto
 import "src/assets/players/aziz-khilawala.webp" as azizPhoto
-import "src/assets/players/abdul-kader-kapadia.webp" as abdulPhoto
 import "src/assets/players/hatim-mallu.webp" as hatimMalluPhoto
 import "src/assets/players/mohammed-khambaty.webp" as mohammedPhoto
 import "src/assets/players/murtaza-partapurwala.webp" as partapurwalaPhoto
 import "src/assets/players/mustafa-motiwala.webp" as motiwalaPhoto
 import "src/assets/kings/players/asif-garhi.webp" as asifPhoto
+import "src/assets/players/murtaza-dhuliawala.webp" as dhuliawalaPhoto
+import "src/assets/kings/players/abdullah-abbasi.webp" as abbasiPhoto
 
 @variants(teamMobile, teamTablet)
 export team = frame {
@@ -54,19 +59,14 @@ export team = frame {
     overrides: [insert(toolbar, after = pageHeaders.pageHeader.copy)],
 
     copy {
-      titles {
-        eyebrow {
-          display: .none,
-          contents: "26 PLAYERS"
-        }
+      intro {
+        contents: "The players who make up Bay Area Kings."
+      }
 
+      titles {
         title {
           contents: "MEET THE TEAM"
         }
-      }
-
-      intro {
-        contents: "The players who make up Bay Area Kings."
       }
     }
   }
@@ -90,6 +90,7 @@ export team = frame {
       },
       children: [
         p01,
+        abbasi,
         p02,
         p03,
         p04,
@@ -110,11 +111,15 @@ export team = frame {
         p19,
         p20,
         p21,
+        dhuliawala,
         p22,
+        pitalwala,
         p23,
         p24,
         p25,
-        p26
+        p26,
+        saifuddin,
+        kanchwala
       ],
 
       p01 = frame : players.kingsPlayer {
@@ -173,10 +178,6 @@ export team = frame {
         }
 
         info {
-          details {
-            contents: "Batter"
-          }
-
           nameRow {
             name {
               contents: "ASIF GARHI"
@@ -210,19 +211,21 @@ export team = frame {
       }
 
       p06 = frame : players.rosterCard {
-        badge {
-          initials {
-            contents: "HN"
+        info {
+          role {
+            width: 100%,
+            contents: "Wicket-keeper · Right-hand bat",
+            line-height: 1.375
+          }
+
+          name {
+            contents: "HAKIMUDDIN NEEMUCHWALA"
           }
         }
 
-        info {
-          name {
-            contents: "HAKIM NEEMUCHWALA"
-          }
-
-          role {
-            contents: "Batter"
+        badge {
+          initials {
+            contents: "HN"
           }
         }
       }
@@ -762,7 +765,7 @@ export team = frame {
     }
 
     count = text : t.body14 {
-      contents: "Showing 26 players"
+      contents: "Showing 31 players"
     }
   }
 
@@ -776,6 +779,98 @@ export team = frame {
     label = text : t.textLink {
       contents: "WICKET-KEEPERS",
       fill[0].color: c.tints.cream-80
+    }
+  }
+
+  abbasi = frame : players.kingsPlayer {
+    width: .auto,
+
+    photo {
+      fill[0].image.ref: abbasiPhoto
+    }
+
+    info {
+      details {
+        contents: "All-rounder · Right-hand bat · Right-arm fast"
+      }
+
+      nameRow {
+        name {
+          contents: "ABDULLAH ABBASI"
+        }
+      }
+    }
+  }
+
+  dhuliawala = frame : players.kingsPlayer {
+    width: .auto,
+
+    photo {
+      fill[0].image.ref: dhuliawalaPhoto
+    }
+
+    info {
+      details {
+        contents: "Batter · Right-hand bat"
+      }
+
+      nameRow {
+        name {
+          contents: "MURTAZA DHULIAWALA"
+        }
+      }
+    }
+  }
+
+  pitalwala = frame : players.kingsPlayer {
+    width: .auto,
+
+    photo {
+      fill[0].image.ref: pitalwalaPhoto
+    }
+
+    info {
+      nameRow {
+        name {
+          contents: "MURTAZA PITALWALA"
+        }
+      }
+    }
+  }
+
+  saifuddin = frame : players.kingsPlayer {
+    width: .auto,
+
+    photo {
+      fill[0].image.ref: saifuddinPhoto
+    }
+
+    info {
+      details {
+        contents: "All-rounder · Right-hand bat · Left-arm off spin"
+      }
+
+      nameRow {
+        name {
+          contents: "SAIFUDDIN CHUNIA"
+        }
+      }
+    }
+  }
+
+  kanchwala = frame : players.kingsPlayer {
+    width: .auto,
+
+    photo {
+      fill[0].image.ref: tahirPhoto
+    }
+
+    info {
+      nameRow {
+        name {
+          contents: "TAHIR KANCHWALA"
+        }
+      }
     }
   }
 }

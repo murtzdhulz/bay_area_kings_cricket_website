@@ -1,7 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/PointsRow.elyx" as PointsRow
@@ -31,18 +31,14 @@ export calcupFormat = frame {
 
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
-      titles {
-        eyebrow {
-          contents: "T10 · TEN OVERS A SIDE"
-        }
+      intro {
+        contents: "The tournament format is confirmed. The playing conditions below are still a draft for the organizing committee."
+      }
 
+      titles {
         title {
           contents: "FORMAT & RULES"
         }
-      }
-
-      intro {
-        contents: "The tournament format is confirmed. The playing conditions below are still a draft for the organizing committee."
       }
     }
   }
@@ -149,7 +145,7 @@ export calcupFormat = frame {
 
         ball = frame : RuleRow.ruleRow {
           body {
-            contents: "Ball type to be confirmed."
+            contents: "White cricket ball."
           }
 
           name {

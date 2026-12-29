@@ -1,28 +1,28 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/Crest.elyx" as crests
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
+import "design/components/Crest.elyx" as crests
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/PlayerCard.elyx" as players
 import "design/components/TeamSide.elyx" as sides
 import "design/blocks/TeamHero.elyx" as heroes
 import "design/images/stripes-team-mobile.svg" as phoneStripes
-import "src/assets/players/aziz-khilawala.webp" as photo01
+import "design/components/ScheduleSlot.elyx" as slots
+import "design/components/FixtureDay.elyx" as days
 import "src/assets/players/abdul-kader-kapadia.webp" as photo02
+import "src/assets/players/aziz-khilawala.webp" as photo01
 import "src/assets/players/hatim-mallu.webp" as photo03
 import "src/assets/players/mohammed-khambaty.webp" as photo06
 import "src/assets/players/murtaza-partapurwala.webp" as photo08
 import "src/assets/players/mustafa-motiwala.webp" as photo10
-import "design/components/ScheduleSlot.elyx" as slots
 import "src/assets/players/husain-husna.webp" as photo04
 import "src/assets/players/idris-kothari.webp" as photo05
 import "src/assets/players/murtaza-dhuliawala.webp" as photo07
 import "src/assets/players/muslim-saherwala.webp" as photo09
 import "src/assets/players/raj-fakhri.webp" as photo11
 import "src/assets/players/amir-fakhri.webp" as photo12
-import "design/components/FixtureDay.elyx" as days
 
 // Bay Area Warriors, /calcup/teams/warriors/.
 @variants(teamWarriorsMobile, teamWarriorsTablet)
@@ -360,25 +360,7 @@ export teamWarriors = frame {
   fixtures = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    children: [headingRow, fixtureDays],
-
-    headingRow = frame : headings.headingRow {
-      heading {
-        eyebrow {
-          display: .none,
-          contents: "FIXTURES"
-        }
-
-        title {
-          contents: "WARRIORS MATCHES",
-          font-size: 36
-        }
-      }
-
-      link {
-        contents: "IN THE SCHEDULE →"
-      }
-    }
+    children: [matchesHeading, fixtureDays]
   }
 
   pager = frame {
@@ -656,6 +638,12 @@ export teamWarriors = frame {
       }
     }
   }
+
+  matchesHeading = frame : headings.fixturesHeading {
+    title {
+      contents: "WARRIORS MATCHES"
+    }
+  }
 }
 
 // The Warriors page on phones.
@@ -691,102 +679,34 @@ export teamWarriorsMobile = frame : teamWarriors {
 
       secondDay {
         @with-variant(slots.slotMobile)
-        slotE {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotE {}
 
         @with-variant(slots.slotMobile)
-        slotD {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotD {}
 
         secondHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
 
       firstDay {
         @with-variant(slots.slotMobile)
-        slotC {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotC {}
 
         @with-variant(slots.slotMobile)
-        slotB {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotB {}
 
         @with-variant(slots.slotMobile)
-        slotA {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotA {}
 
         firstHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
     }
 
-    @with-variant(headings.headingRowMobile)
-    headingRow {}
+    @with-variant(headings.fixturesHeadingMobile)
+    matchesHeading {}
   }
 
   squad {
@@ -913,7 +833,7 @@ export teamWarriorsTablet = frame : teamWarriors {
       }
     }
 
-    headingRow {
+    matchesHeading {
       width: 100%
     }
   }

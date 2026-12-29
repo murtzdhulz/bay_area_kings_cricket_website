@@ -22,6 +22,7 @@ import "design/screens/team-oc-titans.elyx" as titansScreen
 import "design/screens/states.elyx" as statesScreen
 import "design/screens/gallery-popup.elyx" as popupScreen
 import "design/blocks/MobileMenu.elyx" as menus
+import "design/screens/not-found.elyx" as notFoundScreen
 
 // Row 1: CalCup 2027 on phones, where the site opens.
 calcupOverview = frame : overviewScreen.calcupOverviewMobile {
@@ -154,5 +155,10 @@ scheduleFiltered = frame : statesScreen.scheduleFilteredMobile {
 
 supportCopied = frame : statesScreen.supportCopiedMobile {
   left: 4860px,
+  top: 14270px
+}
+
+notFound = frame : notFoundScreen.notFoundMobile {
+  left: 5400px,
   top: 14270px
 }

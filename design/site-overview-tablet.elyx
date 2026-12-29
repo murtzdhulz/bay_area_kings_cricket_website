@@ -19,6 +19,7 @@ import "design/screens/calcup-partners.elyx" as partnersScreen
 import "design/screens/calcup-schedule.elyx" as scheduleScreen
 import "design/screens/team-warriors.elyx" as warriorsScreen
 import "design/screens/team-oc-titans.elyx" as titansScreen
+import "design/screens/not-found.elyx" as notFoundScreen
 
 // Row 1: CalCup 2027 on tablets.
 calcupOverview = frame : overviewScreen.calcupOverviewTablet {
@@ -127,4 +128,9 @@ storyHouston2026 = frame : houston2026Screen.houston2026Tablet {
 storyChicago2026 = frame : chicago2026Screen.chicago2026Tablet {
   left: 2200px,
   top: 16100px
+}
+
+notFound = frame : notFoundScreen.notFoundTablet {
+  left: 6600px,
+  top: 10600px
 }

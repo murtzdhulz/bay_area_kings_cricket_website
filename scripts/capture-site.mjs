@@ -41,6 +41,7 @@ const pages = {
   'tournaments/chicago-2025/': 'storyChicago2025',
   'tournaments/houston-2026/': 'storyHouston2026',
   'tournaments/chicago-2026/': 'storyChicago2026',
+  '404.html': 'notFound',
 };
 
 fs.rmSync(out, { recursive: true, force: true });
@@ -55,9 +56,9 @@ if (build.status !== 0) {
 // A page with no design, or a design with no page. Astro's static redirects aren't screens.
 const built = fs
   .readdirSync(site, { recursive: true })
-  .filter((f) => path.basename(f) === 'index.html')
+  .filter((f) => path.basename(f) === 'index.html' || f === '404.html')
   .filter((f) => !/<meta\s+http-equiv="refresh"\s+content="0;url=/i.test(fs.readFileSync(path.join(site, f), 'utf8')))
-  .map((f) => f.slice(0, -'index.html'.length).split(path.sep).join('/'));
+  .map((f) => (f === '404.html' ? f : f.slice(0, -'index.html'.length).split(path.sep).join('/')));
 const noDesign = built.filter((p) => !pages[p]);
 const noPage = Object.keys(pages).filter((p) => !built.includes(p));
 
@@ -130,7 +131,9 @@ const readText = () => {
     let opacity = 1;
     for (let e = el; e; e = e.parentElement) opacity *= Number(getComputedStyle(e).opacity);
     const shown = c.textTransform === 'uppercase' ? text.toUpperCase() : text;
-    list.push({ text: shown.replace(/\s+/g, ' ').trim(), size: parseFloat(c.fontSize), color: c.color, opacity: Math.round(opacity * 100) / 100, live: el.matches('[data-unit]') });
+    // Text inside an SVG scales with the drawing.
+    const scale = el instanceof SVGElement ? el.getScreenCTM().a : 1;
+    list.push({ text: shown.replace(/\s+/g, ' ').trim(), size: parseFloat(c.fontSize) * scale, color: c.color, opacity: Math.round(opacity * 100) / 100, live: el.matches('[data-unit]') });
   };
   const visible = (el) => {
     const r = el.getBoundingClientRect();

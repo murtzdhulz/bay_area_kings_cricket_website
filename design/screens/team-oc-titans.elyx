@@ -213,25 +213,7 @@ export teamTitans = frame {
   fixtures = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    children: [headingRow, fixtureDays],
-
-    headingRow = frame : headings.headingRow {
-      heading {
-        eyebrow {
-          display: .none,
-          contents: "FIXTURES"
-        }
-
-        title {
-          contents: "OC TITANS MATCHES",
-          font-size: 36
-        }
-      }
-
-      link {
-        contents: "IN THE SCHEDULE →"
-      }
-    }
+    children: [matchesHeading, fixtureDays]
   }
 
   pager = frame {
@@ -498,6 +480,12 @@ export teamTitans = frame {
       }
     }
   }
+
+  matchesHeading = frame : headings.fixturesHeading {
+    title {
+      contents: "OC TITANS MATCHES"
+    }
+  }
 }
 
 // The OC Titans page on phones.
@@ -555,8 +543,8 @@ export teamTitansMobile = frame : teamTitans {
       }
     }
 
-    @with-variant(headings.headingRowMobile)
-    headingRow {}
+    @with-variant(headings.fixturesHeadingMobile)
+    matchesHeading {}
   }
 
   squad {
@@ -580,7 +568,7 @@ export teamTitansMobile = frame : teamTitans {
     stripeArea {
       fill[0].image.ref: phoneStripes,
       width: 390px,
-      height: 450px
+      height: 497px
     }
 
     fill[0].linear-gradient.to: [111.69%, 76.53%],
@@ -605,7 +593,7 @@ export teamTitansMobile = frame : teamTitans {
       height: 160px
     }
 
-    height: .auto,
+    height: 498px,
     layout.stack.direction: .column,
     padding-top: 48px,
     padding-left: 16px,
@@ -683,7 +671,7 @@ export teamTitansTablet = frame : teamTitans {
       }
     }
 
-    headingRow {
+    matchesHeading {
       width: 100%
     }
   }

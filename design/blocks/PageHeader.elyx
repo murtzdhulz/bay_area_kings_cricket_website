@@ -37,11 +37,7 @@ export pageHeader = frame {
     titles = frame {
       width: 100%,
       layout: {stack: {direction: .column, item-gap: 12px}},
-      children: [eyebrow, title],
-
-      eyebrow = text : t.eyebrow {
-        contents: "OUR JOURNEY"
-      }
+      children: title,
 
       title = text : t.display72 {
         contents: "FROM A HANDFUL TO A HOME TEAM"

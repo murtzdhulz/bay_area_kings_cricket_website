@@ -1,7 +1,6 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 
-// The day heading above a team's matches, with the ground each timeline column stands for.
 export dayOne = frame {
   left: 0px,
   top: 0px,
@@ -12,8 +11,7 @@ export dayOne = frame {
   head = frame {
     width: 100%,
     layout: {stack: {align-items: .end, item-gap: 16px}},
-    border: {color: c.colors.line, sides: .bottom},
-    padding: [0px, 0px, 13px],
+    padding: [0px, 0px, 12px],
     children: [title, date],
 
     title = text : t.display30 {

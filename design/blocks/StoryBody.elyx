@@ -1,13 +1,23 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "src/assets/kings/logo.png" as kingsLogo
 import "src/assets/kings/chicago-night.webp" as photoThreeImage
 import "src/assets/players/muffadal-daginawala.webp" as daginawala
 import "src/assets/players/abdul-kader-kapadia.webp" as kapadia
 import "src/assets/kings/chicago-2025-mvp.webp" as photoOneImage
 import "src/assets/kings/chicago-2025-team.webp" as photoTwoImage
 import "design/components/ResultRow.elyx" as r
+import "src/assets/opponents/chicago-panthers.webp" as panthersLogo
+import "design/components/TeamLogo.elyx" as teamLogos
+import "src/assets/opponents/burhani-lions.webp" as lionsLogo
+import "src/assets/opponents/houston-falcons.webp" as falconsLogo
+import "src/assets/opponents/chicago-jaguars.webp" as jaguarsLogo
+import "src/assets/opponents/chicago-warriors.webp" as warriorsLogo
+import "src/assets/opponents/chicago-tigers.webp" as tigersLogo
+import "src/assets/opponents/shujaee-texans.webp" as texansLogo
+import "src/assets/opponents/houston-smashers.webp" as smashersLogo
 
-// What follows the facts on a tournament story: write-up, score, awards, photos and results. Shows Chicago 2025.
+// What follows the facts on a tournament story: write-up, score, awards, teams, photos and results. Shows Chicago 2025.
 @variants(storyBodyMobile, storyBodyTablet)
 export storyBody = frame {
   left: 0px,
@@ -15,7 +25,7 @@ export storyBody = frame {
   width: 1104px,
   layout: {stack: {direction: .column, item-gap: 56px}},
   padding: [56px, 0px, 0px],
-  children: [upper, gallery, results],
+  children: [upper, teams, gallery, results],
 
   upper = frame {
     width: 100%,
@@ -98,11 +108,12 @@ export storyBody = frame {
 
         homeRow = frame {
           width: 100%,
-          height: 47px,
-          layout: {stack: {justify-content: .space-between, align-items: .end}},
-          children: [homeName, homeScore],
+          height: 64px,
+          layout: {stack: {align-items: .center, item-gap: 12px}},
+          children: [homeLogo, homeName, homeScore],
 
           homeName = text : t.display24 {
+            width: 100%,
             contents: "BAY AREA KINGS",
             font-size: 20,
             font-family: "Barlow Condensed SemiBold",
@@ -117,11 +128,12 @@ export storyBody = frame {
 
         awayRow = frame {
           width: 100%,
-          height: 47px,
-          layout: {stack: {justify-content: .space-between, align-items: .end}},
-          children: [awayName, awayScore],
+          height: 64px,
+          layout: {stack: {align-items: .center, item-gap: 12px}},
+          children: [awayLogo, awayName, awayScore],
 
           awayName = text : t.display24 {
+            width: 100%,
             contents: "BURHANI LIONS",
             font-size: 20,
             font-family: "Barlow Condensed SemiBold",
@@ -336,7 +348,7 @@ export storyBody = frame {
 
         squadOne = text : t.body14 {
           width: 100%,
-          contents: "Played: Aamir Poonawala, Abdul Kader Kapadia, Abdullah Abbasi, Adnan Plumber, Aziz Khilawala, Hakimuddin Neemuchwala, Hatim Mallu, Idrees Husain Mukadam, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Murtaza Dhuliawala, Mustafa Motiwala, Saifuddin Chunia."
+          contents: "Played: Aamir Poonawalla, Abdul Kader Kapadia, Abdullah Abbasi, Adnan Plumber, Aziz Khilawala, Hakimuddin Neemuchwala, Hatim Mallu, Idrees Husain Mukadam, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Murtaza Dhuliawala, Mustafa Motiwala, Saifuddin Chunia."
         }
       }
 
@@ -374,12 +386,12 @@ export storyBody = frame {
   a = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Semi-final: Burhani Panthers 72/7"
-    }
-
     outcome {
       contents: "Won by 6 wickets, 73/4"
+    }
+
+    opponent {
+      contents: "Semi-final: Burhani Panthers 72/7"
     }
   }
 
@@ -390,72 +402,97 @@ export storyBody = frame {
   d = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Burhani Jaguars 52/9"
+    logo {
+      fill[0].image.ref: jaguarsLogo
     }
 
     outcome {
       contents: "Won by 31 runs, 83/3"
+    }
+
+    opponent {
+      contents: "Burhani Jaguars 52/9"
     }
   }
 
   e = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Burhani Warriors 49 all out"
+    logo {
+      fill[0].image.ref: warriorsLogo
     }
 
     outcome {
       contents: "Won by 9 wickets, 50/1"
+    }
+
+    opponent {
+      contents: "Burhani Warriors 49 all out"
     }
   }
 
   f = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Houston Falcons"
+    logo {
+      fill[0].image.ref: falconsLogo,
+      corner-radius: 6px
     }
 
     outcome {
       contents: "Won by forfeit"
+    }
+
+    opponent {
+      contents: "Houston Falcons"
     }
   }
 
   g = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Shujaee Texans 84/7"
+    logo {
+      fill[0].image.ref: texansLogo
     }
 
     outcome {
       contents: "Tied, 84/4"
+    }
+
+    opponent {
+      contents: "Shujaee Texans 84/7"
     }
   }
 
   h = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Burhani Lions 51/8"
+    logo {
+      fill[0].image.ref: lionsLogo
     }
 
     outcome {
       contents: "Won by 51 runs, 102/2"
+    }
+
+    opponent {
+      contents: "Burhani Lions 51/8"
     }
   }
 
   j = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Houston Smashers 89/2"
+    logo {
+      fill[0].image.ref: smashersLogo
     }
 
     outcome {
       contents: "Won by 2 runs, 91/5"
+    }
+
+    opponent {
+      contents: "Houston Smashers 89/2"
     }
   }
 
@@ -467,96 +504,124 @@ export storyBody = frame {
   ka = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Mon: Burhani Lions 96/5"
+    logo {
+      fill[0].image.ref: lionsLogo
     }
 
     outcome {
       contents: "Won by 8 runs, 104/3"
+    }
+
+    opponent {
+      contents: "Mon: Burhani Lions 96/5"
     }
   }
 
   kb = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Sun: Houston Smashers 108/2"
+    logo {
+      fill[0].image.ref: smashersLogo
     }
 
     outcome {
       contents: "Won by 22 runs, 130/2"
+    }
+
+    opponent {
+      contents: "Sun: Houston Smashers 108/2"
     }
   }
 
   kd = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Sun: Shujaee Texans 141/8"
+    logo {
+      fill[0].image.ref: texansLogo
     }
 
     outcome {
       contents: "Lost by 55 runs, 86/5"
+    }
+
+    opponent {
+      contents: "Sun: Shujaee Texans 141/8"
     }
   }
 
   ke = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Sat: Bay Area Kings 129/4"
+    logo {
+      fill[0].image.ref: kingsLogo
     }
 
     outcome {
       contents: "Lost by 40 runs, 89/4"
+    }
+
+    opponent {
+      contents: "Sat: Bay Area Kings 129/4"
     }
   }
 
   kf = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Sat: Chicago Warriors 75/5"
+    logo {
+      fill[0].image.ref: warriorsLogo
     }
 
     outcome {
       contents: "Lost by 5 wickets, 73/9"
+    }
+
+    opponent {
+      contents: "Sat: Chicago Warriors 75/5"
     }
   }
 
   kg = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Sat: Chicago Tigers 73/5"
+    logo {
+      fill[0].image.ref: tigersLogo
     }
 
     outcome {
       contents: "Won by 9 wickets, 74/1"
+    }
+
+    opponent {
+      contents: "Sat: Chicago Tigers 73/5"
     }
   }
 
   kh = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Fri: Chicago Panthers 145/3"
-    }
-
     outcome {
       contents: "Lost by 25 runs, 120/4"
+    }
+
+    opponent {
+      contents: "Fri: Chicago Panthers 145/3"
     }
   }
 
   kj = frame : r.resultRow {
     width: 100%,
 
-    opponent {
-      contents: "Fri: Chicago Jaguars 88/9"
+    logo {
+      fill[0].image.ref: jaguarsLogo
     }
 
     outcome {
       contents: "Won by 10 wickets, 89/0"
+    }
+
+    opponent {
+      contents: "Fri: Chicago Jaguars 88/9"
     }
   }
 
@@ -577,7 +642,7 @@ export storyBody = frame {
       padding: [12px, 0px, 13px],
       children: [firstLabel, firstName],
 
-      firstLabel = text : t.eyebrowSmall {
+      firstLabel = text : t.label14 {
         contents: "MVP"
       }
 
@@ -594,7 +659,7 @@ export storyBody = frame {
       padding: [12px, 0px],
       children: [lastLabel, lastName],
 
-      lastLabel = text : t.eyebrowSmall {
+      lastLabel = text : t.label14 {
         contents: "BEST BOWLER"
       }
 
@@ -683,6 +748,134 @@ export storyBody = frame {
       fill[0].color: c.tints.cream-80
     }
   }
+
+  homeLogo = frame {
+    width: 56px,
+    height: 56px,
+    fill: {image: {ref: kingsLogo, sizing: .fit}}
+  }
+
+  awayLogo = frame {
+    width: 56px,
+    height: 56px,
+    fill: {image: {ref: lionsLogo, sizing: .fit}}
+  }
+
+  teams = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [teamsTitle, teamGrid],
+
+    teamsTitle = text : t.display36 {
+      contents: "TEAMS"
+    }
+
+    teamGrid = frame {
+      width: 100%,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr, 1fr, 1fr, 1fr],
+          column-gap: 16px,
+          row-gap: 32px,
+          justify-items: .stretch
+        }
+      },
+      children: [t1, t2, t3, t4, t5, t6, t7, t8, t9],
+
+      t1 = frame : teamLogos.teamLogo {
+        width: .auto,
+
+        logo {
+          fill[0].image.ref: kingsLogo
+        }
+
+        name {
+          contents: "BAY AREA KINGS"
+        }
+      }
+
+      t2 = frame : teamLogos.teamLogo {
+        width: .auto
+      }
+
+      t3 = frame : teamLogos.teamLogo {
+        width: .auto,
+
+        logo {
+          fill[0].image.ref: panthersLogo
+        }
+
+        name {
+          contents: "BURHANI PANTHERS"
+        }
+      }
+
+      t4 = frame : teamLogos.teamLogo {
+        width: .auto,
+
+        logo {
+          fill[0].image.ref: jaguarsLogo
+        }
+
+        name {
+          contents: "BURHANI JAGUARS"
+        }
+      }
+
+      t5 = frame : teamLogos.teamLogo {
+        width: .auto,
+
+        logo {
+          fill[0].image.ref: warriorsLogo
+        }
+
+        name {
+          contents: "BURHANI WARRIORS"
+        }
+      }
+
+      t6 = frame : teamLogos.teamLogo {
+        width: .auto,
+
+        logo {
+          fill[0].image.ref: texansLogo
+        }
+
+        name {
+          contents: "SHUJAEE TEXANS"
+        }
+      }
+
+      t7 = frame : teamLogos.teamLogo {
+        width: .auto,
+
+        logo {
+          fill[0].image.ref: smashersLogo
+        }
+
+        name {
+          contents: "HOUSTON SMASHERS"
+        }
+      }
+
+      t8 = frame : teamLogos.teamTile {
+        width: .auto
+      }
+
+      t9 = frame : teamLogos.teamLogo {
+        width: .auto,
+        display: .none,
+
+        logo {
+          fill[0].image.ref: tigersLogo
+        }
+
+        name {
+          contents: "CHICAGO TIGERS"
+        }
+      }
+    }
+  }
 }
 
 @context(media="mobile")
@@ -690,6 +883,40 @@ export storyBodyMobile = frame : storyBody {
   left: 1300px,
   top: 0px,
   width: 358px,
+
+  results {
+    tables {
+      tableOne {
+        rowsOne {
+          j {
+            outcome {
+              width: 128px
+            }
+          }
+
+          e {
+            outcome {
+              width: 136px
+            }
+          }
+
+          d {
+            outcome {
+              width: 140px
+            }
+          }
+
+          a {
+            outcome {
+              width: 121px
+            }
+          }
+        }
+      }
+
+      layout.stack.direction: .column
+    }
+  }
 
   gallery {
     shots {
@@ -718,6 +945,39 @@ export storyBodyMobile = frame : storyBody {
       }
 
       layout.stack.direction: .column
+    }
+  }
+
+  teams {
+    teamGrid {
+      layout.grid.columns: [1fr, 1fr, 1fr],
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t9 {}
+
+      @with-variant(teamLogos.teamTileMobile)
+      t8 {}
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t7 {}
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t6 {}
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t5 {}
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t4 {}
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t3 {}
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t2 {}
+
+      @with-variant(teamLogos.teamLogoMobile)
+      t1 {}
     }
   }
 
@@ -752,12 +1012,6 @@ export storyBodyMobile = frame : storyBody {
 
     layout.stack.direction: .column,
     layout.stack.item-gap: 40px
-  }
-
-  results {
-    tables {
-      layout.stack.direction: .column
-    }
   }
 }
 
@@ -810,6 +1064,12 @@ export storyBodyTablet = frame : storyBody {
   results {
     tables {
       layout.stack.direction: .column
+    }
+  }
+
+  teams {
+    teamGrid {
+      layout.grid.columns: [1fr, 1fr, 1fr, 1fr]
     }
   }
 }

@@ -1,6 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
 import "design/blocks/Header.elyx" as headers
+import "src/assets/kings/logo.png" as kingsLogo
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
 import "design/components/Stat.elyx" as stats
@@ -12,6 +13,15 @@ import "design/blocks/TournamentStory.elyx" as template
 import "src/assets/players/murtaza-chunia.webp" as chunia
 import "src/assets/kings/chicago-2026-huddle.webp" as huddleShot
 import "src/assets/kings/chicago-2026-best-bowler.webp" as bowlerShot
+import "src/assets/opponents/chicago-panthers.webp" as panthersLogo
+import "design/components/TeamLogo.elyx" as teamLogos
+import "src/assets/opponents/burhani-lions.webp" as lionsLogo
+import "src/assets/opponents/chicago-jaguars.webp" as jaguarsLogo
+import "src/assets/opponents/chicago-warriors.webp" as warriorsLogo
+import "src/assets/opponents/chicago-tigers.webp" as tigersLogo
+import "src/assets/opponents/shujaee-texans.webp" as texansLogo
+import "src/assets/opponents/houston-smashers.webp" as smashersLogo
+import "src/assets/opponents/bay-area-knights.webp" as knightsLogo
 
 // Chicago 2026 story, /tournaments/chicago-2026/.
 @variants(chicago2026Mobile, chicago2026Tablet)
@@ -135,6 +145,163 @@ export chicago2026 = frame : template.tournamentStory {
   }
 
   recap = frame : recaps.storyBody {
+    results {
+      tables {
+        tableOne {
+          rowsOne {
+            k {
+              logo {
+                fill[0].image.ref: texansLogo
+              }
+
+              outcome {
+                contents: "Lost by 5 wickets, 86/5"
+              }
+
+              opponent {
+                contents: "Fri: Shujaee Texans 87/5"
+              }
+
+              display: .visible
+            }
+
+            j {
+              logo {
+                fill[0].image.ref: tigersLogo
+              }
+
+              outcome {
+                contents: "Won by 8 wickets, 50/2"
+              }
+
+              opponent {
+                contents: "Fri: Chicago Tigers 48/5"
+              }
+            }
+
+            h {
+              logo {
+                fill[0].image.ref: smashersLogo
+              }
+
+              outcome {
+                contents: "Lost by 17 runs, 95/8"
+              }
+
+              opponent {
+                contents: "Sat: Houston Smashers 112/6"
+              }
+            }
+
+            g {
+              logo {
+                fill[0].image.ref: lionsLogo
+              }
+
+              outcome {
+                contents: "Won by 49 runs, 121/2"
+              }
+
+              opponent {
+                contents: "Sat: Burhani Lions 72/7"
+              }
+            }
+
+            f {
+              logo {
+                fill[0].image.ref: knightsLogo,
+                corner-radius: 0px
+              }
+
+              outcome {
+                contents: "Won by 40 runs, 129/4"
+              }
+
+              opponent {
+                contents: "Sat: Bay Area Knights 89/4"
+              }
+            }
+
+            e {
+              logo {
+                fill[0].image.ref: panthersLogo
+              }
+
+              outcome {
+                contents: "Lost by 5 wickets, 90/6"
+              }
+
+              opponent {
+                contents: "Sun: Chicago Panthers 92/5"
+              }
+            }
+
+            b {
+              logo {
+                fill[0].image.ref: warriorsLogo
+              }
+
+              outcome {
+                contents: "Won by 7 wickets, 72/3"
+              }
+
+              opponent {
+                contents: "Mon: Chicago Warriors 71/6"
+              }
+            }
+
+            a {
+              logo {
+                fill[0].image.ref: texansLogo
+              }
+
+              outcome {
+                contents: "Lost by 24 runs, 54/7"
+              }
+
+              opponent {
+                contents: "Mon: Semi-final: Shujaee Texans 78/8"
+              }
+            }
+
+            d {
+              outcome {
+                contents: "Won by 7 wickets, 36/3"
+              }
+
+              opponent {
+                contents: "Sun: Chicago Jaguars 35/7"
+              }
+            }
+          }
+
+          width: 532px,
+
+          squadOne {
+            contents: "Played: Abdul Kader Kapadia, Hakimuddin Neemuchwala, Hatim Hussain, Hussain Ali, Hussain Khandwala, Huzefa Amreliwala, Khouzema Unchwaniwala, Moiz Sonasath, Mufaddal Jhaveri, Muffadal Lakadawala, Muffadal Daginawala, Tahir Kanchwala."
+          }
+
+          tableOneTitle {
+            contents: "KINGS: ALL NINE MATCHES"
+          }
+        }
+
+        tableTwo {
+          width: 532px,
+
+          squadTwo {
+            contents: "Played: Aziz Khilawala, Haider Raja, Hatim Mallu, Huzaifa Galely, Idrees Mukadam, Mansur Motorwala, Mohammed Khambaty, Murtaza Chunia, Murtaza Partapurwala, Mustafa Motiwala, Mustansir Lokhandwala, Raj Makda, Saifuddin Chunia."
+          }
+
+          tableTwoTitle {
+            contents: "KNIGHTS: ALL EIGHT MATCHES"
+          }
+
+          display: .visible
+        }
+      }
+    }
+
     gallery {
       shots {
         shotTwo {
@@ -165,6 +332,85 @@ export chicago2026 = frame : template.tournamentStory {
 
         shotThree {
           display: .none
+        }
+      }
+    }
+
+    teams {
+      teamGrid {
+        t9 {
+          display: .visible
+        }
+
+        @with-variant(teamLogos.teamLogo)
+        t8 {
+          logo {
+            fill[0].image.ref: jaguarsLogo
+          }
+
+          name {
+            contents: "CHICAGO JAGUARS"
+          }
+        }
+
+        t7 {
+          logo {
+            fill[0].image.ref: warriorsLogo
+          }
+
+          name {
+            contents: "CHICAGO WARRIORS"
+          }
+        }
+
+        t6 {
+          logo {
+            fill[0].image.ref: panthersLogo
+          }
+
+          name {
+            contents: "CHICAGO PANTHERS"
+          }
+        }
+
+        t5 {
+          logo {
+            fill[0].image.ref: lionsLogo
+          }
+
+          name {
+            contents: "BURHANI LIONS"
+          }
+        }
+
+        t4 {
+          logo {
+            fill[0].image.ref: smashersLogo
+          }
+
+          name {
+            contents: "HOUSTON SMASHERS"
+          }
+        }
+
+        t3 {
+          logo {
+            fill[0].image.ref: texansLogo
+          }
+
+          name {
+            contents: "SHUJAEE TEXANS"
+          }
+        }
+
+        t2 {
+          logo {
+            fill[0].image.ref: knightsLogo
+          }
+
+          name {
+            contents: "BAY AREA KNIGHTS"
+          }
         }
       }
     }
@@ -224,11 +470,11 @@ export chicago2026 = frame : template.tournamentStory {
         }
 
         scoreCard {
-          scoreNote {
-            contents: "Semi-final, 10 overs a side. Texans won by 24 runs."
-          }
-
           awayRow {
+            awayLogo {
+              fill[0].image.ref: kingsLogo
+            }
+
             awayScore {
               contents: "54/7"
             }
@@ -239,6 +485,10 @@ export chicago2026 = frame : template.tournamentStory {
           }
 
           homeRow {
+            homeLogo {
+              fill[0].image.ref: texansLogo
+            }
+
             homeScore {
               contents: "78/8"
             }
@@ -246,6 +496,10 @@ export chicago2026 = frame : template.tournamentStory {
             homeName {
               contents: "SHUJAEE TEXANS"
             }
+          }
+
+          scoreNote {
+            contents: "Semi-final, 10 overs a side. Texans won by 24 runs."
           }
         }
       }
@@ -314,130 +568,6 @@ export chicago2026 = frame : template.tournamentStory {
 
         extraGap {
           display: .visible
-        }
-      }
-    }
-
-    results {
-      tables {
-        tableTwo {
-          width: 532px,
-
-          squadTwo {
-            contents: "Played: Aziz Khilawala, Haider Raja, Hatim Mallu, Huzaifa Galely, Idrees Mukadam, Mansur Motorwala, Mohammed Khambaty, Murtaza Chunia, Murtaza Partapurwala, Mustafa Motiwala, Mustansir Lokhandwala, Raj Makda, Saifuddin Chunia."
-          }
-
-          tableTwoTitle {
-            contents: "KNIGHTS: ALL EIGHT MATCHES"
-          }
-
-          display: .visible
-        }
-
-        tableOne {
-          width: 532px,
-
-          squadOne {
-            contents: "Played: Abdul Kader Kapadia, Hakimuddin Neemuchwala, Hatim Hussain, Hussain Ali, Hussain Khandwala, Huzefa Amreliwala, Khouzema Unchwaniwala, Moiz Sonasath, Mufaddal Jhaveri, Muffadal Lakadawala, Muffadal Daginawala, Tahir Kanchwala."
-          }
-
-          rowsOne {
-            k {
-              outcome {
-                contents: "Lost by 5 wickets, 86/5"
-              }
-
-              opponent {
-                contents: "Fri: Shujaee Texans 87/5"
-              }
-
-              display: .visible
-            }
-
-            j {
-              outcome {
-                contents: "Won by 8 wickets, 50/2"
-              }
-
-              opponent {
-                contents: "Fri: Chicago Tigers 48/5"
-              }
-            }
-
-            h {
-              outcome {
-                contents: "Lost by 17 runs, 95/8"
-              }
-
-              opponent {
-                contents: "Sat: Houston Smashers 112/6"
-              }
-            }
-
-            g {
-              outcome {
-                contents: "Won by 49 runs, 121/2"
-              }
-
-              opponent {
-                contents: "Sat: Burhani Lions 72/7"
-              }
-            }
-
-            f {
-              outcome {
-                contents: "Won by 40 runs, 129/4"
-              }
-
-              opponent {
-                contents: "Sat: Bay Area Knights 89/4"
-              }
-            }
-
-            e {
-              outcome {
-                contents: "Lost by 5 wickets, 90/6"
-              }
-
-              opponent {
-                contents: "Sun: Chicago Panthers 92/5"
-              }
-            }
-
-            d {
-              outcome {
-                contents: "Won by 7 wickets, 36/3"
-              }
-
-              opponent {
-                contents: "Sun: Chicago Jaguars 35/7"
-              }
-            }
-
-            b {
-              outcome {
-                contents: "Won by 7 wickets, 72/3"
-              }
-
-              opponent {
-                contents: "Mon: Chicago Warriors 71/6"
-              }
-            }
-
-            a {
-              outcome {
-                contents: "Lost by 24 runs, 54/7"
-              }
-
-              opponent {
-                contents: "Mon: Semi-final: Shujaee Texans 78/8"
-              }
-            }
-          }
-
-          tableOneTitle {
-            contents: "KINGS: ALL NINE MATCHES"
-          }
         }
       }
     }
@@ -528,13 +658,51 @@ export chicago2026Mobile = frame : chicago2026 {
           width: 358px,
 
           rowsTwo {
+            kj {
+              outcome {
+                width: 142px
+              }
+            }
+
+            kh {
+              outcome {
+                width: 131px
+              }
+            }
+
             kg {
               outcome {
-                width: 47%
+                width: 140px
               }
+            }
 
-              opponent {
-                width: 48%
+            kf {
+              outcome {
+                width: 136px
+              }
+            }
+
+            ke {
+              outcome {
+                width: 133px
+              }
+            }
+
+            kd {
+              outcome {
+                width: 130px
+              }
+            }
+
+            kb {
+              outcome {
+                width: 125px
+              }
+            }
+
+            ka {
+              outcome {
+                width: 133px
               }
             }
           }
@@ -546,29 +714,71 @@ export chicago2026Mobile = frame : chicago2026 {
           rowsOne {
             k {
               outcome {
-                width: 45%
-              }
-
-              opponent {
-                width: 48%
+                width: 142px
               }
             }
 
             j {
               outcome {
-                width: 46%
+                width: 143px
               }
+            }
 
-              opponent {
-                width: 47%
+            h {
+              outcome {
+                width: 122px
+              }
+            }
+
+            g {
+              outcome {
+                width: 139px
               }
             }
 
             f {
               outcome {
-                width: 42%
+                width: 133px
               }
             }
+
+            e {
+              outcome {
+                width: 134px
+              }
+            }
+
+            d {
+              outcome {
+                width: 136px
+              }
+            }
+
+            b {
+              outcome {
+                width: 135px
+              }
+            }
+
+            a {
+              outcome {
+                width: 108px
+              }
+            }
+          }
+        }
+      }
+    }
+
+    teams {
+      teamGrid {
+        @with-variant(teamLogos.teamLogoMobile)
+        t8 {}
+
+        t5 {
+          logo {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
           }
         }
       }

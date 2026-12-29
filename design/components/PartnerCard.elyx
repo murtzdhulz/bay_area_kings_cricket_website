@@ -59,7 +59,7 @@ export phizenixCard = frame {
           font-family: "Barlow Condensed SemiBold",
           font-style: "Regular",
           line-height: 1.4286,
-          letter-spacing: 20%
+          letter-spacing: 5%
         }
       }
 
@@ -82,9 +82,8 @@ export phizenixCard = frame {
         fill: {image: {ref: phizenixLogo, sizing: .fit}}
       }
 
-      website = text : t.eyebrow {
-        contents: "PHIZENIX.COM ↗",
-        letter-spacing: 20%
+      website = text : t.textLink {
+        contents: "PHIZENIX.COM ↗"
       }
     }
   }

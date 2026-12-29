@@ -208,3 +208,16 @@ export body14 = text {
   font-style: "Regular",
   line-height: 1.4286
 }
+
+// Names a fact, such as When, Location or an award (the site's label class). Gold eyebrows are for dates and roles.
+export label14 = text {
+  left: 480px,
+  top: 380px,
+  fill: c.colors.muted,
+  contents: "LABEL 14",
+  font-size: 14,
+  font-family: "Barlow Condensed SemiBold",
+  font-style: "Regular",
+  line-height: 1.4286,
+  letter-spacing: 5%
+}

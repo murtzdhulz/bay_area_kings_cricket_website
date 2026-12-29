@@ -1,17 +1,26 @@
-import "design/blocks/StoryBody.elyx" as recaps
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "src/assets/players/muffadal-daginawala.webp" as daginawala
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
 import "design/components/Stat.elyx" as stats
-import "design/blocks/TournamentStory.elyx" as template
 import "src/assets/kings/houston-2026.webp" as houstonPhoto
+import "design/blocks/StoryBody.elyx" as recaps
+import "src/assets/players/muffadal-daginawala.webp" as daginawala
+import "design/blocks/TournamentStory.elyx" as template
 import "src/assets/players/murtaza-chunia.webp" as chunia
 import "src/assets/kings/houston-2026-lift.webp" as liftPhoto
 import "src/assets/kings/houston-2026-cheer.webp" as cheerPhoto
 import "src/assets/kings/houston-2026-best-bowler.webp" as bowlerPhoto
+import "design/components/TeamLogo.elyx" as teamLogos
+import "src/assets/opponents/taheri-royals.webp" as royalsLogo
+import "src/assets/opponents/haideri-knights.webp" as haideriLogo
+import "src/assets/opponents/fakhri-tigers.webp" as fakhriLogo
+import "src/assets/opponents/hussaini-warriors.webp" as hussainiLogo
+import "src/assets/opponents/qutbi-sunrisers.webp" as qutbiLogo
+import "src/assets/opponents/burhani-giants.webp" as giantsLogo
+import "src/assets/opponents/badri-challengers.webp" as badriLogo
+import "src/assets/opponents/saifee-titans.webp" as titansLogo
 
 // Houston 2026 story, /tournaments/houston-2026/.
 @variants(houston2026Mobile, houston2026Tablet)
@@ -139,6 +148,141 @@ export houston2026 = frame : template.tournamentStory {
   }
 
   recap = frame : recaps.storyBody {
+    results {
+      tables {
+        tableOne {
+          rowsOne {
+            j {
+              logo {
+                fill[0].image.ref: haideriLogo,
+                corner-radius: 6px
+              }
+
+              outcome {
+                contents: "Lost by 4 runs, 98/5"
+              }
+
+              opponent {
+                contents: "Fri: Haideri Knights 102/4"
+              }
+            }
+
+            h {
+              logo {
+                fill[0].image.ref: giantsLogo,
+                corner-radius: 6px
+              }
+
+              outcome {
+                contents: "Lost by 7 wickets, 76/5"
+              }
+
+              opponent {
+                contents: "Fri: Burhani Giants 81/3"
+              }
+            }
+
+            g {
+              logo {
+                fill[0].image.ref: fakhriLogo,
+                corner-radius: 6px
+              }
+
+              outcome {
+                contents: "Won by 46 runs, 129/4"
+              }
+
+              opponent {
+                contents: "Fri: Fakhri Tigers 83/7"
+              }
+            }
+
+            f {
+              logo {
+                fill[0].image.ref: hussainiLogo
+              }
+
+              outcome {
+                contents: "Won by 9 wickets, 92/1"
+              }
+
+              opponent {
+                contents: "Sat: Hussaini Warriors 88/5"
+              }
+            }
+
+            e {
+              logo {
+                fill[0].image.ref: qutbiLogo,
+                corner-radius: 6px
+              }
+
+              outcome {
+                contents: "Won by 10 wickets, 52/0"
+              }
+
+              opponent {
+                contents: "Sat: Qutbi Sunrisers 51 all out"
+              }
+            }
+
+            d {
+              logo {
+                fill[0].image.ref: badriLogo,
+                corner-radius: 6px
+              }
+
+              outcome {
+                contents: "Abandoned"
+              }
+
+              opponent {
+                contents: "Sat: Badri Challengers"
+              }
+            }
+
+            b {
+              logo {
+                fill[0].image.ref: titansLogo,
+                corner-radius: 6px
+              }
+
+              outcome {
+                contents: "Won by 8 wickets, 98/2"
+              }
+
+              opponent {
+                contents: "Sun: Saifee Titans 97/2"
+              }
+            }
+
+            a {
+              logo {
+                fill[0].image.ref: haideriLogo,
+                corner-radius: 6px
+              }
+
+              outcome {
+                contents: "Won by 10 wickets, 120/0"
+              }
+
+              opponent {
+                contents: "Sun: Qualifier, Haideri Knights 119/1"
+              }
+            }
+          }
+
+          squadOne {
+            contents: "Played: Abdul Kader Kapadia, Adnan Plumber, Aziz Khilawala, Hashim Chittalwala, Hatim Kapda, Hussain Ali Ratlamwala, Khouzema Unchwaniwala, Mohammed Khambaty, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Mustafa Garhiwala, Mustansir Lokhandwala, Saifuddin Chunia."
+          }
+
+          tableOneTitle {
+            contents: "THE OTHER MATCHES"
+          }
+        }
+      }
+    }
+
     gallery {
       shots {
         shotThree {
@@ -168,6 +312,97 @@ export houston2026 = frame : template.tournamentStory {
 
           captionOne {
             contents: "Murtaza Chunia, lifted after winning the final."
+          }
+        }
+      }
+    }
+
+    teams {
+      teamGrid {
+        t8 {
+          logo {
+            fill[0].image.ref: titansLogo
+          }
+
+          name {
+            contents: "SAIFEE TITANS"
+          }
+        }
+
+        @with-variant(teamLogos.teamTile)
+        t7 {
+          logo {
+            fill[0].image.ref: badriLogo
+          }
+
+          name {
+            contents: "BADRI CHALLENGERS"
+          }
+        }
+
+        @with-variant(teamLogos.teamTile)
+        t6 {
+          logo {
+            fill[0].image.ref: giantsLogo
+          }
+
+          name {
+            contents: "BURHANI GIANTS"
+          }
+        }
+
+        @with-variant(teamLogos.teamTile)
+        t5 {
+          logo {
+            fill[0].image.ref: qutbiLogo
+          }
+
+          name {
+            contents: "QUTBI SUNRISERS"
+          }
+        }
+
+        @with-variant(teamLogos.teamTile)
+        t4 {
+          logo {
+            fill[0].image.ref: hussainiLogo
+          }
+
+          name {
+            contents: "HUSSAINI WARRIORS"
+          }
+        }
+
+        @with-variant(teamLogos.teamTile)
+        t3 {
+          logo {
+            fill[0].image.ref: fakhriLogo
+          }
+
+          name {
+            contents: "FAKHRI TIGERS"
+          }
+        }
+
+        @with-variant(teamLogos.teamTile)
+        t2 {
+          logo {
+            fill[0].image.ref: haideriLogo
+          }
+
+          name {
+            contents: "HAIDERI KNIGHTS"
+          }
+        }
+
+        @with-variant(teamLogos.teamTile)
+        t1 {
+          logo {
+            fill[0].image.ref: royalsLogo
+          }
+
+          name {
+            contents: "TAHERI ROYALS"
           }
         }
       }
@@ -206,11 +441,12 @@ export houston2026 = frame : template.tournamentStory {
         }
 
         scoreCard {
-          scoreNote {
-            contents: "Final, 10 overs a side. Royals won by 9 wickets."
-          }
-
           awayRow {
+            awayLogo {
+              fill[0].image.ref: haideriLogo,
+              corner-radius: 8px
+            }
+
             awayScore {
               contents: "77/4"
             }
@@ -221,6 +457,11 @@ export houston2026 = frame : template.tournamentStory {
           }
 
           homeRow {
+            homeLogo {
+              fill[0].image.ref: royalsLogo,
+              corner-radius: 8px
+            }
+
             homeScore {
               contents: "78/1"
             }
@@ -228,6 +469,10 @@ export houston2026 = frame : template.tournamentStory {
             homeName {
               contents: "TAHERI ROYALS"
             }
+          }
+
+          scoreNote {
+            contents: "Final, 10 overs a side. Royals won by 9 wickets."
           }
         }
       }
@@ -283,102 +528,6 @@ export houston2026 = frame : template.tournamentStory {
         }
       }
     }
-
-    results {
-      tables {
-        tableOne {
-          squadOne {
-            contents: "Played: Abdul Kader Kapadia, Adnan Plumber, Aziz Khilawala, Hashim Chittalwala, Hatim Kapda, Hussain Ali Ratlamwala, Khouzema Unchwaniwala, Mohammed Khambaty, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Mustafa Garhiwala, Mustansir Lokhandwala, Saifuddin Chunia."
-          }
-
-          rowsOne {
-            j {
-              outcome {
-                contents: "Lost by 4 runs, 98/5"
-              }
-
-              opponent {
-                contents: "Fri: Haideri Knights 102/4"
-              }
-            }
-
-            h {
-              outcome {
-                contents: "Lost by 7 wickets, 76/5"
-              }
-
-              opponent {
-                contents: "Fri: Burhani Giants 81/3"
-              }
-            }
-
-            g {
-              outcome {
-                contents: "Won by 46 runs, 129/4"
-              }
-
-              opponent {
-                contents: "Fri: Fakhri Tigers 83/7"
-              }
-            }
-
-            f {
-              outcome {
-                contents: "Won by 9 wickets, 92/1"
-              }
-
-              opponent {
-                contents: "Sat: Hussaini Warriors 88/5"
-              }
-            }
-
-            e {
-              outcome {
-                contents: "Won by 10 wickets, 52/0"
-              }
-
-              opponent {
-                contents: "Sat: Qutbi Sunrisers 51 all out"
-              }
-            }
-
-            d {
-              outcome {
-                contents: "Abandoned"
-              }
-
-              opponent {
-                contents: "Sat: Badri Challengers"
-              }
-            }
-
-            b {
-              outcome {
-                contents: "Won by 8 wickets, 98/2"
-              }
-
-              opponent {
-                contents: "Sun: Saifee Titans 97/2"
-              }
-            }
-
-            a {
-              outcome {
-                contents: "Won by 10 wickets, 120/0"
-              }
-
-              opponent {
-                contents: "Sun: Qualifier, Haideri Knights 119/1"
-              }
-            }
-          }
-
-          tableOneTitle {
-            contents: "THE OTHER MATCHES"
-          }
-        }
-      }
-    }
   }
 
   captain = frame : stats.fact {
@@ -427,37 +576,80 @@ export houston2026Mobile = frame : houston2026 {
       tables {
         tableOne {
           rowsOne {
+            j {
+              outcome {
+                width: 127px
+              }
+            }
+
             h {
               outcome {
-                width: 46%
-              }
-
-              opponent {
-                width: 47.5%
+                width: 145px
               }
             }
 
             g {
               outcome {
-                width: 44%
+                width: 144px
               }
+            }
 
-              opponent {
-                width: 49%
+            f {
+              outcome {
+                width: 134px
+              }
+            }
+
+            e {
+              outcome {
+                width: 135px
+              }
+            }
+
+            d {
+              outcome {
+                width: .auto
               }
             }
 
             b {
               outcome {
-                width: 46%
+                width: 146px
               }
+            }
 
-              opponent {
-                width: 47%
+            a {
+              outcome {
+                width: 126px
               }
             }
           }
         }
+      }
+    }
+
+    teams {
+      teamGrid {
+        @with-variant(teamLogos.teamTileMobile)
+        t7 {}
+
+        @with-variant(teamLogos.teamTileMobile)
+        t6 {}
+
+        @with-variant(teamLogos.teamTileMobile)
+        t5 {}
+
+        @with-variant(teamLogos.teamTileMobile)
+        t4 {}
+
+        @with-variant(teamLogos.teamTileMobile)
+        t3 {}
+
+        @with-variant(teamLogos.teamTileMobile)
+        t2 {}
+
+        @with-variant(teamLogos.teamTileMobile)
+        t1 {}
       }
     }
   }

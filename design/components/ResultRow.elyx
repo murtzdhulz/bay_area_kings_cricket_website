@@ -1,25 +1,32 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "src/assets/opponents/chicago-panthers.webp" as sampleLogo
 
+// One match in a tournament's results: the opponent's logo, the opponent and the result.
 export resultRow = frame {
   left: 0px,
   top: 0px,
   width: 358px,
-  layout: {stack: {justify-content: .space-between}},
+  layout: {stack: {align-items: .center, item-gap: 12px}},
   border: {color: c.colors.line, sides: .bottom},
   padding: [12px, 0px, 13px],
-  children: [opponent, outcome],
+  children: [logo, opponent, outcome],
 
   opponent = text : t.body16 {
-    width: 52%,
+    width: 100%,
     contents: "Burhani Panthers 91/6",
     fill[0].color: c.colors.cream
   }
 
   outcome = text : t.body16 {
-    width: 41%,
     contents: "Lost by 3 runs, 88/3",
     align: .right,
     fill[0].color: c.tints.cream-70
+  }
+
+  logo = frame {
+    width: 44px,
+    height: 44px,
+    fill: {image: {ref: sampleLogo, sizing: .fit}}
   }
 }

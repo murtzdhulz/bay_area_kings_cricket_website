@@ -202,10 +202,12 @@ export titansHero = frame : teamHero {
   fill[0].linear-gradient.stops[1].color: c.teams.titans-deep,
 
   copy {
+    overrides: [insert(pending, after = teamHero.copy.tags)],
+
     tags {
       count {
         label {
-          contents: "6 PLAYERS"
+          contents: "6 PLAYERS SO FAR"
         }
       }
 
@@ -229,4 +231,9 @@ export titansHero = frame : teamHero {
 
   @with-variant(crests.titansCrest)
   crest {}
+
+  pending = text : t.body16 {
+    contents: "More players to be announced.",
+    fill[0].color: c.tints.cream-70
+  }
 }

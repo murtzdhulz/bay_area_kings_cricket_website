@@ -1,7 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/TeamTile.elyx" as tiles
@@ -29,18 +29,14 @@ export calcupTeams = frame {
 
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
-      titles {
-        eyebrow {
-          contents: "6 TEAMS · MAR 20–21, 2027"
-        }
+      intro {
+        contents: "Four Bay Area squads, drafted and final, and two visiting teams from Southern California."
+      }
 
+      titles {
         title {
           contents: "TEAMS"
         }
-      }
-
-      intro {
-        contents: "Four Bay Area squads, drafted and final, and two visiting teams from Southern California."
       }
     }
   }
@@ -54,7 +50,7 @@ export calcupTeams = frame {
     titleRow = frame {
       width: 100%,
       layout: {stack: {}},
-      border: {color: c.colors.line, sides: .bottom},
+      border: {color: c.colors.line, visible: .false, sides: .bottom},
       padding: [0px, 0px, 17px],
       children: title,
 
@@ -94,7 +90,7 @@ export calcupTeams = frame {
     titleRow = frame {
       width: 100%,
       layout: {stack: {}},
-      border: {color: c.colors.line, sides: .bottom},
+      border: {color: c.colors.line, visible: .false, sides: .bottom},
       padding: [0px, 0px, 17px],
       children: title,
 
@@ -245,7 +241,7 @@ export calcupTeamsMobile = frame : calcupTeams {
 
 @context(media="tablet")
 export calcupTeamsTablet = frame : calcupTeams {
-  left: 3520px,
+  left: 2470px,
   top: 0px,
   width: 820px,
 

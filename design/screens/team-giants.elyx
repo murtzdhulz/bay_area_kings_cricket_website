@@ -1,13 +1,16 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/Crest.elyx" as crests
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
+import "design/components/Crest.elyx" as crests
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/PlayerCard.elyx" as players
 import "design/components/TeamSide.elyx" as sides
 import "design/blocks/TeamHero.elyx" as heroes
+import "design/images/stripes-team-mobile.svg" as phoneStripes
+import "design/components/ScheduleSlot.elyx" as slots
+import "design/components/FixtureDay.elyx" as days
 import "src/assets/players/khouzema-unchwaniwala.webp" as photo01
 import "src/assets/players/abdulqadir-ahmedabadwala.webp" as photo02
 import "src/assets/players/husain-kalyaniwala.webp" as photo04
@@ -19,9 +22,6 @@ import "src/assets/players/mufaddal-saifee.webp" as photo09
 import "src/assets/players/murtaza-pitalwala.webp" as photo10
 import "src/assets/players/mustansir-lokhandwala.webp" as photo11
 import "src/assets/players/tahir-kanch.webp" as photo12
-import "design/images/stripes-team-mobile.svg" as phoneStripes
-import "design/components/ScheduleSlot.elyx" as slots
-import "design/components/FixtureDay.elyx" as days
 
 // Bay Area Giants, /calcup/teams/giants/.
 @variants(teamGiantsMobile, teamGiantsTablet)
@@ -320,7 +320,7 @@ export teamGiants = frame {
             }
 
             name {
-              contents: "TAHIR KANCH"
+              contents: "TAHIR KANCHWALA"
             }
           }
         }
@@ -331,25 +331,7 @@ export teamGiants = frame {
   fixtures = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    children: [headingRow, fixtureDays],
-
-    headingRow = frame : headings.headingRow {
-      heading {
-        eyebrow {
-          display: .none,
-          contents: "FIXTURES"
-        }
-
-        title {
-          contents: "GIANTS MATCHES",
-          font-size: 36
-        }
-      }
-
-      link {
-        contents: "IN THE SCHEDULE →"
-      }
-    }
+    children: [matchesHeading, fixtureDays]
   }
 
   pager = frame {
@@ -597,6 +579,8 @@ export teamGiants = frame {
       }
     }
   }
+
+  matchesHeading = frame : headings.fixturesHeading {}
 }
 
 // The Giants page on phones.
@@ -628,103 +612,34 @@ export teamGiantsMobile = frame : teamGiants {
 
       secondDay {
         @with-variant(slots.slotMobile)
-        slotE {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotE {}
 
         @with-variant(slots.slotMobile)
-        slotD {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotD {}
 
         secondHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
 
       firstDay {
         @with-variant(slots.slotMobile)
-        slotC {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotC {}
 
         @with-variant(slots.slotMobile)
-        slotB {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotB {}
 
         @with-variant(slots.slotMobile)
-        slotA {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotA {}
 
         firstHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
     }
 
-    headingRow {
-      width: 358px
-    }
+    @with-variant(headings.fixturesHeadingMobile)
+    matchesHeading {}
   }
 
   squad {
@@ -851,7 +766,7 @@ export teamGiantsTablet = frame : teamGiants {
       }
     }
 
-    headingRow {
+    matchesHeading {
       width: 100%
     }
   }

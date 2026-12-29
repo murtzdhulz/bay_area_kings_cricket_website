@@ -1,14 +1,17 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/Crest.elyx" as crests
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
 import "design/components/PagerCard.elyx" as pagers
+import "design/components/Crest.elyx" as crests
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/PlayerCard.elyx" as players
 import "design/components/TeamSide.elyx" as sides
 import "design/blocks/TeamHero.elyx" as heroes
 import "design/images/stripes-team-mobile.svg" as phoneStripes
+import "design/components/ScheduleSlot.elyx" as slots
+import "design/components/FixtureDay.elyx" as days
+import "src/assets/players/muffadal-daginawala.webp" as photo11
 import "src/assets/players/hatim-kapdawala.webp" as photo01
 import "src/assets/players/adnan-plumber.webp" as photo02
 import "src/assets/players/adnan-sura.webp" as photo03
@@ -19,10 +22,7 @@ import "src/assets/players/idrees-husain-mukadam.webp" as photo07
 import "src/assets/players/idris-saylawala.webp" as photo08
 import "src/assets/players/mohammed-suterwala.webp" as photo09
 import "src/assets/players/moiz-navsariwala.webp" as photo10
-import "src/assets/players/muffadal-daginawala.webp" as photo11
 import "src/assets/players/shabbir-suterwala.webp" as photo12
-import "design/components/ScheduleSlot.elyx" as slots
-import "design/components/FixtureDay.elyx" as days
 
 // Bay Area Sharks, /calcup/teams/sharks/.
 @variants(teamSharksMobile, teamSharksTablet)
@@ -360,25 +360,7 @@ export teamSharks = frame {
   fixtures = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 24px}},
-    children: [headingRow, fixtureDays],
-
-    headingRow = frame : headings.headingRow {
-      heading {
-        eyebrow {
-          display: .none,
-          contents: "FIXTURES"
-        }
-
-        title {
-          contents: "SHARKS MATCHES",
-          font-size: 36
-        }
-      }
-
-      link {
-        contents: "IN THE SCHEDULE →"
-      }
-    }
+    children: [matchesHeading, fixtureDays]
   }
 
   pager = frame {
@@ -673,6 +655,12 @@ export teamSharks = frame {
       }
     }
   }
+
+  matchesHeading = frame : headings.fixturesHeading {
+    title {
+      contents: "SHARKS MATCHES"
+    }
+  }
 }
 
 // The Sharks page on phones.
@@ -708,102 +696,34 @@ export teamSharksMobile = frame : teamSharks {
 
       secondDay {
         @with-variant(slots.slotMobile)
-        slotE {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotE {}
 
         @with-variant(slots.slotMobile)
-        slotD {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotD {}
 
         secondHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
 
       firstDay {
         @with-variant(slots.slotMobile)
-        slotC {
-          rail {
-            matches {
-              second {
-                display: .none
-              }
-            }
-          }
-        }
+        slotC {}
 
         @with-variant(slots.slotMobile)
-        slotB {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotB {}
 
         @with-variant(slots.slotMobile)
-        slotA {
-          rail {
-            matches {
-              first {
-                display: .none
-              }
-            }
-          }
-        }
+        slotA {}
 
         firstHead {
-          width: 358px,
-
-          grounds {
-            groundTwo {
-              display: .none
-            }
-
-            groundOne {
-              display: .none
-            }
-
-            padding-top: 24px,
-            padding-left: 0px,
-            padding-bottom: 0px
-          }
+          width: 358px
         }
       }
     }
 
-    @with-variant(headings.headingRowMobile)
-    headingRow {}
+    @with-variant(headings.fixturesHeadingMobile)
+    matchesHeading {}
   }
 
   squad {
@@ -930,7 +850,7 @@ export teamSharksTablet = frame : teamSharks {
       }
     }
 
-    headingRow {
+    matchesHeading {
       width: 100%
     }
   }

@@ -26,12 +26,12 @@ export galleryPopup = frame {
     top: 0px,
     width: 1440px,
     height: 900px,
-    fill: rgb(0%, 0%, 0%, 80%)
+    fill: rgb(0%, 0%, 0%, 85%)
   }
 
   dialog = frame {
     left: 144px,
-    top: 63px,
+    top: 86px,
     width: 1152px,
     layout: {stack: {direction: .column}},
     fill: c.colors.panel,
@@ -43,15 +43,21 @@ export galleryPopup = frame {
 
     photo = frame {
       width: 100%,
-      height: 675px,
-      fill: {image: {ref: photoImage, sizing: .fit}}
+      height: 630px,
+      fill: [c.colors.ink, {image: {ref: photoImage, sizing: .fit}}]
     }
 
     footer = frame {
       width: 100%,
-      layout: {stack: {justify-content: .space-between, item-gap: 16px}},
+      layout: {
+        stack: {
+          justify-content: .space-between,
+          align-items: .center,
+          item-gap: 16px
+        }
+      },
       padding: 20px,
-      children: [words, close],
+      children: [words, controls],
 
       words = frame {
         layout: {stack: {direction: .column}},
@@ -79,6 +85,48 @@ export galleryPopup = frame {
       }
     }
   }
+
+  steps = frame {
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    children: [previous, count, following],
+
+    previous = frame : buttons.ghost {
+      width: 44px,
+      height: 44px,
+      padding-top: 0px,
+      padding-left: 0px,
+      padding-bottom: 0px,
+      padding-right: 0px,
+
+      label {
+        contents: "←"
+      }
+    }
+
+    count = text : t.body14 {
+      width: 64px,
+      contents: "1 of 13",
+      align: .center
+    }
+
+    following = frame : buttons.ghost {
+      width: 44px,
+      height: 44px,
+      padding-top: 0px,
+      padding-left: 0px,
+      padding-bottom: 0px,
+      padding-right: 0px,
+
+      label {
+        contents: "→"
+      }
+    }
+  }
+
+  controls = frame {
+    layout: {stack: {align-items: .center, item-gap: 20px}},
+    children: [steps, dialog.footer.close]
+  }
 }
 
 // The popup on phones, in a 390 × 844 window.
@@ -90,13 +138,17 @@ export galleryPopupMobile = frame : galleryPopup {
   height: 844px,
 
   dialog {
-    left: 19px,
-    top: 213px,
-    width: 352px,
+    left: 12px,
+    width: 366px,
 
     footer {
+      controls {
+        width: 100%,
+        layout.stack.justify-content: .space-between
+      }
+
       words {
-        width: 212px,
+        width: 100%,
 
         caption {
           width: 100%
@@ -105,11 +157,17 @@ export galleryPopupMobile = frame : galleryPopup {
         title {
           width: 100%
         }
+
+        min-height: 76px
       }
+
+      layout.stack.direction: .column,
+      layout.stack.justify-content: .start,
+      layout.stack.align-items: .start
     }
 
     photo {
-      height: 263px
+      height: 490px
     }
   }
 

@@ -35,11 +35,6 @@ export tournaments = frame {
       }
 
       titles {
-        eyebrow {
-          display: .none,
-          contents: "3 PLAYED · 2 TITLES · 1 HOSTING"
-        }
-
         title {
           contents: "TOURNAMENTS"
         }

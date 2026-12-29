@@ -57,7 +57,7 @@ export tournamentCard = frame {
       layout: {stack: {direction: .column, item-gap: 8px}},
       children: [place, titles],
 
-      place = text : t.eyebrowSmall {
+      place = text : t.label14 {
         width: 100%,
         contents: "CHICAGO, IL · AUGUST 2025"
       }
@@ -186,16 +186,15 @@ export chicago2026 = frame : tournamentCard {
     badge {
       border[0].color: c.tints.gold-50,
       fill[0].color: rgb(5.8824%, 3.5294%, 1.9608%, 80%),
+      padding-top: 5px,
+      padding-left: 13px,
+      padding-bottom: 5px,
+      padding-right: 13px,
 
       label {
         fill[0].color: c.colors.gold,
         contents: "SEMI-FINALISTS"
       }
-
-      padding-top: 5px,
-      padding-left: 13px,
-      padding-bottom: 5px,
-      padding-right: 13px
     }
   }
 

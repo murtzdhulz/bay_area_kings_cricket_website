@@ -139,7 +139,7 @@ export kingsHome = frame {
       }
 
       figure {
-        contents: "26"
+        contents: "31"
       }
     }
 
@@ -470,8 +470,7 @@ export kingsHome = frame {
           item-gap: 24px
         }
       },
-      border: {color: c.colors.line, sides: .top},
-      padding: [33px, 0px, 0px],
+      padding: [32px, 0px, 0px],
       children: [copy, waysButton],
 
       copy = frame {

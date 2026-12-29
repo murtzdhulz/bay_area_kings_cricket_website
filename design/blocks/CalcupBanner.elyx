@@ -34,20 +34,7 @@ export calcupBanner = frame {
   corner-radius: 16px,
   overflow: .clip,
   padding: 49px,
-  children: [year, logo, copy, aside],
-
-  year = text {
-    right: -24px,
-    bottom: -40px,
-    ignore-stack: .true,
-    fill: c.tints.cream-ghost,
-    contents: "2027",
-    font-size: 208,
-    font-family: "Barlow Condensed ExtraBold",
-    font-style: "Regular",
-    line-height: 1,
-    letter-spacing: -2.5%
-  }
+  children: [logo, copy, aside],
 
   logo = asset {
     width: 208px,
@@ -63,11 +50,7 @@ export calcupBanner = frame {
 
     titles = frame {
       layout: {stack: {direction: .column, item-gap: 8px}},
-      children: [eyebrow, title],
-
-      eyebrow = text : t.eyebrow {
-        contents: "WE’RE HOSTING"
-      }
+      children: title,
 
       title = text : t.display48 {
         contents: "CALCUP 2027",
@@ -88,7 +71,7 @@ export calcupBanner = frame {
 
     body = text : t.body16 {
       width: 100%,
-      contents: "A two-day T10 tournament: four Bay Area teams and two visiting teams from Southern California. The Bay is calling. Bring your game."
+      contents: "We’re hosting a two-day T10 tournament: four Bay Area teams and two visiting teams from Southern California. The Bay is calling. Bring your game."
     }
 
     note = text : t.body14 {
@@ -201,10 +184,6 @@ export calcupBannerMobile = frame : calcupBanner {
         font-size: 48
       }
     }
-  }
-
-  year {
-    font-size: 144
   }
 }
 

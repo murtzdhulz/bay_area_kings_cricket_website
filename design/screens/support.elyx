@@ -26,19 +26,14 @@ export support = frame {
         insert(paymentJump, after = pageHeaders.pageHeader.copy.intro)
       ],
 
-      titles {
-        eyebrow {
-          display: .none,
-          contents: "SPONSORSHIP"
-        }
+      intro {
+        contents: "Your contribution helps pay for practice, equipment and tournament travel."
+      }
 
+      titles {
         title {
           contents: "SUPPORT BAY AREA KINGS"
         }
-      }
-
-      intro {
-        contents: "Your contribution helps pay for practice, equipment and tournament travel."
       }
     }
   }
@@ -292,6 +287,7 @@ export support = frame {
 
         heading = frame : headings.sectionHeadingSmall {
           eyebrow {
+            display: .none,
             contents: "CONTACT"
           }
 

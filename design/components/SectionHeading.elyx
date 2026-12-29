@@ -63,3 +63,56 @@ export headingRowMobile = frame : headingRow {
     }
   }
 }
+
+// The heading over a CalCup team's matches, with its calendar file and the full schedule.
+@variants(fixturesHeadingMobile)
+export fixturesHeading = frame {
+  left: 0px,
+  top: 260px,
+  width: 1104px,
+  layout: {stack: {justify-content: .space-between, align-items: .end}},
+  children: [title, links],
+
+  title = text : t.display36 {
+    contents: "GIANTS MATCHES"
+  }
+
+  links = frame {
+    layout: {stack: {align-items: .center, item-gap: 24px}},
+    children: [calendarLink, scheduleLink],
+
+    calendarLink = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center}},
+      children: calendarLabel,
+
+      calendarLabel = text : t.textLink {
+        contents: "ADD TO CALENDAR"
+      }
+    }
+
+    scheduleLink = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center}},
+      children: scheduleLabel,
+
+      scheduleLabel = text : t.textLink {
+        contents: "IN THE SCHEDULE →"
+      }
+    }
+  }
+}
+
+export fixturesHeadingMobile = frame : fixturesHeading {
+  left: 1200px,
+  top: 260px,
+  width: 358px,
+  layout.stack.align-items: .start,
+  layout.stack.direction: .column,
+  layout.stack.item-gap: 16px,
+  layout.stack.justify-content: .start,
+
+  title {
+    width: 100%
+  }
+}

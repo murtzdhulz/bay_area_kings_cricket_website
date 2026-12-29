@@ -1,12 +1,12 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/Stat.elyx" as stats
+import "design/components/SectionHeading.elyx" as headings
+import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/FaqRow.elyx" as FaqRow
 
 // Venue and questions, /calcup/info/.
@@ -37,10 +37,6 @@ export calcupInfo = frame {
       }
 
       titles {
-        eyebrow {
-          contents: "HAYWARD, CA"
-        }
-
         title {
           contents: "VENUE & FAQ"
         }
@@ -66,6 +62,7 @@ export calcupInfo = frame {
 
       heading = frame : headings.sectionHeadingSmall {
         eyebrow {
+          display: .none,
           contents: "VENUE"
         }
 
@@ -112,32 +109,32 @@ export calcupInfo = frame {
       dates = frame : stats.factCard {}
 
       firstBall = frame : stats.factCard {
-        label {
-          contents: "FIRST BALL"
-        }
-
         figure {
           contents: "8:00 AM"
+        }
+
+        label {
+          contents: "FIRST BALL"
         }
       }
 
       grounds = frame : stats.factCard {
-        label {
-          contents: "GROUNDS"
-        }
-
         figure {
           contents: "2"
+        }
+
+        label {
+          contents: "GROUNDS"
         }
       }
 
       final = frame : stats.factCard {
-        label {
-          contents: "FINAL"
-        }
-
         figure {
           contents: "SUN 4:30 PM"
+        }
+
+        label {
+          contents: "FINAL"
         }
       }
     }

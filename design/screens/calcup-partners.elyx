@@ -1,12 +1,12 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/SectionHeading.elyx" as headings
-import "design/components/NavItem.elyx" as nav
 import "design/blocks/Header.elyx" as headers
+import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
 import "src/assets/brand/phizenix.png" as phizenixLogo
 import "src/assets/brand/nacl-sports-center.png" as naclLogo
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "src/assets/partners/reza-ali-khan.jpg" as rezaPhoto
@@ -34,19 +34,14 @@ export calcupPartners = frame {
 
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
-      titles {
-        eyebrow {
-          display: .none,
-          contents: "WITH THANKS"
-        }
+      intro {
+        contents: "CalCup 2027 is presented by Phizenix, with NACL as our partner. Thank you to the two people behind them for everything they have done for this team."
+      }
 
+      titles {
         title {
           contents: "PARTNERS"
         }
-      }
-
-      intro {
-        contents: "CalCup 2027 is presented by Phizenix, with NACL as our partner. Thank you to the two people behind them for everything they have done for this team."
       }
     }
   }
@@ -91,7 +86,7 @@ export calcupPartners = frame {
           font-family: "Barlow Condensed SemiBold",
           font-style: "Regular",
           line-height: 1.5,
-          letter-spacing: 20%
+          letter-spacing: 5%
         }
       }
 
@@ -112,16 +107,12 @@ export calcupPartners = frame {
 
         head = frame {
           layout: {stack: {align-items: .center, item-gap: 20px}},
-          children: [logo, label],
+          children: logo,
 
           logo = frame {
             width: 199px,
             height: 24px,
             fill: {image: {ref: phizenixLogo, sizing: .fit}}
-          }
-
-          label = text : t.eyebrow {
-            contents: "ABOUT PHIZENIX"
           }
         }
 
@@ -171,7 +162,7 @@ export calcupPartners = frame {
           font-family: "Barlow Condensed SemiBold",
           font-style: "Regular",
           line-height: 1.5,
-          letter-spacing: 20%
+          letter-spacing: 5%
         }
       }
 
@@ -192,16 +183,12 @@ export calcupPartners = frame {
 
         head = frame {
           layout: {stack: {align-items: .center, item-gap: 20px}},
-          children: [logo, label],
+          children: logo,
 
           logo = frame {
             width: 55px,
             height: 56px,
             fill: {image: {ref: naclLogo, sizing: .fit}}
-          }
-
-          label = text : t.eyebrow {
-            contents: "ABOUT NACL"
           }
         }
 
@@ -257,12 +244,17 @@ export calcupPartners = frame {
       children: [heading, actions],
 
       heading = frame : headings.sectionHeadingSmall {
+        overrides: [
+          insert(closingDate, after = headings.sectionHeadingSmall.title)
+        ],
+
         eyebrow {
+          display: .none,
           contents: "SEE YOU ON THE FIELD"
         }
 
         title {
-          contents: "MARCH 20–21, 2027"
+          contents: "SEE YOU ON THE FIELD"
         }
       }
 
@@ -286,6 +278,10 @@ export calcupPartners = frame {
   }
 
   footer = frame : footers.siteFooter {}
+
+  closingDate = text : t.body18 {
+    contents: "March 20–21, 2027"
+  }
 }
 
 // The Partners page on phones. Both photos sit above their copy.

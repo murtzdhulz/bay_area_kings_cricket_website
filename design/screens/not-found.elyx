@@ -1,0 +1,351 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/blocks/Header.elyx" as headers
+import "design/components/Button.elyx" as buttons
+import "design/blocks/Footer.elyx" as footers
+import "design/images/lost-ball.svg" as ballArt
+import "design/images/lost-ball-grass-back.svg" as grassBackArt
+import "design/images/lost-ball-grass-front.svg" as grassFrontArt
+
+// Shown for any address that doesn't exist. The zero is a lost ball in the long grass; on the site it rolls in from the left.
+@variants(notFoundMobile, notFoundTablet)
+export notFound = frame {
+  meta: {code: "src/pages/404.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, align-items: .center}},
+  fill: c.colors.ink,
+  overflow: .clip,
+  children: [header, stage, gap, footer],
+
+  header = frame : headers.kingsHeader {}
+
+  stage = frame {
+    width: 1440px,
+    height: 764px,
+    fill: [
+      {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+        }
+      },
+      {
+        radial-gradient: {
+          at: point(50%, 0%),
+          angle: 180deg,
+          radius: [60%, 113%],
+          stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+        }
+      }
+    ],
+    overflow: .clip,
+    children: [
+      floodLeft,
+      floodRight,
+      grassBack,
+      fourLeft,
+      fourRight,
+      ball,
+      grassFront,
+      message
+    ],
+
+    floodLeft = frame {
+      left: -202px,
+      top: -137px,
+      width: 736px,
+      height: 736px,
+      mix-blend-mode: .screen,
+      fill: {
+        radial-gradient: {
+          at: point(50%, 50%),
+          angle: 180deg,
+          radius: 70.7%,
+          stops: [
+            stop(0%, rgb(100%, 93.3333%, 80%, 21.9608%)),
+            stop(32%, rgb(92.549%, 84.3137%, 65.098%, 7.8431%)),
+            stop(62%, rgb(92.549%, 84.3137%, 65.098%, 0%))
+          ]
+        }
+      }
+    }
+
+    floodRight = frame {
+      left: 906px,
+      top: -137px,
+      width: 736px,
+      height: 736px,
+      mix-blend-mode: .screen,
+      fill: {
+        radial-gradient: {
+          at: point(50%, 50%),
+          angle: 180deg,
+          radius: 70.7%,
+          stops: [
+            stop(0%, rgb(100%, 93.3333%, 80%, 21.9608%)),
+            stop(32%, rgb(92.549%, 84.3137%, 65.098%, 7.8431%)),
+            stop(62%, rgb(92.549%, 84.3137%, 65.098%, 0%))
+          ]
+        }
+      }
+    }
+
+    grassBack = frame {
+      left: -48px,
+      top: 56px,
+      width: 1536px,
+      height: 361px,
+      fill: {image: {ref: grassBackArt, sizing: .stretch}}
+    }
+
+    fourLeft = text {
+      top: -35.4px,
+      right: 870.5px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(96.8627%, 90.5882%, 74.902%)),
+            stop(45%, rgb(86.6667%, 72.549%, 43.5294%)),
+            stop(100%, rgb(61.1765%, 44.3137%, 18.8235%))
+          ]
+        }
+      },
+      contents: "4",
+      font-size: 407,
+      font-family: "Barlow Condensed ExtraBold",
+      font-style: "Regular",
+      line-height: 1.2
+    }
+
+    fourRight = text {
+      left: 870.5px,
+      top: -35.4px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [
+            stop(0%, rgb(96.8627%, 90.5882%, 74.902%)),
+            stop(45%, rgb(86.6667%, 72.549%, 43.5294%)),
+            stop(100%, rgb(61.1765%, 44.3137%, 18.8235%))
+          ]
+        }
+      },
+      contents: "4",
+      font-size: 407,
+      font-family: "Barlow Condensed ExtraBold",
+      font-style: "Regular",
+      line-height: 1.2
+    }
+
+    ball = frame {
+      left: 584.8px,
+      top: 101.3px,
+      width: 270.4px,
+      height: 270.4px,
+      fill: {image: {ref: ballArt, sizing: .stretch}}
+    }
+
+    grassFront = frame {
+      left: -48px,
+      top: 56px,
+      width: 1536px,
+      height: 361px,
+      fill: {image: {ref: grassFrontArt, sizing: .stretch}}
+    }
+
+    message = frame {
+      left: 0px,
+      bottom: 0px,
+      width: 100%,
+      height: 355px,
+      layout: {stack: {direction: .column, align-items: .center}},
+      fill: c.colors.ink,
+      padding: [32px, 24px, 0px],
+      children: [title, body, actions],
+
+      title = text : t.display72 {
+        contents: "LOST BALL"
+      }
+
+      body = frame {
+        layout: {stack: {}},
+        padding: [16px, 0px, 32px],
+        children: words,
+
+        words = text : t.body18 {
+          width: 448px,
+          contents: "We can't find that page. The link may be old, or the address may have a typo.",
+          align: .center,
+          fill[0].color: c.tints.cream-80
+        }
+      }
+
+      actions = frame {
+        layout: {stack: {align-items: .stretch, item-gap: 12px}},
+        children: [homeButton, calcupButton],
+
+        homeButton = frame : buttons.button {
+          label {
+            contents: "BACK TO HOME"
+          }
+        }
+
+        calcupButton = frame : buttons.ghost {
+          label {
+            contents: "CALCUP 2027"
+          }
+        }
+      }
+    }
+  }
+
+  gap = frame {
+    width: 1px,
+    height: 96px
+  }
+
+  footer = frame : footers.siteFooter {}
+}
+
+// The Lost ball page on phones.
+@context(media="mobile")
+export notFoundMobile = frame : notFound {
+  left: 1760px,
+  top: 0px,
+  width: 390px,
+
+  @with-variant(footers.siteFooterMobile)
+  footer {}
+
+  stage {
+    fill[1].radial-gradient.ellipse-scale: 0.427,
+
+    grassFront {
+      left: -163px,
+      top: 48px,
+      width: 716px,
+      height: 168.3px
+    }
+
+    ball {
+      left: 132px,
+      top: 69.1px,
+      width: 126px,
+      height: 126px
+    }
+
+    fourRight {
+      left: 265.2px,
+      top: 5.4px,
+      font-size: 189.7
+    }
+
+    grassBack {
+      left: -163px,
+      top: 48px,
+      width: 716px,
+      height: 168.3px
+    }
+
+    floodRight {
+      left: 211px,
+      top: -99px,
+      width: 234px,
+      height: 234px
+    }
+
+    floodLeft {
+      left: -55px,
+      top: -99px,
+      width: 234px,
+      height: 234px
+    }
+
+    fourLeft {
+      top: 5.4px,
+      right: 265.2px,
+      font-size: 189.7
+    }
+
+    width: 390px,
+
+    message {
+      body {
+        width: 100%,
+
+        words {
+          width: 100%
+        }
+      }
+
+      height: 335px,
+
+      title {
+        font-size: 60
+      }
+
+      padding-top: 24px,
+      padding-left: 16px,
+      padding-right: 16px
+    }
+
+    height: 548px
+  }
+
+  @with-variant(headers.kingsHeaderMobile)
+  header {}
+}
+
+@context(media="tablet")
+export notFoundTablet = frame : notFound {
+  left: 2470px,
+  top: 0px,
+  width: 820px,
+
+  @with-variant(footers.siteFooterTablet)
+  footer {}
+
+  stage {
+    fill[1].radial-gradient.ellipse-scale: 0.644,
+
+    grassFront {
+      left: -358px
+    }
+
+    ball {
+      left: 274.8px
+    }
+
+    fourRight {
+      left: 560.5px
+    }
+
+    grassBack {
+      left: -358px
+    }
+
+    floodRight {
+      left: 443px,
+      width: 492px,
+      height: 492px
+    }
+
+    floodLeft {
+      left: -115px,
+      width: 492px,
+      height: 492px
+    }
+
+    fourLeft {
+      right: 560.5px
+    }
+
+    width: 820px
+  }
+
+  @with-variant(headers.kingsHeaderTablet)
+  header {}
+}

@@ -1,0 +1,73 @@
+import "design/components/Type.elyx" as t
+import "src/assets/opponents/burhani-lions.webp" as sampleLogo
+import "src/assets/opponents/houston-falcons.webp" as sampleTile
+
+// One team that played in a past tournament, on its story page.
+@variants(teamLogoMobile, teamTile)
+export teamLogo = frame {
+  left: 0px,
+  top: 0px,
+  width: 208px,
+  layout: {stack: {direction: .column, align-items: .center, item-gap: 12px}},
+  children: [logo, name],
+
+  logo = frame {
+    width: 100%,
+    height: 128px,
+    fill: {image: {ref: sampleLogo, sizing: .fit}}
+  }
+
+  name = text : t.nameSemi20 {
+    width: 100%,
+    contents: "BURHANI LIONS",
+    font-size: 18,
+    line-height: 1.25,
+    align: .center
+  }
+}
+
+export teamLogoMobile = frame : teamLogo {
+  left: 0px,
+  top: 240px,
+  width: 108px,
+
+  logo {
+    height: 96px
+  }
+
+  name {
+    font-size: 16
+  }
+}
+
+// A logo with its own background gets rounded corners.
+@variants(teamTileMobile)
+export teamTile = frame : teamLogo {
+  left: 300px,
+  top: 0px,
+
+  logo {
+    fill[0].image.ref: sampleTile,
+    width: 128px,
+    corner-radius: 16px
+  }
+
+  name {
+    contents: "HOUSTON FALCONS"
+  }
+}
+
+export teamTileMobile = frame : teamTile {
+  left: 300px,
+  top: 240px,
+  width: 108px,
+
+  logo {
+    width: 96px,
+    height: 96px
+  }
+
+  name {
+    font-size: 16
+  }
+}
