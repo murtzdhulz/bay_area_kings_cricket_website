@@ -5,6 +5,7 @@ import { url } from '../lib/url';
 // Browsers often block sound until the visitor interacts with the page, so if the first try is blocked it starts on
 // their first tap, click or key press instead. Pausing is remembered on that device, and the music then stays off.
 // On phones it is only the round button, with the moving bars inside it while the music plays, so it covers less of the page.
+// It also steps aside while the page is scrolling and comes back a second after it stops. The music keeps playing.
 // The element persists across page changes (ClientRouter in Base.astro), so the music keeps playing while people browse.
 // Any element with data-soundtrack-toggle elsewhere on the site also plays or pauses it.
 ---
@@ -115,6 +116,14 @@ import { url } from '../lib/url';
     audio.preload = 'auto';
     start().then((playing) => playing || armFirstInteraction());
   }
+
+  // Phones only: the styles for is-scrolling apply below 640px.
+  let settle = 0;
+  addEventListener('scroll', () => {
+    root?.classList.add('is-scrolling');
+    clearTimeout(settle);
+    settle = window.setTimeout(() => root?.classList.remove('is-scrolling'), 1000);
+  }, { passive: true });
 
   audio?.addEventListener('play', () => render(true));
   audio?.addEventListener('pause', () => render(false));
