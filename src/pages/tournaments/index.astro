@@ -16,14 +16,14 @@ const upcoming = tournaments.filter((t) => t.data.status === 'upcoming');
 
   />
 
-  <div class="pt-14"><CalcupBanner /></div>
-
-  <section class="wrap pt-20">
+  <section class="wrap pt-14">
     <h2 data-reveal class="display text-5xl">Where we’ve played</h2>
     <div data-reveal-items class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {past.map((t) => <TournamentCard tournament={t} />)}
     </div>
   </section>
+
+  <div class="pt-20"><CalcupBanner /></div>
 
   <section class="wrap pt-20">
     <h2 data-reveal class="display text-5xl">On the road in 2027</h2>
