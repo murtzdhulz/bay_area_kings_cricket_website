@@ -10,9 +10,7 @@ import { calcupUrl } from '../lib/url';
 const tournaments = await getTournaments();
 const steps = journey.map((s) => {
   const t = s.tournament ? tournaments.find((x) => x.id === s.tournament) : undefined;
-  // Championships get a larger photo than the other steps.
-  const big = t?.data.outcome === 'champions';
-  return { ...s, big, href: t && tournamentHref(t), image: s.image ?? t?.data.image, imageAlt: s.imageAlt ?? t?.data.imageAlt ?? '' };
+  return { ...s, href: t && tournamentHref(t), image: s.image ?? t?.data.image, imageAlt: s.imageAlt ?? t?.data.imageAlt ?? '' };
 });
 ---
 
@@ -26,7 +24,7 @@ const steps = journey.map((s) => {
           <li data-reveal class="relative pb-14 pl-8 last:pb-0 sm:pl-12">
             <span class="absolute top-1 -left-[0.6rem] size-4 rounded-full border-2 border-gold bg-ink" aria-hidden="true" />
             <p class="eyebrow">{s.when}</p>
-            <div class:list={['mt-2 grid gap-6', s.image && (s.big ? 'lg:grid-cols-[1fr_34rem] xl:grid-cols-[1fr_40rem] lg:gap-10' : 'md:grid-cols-[1fr_20rem]')]}>
+            <div class:list={['mt-2 grid gap-6', s.image && 'md:grid-cols-[1fr_20rem]']}>
               <div>
                 <h2 class="display text-4xl">{s.title}</h2>
                 <p class="mt-3 max-w-2xl text-lg text-cream/75">{s.body}</p>
@@ -37,15 +35,7 @@ const steps = journey.map((s) => {
                   </a>
                 )}
               </div>
-              {s.image && (
-                <Image
-                  src={s.image}
-                  alt={s.imageAlt}
-                  widths={s.big ? [640, 960, 1280] : [640]}
-                  sizes={s.big ? '(min-width: 64rem) 40rem, 90vw' : '20rem'}
-                  class:list={['rounded-2xl border border-line', s.big && 'w-full']}
-                />
-              )}
+              {s.image && <Image src={s.image} alt={s.imageAlt} width={640} class="rounded-2xl border border-line" />}
             </div>
           </li>
         ))
