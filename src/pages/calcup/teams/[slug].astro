@@ -6,6 +6,7 @@ import MatchTimeline from '../../../components/MatchTimeline.astro';
 import { formatDay, getMatches, getTeams, type Team } from '../../../lib/teams';
 import { calcupUrl, url } from '../../../lib/url';
 import { calcup } from '../../../data/site';
+import { crumbs, squadSchema } from '../../../lib/schema';
 
 export async function getStaticPaths() {
   const teams = await getTeams();
@@ -46,7 +47,7 @@ const initials = (n: string) =>
     .toUpperCase();
 ---
 
-<Base title={fullName} description={`${fullName} at ${calcup.name}: squad, captain and fixtures.`}>
+<Base title={fullName} description={`${fullName} at ${calcup.name}: ${captain ? `captain ${captain.name}, ` : ''}${players.length ? `the full squad of ${players.length} and ` : ''}every match.`} schema={[squadSchema(team), crumbs(['CalCup 2027', calcupUrl()], ['Teams', calcupUrl('teams/')], [fullName, calcupUrl(`teams/${team.id}/`)])]}>
   <section class="relative overflow-hidden border-b border-line" style={`--p:${colours.primary};--s:${colours.secondary}`}>
     <div class="absolute inset-0 bg-[linear-gradient(115deg,var(--p)_0%,color-mix(in_oklab,var(--p)_40%,var(--color-ink))_45%,var(--color-ink)_100%)] opacity-90"></div>
     {/* Stripes that lighten the team colour under them and fade in along the same diagonal as the gradient. */}

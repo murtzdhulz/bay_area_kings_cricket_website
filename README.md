@@ -90,6 +90,12 @@ Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), 
 
 **Looking after it.** The token lasts 60 days and the script renews it weekly. If there are no fresh posts for a day, the site keeps the last ones and the workflow run is marked as failed, so GitHub sends an email. If the message says the access has expired, repeat steps 2 to 4. GitHub also pauses scheduled runs in a public repo after 60 days without a commit; turn them back on in the Actions tab.
 
+## Search engines and AI tools
+
+- `club.preview` in `src/data/site.ts` adds a "noindex" tag to every page, which keeps the site out of search results. Set it to `false` at launch; that also adds the sitemap to `robots.txt`.
+- `src/lib/schema.ts` holds the structured data: the club, CalCup, its matches, the squads and the FAQ. `src/pages/llms.txt.ts` writes a plain-text guide for AI tools at `/llms.txt`. Both are built from the same data as the pages.
+- Tournament stories use their own photo when the link is shared.
+
 ## Visitor analytics
 
 [Umami](https://cloud.umami.is) counts visitors on the live address only, without cookies. `src/layouts/Base.astro` loads its script, which reports page views, page speed and errors. `src/lib/track.ts` adds named events: links to other sites, directions, calls, Zelle copies, photos opened, questions opened, filters, the soundtrack, main buttons and how far people scroll. Never send personal details, such as the text typed in the player search.

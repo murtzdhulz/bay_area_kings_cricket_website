@@ -10,25 +10,41 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Soundtrack from '../components/Soundtrack.astro';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import { ClientRouter } from 'astro:transitions';
 import { calcup, club } from '../data/site';
+import { clubSchema, siteSchema } from '../lib/schema';
 import { calcupUrl, url } from '../lib/url';
 
 interface Props {
   title?: string;
   description?: string;
+  /** A photo for link previews, instead of the standard card. */
+  image?: ImageMetadata;
+  imageAlt?: string;
+  /** Structured data for this page (lib/schema.ts). */
+  schema?: object[];
+  /** Keep this page out of search results even after launch. */
+  noindex?: boolean;
 }
 // Pages under /calcup/ are titled and described as CalCup pages.
 const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
 const brand = inCalcup ? calcup : club;
-const { title, description = brand.description } = Astro.props;
+const { title, description = brand.description, image, imageAlt, schema = [], noindex = false } = Astro.props;
 const fullTitle = title
   ? `${title} · ${brand.name}`
   : inCalcup
     ? `${calcup.name} · T10 Cricket · ${calcup.location}`
     : `${club.name} · Cricket in the Bay Area`;
 // CalCup pages share the Saifee Burhani CalCup card when linked on WhatsApp and social; the rest of the site keeps og.png.
-const ogImage = new URL(url(inCalcup ? 'og-calcup.png' : 'og.png'), Astro.site).href;
+const card = image
+  ? (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 })).src
+  : url(inCalcup ? 'og-calcup.png' : 'og.png');
+const ogImage = new URL(card, Astro.site).href;
+const ogAlt = (image && imageAlt) || `${brand.name} logo`;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [clubSchema, siteSchema, ...schema] }).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -40,14 +56,21 @@ const ogImage = new URL(url(inCalcup ? 'og-calcup.png' : 'og.png'), Astro.site).
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0f0905" />
     <link rel="icon" type="image/png" href={url('kings-icon.png')} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+    {!noindex && <link rel="canonical" href={pageUrl} />}
+    <meta property="og:site_name" content={club.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline type="application/ld+json" set:html={jsonLd} />
     {/* While club.preview is true the site stays out of search results. Set it to false at the public launch. */}
-    {club.preview && <meta name="robots" content="noindex" />}
+    {(club.preview || noindex) && <meta name="robots" content="noindex" />}
     {/* Page changes fade instead of reloading, so the soundtrack keeps playing across the Kings and CalCup pages.
         Page scripts must run on astro:page-load (see README). */}
     <ClientRouter />
@@ -55,8 +78,9 @@ const ogImage = new URL(url(inCalcup ? 'og-calcup.png' : 'og.png'), Astro.site).
     <script is:inline defer src="https://cloud.umami.is/script.js" data-website-id="71436e26-e4e4-47d2-b1e4-b90cc1dd41a6" data-domains="bayareakings.anjuman-e-jamali.com" data-exclude-hash="true" data-performance="true" data-errors="true"></script>
   </head>
   <body class="flex min-h-screen flex-col" data-calcup={inCalcup ? '' : undefined}>
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-gold focus:px-5 focus:py-2 focus:font-display focus:font-bold focus:text-espresso">Skip to content</a>
     <Header />
-    <main class="flex-1">
+    <main id="main" tabindex="-1" class="flex-1 outline-none">
       <slot />
     </main>
     <Footer />
