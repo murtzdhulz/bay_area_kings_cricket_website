@@ -24,6 +24,8 @@ const teams = defineCollection({
       // Kit renders (src/assets/teams/*-kit.webp) are kept for later use but not shown on the site since December 2026.
       kit: image().optional(),
       placeholder: z.boolean().default(false),
+      // The team still has to send its full list of players.
+      squadPending: z.boolean().default(false),
       // Set on our own team: a site path to link to, e.g. "team/".
       clubPage: z.string().optional(),
       // In the order of the approved squad flyer. An empty list means the squad is still to be announced.

@@ -34,13 +34,14 @@ ${calcup.description}
 
 ${format.map((f) => `- ${f.title}: ${f.body}`).join('\n')}
 - Points: ${points.map((p) => `${p.result} ${p.pts}`).join(', ')}
+- Ball: white cricket ball
 
 ### Teams
 
 ${teams
   .map((t) => {
     const captain = t.data.players.find((p) => p.captain);
-    return link(t.data.fullName, calcupUrl(`teams/${t.id}/`), [`${t.data.players.length} players`, captain && `captain ${captain.name}`].filter(Boolean).join(', '));
+    return link(t.data.fullName, calcupUrl(`teams/${t.id}/`), [`${t.data.players.length} players${t.data.squadPending ? ' so far' : ''}`, captain && `captain ${captain.name}`].filter(Boolean).join(', '));
   })
   .join('\n')}
 

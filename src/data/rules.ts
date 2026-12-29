@@ -5,7 +5,7 @@ export const format = [
   { step: '03', title: 'One cup', body: 'The top three go through. 2nd plays 3rd in the semi-final, and the winner meets the league leaders in the final.' },
 ];
 
-// DRAFT. The playing conditions below are placeholders for the committee to review.
+// DRAFT until the planning committee finalizes the format and rules. The ball is settled: white (Aziz, December 2026).
 
 export const points = [
   { result: 'Win', pts: 2 },
@@ -17,7 +17,7 @@ export const rules = [
   { title: 'Overs', body: '10 overs per side. Each bowler can bowl a maximum of 2 overs.' },
   { title: 'Powerplay', body: 'Overs 1–3. Only two fielders allowed outside the inner circle.' },
   { title: 'Squads', body: 'Up to 14 players per squad, 11 on the field. Squads are locked before the first match.' },
-  { title: 'Ball', body: 'Ball type to be confirmed.' },
+  { title: 'Ball', body: 'White cricket ball.' },
   { title: 'Timing', body: 'Each innings should finish within 40 minutes. Teams report 30 minutes before their match.' },
   { title: 'Ties', body: 'A tied knockout match is decided by a Super Over.' },
   { title: 'Standings', body: 'Teams level on points are separated by net run rate, then head-to-head result.' },
