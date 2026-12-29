@@ -37,7 +37,7 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 
 | File | What it controls |
 |---|---|
-| `src/data/site.ts` | Club details (Zelle, contact, sponsor tiers, `preview`, which keeps the site out of search results until launch), CalCup details (name, dates, venue and address, countdown, registration status, soundtrack) and both menus |
+| `src/data/site.ts` | Club details (Zelle, contact, sponsor tiers, `preview`, which hides the site from search results), CalCup details (name, dates, venue and address, countdown, registration status, soundtrack) and both menus |
 | `src/content/tournaments/<slug>.json` | One file per tournament. `status` is `past`, `hosting` or `upcoming`. Past ones get a page at `/tournaments/<slug>/`. `story`, `scorecard`, `results`, `people`, `photos` and `quote` fill that page; with an empty `story`, "How it went" is hidden |
 | `src/data/journey.ts` | The Journey timeline. Steps marked `draft: true` show "details to confirm" |
 | `src/data/players.json` | Kings roster (from CricTrack). For a player who is also in a CalCup squad, set `calcup` to their name in `src/content/teams/`, and the Team page shows that photo and details. For anyone else, put a square `.webp` headshot in `src/assets/kings/players/` and set `photo` to its file name; without one they show initials. `batting` and `bowling` are optional there |
@@ -117,7 +117,7 @@ Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), 
 
 ## Search engines and AI tools
 
-- `club.preview` in `src/data/site.ts` adds a "noindex" tag to every page, which keeps the site out of search results. Set it to `false` at launch; that also adds the sitemap to `robots.txt`.
+- The site has been open to search engines since December 2026. To hide it again, set `club.preview` in `src/data/site.ts` to `true`: that adds a "noindex" tag to every page and takes the sitemap out of `robots.txt`.
 - `src/lib/schema.ts` holds the structured data: the club, CalCup, its matches, the squads and the FAQ. `src/pages/llms.txt.ts` writes a plain-text guide for AI tools at `/llms.txt`. Both are built from the same data as the pages.
 - Tournament stories use their own photo when the link is shared.
 

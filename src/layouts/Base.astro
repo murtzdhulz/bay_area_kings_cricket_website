@@ -70,7 +70,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [clu
     <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline type="application/ld+json" set:html={jsonLd} />
-    {/* While club.preview is true the site stays out of search results. Set it to false at the public launch. */}
+    {/* Keeps a page out of search results: every page while club.preview is true, otherwise only the 404 page. */}
     {(club.preview || noindex) && <meta name="robots" content="noindex" />}
     {/* Page changes fade instead of reloading, so the soundtrack keeps playing across the Kings and CalCup pages.
         Page scripts must run on astro:page-load (see README). */}
