@@ -44,7 +44,7 @@ Pages inside the CalCup section get a second CalCup menu row and are titled "…
 | `src/data/gallery.ts` | Gallery photos and captions. Photos live in `src/assets/kings/` |
 | `src/content/teams/<slug>.json` | The six CalCup teams and their squads. A team with `clubPage` links to a page on our site |
 | `src/content/matches.json` | CalCup schedule, from the "CalCup Schedule" Google Sheet: 15 league matches, the semi-final and the final, with times and grounds (Anthony 1, Anthony 2). Knockout slots use placeholders such as "2nd place" and "Winner SF1" until the league is decided |
-| `src/data/rules.ts`, `src/data/faqs.ts` | CalCup format, rules and FAQs (draft) |
+| `src/data/rules.ts`, `src/data/faqs.ts` | CalCup format, rules and FAQs |
 | `src/data/partners.ts` | CalCup's presenting sponsor and partner (Phizenix, NACL) and the thank-you to Jumana Ben Ghadiali and Reza Ali Khan: the CalCup home's "With thanks" cards, the Partners page and the note on the Journey page. Photos live in `src/assets/partners/`. Use only the round NACL Sports Center badge for NACL |
 
 If a content file has a mistake (missing field, misspelt status), `npm run build` stops and says which file and field.
