@@ -9,20 +9,25 @@ const { contact } = club;
 ---
 
 <Base title="Support us" description="Sponsorship opportunities and payment information for Bay Area Kings.">
-  <PageHeader
-    title="Support Bay Area Kings"
-    intro="Your contribution helps pay for practice, equipment and tournament travel."
-  >
-    <a href="#zelle" class="btn-gold mt-5">Pay via Zelle <span aria-hidden="true">↓</span></a>
-  </PageHeader>
+  <PageHeader title="Support Bay Area Kings" intro="Your contribution helps pay for practice, equipment and tournament travel." />
 
-  <section class="wrap !max-w-[51.25rem] pt-10">
-    <div data-reveal class="card p-7">
+  {/* Phones: Zelle, the amounts, then Jumana Ben. From tablets up: Zelle and Jumana Ben on the left, the amounts beside them. */}
+  <section data-reveal-items class="wrap grid gap-4 pt-10 sm:pt-14 md:grid-cols-2 md:grid-rows-[auto_1fr] md:gap-6">
+    <div id="zelle" tabindex="-1" class="glow card overflow-hidden !border-gold/40 p-6 sm:p-8">
+      <h2 class="display text-3xl">Pay via Zelle</h2>
+      <p id="zelle-id" class="mt-5 text-xl break-all text-gold max-[350px]:text-lg lg:text-2xl">{club.zelle}</p>
+      <div class="mt-4 flex items-center gap-4">
+        <button type="button" data-copy-zelle class="btn-gold shrink-0 !py-2.5 !text-base">Copy</button>
+        <p id="copy-feedback" class="text-sm text-gold" role="status" aria-live="polite"></p>
+      </div>
+      <p class="mt-5 text-sm text-cream/70">Confirm the recipient shown in your Zelle app before sending.</p>
+    </div>
+    <div class="card flex flex-col p-6 sm:p-8 md:col-start-2 md:row-span-2 md:row-start-1">
       <h2 class="display text-3xl">Suggested contributions</h2>
-      <dl class="mt-5 divide-y divide-line border-y border-line">
+      <dl class="mt-5 flex flex-1 flex-col divide-y divide-line border-y border-line">
         {
           club.tiers.map((t) => (
-            <div class="flex items-center justify-between gap-2 py-4">
+            <div class="flex flex-1 items-center justify-between gap-2 py-3.5">
               <dt class="font-display text-xl font-semibold uppercase">{t.name}</dt>
               <dd class="display shrink-0 text-3xl text-gold">{t.amount}</dd>
             </div>
@@ -31,28 +36,14 @@ const { contact } = club;
       </dl>
       <p class="mt-4 text-sm text-muted">These are suggested contribution levels. No sponsor benefits are promised.</p>
     </div>
-  </section>
-
-  <section data-reveal-items class="wrap grid !max-w-[51.25rem] gap-6 pt-6 md:grid-cols-2">
-    <div id="zelle" tabindex="-1" class="glow card overflow-hidden p-8">
-      <h2 class="display text-3xl">Pay via Zelle</h2>
-      <div class="mt-5 flex flex-col items-start gap-3">
-        <span id="zelle-id" class="text-xl break-all text-gold">{club.zelle}</span>
-        <div class="flex items-center gap-3">
-          <button type="button" data-copy-zelle class="btn-ghost shrink-0 !py-1.5 !text-sm">Copy</button>
-          <p id="copy-feedback" class="text-sm text-gold" role="status" aria-live="polite"></p>
-        </div>
-      </div>
-      <p class="mt-4 text-sm text-muted">Confirm the recipient shown in your Zelle app before sending.</p>
-    </div>
-    <div class="card p-8">
+    <div class="card p-6 sm:p-8 md:col-start-1 md:row-start-2">
       <div class="flex items-center gap-4">
         <Image src={jumanaPhoto} alt={`Portrait of ${contact.name}`} width={216} height={216} class="size-18 shrink-0 rounded-full border border-gold/40 object-cover" />
         <h2 class="display text-3xl">{contact.name}</h2>
       </div>
       <p class="mt-4 text-cream/75">{contact.credit}</p>
       <p class="mt-2 text-cream/80">Interested in sponsoring CalCup 2027? Call Jumana Ben to discuss.</p>
-      <a href={`tel:${contact.tel}`} class="mt-5 inline-block font-display text-2xl font-bold tracking-wide text-gold hover:underline">{contact.phone}</a>
+      <a href={`tel:${contact.tel}`} class="mt-3 inline-flex min-h-11 items-center font-display text-2xl font-bold tracking-wide text-gold hover:underline">{contact.phone}</a>
     </div>
   </section>
 </Base>
