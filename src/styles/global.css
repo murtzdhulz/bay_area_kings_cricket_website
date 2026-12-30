@@ -87,9 +87,9 @@
   @apply rounded-2xl border border-line bg-panel;
 }
 
-/* The campaign trophy melts into its block on the text side and at the foot (--foot: how much is left at the bottom). */
+/* The campaign trophy melts into its block on the text side and at the foot. */
 @utility trophy {
-  mask-image: linear-gradient(90deg, transparent 5%, #000 65%), linear-gradient(0deg, rgb(0 0 0 / var(--foot, 0.15)), #000 50%);
+  mask-image: linear-gradient(90deg, transparent 5%, #000 65%), linear-gradient(0deg, rgb(0 0 0 / 0.15), #000 50%);
   mask-composite: intersect;
 }
 

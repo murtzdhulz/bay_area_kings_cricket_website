@@ -20,9 +20,8 @@ const m = match.data;
 const side = (key: string) => teams.find((t) => t.id === key);
 const sides = [m.teamA, m.teamB].map((key) => ({ key, team: side(key) }));
 const knockout = m.stage === 'Semi-final' || m.stage === 'Final';
-// The final gets a bigger card with the trophy, and its two sides one under the other.
+// The final is the same size as the semi-final, with the trophy glowing out of the right side of the card.
 const isFinal = timeline && m.stage === 'Final';
-const split = timeline && !isFinal;
 // Knockout slots before the league finishes: "2nd place" shows as "2nd" in the badge and "2nd in league" beside it,
 // "Winner SF1" as "SF1" and "Semi-final winner". Older group keys like "A1" still read as "Group A #1".
 const placeholder = (key: string) => {
@@ -35,26 +34,20 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
 ---
 
 <article
-  class:list={['card flex flex-col gap-4 p-5', knockout && !isFinal && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel', isFinal && 'relative overflow-hidden !border-gold/60 sm:p-7', className]}
+  class:list={['card flex flex-col gap-4 p-5', knockout && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel', isFinal && 'final-card relative isolate overflow-hidden', className]}
   data-match={match.id}
   data-teams={`${m.teamA} ${m.teamB}`}
 >
-  {isFinal && (
-    <>
-      <Image src={trophy} alt="" width={640} class="trophy absolute top-0 right-0 size-52 object-cover [--foot:0] max-[350px]:-right-10 sm:h-full sm:w-80 sm:[--foot:0.15]" />
-      <p class="relative font-display text-sm tracking-wider text-cream/75 uppercase">{m.ground} · Match {m.number}</p>
-      <h3 class="display relative mt-6 mb-3 text-7xl text-gold max-[350px]:text-6xl sm:text-8xl">Final</h3>
-    </>
-  )}
+  {isFinal && <Image src={trophy} alt="" width={480} class="final-trophy pointer-events-none absolute top-1/2 -right-6 -z-10 size-42 max-w-none -translate-y-1/2 max-[350px]:-right-12 lg:-right-5 lg:size-36 xl:-right-3 xl:size-44 xl:-translate-y-[46%]" />}
   {
-    isFinal ? null : timeline && !knockout ? (
+    timeline && !knockout ? (
       // Below 1024px wide the card names its ground. On wider screens the timeline's ground columns do that.
       <div class="flex items-center justify-between gap-3 text-sm">
         <span class:list={['font-display tracking-wider text-gold uppercase', !showGround && 'lg:hidden']}>{m.ground}</span>
         <span class="font-display tracking-wider text-muted uppercase">Match {m.number}</span>
       </div>
     ) : (
-      <div class="flex items-center justify-between gap-3 text-sm">
+      <div class:list={['flex items-center gap-3 text-sm', !isFinal && 'justify-between']}>
         <span class:list={['chip', knockout && '!border-gold/50 !text-gold']}>{m.stage}</span>
         <span class="font-display tracking-wider text-muted uppercase">{timeline ? `${m.ground} · Match ${m.number}` : `Match ${m.number}`}</span>
       </div>
@@ -63,27 +56,27 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
   {/* In the timeline below 1024px wide the two teams stack, one per line, so long names don't wrap. */}
   <div
     class:list={[
-      isFinal ? 'relative grid w-full gap-2.5 sm:max-w-sm' : timeline ? 'grid gap-2.5 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-3' : 'grid grid-cols-[1fr_auto_1fr] items-center gap-3',
-      split && knockout && 'w-full lg:mx-auto lg:max-w-2xl',
+      timeline ? 'grid gap-2.5 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-3' : 'grid grid-cols-[1fr_auto_1fr] items-center gap-3',
+      timeline && knockout && ['w-full lg:mx-auto', isFinal ? 'lg:max-w-xl xl:max-w-2xl' : 'lg:max-w-2xl'],
       // Full-width cards on the team pages: keep the two names near each other.
       timeline && !knockout && showGround && 'w-full lg:mx-auto lg:max-w-xl',
     ]}
   >
     {
-      sides.map(({ key, team }, i) => { const score = timeline && <span data-score={i ? 'b' : 'a'} hidden class:list={['ml-auto font-display text-2xl font-bold text-gold tabular-nums', split && 'lg:mx-auto lg:text-lg xl:text-2xl']} />; return (
+      sides.map(({ key, team }, i) => { const score = timeline && <span data-score={i ? 'b' : 'a'} hidden class="ml-auto font-display text-2xl font-bold text-gold tabular-nums lg:mx-auto lg:text-lg xl:text-2xl" />; return (
         <Fragment>
-          {i === 1 && <span class:list={['font-display text-lg font-bold text-gold/80', split && 'hidden lg:block', isFinal && 'hidden']}>VS</span>}
+          {i === 1 && <span class:list={['font-display text-lg font-bold text-gold/80', timeline && 'hidden lg:block']}>VS</span>}
           {team ? (
             <a
               href={calcupUrl(`teams/${team.id}/`)}
-              class:list={['group flex items-center gap-3', i === 1 && !isFinal && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}
+              class:list={['group flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}
             >
               <Crest team={team} class={timeline ? 'size-10 shrink-0 lg:size-12' : 'size-12 shrink-0'} />
               <span class="font-display text-xl font-bold whitespace-nowrap uppercase group-hover:text-gold">{team.data.name}</span>
               {score}
             </a>
           ) : (
-            <div class:list={['flex items-center gap-3', i === 1 && !isFinal && (timeline ? 'lg:flex-row-reverse' : 'flex-row-reverse')]}><div data-slot-team={i ? 'b' : 'a'} class:list={['flex items-center gap-3', i === 1 && !isFinal && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}>
+            <div class:list={['flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse' : 'flex-row-reverse')]}><div data-slot-team={i ? 'b' : 'a'} class:list={['flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}>
               <span
                 class:list={[
                   'grid shrink-0 place-items-center rounded-full border border-dashed border-gold/40 font-display text-sm font-bold text-gold',
@@ -92,14 +85,14 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
               >
                 {placeholder(key).badge}
               </span>
-              <span class:list={['font-display text-lg leading-tight font-semibold uppercase', isFinal ? 'text-cream/85' : 'text-muted']}>{placeholder(key).label}</span>
+              <span class="font-display text-lg leading-tight font-semibold text-muted uppercase">{placeholder(key).label}</span>
             </div>{score}</div>
           )}
         </Fragment>
       ); })
     }
   </div>
-  {timeline && <p data-result hidden class:list={['border-t border-line pt-3 text-sm text-cream/85', isFinal ? 'relative sm:max-w-sm' : 'lg:text-center']} />}
+  {timeline && <p data-result hidden class="border-t border-line pt-3 text-sm text-cream/85 lg:text-center" />}
   {
     !timeline && (
       <div class="flex items-center justify-between border-t border-line pt-3 text-sm text-muted">
@@ -109,3 +102,18 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
     )
   }
 </article>
+
+<style>
+  /* No picture edge: the trophy fades out on every side, and only its light lands on the card. */
+  .final-trophy {
+    mask-image: radial-gradient(closest-side, #000 30%, transparent 94%);
+    mix-blend-mode: screen;
+    opacity: 0.7;
+  }
+  /* On phones and tablets the scores sit on the right, so the trophy steps back once there are some. */
+  @media (width < 64rem) {
+    .final-card:has([data-score]:not([hidden])) .final-trophy {
+      opacity: 0.25;
+    }
+  }
+</style>
