@@ -1,0 +1,16 @@
+---
+// The venue with its map, on the CalCup home and the Venue & FAQ page. Each page passes its own sentence, and its
+// buttons in the "actions" slot. The map runs across the top on phones and tablets and fills the right side on laptops.
+import VenueMap from './VenueMap.astro';
+import { calcup } from '../data/site';
+---
+
+<div class="card grid overflow-hidden lg:grid-cols-2">
+  <div class="lg:order-2"><VenueMap /></div>
+  <div class="p-6 sm:p-8 lg:self-center lg:p-10">
+    <h2 class="display text-4xl">{calcup.venue}</h2>
+    <address class="mt-3 font-display text-xl font-semibold tracking-wide text-gold uppercase not-italic">{calcup.address}</address>
+    <p class="mt-4 max-w-xl text-pretty text-cream/75"><slot /></p>
+    <div class="mt-6 flex flex-wrap gap-3"><slot name="actions" /></div>
+  </div>
+</div>
