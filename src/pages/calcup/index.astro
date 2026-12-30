@@ -6,6 +6,7 @@ import HeroLogo from '../../components/HeroLogo.astro';
 import MatchDay from '../../components/MatchDay.astro';
 import Countdown from '../../components/Countdown.astro';
 import { Image } from 'astro:assets';
+import KnockoutPath from '../../components/KnockoutPath.astro';
 import PartnerCard from '../../components/PartnerCard.astro';
 import InstagramFeed from '../../components/InstagramFeed.astro';
 import InstagramIcon from '../../components/InstagramIcon.astro';
@@ -47,12 +48,12 @@ const facts = [
         </div>
         <div class="hero-presented flex items-start justify-center gap-6 sm:gap-10">
           <a href={calcupUrl('partners/#phizenix')} class="flex flex-col items-center">
-            <span class="font-display text-sm font-semibold tracking-[0.35em] text-cream/70 uppercase">Presented by</span>
+            <span class="label">Presented by</span>
             <span class="mt-2 flex h-12 items-center sm:h-14"><img src={phizenix.src} alt="Phizenix" class="h-6 w-auto sm:h-9" /></span>
           </a>
           <span class="mt-1 h-16 w-px bg-gold/30 sm:h-[4.5rem]" aria-hidden="true"></span>
           <a href={calcupUrl('partners/#nacl')} class="flex flex-col items-center">
-            <span class="font-display text-sm font-semibold tracking-[0.35em] text-cream/70 uppercase">Partner</span>
+            <span class="label">Partner</span>
             <span class="mt-2 flex h-12 items-center sm:h-14"><Image src={nacl} alt="NACL" width={140} class="h-12 w-auto sm:h-14" /></span>
           </a>
         </div>
@@ -63,7 +64,7 @@ const facts = [
       </h1>
       <div class="mt-8 flex flex-col items-center max-sm:order-1" data-hero-in style="--i:0">
         <p class="text-lg text-cream/80 sm:text-xl">{calcup.tagline}</p>
-        <a href={url('')} class="mt-3 font-display text-sm font-semibold tracking-[0.25em] text-gold uppercase hover:underline">Hosted by Bay Area Kings</a>
+        <a href={url('')} class="eyebrow mt-3 hover:underline">Hosted by Bay Area Kings</a>
         <a href={calcup.instagram.url} target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-2 text-sm text-cream/70 hover:text-gold">
           <InstagramIcon class="size-4" />
           Follow {calcup.instagram.handle}
@@ -87,7 +88,7 @@ const facts = [
         <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>
         <a href={calcupUrl('schedule/')} class="btn-ghost">Schedule</a>
       </div>
-      <button type="button" data-soundtrack-toggle class="mt-6 max-sm:order-2 inline-flex items-center gap-2 font-display text-sm font-semibold tracking-[0.25em] text-gold/80 uppercase hover:text-gold" data-hero-in style="--i:4">
+      <button type="button" data-soundtrack-toggle class="mt-6 max-sm:order-2 inline-flex items-center gap-2 eyebrow hover:text-gold-soft" data-hero-in style="--i:4">
         <svg data-icon="play" viewBox="0 0 24 24" class="size-4" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
         <svg data-icon="pause" viewBox="0 0 24 24" class="hidden size-4" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
         <span>Hear the CalCup soundtrack</span>
@@ -102,7 +103,7 @@ const facts = [
         facts.map((f) => (
           <div class="px-1 py-6 text-center sm:px-4 sm:py-8">
             <p class="display text-5xl text-gold">{f.value}</p>
-            <p class="mt-1 font-display text-sm tracking-wider text-muted uppercase sm:text-base sm:tracking-[0.2em]">{f.label}</p>
+            <p class="label mt-1">{f.label}</p>
           </div>
         ))
       }
@@ -115,7 +116,7 @@ const facts = [
       <div>
         <h2 class="display text-5xl">Meet the teams</h2>
       </div>
-      <a href={calcupUrl('teams/')} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">All teams →</a>
+      <a href={calcupUrl('teams/')} class="textlink">All teams</a>
     </div>
     <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
       {
@@ -143,7 +144,7 @@ const facts = [
           <h2 class="display text-5xl">Opening matches</h2>
           <p class="mt-2 text-lg text-cream/75">Saturday, March 20</p>
         </div>
-        <a href={calcupUrl('schedule/')} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">Full schedule →</a>
+        <a href={calcupUrl('schedule/')} class="textlink">Full schedule</a>
       </div>
       {
         opening.length ? (
@@ -161,10 +162,15 @@ const facts = [
   </section>
 
   <!-- Format -->
-  <section data-reveal class="wrap py-20">
-    <h2 class="display text-5xl">Format</h2>
-    <p class="mt-4 max-w-2xl text-lg text-cream/75">Six teams play a league over two days. The top three reach the knockouts.</p>
-    <a href={calcupUrl('format/')} class="btn-ghost mt-6">Format & rules</a>
+  <section class="wrap py-20">
+    <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="display text-5xl">The road to the final</h2>
+        <p class="mt-2 text-lg text-cream/75">Six teams play a league over two days. The top three reach the knockouts.</p>
+      </div>
+      <a href={calcupUrl('format/')} class="textlink">Format & rules</a>
+    </div>
+    <div class="mt-10"><KnockoutPath matches={matches} teams={teams} /></div>
   </section>
 
   <!-- Venue band -->
@@ -179,7 +185,7 @@ const facts = [
       </div>
       <div class="flex shrink-0 flex-col items-start gap-1 md:items-end">
         <a href={calcup.directions.google} class="btn-gold" target="_blank" rel="noopener">Get directions</a>
-        <a href={calcupUrl('info/')} class="inline-flex min-h-11 items-center gap-2 font-display font-semibold tracking-wider text-gold uppercase hover:underline">Venue & FAQ <span aria-hidden="true">→</span></a>
+        <a href={calcupUrl('info/')} class="textlink inline-flex min-h-11 items-center">Venue & FAQ</a>
       </div>
     </div>
   </section>
@@ -193,7 +199,7 @@ const facts = [
       <div>
         <h2 class="display text-5xl">Backing CalCup 2027</h2>
       </div>
-      <a href={calcupUrl('partners/')} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">About our partners →</a>
+      <a href={calcupUrl('partners/')} class="textlink">About our partners</a>
     </div>
     <div data-reveal-items class="mt-8 grid gap-6 xl:grid-cols-2">
       {partners.map((p) => <PartnerCard partner={p} />)}

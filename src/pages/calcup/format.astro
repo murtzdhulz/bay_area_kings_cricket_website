@@ -2,7 +2,12 @@
 import { calcup } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import { format, points, rules } from '../../data/rules';
+import KnockoutPath from '../../components/KnockoutPath.astro';
+import { getMatches, getTeams } from '../../lib/teams';
+import { points, rules } from '../../data/rules';
+
+const teams = await getTeams();
+const matches = await getMatches();
 ---
 
 <Base title="Format & Rules" description={`How ${calcup.name} works: T10 format and playing conditions.`}>
@@ -10,16 +15,8 @@ import { format, points, rules } from '../../data/rules';
 
   <section class="wrap pt-14">
     <h2 data-reveal class="display text-4xl">Tournament format</h2>
-    <ol class="mt-8 grid gap-4 md:grid-cols-3">
-      {
-        format.map((s) => (
-          <li data-reveal class="card relative overflow-hidden p-7">
-            <h3 class="display text-3xl text-gold">{s.title}</h3>
-            <p class="mt-3 text-cream/75">{s.body}</p>
-          </li>
-        ))
-      }
-    </ol>
+    <p data-reveal class="mt-3 max-w-2xl text-lg text-cream/75">In the league, every team plays the other five once. The top three go through to the knockouts on Sunday.</p>
+    <div class="mt-8"><KnockoutPath matches={matches} teams={teams} /></div>
   </section>
 
   <section class="wrap grid gap-10 pt-16 lg:grid-cols-[1fr_20rem]">

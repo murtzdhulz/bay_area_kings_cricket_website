@@ -4,10 +4,12 @@ interface Props {
   intro?: string;
 }
 const { title, intro } = Astro.props;
+// A page that opens with only its title gets a shorter band, so the content starts sooner.
+const titleOnly = !intro && !Astro.slots.has('default');
 ---
 
 <section class="glow border-b border-line">
-  <div data-reveal class="wrap py-14 sm:py-20">
+  <div data-reveal class:list={['wrap', titleOnly ? 'py-8 sm:py-10' : 'py-10 sm:py-14']}>
     <h1 class="display text-5xl sm:text-7xl">{title}</h1>
     {intro && <p class="mt-5 max-w-2xl text-lg text-cream/75">{intro}</p>}
     <slot />

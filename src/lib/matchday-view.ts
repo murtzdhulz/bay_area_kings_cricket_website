@@ -116,7 +116,7 @@ async function render(waiting: boolean) {
         <p class="mt-3 text-cream/80">Follow every match on CalCup Scorer.</p>
         <a href="${panel.dataset.scorer}" target="_blank" rel="noopener noreferrer" class="btn-ghost mt-5 !px-5 !py-2.5 !text-base">Open the scorer ↗</a></div>` : `<div class="card overflow-hidden"><table class="w-full text-left">
         <caption class="border-b border-line px-4 py-4 text-left font-display text-2xl font-bold uppercase">League table</caption>
-        <thead class="font-display text-sm tracking-widest text-muted uppercase"><tr><th class="py-3 pl-4 font-semibold">Team</th>${['P', 'W', 'NRR', 'Pts'].map((h) => `<th class="px-2 py-3 text-center font-semibold last:pr-4">${h}</th>`).join('')}</tr></thead>
+        <thead class="label"><tr><th class="py-3 pl-4 font-semibold">Team</th>${['P', 'W', 'NRR', 'Pts'].map((h) => `<th class="px-2 py-3 text-center font-semibold last:pr-4">${h}</th>`).join('')}</tr></thead>
         <tbody>${rows.map((r, i) => `<tr class="border-t ${i === 3 && rows[0].p ? 'border-gold/50' : 'border-line/60'}"><td class="py-2.5 pl-4"><a href="${team(r.id)!.href}" class="flex items-center gap-2.5 hover:text-gold">${crest(r.id, 'size-8')}<span class="font-display text-lg font-semibold whitespace-nowrap uppercase">${name(r.id)}</span></a></td>${[r.p, r.w, rate(r.nrr)].map((v) => `<td class="px-2 text-center text-cream/75 tabular-nums">${v}</td>`).join('')}<td class="pr-4 pl-2 text-center font-bold text-gold tabular-nums">${r.pts}</td></tr>`).join('')}</tbody></table>
         <p class="border-t border-line px-4 py-3 text-sm text-muted">The top three reach the knockouts.</p></div>`);
     }

@@ -28,10 +28,10 @@ const steps = journey.map((s) => {
               <div>
                 <h2 class="display text-4xl">{s.title}</h2>
                 <p class="mt-3 max-w-2xl text-lg text-cream/75">{s.body}</p>
-                {s.draft && <p class="mt-2 text-xs tracking-widest text-muted uppercase">Draft · details to confirm</p>}
+                {s.draft && <p class="mt-2 label">Draft · details to confirm</p>}
                 {s.href && (
-                  <a href={s.href} class="mt-4 inline-block font-display font-semibold tracking-widest text-gold uppercase hover:underline">
-                    {s.tournament === 'calcup-2027' ? 'Go to CalCup 2027 →' : 'Tournament story →'}
+                  <a href={s.href} class="textlink mt-4 inline-block">
+                    {s.tournament === 'calcup-2027' ? 'Go to CalCup 2027' : 'Tournament story'}
                   </a>
                 )}
               </div>
@@ -59,7 +59,7 @@ const steps = journey.map((s) => {
           ))
         }
       </div>
-      <a href={calcupUrl('partners/')} class="mt-4 inline-flex min-h-11 items-center gap-2 font-display font-semibold tracking-wider text-gold uppercase hover:underline">Read our thank-you <span aria-hidden="true">→</span></a>
+      <a href={calcupUrl('partners/')} class="textlink mt-4 inline-flex min-h-11 items-center">Read our thank-you</a>
     </div>
   </section>
 

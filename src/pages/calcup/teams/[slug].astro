@@ -56,7 +56,7 @@ const initials = (n: string) =>
     <div data-reveal class="wrap relative grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[auto_1fr]">
       <Crest team={team} variant="full" class="size-40 drop-shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:size-56" />
       <div>
-        <a href={calcupUrl('teams/')} class="font-display text-sm font-semibold tracking-[0.25em] text-cream/70 uppercase hover:text-cream">← All teams</a>
+        <a href={calcupUrl('teams/')} class="label !text-cream/80 hover:!text-cream">← All teams</a>
         <h1 class="display mt-3 text-6xl sm:text-8xl">{name}</h1>
         <div class="mt-5 flex flex-wrap gap-2">
           {region === 'Bay Area' ? <span class="chip !border-cream/30 !text-cream">Bay Area team</span> : <span class="chip !border-cream/30 !text-cream">Visiting team</span>}
@@ -66,7 +66,7 @@ const initials = (n: string) =>
         </div>
         {placeholder && <p class="mt-5 text-cream/70">Squad to be announced.</p>}
         {squadPending && <p class="mt-5 text-cream/70">More players to be announced.</p>}
-        {clubPage && <a href={url(clubPage)} class="btn-ghost mt-6 !py-2 !text-base">Our home team · Meet Bay Area Kings →</a>}
+        {clubPage && <a href={url(clubPage)} class="btn-ghost mt-6 !py-2 !text-base">Our home team · Meet Bay Area Kings</a>}
       </div>
     </div>
   </section>
@@ -128,8 +128,8 @@ const initials = (n: string) =>
         <h2 class="display text-4xl">{name} matches</h2>
       </div>
       <div class="flex flex-wrap items-center gap-x-6">
-        {fixtures.length > 0 && <a href={calcupUrl(`teams/${team.id}.ics`)} data-astro-reload class="inline-flex min-h-11 items-center font-display font-semibold tracking-wider text-gold uppercase hover:underline">Add to calendar</a>}
-        <a href={calcupUrl(`schedule/?team=${team.id}`)} class="inline-flex min-h-11 items-center font-display font-semibold tracking-wider text-gold uppercase hover:underline">In the schedule →</a>
+        {fixtures.length > 0 && <a href={calcupUrl(`teams/${team.id}.ics`)} data-astro-reload class="textlink inline-flex min-h-11 items-center">Add to calendar</a>}
+        <a href={calcupUrl(`schedule/?team=${team.id}`)} class="textlink inline-flex min-h-11 items-center">In the schedule</a>
       </div>
     </div>
     {
