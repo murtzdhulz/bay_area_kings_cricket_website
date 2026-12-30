@@ -62,9 +62,9 @@ const plan = [1, 2].map((day) => {
           <div class="py-6 sm:py-8 md:px-8">
             <h3 class="display text-3xl">{d.date}</h3>
             <p class="label mt-1">Day {d.day} · {d.matches} matches</p>
-            <dl class="mt-4 divide-y divide-line border-t border-line">
+            <dl class="mt-6 grid gap-y-4">
               {d.rows.map((r) => (
-                <div class="grid grid-cols-[5rem_1fr] items-baseline gap-x-4 py-3 sm:grid-cols-[6rem_1fr]">
+                <div class="grid grid-cols-[5rem_1fr] items-baseline gap-x-4 sm:grid-cols-[6rem_1fr]">
                   <dt class:list={['font-display text-xl font-semibold', r.what === 'Final' ? 'text-gold' : 'text-cream']}>{r.time}</dt>
                   <dd>
                     <span class:list={['block font-display text-xl font-semibold uppercase', r.what === 'Final' && 'text-gold']}>{r.what}</span>
@@ -73,7 +73,7 @@ const plan = [1, 2].map((day) => {
                 </div>
               ))}
             </dl>
-            <a href={calcupUrl(`schedule/#day-${d.day}`)} class="textlink mt-2 inline-flex min-h-11 items-center">Day {d.day} matches</a>
+            <a href={calcupUrl(`schedule/#day-${d.day}`)} class="textlink mt-4 inline-flex min-h-11 items-center">Day {d.day} matches</a>
           </div>
         ))
       }
