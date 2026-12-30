@@ -350,7 +350,7 @@ export teamGiants = frame {
     }
   }
 
-  footer = frame : footers.siteFooter {}
+  footer = frame : footers.calcupFooter {}
 
   fixtureDays = frame {
     width: 100%,
@@ -583,7 +583,7 @@ export teamGiantsMobile = frame : teamGiants {
   top: 0px,
   width: 390px,
 
-  @with-variant(footers.siteFooterMobile)
+  @with-variant(footers.calcupFooterMobile)
   footer {}
 
   pager {
@@ -695,7 +695,7 @@ export teamGiantsTablet = frame : teamGiants {
   top: 0px,
   width: 820px,
 
-  @with-variant(footers.siteFooterTablet)
+  @with-variant(footers.calcupFooterTablet)
   footer {}
 
   pager {

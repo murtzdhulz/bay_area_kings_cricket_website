@@ -3,7 +3,6 @@ import "design/components/Type.elyx" as t
 import "src/assets/kings/chicago-2025.webp" as samplePhoto
 
 // A gallery photo. On the site it opens larger when clicked.
-@variants(photoCardMobile)
 export photoCard = frame {
   left: 0px,
   top: 0px,
@@ -40,34 +39,100 @@ export photoCard = frame {
   }
 }
 
-// On phones, two photos per row, all the same shape. The place and date are the small line and the caption leads.
-export photoCardMobile = frame : photoCard {
-  left: 420px,
-  top: 0px,
-  width: 173px,
+// A gallery photo with its caption, all in one shape. On the site it opens larger when clicked.
+@variants(galleryPhotoTablet, galleryPhotoMobile)
+export galleryPhoto = frame {
+  meta: {code: "src/pages/gallery.astro"},
+  left: 0px,
+  top: 500px,
+  width: 264px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [photo, words],
 
-  copy {
-    caption {
-      fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%, 85%),
-      line-height: 1.375
-    }
+  photo = frame {
+    width: 100%,
+    height: 196.5px,
+    fill: {image: {ref: samplePhoto}}
+  }
 
-    layout.stack.item-gap: 4px,
-    padding-top: 8px,
-    padding-left: 10px,
-    padding-bottom: 8px,
-    padding-right: 10px,
+  words = frame {
+    width: 100%,
+    layout: {stack: {}},
+    padding: [12px, 16px],
+    children: caption,
 
-    title {
-      fill[0].color: c.colors.gold,
+    caption = text : t.body14 {
       width: 100%,
-      font-size: 14,
-      line-height: 1.25,
-      letter-spacing: 2.5%
+      contents: "Bay Area Kings championship group with trophies.",
+      line-height: 1.375,
+      fill[0].color: opacity(c.colors.cream, 85%)
     }
   }
+}
+
+export galleryPhotoTablet = frame : galleryPhoto {
+  left: 320px,
+  top: 500px,
+  width: 378px,
+
+  photo {
+    height: 282px
+  }
+}
+
+@context(media="mobile")
+export galleryPhotoMobile = frame : galleryPhoto {
+  left: 760px,
+  top: 500px,
+  width: 173px,
 
   photo {
     height: 128.3px
+  }
+
+  words {
+    padding-top: 10px,
+    padding-left: 12px,
+    padding-bottom: 10px,
+    padding-right: 12px
+  }
+}
+
+// The heading over one tournament's photos, with its result, dates and story link.
+export galleryHead = frame {
+  left: 0px,
+  top: 860px,
+  width: 1104px,
+  layout: {stack: {justify-content: .space-between, align-items: .end}},
+  children: [heads, linkBox],
+
+  heads = frame {
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    children: [title, outcome],
+
+    title = text : t.display48 {
+      contents: "CHICAGO 2025"
+    }
+
+    outcome = text : t.body16 {
+      contents: "Champions, August 2025",
+      subrange[0].fill[0].color: c.colors.gold,
+      subrange[0].range: [0, 9]
+    }
+  }
+
+  linkBox = frame {
+    height: 44px,
+    layout: {stack: {align-items: .center}},
+    children: link,
+
+    link = text : t.lineLink {
+      contents: "READ STORY"
+    }
   }
 }

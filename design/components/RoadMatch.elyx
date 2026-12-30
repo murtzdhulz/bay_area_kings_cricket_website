@@ -1,0 +1,162 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/MatchCard.elyx" as cards
+import "src/assets/opponents/haideri-knights.webp" as sampleLogo
+
+// One match on a road to the title: the opponent, the result, then the score. Wins are gold, other results cream.
+@variants(roadMatchTablet, roadMatchMobile, roadFinal)
+export roadMatch = frame {
+  meta: {code: "src/components/TitleRoad.astro"},
+  left: 0px,
+  top: 0px,
+  width: 305px,
+  height: 105px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  fill: c.colors.panel,
+  corner-radius: 12px,
+  padding: [16px, 8px, 16px, 16px],
+  children: [logo, body],
+
+  logo = frame {
+    width: 48px,
+    height: 48px,
+    fill: {image: {ref: sampleLogo, sizing: .fit}},
+    corner-radius: 8px
+  }
+
+  body = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    children: [name, result, score],
+
+    name = text : t.nameSemi20 {
+      contents: "HAIDERI KNIGHTS",
+      line-height: 1.25
+    }
+
+    result = frame {
+      layout: {stack: {}},
+      padding: [4px, 0px, 0px],
+      children: line,
+
+      line = text : cards.strongLine {
+        contents: "Won by 10 wickets",
+        font-family: "Barlow"
+      }
+    }
+
+    score = text : t.body14 {
+      contents: "120/0 v 119/1",
+      fill[0].color: c.tints.cream-75
+    }
+  }
+}
+
+export roadMatchTablet = frame : roadMatch {
+  left: 0px,
+  top: 200px,
+  width: 249px,
+  height: 173px,
+  padding-right: 16px,
+  layout.stack.align-items: .start,
+  layout.stack.direction: .column,
+
+  logo {
+    width: 56px,
+    height: 56px
+  }
+}
+
+@context(media="mobile")
+export roadMatchMobile = frame : roadMatch {
+  left: 0px,
+  top: 460px,
+  width: 358px,
+  height: 73px,
+  padding-top: 12px,
+  padding-bottom: 12px,
+  padding-right: 16px,
+  layout.stack.item-gap: 16px,
+
+  body {
+    score {
+      top: 5px,
+      right: 0px,
+      ignore-stack: .true
+    }
+
+    height: 49px,
+
+    result {
+      padding-top: 0px
+    }
+  }
+}
+
+// The final, on gold.
+@variants(roadFinalTablet, roadFinalMobile)
+export roadFinal = frame : roadMatch {
+  left: 480px,
+  top: 0px,
+  fill[0].color: c.colors.gold,
+
+  body {
+    score {
+      fill[0].color: c.colors.ink,
+      font-family: "Barlow SemiBold"
+    }
+
+    result {
+      line {
+        fill[0].color: c.colors.ink,
+        contents: "Won the final by 9 wickets",
+        font-family: "Barlow SemiBold"
+      }
+    }
+
+    name {
+      fill[0].color: c.colors.ink
+    }
+  }
+}
+
+export roadFinalTablet = frame : roadFinal {
+  left: 480px,
+  top: 200px,
+  width: 249px,
+  height: 173px,
+  padding-right: 16px,
+  layout.stack.align-items: .start,
+  layout.stack.direction: .column,
+
+  logo {
+    width: 56px,
+    height: 56px
+  }
+}
+
+@context(media="mobile")
+export roadFinalMobile = frame : roadFinal {
+  left: 480px,
+  top: 460px,
+  width: 358px,
+  height: 73px,
+  padding-top: 12px,
+  padding-bottom: 12px,
+  padding-right: 16px,
+  layout.stack.item-gap: 16px,
+
+  body {
+    score {
+      top: 5px,
+      right: 0px,
+      ignore-stack: .true
+    }
+
+    height: 49px,
+
+    result {
+      padding-top: 0px
+    }
+  }
+}

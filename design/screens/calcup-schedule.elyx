@@ -10,6 +10,7 @@ import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/Crest.elyx" as crests
 import "design/components/TeamSide.elyx" as sides
 import "design/components/ScheduleSlot.elyx" as slots
+import "design/components/MatchCard.elyx" as cards
 
 @variants(calcupScheduleMobile, calcupScheduleTablet)
 export calcupSchedule = frame {
@@ -505,63 +506,23 @@ export calcupSchedule = frame {
       semi = frame : slots.knockoutSlot {}
 
       final = frame : slots.knockoutSlot {
+        rail {
+          padding-bottom: 0px,
+
+          @with-variant(cards.finalCard)
+          match1 {}
+        }
+
         clockColumn {
+          until {
+            contents: "to 6:20 PM"
+          }
+
           clock {
             hour {
               contents: "4:30"
             }
           }
-
-          until {
-            contents: "to 6:20 PM"
-          }
-        }
-
-        rail {
-          match1 {
-            header {
-              stage {
-                label {
-                  contents: "FINAL"
-                }
-              }
-
-              number {
-                contents: "ANTHONY 1 · MATCH 17"
-              }
-            }
-
-            teams {
-              teamA {
-                badge {
-                  place {
-                    contents: "1st"
-                  }
-                }
-
-                name {
-                  contents: "1ST IN LEAGUE"
-                }
-              }
-
-              teamB {
-                name {
-                  contents: "SEMI-FINAL WINNER"
-                }
-
-                badge {
-                  place {
-                    contents: "SF1"
-                  }
-                }
-              }
-            }
-          }
-
-          padding-top: 0px,
-          padding-left: 33px,
-          padding-bottom: 0px,
-          padding-right: 0px
         }
       }
     }
@@ -639,7 +600,6 @@ export calcupSchedule = frame {
 
             label = text : t.eyebrow {
               contents: "TEAM",
-              letter-spacing: 10%,
               fill[0].color: c.colors.muted
             }
           }
@@ -647,7 +607,6 @@ export calcupSchedule = frame {
           played = text : t.eyebrow {
             width: 76px,
             contents: "P",
-            letter-spacing: 10%,
             align: .center,
             fill[0].color: c.colors.muted
           }
@@ -655,7 +614,6 @@ export calcupSchedule = frame {
           won = text : t.eyebrow {
             width: 84px,
             contents: "W",
-            letter-spacing: 10%,
             align: .center,
             fill[0].color: c.colors.muted
           }
@@ -663,7 +621,6 @@ export calcupSchedule = frame {
           lost = text : t.eyebrow {
             width: 76px,
             contents: "L",
-            letter-spacing: 10%,
             align: .center,
             fill[0].color: c.colors.muted
           }
@@ -671,7 +628,6 @@ export calcupSchedule = frame {
           noResult = text : t.eyebrow {
             width: 101px,
             contents: "NR",
-            letter-spacing: 10%,
             align: .center,
             fill[0].color: c.colors.muted
           }
@@ -679,7 +635,6 @@ export calcupSchedule = frame {
           runRate = text : t.eyebrow {
             width: 169px,
             contents: "NRR",
-            letter-spacing: 10%,
             align: .center,
             fill[0].color: c.colors.muted
           }
@@ -687,7 +642,6 @@ export calcupSchedule = frame {
           points = text : t.eyebrow {
             width: 122px,
             contents: "PTS",
-            letter-spacing: 10%,
             align: .center,
             fill[0].color: c.colors.muted
           }
@@ -753,7 +707,89 @@ export calcupSchedule = frame {
     }
   }
 
-  footer = frame : footers.siteFooter {}
+  footer = frame : footers.calcupFooter {
+    columns {
+      hosting {
+        sponsors {
+          nacl {
+            role {
+              fill[0].opacity: .nil,
+              fill[0].mix-blend-mode: .nil
+            }
+          }
+
+          phizenix {
+            role {
+              fill[0].opacity: .nil,
+              fill[0].mix-blend-mode: .nil
+            }
+          }
+        }
+
+        instagram {
+          label {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+        }
+
+        event {
+          details {
+            place {
+              fill[0].opacity: .nil,
+              fill[0].mix-blend-mode: .nil
+            }
+          }
+        }
+      }
+
+      explore {
+        links {
+          scoresLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          supportLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          galleryLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          tournamentsLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          journeyLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          teamLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          homeLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+        }
+      }
+
+      club {
+        tagline {
+          fill[0].opacity: .nil,
+          fill[0].mix-blend-mode: .nil
+        }
+      }
+    }
+  }
 
   toolbar = frame {
     width: 100%,
@@ -888,7 +924,7 @@ export calcupScheduleMobile = frame : calcupSchedule {
   width: 390px,
   overrides: [insert(jumpBar, after = calcupSchedule.pageHeader)],
 
-  @with-variant(footers.siteFooterMobile)
+  @with-variant(footers.calcupFooterMobile)
   footer {}
 
   standings {
@@ -983,7 +1019,12 @@ export calcupScheduleMobile = frame : calcupSchedule {
 
       @with-variant(slots.knockoutSlotMobile)
       final {
-        padding-bottom: 0px
+        padding-bottom: 0px,
+
+        rail {
+          @with-variant(cards.finalCardMobile)
+          match1 {}
+        }
       }
 
       @with-variant(slots.knockoutSlotMobile)
@@ -1134,7 +1175,7 @@ export calcupScheduleTablet = frame : calcupSchedule {
   top: 0px,
   width: 820px,
 
-  @with-variant(footers.siteFooterTablet)
+  @with-variant(footers.calcupFooterTablet)
   footer {}
 
   standings {
@@ -1383,14 +1424,14 @@ export calcupScheduleTablet = frame : calcupSchedule {
       @with-variant(slots.knockoutSlotMobile)
       final {
         width: 772px,
+        padding-bottom: 0px,
 
         rail {
+          @with-variant(cards.finalCardTablet)
           match1 {
             width: 100%
           }
         }
-
-        padding-bottom: 0px
       }
 
       @with-variant(slots.knockoutSlotMobile)

@@ -81,9 +81,9 @@ export team = frame {
       width: 100%,
       layout: {
         grid: {
-          columns: [1fr, 1fr, 1fr, 1fr],
-          column-gap: 12px,
-          row-gap: 12px,
+          columns: [1fr, 1fr, 1fr, 1fr, 1fr, 1fr],
+          column-gap: 16px,
+          row-gap: 16px,
           justify-items: .stretch,
           align-items: .stretch
         }
@@ -122,554 +122,464 @@ export team = frame {
         kanchwala
       ],
 
-      p01 = frame : players.kingsPlayer {
+      p01 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: abdulPhoto
         }
 
-        info {
-          details {
-            contents: "All-rounder · Right-hand bat · Right-arm fast"
+        words {
+          bowling {
+            contents: "Right-arm fast"
           }
 
-          nameRow {
-            number {
-              contents: "#18"
-            }
-
-            name {
-              contents: "ABDUL KADER KAPADIA"
-            }
+          name {
+            contents: "ABDUL KADER\nKAPADIA"
           }
         }
       }
 
-      p02 = frame : players.kingsPlayer {
+      p02 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: adnanPhoto
         }
 
-        info {
-          details {
-            contents: "Batter · Right-hand bat"
+        words {
+          bowling {
+            display: .none
           }
 
-          nameRow {
-            number {
-              contents: "#10"
+          roleLine {
+            role {
+              contents: "Batter"
             }
+          }
 
-            name {
-              contents: "ADNAN PLUMBER"
-            }
+          name {
+            contents: "ADNAN\nPLUMBER"
           }
         }
       }
 
-      p03 = frame : players.kingsPlayer {
+      p03 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: asifPhoto
         }
 
-        info {
-          nameRow {
-            name {
-              contents: "ASIF GARHI"
-            }
+        words {
+          name {
+            contents: "ASIF\nGARHI"
           }
         }
       }
 
-      p04 = frame : players.kingsPlayer {
+      p04 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: azizPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#26"
-            }
-
-            name {
-              contents: "AZIZ KHILAWALA"
-            }
+        words {
+          name {
+            contents: "AZIZ\nKHILAWALA"
           }
         }
       }
 
-      p05 = frame : players.kingsPlayer {
+      p05 = frame : players.rosterTile {
         width: .auto
       }
 
-      p06 = frame : players.rosterCard {
-        info {
-          role {
-            width: 100%,
-            contents: "Wicket-keeper · Right-hand bat",
-            line-height: 1.375
+      p06 = frame : players.rosterInitials {
+        words {
+          bowling {
+            display: .none
+          }
+
+          roleLine {
+            role {
+              contents: "Wicket-keeper"
+            }
           }
 
           name {
-            contents: "HAKIMUDDIN NEEMUCHWALA"
-          }
-        }
-
-        badge {
-          initials {
-            contents: "HN"
+            contents: "HAKIMUDDIN\nNEEMUCHWALA"
           }
         }
       }
 
-      p07 = frame : players.kingsPlayer {
+      p07 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: hatimKapdawalaPhoto
         }
 
-        info {
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm medium"
+        words {
+          roleLine {
+            role {
+              contents: "Bowler"
+            }
           }
 
-          nameRow {
-            number {
-              contents: "#07"
-            }
-
-            name {
-              contents: "HATIM KAPDAWALA"
-            }
+          name {
+            contents: "HATIM\nKAPDAWALA"
           }
         }
       }
 
-      p08 = frame : players.kingsPlayer {
+      p08 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: hatimMalluPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#19"
-            }
-
-            name {
-              contents: "HATIM MALLU"
-            }
+        words {
+          name {
+            contents: "HATIM\nMALLU"
           }
         }
       }
 
-      p09 = frame : players.kingsPlayer {
+      p09 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: hussainAliPhoto
         }
 
-        info {
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm off spin"
+        words {
+          bowling {
+            contents: "Right-arm off spin"
           }
 
-          nameRow {
-            number {
-              contents: "#30"
+          roleLine {
+            role {
+              contents: "Bowler"
             }
+          }
 
-            name {
-              contents: "HUSSAIN ALI"
-            }
+          name {
+            contents: "HUSSAIN\nALI"
           }
         }
       }
 
-      p10 = frame : players.kingsPlayer {
+      p10 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: hussainKhandwalaPhoto
         }
 
-        info {
-          details {
-            contents: "All-rounder · Left-hand bat · Left-arm medium"
+        words {
+          bowling {
+            contents: "Left-arm medium"
           }
 
-          nameRow {
-            number {
-              contents: "#111"
-            }
+          batting {
+            contents: "Left-hand bat"
+          }
 
-            name {
-              contents: "HUSSAIN KHANDWALA"
-            }
+          name {
+            contents: "HUSSAIN\nKHANDWALA"
           }
         }
       }
 
-      p11 = frame : players.kingsPlayer {
+      p11 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: huzaifaPhoto
         }
 
-        info {
-          details {
-            contents: "Wicket-keeper · Right-hand bat"
+        words {
+          bowling {
+            display: .none
           }
 
-          nameRow {
-            number {
-              contents: "#19"
+          roleLine {
+            role {
+              contents: "Wicket-keeper"
             }
+          }
 
-            name {
-              contents: "HUZAIFA GALELY"
-            }
+          name {
+            contents: "HUZAIFA\nGALELY"
           }
         }
       }
 
-      p12 = frame : players.kingsPlayer {
+      p12 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: huzefaPhoto
         }
 
-        info {
-          details {
-            contents: "Wicket-keeper · Right-hand bat · Right-arm leg spin"
+        words {
+          bowling {
+            contents: "Right-arm leg spin"
           }
 
-          nameRow {
-            number {
-              contents: "#21"
+          roleLine {
+            role {
+              contents: "Wicket-keeper"
             }
+          }
 
-            name {
-              contents: "HUZEFA AMRELIWALA"
-            }
+          name {
+            contents: "HUZEFA\nAMRELIWALA"
           }
         }
       }
 
-      p13 = frame : players.kingsPlayer {
+      p13 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: idreesPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#3"
-            }
-
-            name {
-              contents: "IDREES HUSAIN MUKADAM"
-            }
+        words {
+          name {
+            contents: "IDREES HUSAIN\nMUKADAM"
           }
         }
       }
 
-      p14 = frame : players.kingsPlayer {
+      p14 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: khouzemaPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#786"
-            }
-
-            name {
-              contents: "KHOUZEMA UNCHWANIWALA"
-            }
+        words {
+          name {
+            contents: "KHOUZEMA\nUNCHWANIWALA"
           }
         }
       }
 
-      p15 = frame : players.kingsPlayer {
+      p15 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: mansurPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#18"
-            }
-
-            name {
-              contents: "MANSUR MOTORWALA"
-            }
+        words {
+          name {
+            contents: "MANSUR\nMOTORWALA"
           }
         }
       }
 
-      p16 = frame : players.kingsPlayer {
+      p16 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: mohammedPhoto
         }
 
-        info {
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm off spin"
+        words {
+          bowling {
+            contents: "Right-arm off spin"
           }
 
-          nameRow {
-            number {
-              contents: "#23"
+          roleLine {
+            role {
+              contents: "Bowler"
             }
+          }
 
-            name {
-              contents: "MOHAMMED KHAMBATY"
-            }
+          name {
+            contents: "MOHAMMED\nKHAMBATY"
           }
         }
       }
 
-      p17 = frame : players.kingsPlayer {
+      p17 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: moizPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#53"
-            }
-
-            name {
-              contents: "MOIZ SONASATH"
-            }
+        words {
+          name {
+            contents: "MOIZ\nSONASATH"
           }
         }
       }
 
-      p18 = frame : players.kingsPlayer {
+      p18 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: mufaddalPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#10"
-            }
-
-            name {
-              contents: "MUFADDAL JHAVERI"
-            }
+        words {
+          name {
+            contents: "MUFADDAL\nJHAVERI"
           }
         }
       }
 
-      p19 = frame : players.kingsPlayer {
+      p19 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: daginawalaPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#02"
-            }
-
-            name {
-              contents: "MUFFADAL DAGINAWALA"
-            }
+        words {
+          name {
+            contents: "MUFFADAL\nDAGINAWALA"
           }
         }
       }
 
-      p20 = frame : players.kingsPlayer {
+      p20 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: lakadawalaPhoto
         }
 
-        info {
-          details {
-            contents: "All-rounder · Right-hand bat · Right-arm leg spin"
+        words {
+          bowling {
+            contents: "Right-arm leg spin"
           }
 
-          nameRow {
-            number {
-              contents: "#25"
-            }
-
-            name {
-              contents: "MUFFADAL LAKADAWALA"
-            }
+          name {
+            contents: "MUFFADAL\nLAKADAWALA"
           }
         }
       }
 
-      p21 = frame : players.kingsPlayer {
+      p21 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: chuniaPhoto
         }
 
-        info {
-          details {
-            contents: "Wicket-keeper · Right-hand bat"
+        words {
+          bowling {
+            display: .none
           }
 
-          nameRow {
-            number {
-              contents: "#25"
+          roleLine {
+            role {
+              contents: "Wicket-keeper"
             }
+          }
 
-            name {
-              contents: "MURTAZA CHUNIA"
-            }
+          name {
+            contents: "MURTAZA\nCHUNIA"
           }
         }
       }
 
-      p22 = frame : players.kingsPlayer {
+      p22 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: partapurwalaPhoto
         }
 
-        info {
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm medium"
+        words {
+          roleLine {
+            role {
+              contents: "Bowler"
+            }
           }
 
-          nameRow {
-            number {
-              contents: "#92"
-            }
-
-            name {
-              contents: "MURTAZA PARTAPURWALA"
-            }
+          name {
+            contents: "MURTAZA\nPARTAPURWALA"
           }
         }
       }
 
-      p23 = frame : players.kingsPlayer {
+      p23 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: motiwalaPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#23"
-            }
-
-            name {
-              contents: "MUSTAFA MOTIWALA"
-            }
+        words {
+          name {
+            contents: "MUSTAFA\nMOTIWALA"
           }
         }
       }
 
-      p24 = frame : players.kingsPlayer {
+      p24 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: painterPhoto
         }
 
-        info {
-          nameRow {
-            number {
-              contents: "#18"
-            }
-
-            name {
-              contents: "MUSTAFA PAINTER"
-            }
+        words {
+          name {
+            contents: "MUSTAFA\nPAINTER"
           }
         }
       }
 
-      p25 = frame : players.kingsPlayer {
+      p25 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: mustansirPhoto
         }
 
-        info {
-          details {
-            contents: "Bowler · Right-hand bat · Right-arm medium"
+        words {
+          roleLine {
+            role {
+              contents: "Bowler"
+            }
           }
 
-          nameRow {
-            number {
-              contents: "#12"
-            }
-
-            name {
-              contents: "MUSTANSIR LOKHANDWALA"
-            }
+          name {
+            contents: "MUSTANSIR\nLOKHANDWALA"
           }
         }
       }
 
-      p26 = frame : players.kingsPlayer {
+      p26 = frame : players.rosterTile {
         width: .auto,
 
         photo {
           fill[0].image.ref: rajPhoto
         }
 
-        info {
-          details {
-            contents: "Bowler · Right-hand bat · Left-arm medium"
+        words {
+          bowling {
+            contents: "Left-arm medium"
           }
 
-          nameRow {
-            number {
-              contents: "#7"
+          roleLine {
+            role {
+              contents: "Bowler"
             }
+          }
 
-            name {
-              contents: "RAJ MAKDA"
-            }
+          name {
+            contents: "RAJ\nMAKDA"
           }
         }
       }
@@ -782,94 +692,90 @@ export team = frame {
     }
   }
 
-  abbasi = frame : players.kingsPlayer {
+  abbasi = frame : players.rosterTile {
     width: .auto,
 
     photo {
       fill[0].image.ref: abbasiPhoto
     }
 
-    info {
-      details {
-        contents: "All-rounder · Right-hand bat · Right-arm fast"
+    words {
+      bowling {
+        contents: "Right-arm fast"
       }
 
-      nameRow {
-        name {
-          contents: "ABDULLAH ABBASI"
-        }
+      name {
+        contents: "ABDULLAH\nABBASI"
       }
     }
   }
 
-  dhuliawala = frame : players.kingsPlayer {
+  dhuliawala = frame : players.rosterTile {
     width: .auto,
 
     photo {
       fill[0].image.ref: dhuliawalaPhoto
     }
 
-    info {
-      details {
-        contents: "Batter · Right-hand bat"
+    words {
+      bowling {
+        display: .none
       }
 
-      nameRow {
-        name {
-          contents: "MURTAZA DHULIAWALA"
+      roleLine {
+        role {
+          contents: "Batter"
         }
+      }
+
+      name {
+        contents: "MURTAZA\nDHULIAWALA"
       }
     }
   }
 
-  pitalwala = frame : players.kingsPlayer {
+  pitalwala = frame : players.rosterTile {
     width: .auto,
 
     photo {
       fill[0].image.ref: pitalwalaPhoto
     }
 
-    info {
-      nameRow {
-        name {
-          contents: "MURTAZA PITALWALA"
-        }
+    words {
+      name {
+        contents: "MURTAZA\nPITALWALA"
       }
     }
   }
 
-  saifuddin = frame : players.kingsPlayer {
+  saifuddin = frame : players.rosterTile {
     width: .auto,
 
     photo {
       fill[0].image.ref: saifuddinPhoto
     }
 
-    info {
-      details {
-        contents: "All-rounder · Right-hand bat · Left-arm off spin"
+    words {
+      bowling {
+        contents: "Left-arm off spin"
       }
 
-      nameRow {
-        name {
-          contents: "SAIFUDDIN CHUNIA"
-        }
+      name {
+        contents: "SAIFUDDIN\nCHUNIA"
       }
     }
   }
 
-  kanchwala = frame : players.kingsPlayer {
+  kanchwala = frame : players.rosterTile {
     width: .auto,
 
     photo {
       fill[0].image.ref: tahirPhoto
     }
 
-    info {
-      nameRow {
-        name {
-          contents: "TAHIR KANCHWALA"
-        }
+    words {
+      name {
+        contents: "TAHIR\nKANCHWALA"
       }
     }
   }
@@ -889,9 +795,102 @@ export teamMobile = frame : team {
     width: 358px,
 
     grid {
-      layout.grid.columns: 1fr,
-      layout.grid.column-gap: 0,
-      layout.grid.align-items: .start
+      layout.grid.columns: [1fr, 1fr],
+      layout.grid.column-gap: 12px,
+      layout.grid.row-gap: 12px,
+
+      @with-variant(players.rosterTileMobile)
+      kanchwala {}
+
+      @with-variant(players.rosterTileMobile)
+      saifuddin {}
+
+      @with-variant(players.rosterTileMobile)
+      p26 {}
+
+      @with-variant(players.rosterTileMobile)
+      p25 {}
+
+      @with-variant(players.rosterTileMobile)
+      p24 {}
+
+      @with-variant(players.rosterTileMobile)
+      p23 {}
+
+      @with-variant(players.rosterTileMobile)
+      pitalwala {}
+
+      @with-variant(players.rosterTileMobile)
+      p22 {}
+
+      @with-variant(players.rosterTileMobile)
+      dhuliawala {}
+
+      @with-variant(players.rosterTileMobile)
+      p21 {}
+
+      @with-variant(players.rosterTileMobile)
+      p20 {}
+
+      @with-variant(players.rosterTileMobile)
+      p19 {}
+
+      @with-variant(players.rosterTileMobile)
+      p18 {}
+
+      @with-variant(players.rosterTileMobile)
+      p17 {}
+
+      @with-variant(players.rosterTileMobile)
+      p16 {}
+
+      @with-variant(players.rosterTileMobile)
+      p15 {}
+
+      @with-variant(players.rosterTileMobile)
+      p14 {}
+
+      @with-variant(players.rosterTileMobile)
+      p13 {}
+
+      @with-variant(players.rosterTileMobile)
+      p12 {}
+
+      @with-variant(players.rosterTileMobile)
+      p11 {}
+
+      @with-variant(players.rosterTileMobile)
+      p10 {}
+
+      @with-variant(players.rosterTileMobile)
+      p09 {}
+
+      @with-variant(players.rosterTileMobile)
+      p08 {}
+
+      @with-variant(players.rosterTileMobile)
+      p07 {}
+
+      @with-variant(players.rosterInitialsMobile)
+      p06 {}
+
+      @with-variant(players.rosterTileMobile)
+      p05 {}
+
+      @with-variant(players.rosterTileMobile)
+      p04 {}
+
+      @with-variant(players.rosterTileMobile)
+      p03 {}
+
+      @with-variant(players.rosterTileMobile)
+      p02 {}
+
+      @with-variant(players.rosterTileMobile)
+      abbasi {}
+
+      @with-variant(players.rosterTileMobile)
+      p01 {}
     }
   }
 
@@ -931,7 +930,100 @@ export teamTablet = frame : team {
     width: 772px,
 
     grid {
-      layout.grid.columns: [1fr, 1fr, 1fr]
+      layout.grid.columns: [1fr, 1fr, 1fr, 1fr],
+
+      @with-variant(players.rosterTileTablet)
+      kanchwala {}
+
+      @with-variant(players.rosterTileTablet)
+      saifuddin {}
+
+      @with-variant(players.rosterTileTablet)
+      p26 {}
+
+      @with-variant(players.rosterTileTablet)
+      p25 {}
+
+      @with-variant(players.rosterTileTablet)
+      p24 {}
+
+      @with-variant(players.rosterTileTablet)
+      p23 {}
+
+      @with-variant(players.rosterTileTablet)
+      pitalwala {}
+
+      @with-variant(players.rosterTileTablet)
+      p22 {}
+
+      @with-variant(players.rosterTileTablet)
+      dhuliawala {}
+
+      @with-variant(players.rosterTileTablet)
+      p21 {}
+
+      @with-variant(players.rosterTileTablet)
+      p20 {}
+
+      @with-variant(players.rosterTileTablet)
+      p19 {}
+
+      @with-variant(players.rosterTileTablet)
+      p18 {}
+
+      @with-variant(players.rosterTileTablet)
+      p17 {}
+
+      @with-variant(players.rosterTileTablet)
+      p16 {}
+
+      @with-variant(players.rosterTileTablet)
+      p15 {}
+
+      @with-variant(players.rosterTileTablet)
+      p14 {}
+
+      @with-variant(players.rosterTileTablet)
+      p13 {}
+
+      @with-variant(players.rosterTileTablet)
+      p12 {}
+
+      @with-variant(players.rosterTileTablet)
+      p11 {}
+
+      @with-variant(players.rosterTileTablet)
+      p10 {}
+
+      @with-variant(players.rosterTileTablet)
+      p09 {}
+
+      @with-variant(players.rosterTileTablet)
+      p08 {}
+
+      @with-variant(players.rosterTileTablet)
+      p07 {}
+
+      @with-variant(players.rosterInitialsTablet)
+      p06 {}
+
+      @with-variant(players.rosterTileTablet)
+      p05 {}
+
+      @with-variant(players.rosterTileTablet)
+      p04 {}
+
+      @with-variant(players.rosterTileTablet)
+      p03 {}
+
+      @with-variant(players.rosterTileTablet)
+      p02 {}
+
+      @with-variant(players.rosterTileTablet)
+      abbasi {}
+
+      @with-variant(players.rosterTileTablet)
+      p01 {}
     }
   }
 

@@ -1,17 +1,21 @@
-import "design/blocks/StoryBody.elyx" as recaps
 import "design/components/Type.elyx" as t
 import "design/blocks/Header.elyx" as headers
 import "design/blocks/Footer.elyx" as footers
-import "design/components/PagerCard.elyx" as pagers
 import "design/components/Stat.elyx" as stats
+import "design/components/PagerCard.elyx" as pagers
+import "design/blocks/StoryBody.elyx" as recaps
 import "design/blocks/TournamentStory.elyx" as TournamentStory
+import "design/blocks/TitleRoad.elyx" as roads
 
 // Chicago 2025 story, /tournaments/chicago-2025/.
 @variants(chicago2025Mobile, chicago2025Tablet)
 export chicago2025 = frame : TournamentStory.tournamentStory {
   left: 0px,
   top: 0px,
-  overrides: [insert(recap, after = TournamentStory.tournamentStory.storyRow)],
+  overrides: [
+    insert(road, after = TournamentStory.tournamentStory.storyRow),
+    insert(recap, after = road)
+  ],
 
   storyRow {
     display: .none,
@@ -32,7 +36,12 @@ export chicago2025 = frame : TournamentStory.tournamentStory {
   facts {
     overrides: [
       insert(captain, after = TournamentStory.tournamentStory.facts.resultFact)
-    ]
+    ],
+
+    resultFact {
+      border[0].color: rgb(22.7451%, 16.4706%, 10.9804%),
+      border[0].sides: .right
+    }
   }
 
   hero {
@@ -65,6 +74,8 @@ export chicago2025 = frame : TournamentStory.tournamentStory {
     contents: "Commissioners Park, Naperville, Illinois, and Indian Boundary Park. August 29–31, 2025.",
     fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%, 70%)
   }
+
+  road = frame : roads.chicagoRoad {}
 }
 
 // Chicago 2025 story on phones.
@@ -89,6 +100,9 @@ export chicago2025Mobile = frame : chicago2025 {
 
   @with-variant(recaps.storyBodyMobile)
   recap {}
+
+  @with-variant(roads.chicagoRoadMobile)
+  road {}
 
   storyRow {
     width: 358px,
@@ -177,6 +191,9 @@ export chicago2025Tablet = frame : chicago2025 {
   @with-variant(recaps.storyBodyTablet)
   recap {}
 
+  @with-variant(roads.chicagoRoadTablet)
+  road {}
+
   storyRow {
     width: 772px,
 
@@ -229,7 +246,15 @@ export chicago2025Tablet = frame : chicago2025 {
     }
 
     copy {
-      width: 100%
+      width: 100%,
+
+      venueLine {
+        width: 576px
+      }
+
+      summary {
+        width: 576px
+      }
     }
 
     layout.stack.direction: .column,

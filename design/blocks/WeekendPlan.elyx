@@ -1,0 +1,592 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/MatchCard.elyx" as cards
+
+// One start time in the weekend plan, and what's on.
+@variants(semiSession, finalSession)
+export session = frame {
+  left: 0px,
+  top: 500px,
+  width: 174px,
+  height: 83px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  fill: c.colors.panel,
+  corner-radius: 12px,
+  padding: [16px, 20px],
+  children: [time, what],
+
+  time = text : t.display24 {
+    contents: "8:00 AM"
+  }
+
+  what = text : cards.strongLine {
+    contents: "2 matches",
+    font-family: "Barlow",
+    fill[0].color: c.tints.cream-75
+  }
+}
+
+export semiSession = frame : session {
+  left: 200px,
+  top: 500px,
+
+  what {
+    fill[0].color: c.colors.gold,
+    contents: "Semi-final",
+    font-family: "Barlow SemiBold"
+  }
+
+  time {
+    contents: "2:20 PM"
+  }
+}
+
+export finalSession = frame : session {
+  left: 400px,
+  top: 500px,
+  fill[0].color: c.colors.gold,
+
+  what {
+    fill[0].color: c.colors.ink,
+    contents: "Final",
+    font-family: "Barlow SemiBold"
+  }
+
+  time {
+    fill[0].color: c.colors.ink,
+    contents: "4:30 PM"
+  }
+}
+
+// Every start time of the weekend, on Venue & FAQ. A row per day; on phones, a column per day.
+@variants(weekendPlanTablet, weekendPlanMobile)
+export weekendPlan = frame {
+  meta: {code: "src/pages/calcup/info.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1104px,
+  layout: {stack: {direction: .column}},
+  padding: [64px, 0px, 0px],
+  children: [head, days, finish],
+
+  head = frame {
+    width: 100%,
+    height: 44px,
+    layout: {stack: {justify-content: .space-between, align-items: .end}},
+    children: [title, linkBox],
+
+    title = text : t.display36 {
+      contents: "WEEKEND PLAN"
+    }
+
+    linkBox = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center}},
+      children: link,
+
+      link = text : t.lineLink {
+        contents: "FULL SCHEDULE"
+      }
+    }
+  }
+
+  days = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    padding: [24px, 0px, 20px],
+    children: [saturday, sunday],
+
+    saturday = frame {
+      width: 1104px,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [label, starts],
+
+      label = frame {
+        width: 160px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, date],
+
+        day = text : t.display30 {
+          contents: "SATURDAY"
+        }
+
+        date = text : t.body16 {
+          contents: "March 20"
+        }
+      }
+
+      starts = frame {
+        width: 920px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr, 1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 8px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two, three, four, five],
+
+        one = frame : session {
+          width: .auto
+        }
+
+        two = frame : session {
+          width: .auto,
+
+          time {
+            contents: "10:05 AM"
+          }
+        }
+
+        three = frame : session {
+          width: .auto,
+
+          time {
+            contents: "12:10 PM"
+          }
+        }
+
+        four = frame : session {
+          width: .auto,
+
+          time {
+            contents: "2:15 PM"
+          }
+        }
+
+        five = frame : session {
+          width: .auto,
+
+          what {
+            contents: "1 match"
+          }
+
+          time {
+            contents: "4:20 PM"
+          }
+        }
+      }
+    }
+
+    sunday = frame {
+      width: 1104px,
+      layout: {stack: {align-items: .center, item-gap: 24px}},
+      children: [label, starts],
+
+      label = frame {
+        width: 160px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, date],
+
+        day = text : t.display30 {
+          contents: "SUNDAY"
+        }
+
+        date = text : t.body16 {
+          contents: "March 21"
+        }
+      }
+
+      starts = frame {
+        width: 920px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr, 1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 8px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two, three, four, five],
+
+        one = frame : session {
+          width: .auto
+        }
+
+        two = frame : session {
+          width: .auto,
+
+          time {
+            contents: "10:05 AM"
+          }
+        }
+
+        three = frame : session {
+          width: .auto,
+
+          time {
+            contents: "12:10 PM"
+          }
+        }
+
+        four = frame : semiSession {
+          width: .auto
+        }
+
+        five = frame : finalSession {
+          width: .auto
+        }
+      }
+    }
+  }
+
+  finish = text : t.body16 {
+    width: 100%,
+    contents: "Play is due to finish at 6:10 PM on Saturday and 6:20 PM on Sunday. All times are Pacific."
+  }
+}
+
+export weekendPlanTablet = frame : weekendPlan {
+  left: 1300px,
+  top: 0px,
+  width: 772px,
+
+  days {
+    sunday {
+      width: 772px,
+
+      starts {
+        width: 772px,
+
+        five {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        four {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        three {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        two {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        one {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+      }
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start
+    }
+
+    saturday {
+      width: 772px,
+
+      starts {
+        width: 772px,
+
+        five {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        four {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        three {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        two {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        one {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+      }
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start
+    }
+
+    layout.stack.item-gap: 32px
+  }
+}
+
+@context(media="mobile")
+export weekendPlanMobile = frame : weekendPlan {
+  left: 2300px,
+  top: 0px,
+  width: 358px,
+  padding-top: 56px,
+
+  days {
+    sunday {
+      width: 173px,
+
+      starts {
+        width: 173px,
+
+        five {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        four {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        three {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        two {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        one {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        layout.grid.columns: 1fr
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+
+      label {
+        date {
+          font-size: 14,
+          line-height: 1.4286
+        }
+
+        day {
+          font-size: 24
+        }
+      }
+
+      layout.stack.align-items: .start
+    }
+
+    saturday {
+      width: 173px,
+
+      starts {
+        width: 173px,
+
+        five {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        four {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        three {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        two {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        one {
+          height: 71px,
+
+          what {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 12px,
+          padding-left: 16px
+        }
+
+        layout.grid.columns: 1fr
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+
+      label {
+        date {
+          font-size: 14,
+          line-height: 1.4286
+        }
+
+        day {
+          font-size: 24
+        }
+      }
+
+      layout.stack.align-items: .start
+    }
+
+    layout.stack.direction: .row
+  }
+}

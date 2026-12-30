@@ -3,10 +3,10 @@ import "design/components/Type.elyx" as Type
 import "design/blocks/Header.elyx" as Header
 import "design/components/NavItem.elyx" as NavItem
 import "design/blocks/Footer.elyx" as Footer
-import "design/components/PagerCard.elyx" as PagerCard
-import "design/components/Stat.elyx" as Stat
 import "design/components/SectionHeading.elyx" as SectionHeading
 import "src/assets/kings/chicago-2025.webp" as chicago-2025
+import "design/components/Stat.elyx" as Stat
+import "design/components/PagerCard.elyx" as PagerCard
 
 // The page for a past tournament. Each story in design/screens is an instance of it, as the site builds them all from [slug].astro.
 export tournamentStory = frame {
@@ -59,9 +59,8 @@ export tournamentStory = frame {
       layout: {stack: {direction: .column, item-gap: 22px}},
       children: [back, titles, result, summary],
 
-      back = text : Type.eyebrow {
-        contents: "← ALL TOURNAMENTS",
-        fill[0].color: colors.tints.cream-70
+      back = text : Type.label14 {
+        contents: "← ALL TOURNAMENTS"
       }
 
       titles = frame {
@@ -86,7 +85,7 @@ export tournamentStory = frame {
 
         label = text {
           fill: colors.colors.espresso,
-          contents: "🏆 CHAMPIONS",
+          contents: "CHAMPIONS",
           font-size: 20,
           font-family: "Barlow Condensed",
           font-style: "Bold",

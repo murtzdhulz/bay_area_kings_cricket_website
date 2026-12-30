@@ -4,7 +4,6 @@ import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/images/play.svg" as playIcon
 import "design/images/instagram.svg" as instagramIcon
 import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
 import "src/assets/brand/phizenix.png" as phizenixLogo
@@ -14,10 +13,10 @@ import "design/components/Stat.elyx" as stats
 import "design/components/Countdown.elyx" as timer
 import "design/components/TeamSide.elyx" as sides
 import "design/components/ScheduleSlot.elyx" as slots
-import "design/components/StepCard.elyx" as steps
 import "design/components/TeamTile.elyx" as tiles
 import "design/components/PartnerCard.elyx" as partners
-import "design/screens/calcup-info.elyx" as infoScreen
+import "design/components/VenueCard.elyx" as venues
+import "design/components/KnockoutPath.elyx" as knockout
 
 @variants(calcupOverviewMobile, calcupOverviewTablet)
 export calcupOverview = frame {
@@ -28,7 +27,7 @@ export calcupOverview = frame {
   layout: {stack: {direction: .column, align-items: .center}},
   fill: c.colors.ink,
   overflow: .clip,
-  children: [header, hero, facts, teams, opening, format, venue, thanks, footer],
+  children: [header, hero, facts, teams, opening, road, venue, thanks, footer],
 
   header = frame : headers.calcupHeader {
     barRow {
@@ -41,7 +40,7 @@ export calcupOverview = frame {
 
   hero = frame {
     width: 1440px,
-    layout: {stack: {direction: .column, align-items: .center, item-gap: 40px}},
+    layout: {stack: {direction: .column, align-items: .center}},
     fill: [
       {
         linear-gradient: {
@@ -60,16 +59,17 @@ export calcupOverview = frame {
     ],
     border: {color: c.colors.line, sides: .bottom},
     overflow: .clip,
-    padding: [96px, 0px, 97px],
+    padding: [48px, 0px, 49px],
     children: [
       floodLeft,
       floodRight,
       bayArea,
       sponsors,
       identity,
-      details,
+      occasion,
       countdown,
-      actions
+      buttonRow,
+      hostRow
     ],
 
     floodLeft = frame {
@@ -116,7 +116,7 @@ export calcupOverview = frame {
 
     bayArea = text {
       left: 220px,
-      top: 18px,
+      top: -30px,
       width: 1000px,
       ignore-stack: .true,
       fill: rgb(96.4706%, 94.1176%, 89.0196%, 5.8824%),
@@ -130,7 +130,8 @@ export calcupOverview = frame {
     }
 
     sponsors = frame {
-      layout: {stack: {align-items: .center, item-gap: 40px}},
+      height: 84px,
+      layout: {stack: {item-gap: 40px}},
       children: [phizenix, divider, nacl],
 
       phizenix = frame {
@@ -139,10 +140,8 @@ export calcupOverview = frame {
         },
         children: [role, logoBox],
 
-        role = text : t.eyebrow {
-          contents: "PRESENTED BY",
-          letter-spacing: 35%,
-          fill[0].color: c.tints.cream-70
+        role = text : t.label14 {
+          contents: "PRESENTED BY"
         }
 
         logoBox = frame {
@@ -170,10 +169,8 @@ export calcupOverview = frame {
         },
         children: [role, image],
 
-        role = text : t.eyebrow {
-          contents: "PARTNER",
-          letter-spacing: 35%,
-          fill[0].color: c.tints.cream-70
+        role = text : t.label14 {
+          contents: "PARTNER"
         }
 
         image = frame {
@@ -188,133 +185,22 @@ export calcupOverview = frame {
       layout: {
         stack: {direction: .column, align-items: .center, item-gap: 32px}
       },
-      children: [logo, intro],
+      padding: [36px, 0px, 0px],
+      children: logo,
 
       logo = asset {
-        width: 320px,
-        height: 303px,
+        width: 288px,
+        height: 273px,
         contents: calcupLogo,
         sizing: .fit
       }
-
-      intro = frame {
-        layout: {
-          stack: {direction: .column, align-items: .center, item-gap: 12px}
-        },
-        children: [tagline, host, instagram],
-
-        tagline = text : t.body18 {
-          contents: "The Bay is calling. Bring your game.",
-          font-size: 20,
-          line-height: 1.4,
-          fill[0].color: c.tints.cream-80
-        }
-
-        host = text : t.eyebrow {
-          contents: "HOSTED BY BAY AREA KINGS"
-        }
-
-        instagram = frame {
-          layout: {stack: {align-items: .center, item-gap: 8px}},
-          children: [glyph, label],
-
-          glyph = asset {
-            width: 16px,
-            height: 16px,
-            fill: c.tints.cream-70,
-            contents: instagramIcon
-          }
-
-          label = text : t.body14 {
-            contents: "Follow @bayareacalcup",
-            fill[0].color: c.tints.cream-70
-          }
-        }
-      }
     }
 
-    details = frame {
-      width: 576px,
-      layout: {stack: {}},
-      border: {color: c.tints.gold-40, sides: [.top, .bottom]},
-      padding: [21px, 0px],
-      children: [weekend, place],
-
-      weekend = frame {
-        width: 288px,
-        layout: {
-          stack: {direction: .column, align-items: .center, item-gap: 4px}
-        },
-        border: {color: c.tints.gold-40, sides: .right},
-        children: [label, figure],
-
-        label = text : t.label14 {
-          contents: "TOURNAMENT WEEKEND"
-        }
-
-        figure = text : t.display36 {
-          contents: "MAR 20–21, 2027"
-        }
-      }
-
-      place = frame {
-        width: 288px,
-        layout: {
-          stack: {direction: .column, align-items: .center, item-gap: 4px}
-        },
-        children: [label, figure],
-
-        label = text : t.label14 {
-          contents: "LOCATION"
-        }
-
-        figure = text : t.display36 {
-          contents: "HAYWARD, CA"
-        }
-      }
-    }
-
-    countdown = frame : timer.countdown {}
-
-    actions = frame {
-      layout: {
-        stack: {direction: .column, align-items: .center, item-gap: 24px}
-      },
-      children: [buttonRow, listen],
-
-      buttonRow = frame {
-        layout: {stack: {align-items: .stretch, item-gap: 12px}},
-        children: [teamsButton, scheduleButton],
-
-        teamsButton = frame : buttons.button {
-          label {
-            contents: "MEET THE TEAMS"
-          }
-        }
-
-        scheduleButton = frame : buttons.ghost {
-          label {
-            contents: "SCHEDULE"
-          }
-        }
-      }
-
-      listen = frame {
-        opacity: 0.8,
-        layout: {stack: {align-items: .center, item-gap: 8px}},
-        children: [glyph, label],
-
-        glyph = asset {
-          width: 16px,
-          height: 16px,
-          fill: c.colors.gold,
-          contents: playIcon
-        }
-
-        label = text : t.eyebrow {
-          contents: "HEAR THE CALCUP SOUNDTRACK"
-        }
-      }
+    countdown = frame : timer.countdown {
+      padding-top: 28px,
+      padding-left: 0px,
+      padding-bottom: 0px,
+      padding-right: 0px
     }
   }
 
@@ -430,7 +316,7 @@ export calcupOverview = frame {
 
     heading = frame : headings.headingRow {
       link {
-        contents: "FULL SCHEDULE →"
+        contents: "FULL SCHEDULE"
       }
 
       heading {
@@ -443,103 +329,6 @@ export calcupOverview = frame {
 
         title {
           contents: "OPENING MATCHES"
-        }
-      }
-    }
-  }
-
-  format = frame {
-    width: 1104px,
-    layout: {stack: {direction: .column, item-gap: 20px}},
-    padding: [80px, 0px],
-    children: [heading, formatLine, grid, rulesButton],
-
-    heading = frame : headings.sectionHeading {
-      eyebrow {
-        display: .none,
-        contents: "HOW IT WORKS"
-      }
-
-      title {
-        contents: "FORMAT"
-      }
-    }
-
-    grid = frame {
-      width: 100%,
-      display: .none,
-      layout: {
-        grid: {
-          columns: [1fr, 1fr, 1fr],
-          column-gap: 16px,
-          justify-items: .stretch,
-          align-items: .stretch
-        }
-      },
-      children: [sixTeams, twoDays, oneCup],
-
-      sixTeams = frame : steps.stepCard {
-        width: .auto
-      }
-
-      twoDays = frame : steps.twoDays {
-        width: .auto
-      }
-
-      oneCup = frame : steps.oneCup {
-        width: .auto
-      }
-    }
-
-    rulesButton = frame : buttons.ghost {
-      label {
-        contents: "FORMAT & RULES"
-      }
-    }
-  }
-
-  venue = frame {
-    width: 1104px,
-    layout: {
-      stack: {
-        justify-content: .space-between,
-        align-items: .center,
-        item-gap: 32px
-      }
-    },
-    border: {color: c.colors.line, sides: .top},
-    padding: [33px, 0px, 0px],
-    children: [copy, actions],
-
-    copy = frame {
-      width: 568px,
-      layout: {stack: {direction: .column, item-gap: 12px}},
-      children: [title, address, body],
-
-      title = text : t.display48 {
-        width: 100%,
-        contents: "ANTHONY W. OCHOA MIDDLE SCHOOL"
-      }
-
-      address = text : t.nameSemi20 {
-        contents: "2121 DEPOT RD, HAYWARD, CA 94545",
-        letter-spacing: 2.5%,
-        fill[0].color: c.colors.gold
-      }
-
-      body = text : t.body16 {
-        width: 512px,
-        contents: "Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days."
-      }
-    }
-
-    actions = frame {
-      layout: {stack: {direction: .column, align-items: .end, item-gap: 4px}},
-      children: [directions, faqLink],
-
-      directions = frame : buttons.button {
-        label {
-          contents: "GET DIRECTIONS"
         }
       }
     }
@@ -564,7 +353,7 @@ export calcupOverview = frame {
       }
 
       link {
-        contents: "ABOUT OUR PARTNERS →"
+        contents: "ABOUT OUR PARTNERS"
       }
     }
 
@@ -578,7 +367,7 @@ export calcupOverview = frame {
     }
   }
 
-  footer = frame : footers.siteFooter {}
+  footer = frame : footers.calcupFooter {}
 
   matchTimes = frame {
     width: 100%,
@@ -682,31 +471,129 @@ export calcupOverview = frame {
     }
   }
 
-  formatLine = frame {
-    width: 100%,
-    layout: {stack: {direction: .column}},
-    children: body
-  }
-
-  body = text : t.body18 {
-    width: 100%,
-    contents: "Six teams play a league over two days. The top three reach the knockouts."
-  }
-
-  faqLink = frame {
-    layout: {stack: {align-items: .center}},
-    padding: [10px, 0px],
-    connections: {target: infoScreen.calcupInfo},
-    children: label,
-
-    label = text : t.textLink {
-      contents: "VENUE & FAQ →"
-    }
-  }
-
   openingDate = text : t.body18 {
     contents: "Saturday, March 20"
   }
+
+  occasion = frame {
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 12px}},
+    padding: [32px, 0px, 0px],
+    children: [dateRow, tagline],
+
+    dateRow = frame {
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      children: [weekend, rule, place],
+
+      weekend = text : t.display36 {
+        contents: "MAR 20–21, 2027"
+      }
+
+      rule = frame {
+        width: 1px,
+        height: 29px,
+        fill: c.tints.gold-50
+      }
+
+      place = text : t.display36 {
+        contents: "HAYWARD, CA"
+      }
+    }
+
+    tagline = text : t.body18 {
+      contents: "The Bay is calling. Bring your game.",
+      fill[0].color: c.tints.cream-80
+    }
+  }
+
+  buttonRow = frame {
+    layout: {stack: {align-items: .stretch, item-gap: 12px}},
+    padding: [28px, 0px, 0px],
+    children: [teamsButton, scheduleButton],
+
+    teamsButton = frame : buttons.button {
+      label {
+        contents: "MEET THE TEAMS"
+      }
+    }
+
+    scheduleButton = frame : buttons.ghost {
+      label {
+        contents: "SCHEDULE"
+      }
+    }
+  }
+
+  hostRow = frame {
+    layout: {stack: {align-items: .center, item-gap: 24px}},
+    padding: [20px, 0px, 0px],
+    children: [host, instagram],
+
+    host = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center}},
+      children: hostLabel,
+
+      hostLabel = text : t.body14 {
+        contents: "Hosted by Bay Area Kings",
+        fill[0].color: c.tints.cream-70
+      }
+    }
+
+    instagram = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [glyph, handle],
+
+      glyph = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.tints.cream-70,
+        contents: instagramIcon
+      }
+
+      handle = text : t.body14 {
+        contents: "Follow @bayareacalcup",
+        fill[0].color: c.tints.cream-70
+      }
+    }
+  }
+
+  road = frame {
+    width: 1104px,
+    layout: {stack: {direction: .column, item-gap: 48px}},
+    padding: [80px, 0px],
+    children: [roadHead, path],
+
+    roadHead = frame {
+      width: 100%,
+      layout: {stack: {justify-content: .space-between, align-items: .end}},
+      children: [roadCopy, rulesLink],
+
+      roadCopy = frame {
+        width: 568px,
+        layout: {stack: {direction: .column, item-gap: 8px}},
+        children: [roadTitle, roadLine],
+
+        roadTitle = text : t.display48 {
+          width: 100%,
+          contents: "THE ROAD TO THE FINAL"
+        }
+
+        roadLine = text : t.body18 {
+          width: 100%,
+          contents: "Six teams play a league over two days. The top three reach the knockouts."
+        }
+      }
+
+      rulesLink = text : t.lineLink {
+        contents: "FORMAT & RULES"
+      }
+    }
+
+    path = frame : knockout.knockoutPath {}
+  }
+
+  venue = frame : venues.venueCard {}
 }
 
 // The CalCup home on phones.
@@ -716,7 +603,7 @@ export calcupOverviewMobile = frame : calcupOverview {
   top: 0px,
   width: 390px,
 
-  @with-variant(footers.siteFooterMobile)
+  @with-variant(footers.calcupFooterMobile)
   footer {}
 
   thanks {
@@ -736,54 +623,25 @@ export calcupOverviewMobile = frame : calcupOverview {
     heading {}
   }
 
-  venue {
-    actions {
-      faqLink {
-        connections[0].target: infoScreen.calcupInfoMobile
+  @with-variant(venues.venueCardMobile)
+  venue {}
+
+  road {
+    width: 358px,
+    layout.stack.item-gap: 40px,
+
+    @with-variant(knockout.knockoutPathMobile)
+    path {}
+
+    roadHead {
+      roadCopy {
+        width: 100%
       }
 
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 16px,
+      layout.stack.justify-content: .start,
       layout.stack.align-items: .start
-    }
-
-    width: 358px,
-
-    copy {
-      width: 100%,
-
-      body {
-        width: 100%
-      }
-
-      address {
-        width: 100%
-      }
-
-      title {
-        font-size: 36
-      }
-    }
-
-    layout.stack.direction: .column,
-    layout.stack.justify-content: .start,
-    layout.stack.align-items: .start
-  }
-
-  format {
-    width: 358px,
-
-    heading {
-      width: 100%,
-
-      title {
-        width: 100%
-      }
-    }
-
-    grid {
-      layout.grid.columns: 1fr,
-      layout.grid.row-gap: 16px,
-      layout.grid.column-gap: 0,
-      layout.grid.align-items: .start
     }
   }
 
@@ -852,47 +710,27 @@ export calcupOverviewMobile = frame : calcupOverview {
   }
 
   hero {
-    overrides: [insert(below, after = calcupOverview.hero.actions)],
     fill[1].radial-gradient.ellipse-scale: 0.303,
     width: 390px,
 
-    actions {
-      listen {
-        display: .none
-      }
+    hostRow {
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 0
     }
 
-    layout.stack.item-gap: 20px,
     padding-top: 24px,
+
+    buttonRow {
+      padding-top: 20px
+    }
+
     padding-left: 16px,
-    padding-bottom: 49px,
+    padding-bottom: 41px,
     padding-right: 16px,
 
     @with-variant(timer.countdownMobile)
-    countdown {}
-
-    details {
-      weekend {
-        border[0].visible: .false,
-        width: 179px,
-
-        figure {
-          font-size: 30
-        }
-      }
-
-      width: 358px,
-
-      place {
-        width: 179px,
-
-        figure {
-          font-size: 30
-        }
-      }
-
-      padding-top: 13px,
-      padding-bottom: 13px
+    countdown {
+      padding-top: 20px
     }
 
     bayArea {
@@ -919,17 +757,10 @@ export calcupOverviewMobile = frame : calcupOverview {
     identity {
       logo {
         width: 176px,
-        height: 166.7px
+        height: 167px
       }
 
-      intro {
-        display: .none,
-
-        tagline {
-          font-size: 18,
-          line-height: 1.5556
-        }
-      }
+      padding-top: 16px
     }
 
     sponsors {
@@ -951,75 +782,38 @@ export calcupOverviewMobile = frame : calcupOverview {
         }
       }
 
-      height: 72px,
+      height: 76px,
 
       divider {
         height: 64px
       }
 
-      layout.stack.item-gap: 24px,
-      layout.stack.align-items: .start
+      layout.stack.item-gap: 24px
+    }
+
+    occasion {
+      dateRow {
+        rule {
+          height: 22px
+        }
+
+        layout.stack.item-gap: 12px,
+
+        place {
+          font-size: 27.2
+        }
+
+        weekend {
+          font-size: 27.2
+        }
+      }
+
+      padding-top: 20px
     }
   }
 
   @with-variant(headers.calcupHeaderMobile)
   header {}
-
-  below = frame {
-    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
-    padding: [12px, 0px, 0px],
-    children: [belowIntro, belowListen],
-
-    belowIntro = frame {
-      layout: {
-        stack: {direction: .column, align-items: .center, item-gap: 12px}
-      },
-      children: [belowTagline, belowHost, belowInstagram],
-
-      belowTagline = text : t.body18 {
-        contents: "The Bay is calling. Bring your game.",
-        fill[0].color: c.tints.cream-80
-      }
-
-      belowHost = text : t.eyebrow {
-        contents: "HOSTED BY BAY AREA KINGS"
-      }
-
-      belowInstagram = frame {
-        layout: {stack: {align-items: .center, item-gap: 8px}},
-        children: [belowGlyph, belowHandle],
-
-        belowGlyph = asset {
-          width: 16px,
-          height: 16px,
-          fill: c.tints.cream-70,
-          contents: instagramIcon
-        }
-
-        belowHandle = text : t.body14 {
-          contents: "Follow @bayareacalcup",
-          fill[0].color: c.tints.cream-70
-        }
-      }
-    }
-
-    belowListen = frame {
-      opacity: 0.8,
-      layout: {stack: {align-items: .center, item-gap: 8px}},
-      children: [belowPlay, belowSoundtrack],
-
-      belowPlay = asset {
-        width: 16px,
-        height: 16px,
-        fill: c.colors.gold,
-        contents: playIcon
-      }
-
-      belowSoundtrack = text : t.eyebrow {
-        contents: "HEAR THE CALCUP SOUNDTRACK"
-      }
-    }
-  }
 }
 
 @context(media="tablet")
@@ -1028,26 +822,8 @@ export calcupOverviewTablet = frame : calcupOverview {
   top: 0px,
   width: 820px,
 
-  @with-variant(footers.siteFooterTablet)
+  @with-variant(footers.calcupFooterTablet)
   footer {}
-
-  venue {
-    actions {
-      faqLink {
-        connections[0].target: infoScreen.calcupInfoTablet
-      }
-    }
-
-    width: 772px,
-
-    copy {
-      width: 450px,
-
-      body {
-        width: 100%
-      }
-    }
-  }
 
   thanks {
     width: 772px,
@@ -1056,13 +832,12 @@ export calcupOverviewTablet = frame : calcupOverview {
       width: 772px,
 
       nacl {
-        width: 772px,
-        height: 447px
+        width: 772px
       }
 
       phizenix {
         width: 772px,
-        height: 463px
+        height: 327px
       }
 
       layout.stack.direction: .column
@@ -1073,8 +848,14 @@ export calcupOverviewTablet = frame : calcupOverview {
     }
   }
 
-  format {
-    width: 772px
+  @with-variant(venues.venueCardTablet)
+  venue {}
+
+  road {
+    width: 772px,
+
+    @with-variant(knockout.knockoutPathStacked)
+    path {}
   }
 
   opening {
@@ -1125,6 +906,7 @@ export calcupOverviewTablet = frame : calcupOverview {
   hero {
     bayArea {
       left: -90px,
+      top: -8px,
       font-size: 196.8
     }
 

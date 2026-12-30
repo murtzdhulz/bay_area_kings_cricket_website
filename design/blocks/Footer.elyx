@@ -152,16 +152,15 @@ export siteFooter = frame {
 
     sponsors = frame {
       layout: {stack: {item-gap: 32px}},
-      padding: [12px, 0px, 0px],
+      padding: [8px, 0px, 0px],
       children: [phizenix, nacl],
 
       phizenix = frame {
-        layout: {stack: {direction: .column, item-gap: 12px}},
+        layout: {stack: {direction: .column, item-gap: 8px}},
         children: [role, logoBox],
 
-        role = text : t.eyebrowSmall {
-          contents: "CALCUP PRESENTED BY",
-          fill[0].color: c.colors.muted
+        role = text : t.label14 {
+          contents: "CALCUP PRESENTED BY"
         }
 
         logoBox = frame {
@@ -178,12 +177,11 @@ export siteFooter = frame {
       }
 
       nacl = frame {
-        layout: {stack: {direction: .column, item-gap: 12px}},
+        layout: {stack: {direction: .column, item-gap: 8px}},
         children: [role, logo],
 
-        role = text : t.eyebrowSmall {
-          contents: "PARTNER",
-          fill[0].color: c.colors.muted
+        role = text : t.label14 {
+          contents: "PARTNER"
         }
 
         logo = frame {
@@ -245,14 +243,86 @@ export siteFooterMobile = frame : siteFooter {
 
   columns {
     width: 358px,
+
+    explore {
+      links {
+        width: 358px,
+
+        supportLink {
+          width: 171px
+        }
+
+        galleryLink {
+          width: 171px
+        }
+
+        tournamentsLink {
+          width: 171px
+        }
+
+        journeyLink {
+          width: 171px
+        }
+
+        teamLink {
+          width: 171px
+        }
+
+        homeLink {
+          width: 171px
+        }
+
+        layout.stack.item-gap: 16px,
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 16px,
+        layout.stack.direction: .row
+      }
+
+      layout.stack.item-gap: 12px
+    }
+
+    club {
+      tagline {
+        width: 271px
+      }
+
+      logo {
+        width: 71px,
+        height: 80px
+      }
+
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: 16px,
+      layout.stack.direction: .row
+    }
+
     layout.grid.columns: 1fr,
-    layout.grid.row-gap: 40px,
+
+    hosting {
+      layout.stack.item-gap: 12px,
+
+      sponsors {
+        padding-top: 16px
+      }
+
+      instagram {
+        padding-top: 4px,
+        padding-left: 0px,
+        padding-bottom: 0px,
+        padding-right: 0px
+      }
+    }
+
+    layout.grid.row-gap: 32px,
+    padding-top: 41px,
+    padding-bottom: 40px,
     layout.grid.column-gap: 0
   }
 
   legalRow {
+    padding-top: 17px,
     padding-left: 16px,
-    padding-bottom: 96px,
+    padding-bottom: 88px,
     padding-right: 16px
   }
 }
@@ -261,6 +331,230 @@ export siteFooterMobile = frame : siteFooter {
 export siteFooterTablet = frame : siteFooter {
   left: 2100px,
   top: 0px,
+  width: 820px,
+
+  columns {
+    width: 772px,
+
+    hosting {
+      width: 100%,
+
+      instagram {
+        width: 100%,
+
+        label {
+          width: 100%
+        }
+      }
+
+      event {
+        details {
+          width: 137px,
+
+          dates {
+            width: 100%
+          }
+        }
+      }
+
+      sponsors {
+        layout.stack.direction: .column,
+        layout.stack.item-gap: 16px
+      }
+    }
+
+    club {
+      width: 100%,
+
+      tagline {
+        width: 100%
+      }
+    }
+  }
+
+  legalRow {
+    padding-left: 24px,
+    padding-right: 24px
+  }
+}
+
+// The footer on CalCup pages: the same club line, with the CalCup pages as links.
+@variants(calcupFooterMobile, calcupFooterTablet)
+export calcupFooter = frame : siteFooter {
+  left: 0px,
+  top: 800px,
+
+  columns {
+    hosting {
+      title {
+        contents: "TOURNAMENT WEEKEND"
+      }
+    }
+
+    explore {
+      links {
+        overrides: [
+          insert(kingsLink, after = siteFooter.explore.links.supportLink)
+        ],
+
+        supportLink {
+          contents: "Partners"
+        }
+
+        galleryLink {
+          contents: "Venue & FAQ"
+        }
+
+        tournamentsLink {
+          contents: "Format & Rules"
+        }
+
+        journeyLink {
+          contents: "Teams"
+        }
+
+        teamLink {
+          contents: "Schedule"
+        }
+
+        homeLink {
+          contents: "Overview"
+        }
+      }
+
+      title {
+        contents: "CALCUP 2027"
+      }
+    }
+  }
+
+  kingsLink = text : t.body16 {
+    contents: "Bay Area Kings",
+    fill[0].color: c.tints.cream-80
+  }
+}
+
+export calcupFooterMobile = frame : calcupFooter {
+  left: 1600px,
+  top: 1400px,
+  width: 390px,
+
+  soundtrack {
+    fill[0].visible: .false,
+    border[0].visible: .false,
+
+    playButton {
+      width: 44px,
+      height: 44px
+    }
+
+    copy {
+      display: .none
+    }
+
+    bars {
+      display: .none
+    }
+
+    padding-top: 0px,
+    padding-left: 0px,
+    padding-bottom: 0px,
+    padding-right: 0px
+  }
+
+  columns {
+    width: 358px,
+
+    explore {
+      links {
+        width: 358px,
+
+        kingsLink {
+          width: 358px
+        }
+
+        supportLink {
+          width: 171px
+        }
+
+        galleryLink {
+          width: 171px
+        }
+
+        tournamentsLink {
+          width: 171px
+        }
+
+        journeyLink {
+          width: 171px
+        }
+
+        teamLink {
+          width: 171px
+        }
+
+        homeLink {
+          width: 171px
+        }
+
+        layout.stack.item-gap: 16px,
+        layout.stack.wrap: .true,
+        layout.stack.line-gap: 16px,
+        layout.stack.direction: .row
+      }
+
+      layout.stack.item-gap: 12px
+    }
+
+    club {
+      tagline {
+        width: 271px
+      }
+
+      logo {
+        width: 71px,
+        height: 80px
+      }
+
+      layout.stack.align-items: .center,
+      layout.stack.item-gap: 16px,
+      layout.stack.direction: .row
+    }
+
+    layout.grid.columns: 1fr,
+
+    hosting {
+      layout.stack.item-gap: 12px,
+
+      sponsors {
+        padding-top: 16px
+      }
+
+      instagram {
+        padding-top: 4px,
+        padding-left: 0px,
+        padding-bottom: 0px,
+        padding-right: 0px
+      }
+    }
+
+    layout.grid.row-gap: 32px,
+    padding-top: 41px,
+    padding-bottom: 40px,
+    layout.grid.column-gap: 0
+  }
+
+  legalRow {
+    padding-top: 17px,
+    padding-left: 16px,
+    padding-bottom: 88px,
+    padding-right: 16px
+  }
+}
+
+export calcupFooterTablet = frame : calcupFooter {
+  left: 2100px,
+  top: 1400px,
   width: 820px,
 
   columns {

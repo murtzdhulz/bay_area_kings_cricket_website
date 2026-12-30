@@ -6,14 +6,14 @@ import "design/components/Button.elyx" as buttons
 import "src/assets/kings/logo.png" as kingsLogo
 import "design/blocks/Footer.elyx" as footers
 import "design/components/SectionHeading.elyx" as headings
+import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
 import "src/assets/kings/huddle.webp" as huddlePhoto
 import "design/components/Stat.elyx" as stats
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as tournaments
-import "design/components/Chip.elyx" as chips
 import "design/screens/support.elyx" as supportScreen
-import "src/assets/kings/chicago-night.webp" as nightPhoto
 import "design/components/StoryCard.elyx" as stories
+import "design/components/UpcomingCard.elyx" as upcoming
 
 @variants(kingsHomeMobile, kingsHomeTablet)
 export kingsHome = frame {
@@ -222,12 +222,12 @@ export kingsHome = frame {
         }
 
         title {
-          contents: "RECENT TOURNAMENTS"
+          contents: "TITLES AND TOURNAMENTS"
         }
       }
 
       link {
-        contents: "ALL TOURNAMENTS →"
+        contents: "ALL TOURNAMENTS"
       }
     }
 
@@ -246,6 +246,7 @@ export kingsHome = frame {
       first = frame : tournaments.chicago2026 {
         width: .auto,
         height: .auto,
+        display: .none,
 
         body {
           height: .auto,
@@ -267,7 +268,19 @@ export kingsHome = frame {
 
       third = frame : tournaments.chicago2025 {
         width: .auto,
-        display: .none
+        height: .auto,
+
+        body {
+          height: .auto,
+
+          summary {
+            height: .auto
+          }
+        }
+
+        photo {
+          height: 386.5px
+        }
       }
     }
   }
@@ -334,7 +347,7 @@ export kingsHome = frame {
     width: 1104px,
     layout: {stack: {direction: .column, item-gap: 32px}},
     padding: [0px, 0px, 80px],
-    children: [heading, list],
+    children: [heading, cards],
 
     heading = frame : headings.sectionHeading {
       eyebrow {
@@ -344,121 +357,6 @@ export kingsHome = frame {
 
       title {
         contents: "2027 ON THE CALENDAR"
-      }
-    }
-
-    list = frame {
-      width: 100%,
-      layout: {stack: {direction: .column}},
-      border: {color: c.colors.line, sides: .top},
-      children: [march, april, september],
-
-      march = frame {
-        width: 100%,
-        display: .none,
-        layout: {stack: {align-items: .center, item-gap: 24px}},
-        border: {color: c.colors.line, sides: .bottom},
-        padding: [20px, 0px, 21px],
-        children: [month, event, tag],
-
-        month = text : t.display24 {
-          width: 160px,
-          contents: "MARCH 2027",
-          fill[0].color: c.colors.gold
-        }
-
-        event = frame {
-          width: 100%,
-          layout: {stack: {direction: .column}},
-          children: [name, place],
-
-          name = text : t.name24 {
-            contents: "SAIFEE BURHANI CALCUP 2027"
-          }
-
-          place = text : t.body16 {
-            contents: "Hayward, CA",
-            fill[0].color: c.colors.muted
-          }
-        }
-
-        tag = frame : chips.goldChip {
-          border[0].color: c.colors.gold,
-
-          label {
-            contents: "HOSTING · DETAILS →"
-          }
-        }
-      }
-
-      april = frame {
-        width: 100%,
-        layout: {stack: {align-items: .center, item-gap: 24px}},
-        border: {color: c.colors.line, sides: .bottom},
-        padding: [20px, 0px, 21px],
-        children: [month, event, tag],
-
-        month = text : t.display24 {
-          width: 160px,
-          contents: "APRIL 2027",
-          fill[0].color: c.colors.gold
-        }
-
-        event = frame {
-          width: 100%,
-          layout: {stack: {direction: .column}},
-          children: [name, place],
-
-          name = text : t.name24 {
-            contents: "SHUJAEE PREMIER LEAGUE · SEASON 4"
-          }
-
-          place = text : t.body16 {
-            contents: "Houston, TX",
-            fill[0].color: c.colors.muted
-          }
-        }
-
-        tag = frame : chips.goldChip {
-          label {
-            contents: "PARTICIPATION CONFIRMED"
-          }
-        }
-      }
-
-      september = frame {
-        width: 100%,
-        layout: {stack: {align-items: .center, item-gap: 24px}},
-        border: {color: c.colors.line, sides: .bottom},
-        padding: [20px, 0px, 21px],
-        children: [month, event, tag],
-
-        month = text : t.display24 {
-          width: 160px,
-          contents: "SEPTEMBER 2027",
-          fill[0].color: c.colors.gold
-        }
-
-        event = frame {
-          width: 100%,
-          layout: {stack: {direction: .column}},
-          children: [name, place],
-
-          name = text : t.name24 {
-            contents: "SAIFEE CRICKET CHAMPIONSHIP"
-          }
-
-          place = text : t.body16 {
-            contents: "Dallas, TX",
-            fill[0].color: c.colors.muted
-          }
-        }
-
-        tag = frame : chips.chip {
-          label {
-            contents: "PARTICIPATION PLANNED"
-          }
-        }
       }
     }
   }
@@ -548,21 +446,32 @@ export kingsHome = frame {
   chicagoCard = frame : stories.storyCard {
     width: 100%,
 
-    photo {
-      fill[0].image.ref: nightPhoto
-    }
-
     copy {
       words {
-        title {
-          contents: "CHICAGO 2025"
+        result {
+          fill[0].color: c.colors.muted,
+          contents: "Semi-finalists"
         }
 
-        result {
-          contents: "Champions"
+        title {
+          contents: "CHICAGO 2026"
         }
       }
     }
+
+    photo {
+      fill[0].image.ref: chicago2026Photo
+    }
+  }
+
+  cards = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 24px}},
+    children: [houstonNext, dallasNext],
+
+    houstonNext = frame : upcoming.upcomingCard {}
+
+    dallasNext = frame : upcoming.dallasCard {}
   }
 }
 
@@ -609,46 +518,19 @@ export kingsHomeMobile = frame : kingsHome {
   calendar {
     width: 358px,
 
-    list {
-      september {
-        event {
-          width: 174px,
+    cards {
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 16px,
 
-          name {
-            width: 100%
-          }
-        }
+      @with-variant(upcoming.dallasCardMobile)
+      dallasNext {}
 
-        layout.stack.wrap: .true,
-        layout.stack.line-gap: 8px
-      }
-
-      april {
-        event {
-          width: 174px,
-
-          name {
-            width: 100%
-          }
-        }
-
-        layout.stack.wrap: .true,
-        layout.stack.line-gap: 8px
-      }
-
-      march {
-        event {
-          width: 174px,
-
-          name {
-            width: 100%
-          }
-        }
-
-        layout.stack.wrap: .true,
-        layout.stack.line-gap: 8px
-      }
+      @with-variant(upcoming.upcomingCardMobile)
+      houstonNext {}
     }
+
+    layout.stack.item-gap: 24px,
+    padding-bottom: 56px,
 
     heading {
       width: 100%,
@@ -657,9 +539,6 @@ export kingsHomeMobile = frame : kingsHome {
         width: 100%
       }
     }
-
-    layout.stack.item-gap: 24px,
-    padding-bottom: 56px
   }
 
   practice {
@@ -687,9 +566,9 @@ export kingsHomeMobile = frame : kingsHome {
     }
 
     layout.stack.direction: .column,
+    layout.stack.align-items: .start,
     padding-left: 16px,
-    padding-right: 16px,
-    layout.stack.align-items: .start
+    padding-right: 16px
   }
 
   record {
@@ -832,7 +711,15 @@ export kingsHomeTablet = frame : kingsHome {
   }
 
   calendar {
-    width: 772px
+    width: 772px,
+
+    cards {
+      @with-variant(upcoming.dallasCardTablet)
+      dallasNext {}
+
+      @with-variant(upcoming.upcomingCardTablet)
+      houstonNext {}
+    }
   }
 
   practice {
@@ -863,29 +750,29 @@ export kingsHomeTablet = frame : kingsHome {
         houstonCard {
           copy {
             words {
-              width: 154px,
+              width: .auto,
 
               result {
-                width: 100%
+                width: .auto
               }
             }
           }
 
           photo {
-            height: 179px
+            height: 187px
           }
         }
 
         chicagoCard {
           photo {
-            height: 179px
+            height: 187px
           }
         }
       }
 
       third {
         photo {
-          height: 151px
+          height: 267px
         }
       }
 

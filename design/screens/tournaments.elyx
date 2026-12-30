@@ -1,8 +1,8 @@
 import "design/tokens/colors.elyx" as c
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as cards
@@ -28,6 +28,10 @@ export tournaments = frame {
   }
 
   pageHeader = frame : pageHeaders.pageHeader {
+    padding-top: 40px,
+    padding-bottom: 41px,
+    fill[1].radial-gradient.ellipse-scale: 5.84,
+
     copy {
       intro {
         display: .none,
@@ -170,9 +174,14 @@ export tournamentsMobile = frame : tournaments {
       }
 
       layout.grid.columns: 1fr,
-      layout.grid.row-gap: 20px,
-      layout.grid.column-gap: 0
+      layout.grid.column-gap: 0,
+      layout.grid.row-gap: 20px
     }
+  }
+
+  bannerWrap {
+    @with-variant(banners.calcupBannerMobile)
+    banner {}
   }
 
   results {
@@ -206,18 +215,17 @@ export tournamentsMobile = frame : tournaments {
       }
 
       layout.grid.columns: 1fr,
-      layout.grid.row-gap: 20px,
-      layout.grid.column-gap: 0
+      layout.grid.column-gap: 0,
+      layout.grid.row-gap: 20px
     }
   }
 
-  bannerWrap {
-    @with-variant(banners.calcupBannerMobile)
-    banner {}
-  }
-
   @with-variant(pageHeaders.pageHeaderMobile)
-  pageHeader {}
+  pageHeader {
+    fill[1].radial-gradient.ellipse-scale: 2.13,
+    padding-top: 32px,
+    padding-bottom: 33px
+  }
 
   @with-variant(headers.kingsHeaderMobile)
   header {}
@@ -253,6 +261,11 @@ export tournamentsTablet = frame : tournaments {
     }
   }
 
+  bannerWrap {
+    @with-variant(banners.calcupBannerTablet)
+    banner {}
+  }
+
   results {
     width: 772px,
 
@@ -280,13 +293,10 @@ export tournamentsTablet = frame : tournaments {
     }
   }
 
-  bannerWrap {
-    @with-variant(banners.calcupBannerTablet)
-    banner {}
-  }
-
   @with-variant(pageHeaders.pageHeaderTablet)
-  pageHeader {}
+  pageHeader {
+    fill[1].radial-gradient.ellipse-scale: 3.3
+  }
 
   @with-variant(headers.kingsHeaderTablet)
   header {}

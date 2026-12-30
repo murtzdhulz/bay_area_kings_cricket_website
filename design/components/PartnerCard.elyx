@@ -12,7 +12,7 @@ export phizenixCard = frame {
   left: 0px,
   top: 0px,
   width: 540px,
-  height: 511px,
+  height: 328px,
   layout: {stack: {direction: .column}},
   fill: c.colors.panel,
   border: c.colors.line,
@@ -27,8 +27,8 @@ export phizenixCard = frame {
     children: [portrait, heads],
 
     portrait = frame {
-      width: 160px,
-      height: 192px,
+      width: 144px,
+      height: 173px,
       fill: {image: {ref: jumanaPhoto}},
       corner-radius: 12px
     }
@@ -36,7 +36,7 @@ export phizenixCard = frame {
     heads = frame {
       width: 100%,
       layout: {stack: {direction: .column, item-gap: 6px}},
-      children: [role, person, position],
+      children: [role, person, position, shortNote],
 
       role = text : t.eyebrow {
         contents: "PRESENTING SPONSOR"
@@ -56,16 +56,18 @@ export phizenixCard = frame {
     width: 100%,
     height: 100%,
     layout: {stack: {direction: .column, justify-content: .space-between}},
-    padding: [24px, 0px, 0px],
+    padding: [20px, 0px, 0px],
     children: [thanks, links],
 
     thanks = text : t.body16 {
       width: 100%,
+      display: .none,
       contents: "Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community."
     }
 
     links = frame {
       width: 100%,
+      min-height: 76px,
       layout: {stack: {justify-content: .space-between, align-items: .center}},
       border: {color: c.colors.line, sides: .top},
       padding: [21px, 0px, 0px],
@@ -81,6 +83,11 @@ export phizenixCard = frame {
         contents: "PHIZENIX.COM ↗"
       }
     }
+  }
+
+  shortNote = text : t.body16 {
+    width: 100%,
+    contents: "Our sponsor since our first tournament, from kits and jerseys to the Houston title."
   }
 }
 
@@ -104,7 +111,7 @@ export naclCard = frame : phizenixCard {
     }
 
     thanks {
-      contents: "Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made."
+      contents: "Indoor nets at the NACL Sports Center and help finding grounds for practice matches."
     }
   }
 
@@ -114,6 +121,10 @@ export naclCard = frame : phizenixCard {
     }
 
     heads {
+      shortNote {
+        contents: "Indoor nets at the NACL Sports Center and help finding grounds for practice matches."
+      }
+
       position {
         contents: "FOUNDER AND OWNER, NACL"
       }
@@ -135,27 +146,35 @@ export phizenixCardMobile = frame : phizenixCard {
   top: 620px,
   width: 358px,
   height: .auto,
-  padding-top: 1px,
-  padding-left: 1px,
-  padding-bottom: 1px,
-  padding-right: 1px,
+  padding-top: 21px,
+  padding-left: 21px,
+  padding-bottom: 21px,
+  padding-right: 21px,
 
   top {
     portrait {
-      fill[0].image.sizing: {scale: 0.2967, offset: [0px, 32px]},
-      width: 100%,
-      height: 267px,
-      corner-radius: 0px
+      fill[0].image.sizing.scale: 0.2967,
+      fill[0].image.sizing.offset: [0px, 32px],
+      width: 96px,
+      height: 115px
     }
-
-    layout.stack.direction: .column,
 
     heads {
+      shortNote {
+        display: .none
+      }
+
+      person {
+        font-size: 24
+      }
+
       padding-top: 0px,
-      padding-left: 24px,
+      padding-left: 0px,
       padding-bottom: 0px,
-      padding-right: 24px
+      padding-right: 0px
     }
+
+    layout.stack.item-gap: 16px
   }
 
   message {
@@ -163,16 +182,19 @@ export phizenixCardMobile = frame : phizenixCard {
 
     links {
       layout.stack.direction: .column,
-      layout.stack.item-gap: 16px,
-      layout.stack.justify-content: .start,
+      layout.stack.justify-content: .end,
+      layout.stack.item-gap: 8px,
       layout.stack.align-items: .start
     }
 
-    layout.stack.item-gap: 24px,
+    layout.stack.item-gap: 20px,
+
+    thanks {
+      contents: "Our sponsor since our first tournament, from kits and jerseys to the Houston title.",
+      display: .visible
+    }
+
     padding-top: 16px,
-    padding-left: 24px,
-    padding-bottom: 24px,
-    padding-right: 24px,
     layout.stack.justify-content: .start
   }
 }
@@ -183,36 +205,352 @@ export naclCardMobile = frame : naclCard {
   top: 620px,
   width: 358px,
   height: .auto,
-  padding-top: 1px,
-  padding-left: 1px,
-  padding-bottom: 1px,
-  padding-right: 1px,
+  padding-top: 21px,
+  padding-left: 21px,
+  padding-bottom: 21px,
+  padding-right: 21px,
 
   top {
     portrait {
-      fill[0].image.sizing: {scale: 0.6268, offset: [0px, 48px]},
-      width: 100%,
-      height: 267px,
-      corner-radius: 0px
+      fill[0].image.sizing.scale: 0.6268,
+      fill[0].image.sizing.offset: [0px, 48px],
+      width: 96px,
+      height: 115px
     }
-
-    layout.stack.direction: .column,
 
     heads {
+      shortNote {
+        display: .none
+      }
+
+      person {
+        font-size: 24
+      }
+
       padding-top: 0px,
-      padding-left: 24px,
+      padding-left: 0px,
       padding-bottom: 0px,
-      padding-right: 24px
+      padding-right: 0px
     }
+
+    layout.stack.item-gap: 16px
   }
 
   message {
     height: .auto,
-    layout.stack.item-gap: 24px,
+    layout.stack.item-gap: 20px,
     padding-top: 16px,
-    padding-left: 24px,
-    padding-bottom: 24px,
-    padding-right: 24px,
-    layout.stack.justify-content: .start
+    layout.stack.justify-content: .start,
+
+    thanks {
+      display: .visible
+    }
+  }
+}
+
+// A partner on the Partners page: photo, our thanks, then the company beside the text, or under it on smaller screens.
+@variants(naclFeature, partnerFeatureTablet, partnerFeatureMobile)
+export partnerFeature = frame {
+  meta: {code: "src/pages/calcup/partners.astro"},
+  left: 1300px,
+  top: 0px,
+  width: 1104px,
+  layout: {stack: {item-gap: 40px}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  padding: 33px,
+  children: [portrait, words, phoneThanks, company],
+
+  portrait = frame {
+    width: 224px,
+    height: 269px,
+    fill: {image: {ref: jumanaPhoto}},
+    corner-radius: 12px
+  }
+
+  words = frame {
+    width: 462px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    children: [heads, thanks],
+
+    heads = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [role, person, position],
+
+      role = text : t.eyebrow {
+        contents: "PRESENTING SPONSOR"
+      }
+
+      person = text : t.display48 {
+        width: 100%,
+        contents: "JUMANA BEN GHADIALI"
+      }
+
+      position = text : t.label14 {
+        contents: "OWNER, PHIZENIX"
+      }
+    }
+
+    thanks = text : t.body18 {
+      width: 100%,
+      contents: "Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community.",
+      fill[0].color: c.tints.cream-80
+    }
+  }
+
+  phoneThanks = text : t.body16 {
+    width: 100%,
+    display: .none,
+    contents: "Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community.",
+    fill[0].color: c.tints.cream-80
+  }
+
+  company = frame {
+    width: 272px,
+    height: 346px,
+    layout: {stack: {direction: .column}},
+    border: {color: c.colors.line, sides: .left},
+    padding: [0px, 0px, 0px, 41px],
+    children: [logoBox, about, site],
+
+    logoBox = frame {
+      height: 56px,
+      layout: {stack: {align-items: .center}},
+      children: logo,
+
+      logo = frame {
+        width: 199px,
+        height: 24px,
+        fill: {image: {ref: phizenixLogo, sizing: .fit}}
+      }
+    }
+
+    about = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [12px, 0px, 8px],
+      children: line,
+
+      line = text : t.body16 {
+        width: 100%,
+        contents: "Founded in 2025 and based in Livermore, Phizenix is an IT services and consulting company offering tech talent solutions, AI strategy and development, and workforce AI training."
+      }
+    }
+
+    site = frame {
+      height: 44px,
+      layout: {stack: {align-items: .center}},
+      children: label,
+
+      label = text : t.textLink {
+        contents: "PHIZENIX.COM ↗"
+      }
+    }
+  }
+}
+
+@variants(naclFeatureTablet, naclFeatureMobile)
+export naclFeature = frame : partnerFeature {
+  left: 1300px,
+  top: 520px,
+
+  portrait {
+    fill[0].image.ref: rezaPhoto
+  }
+
+  company {
+    logoBox {
+      logo {
+        fill[0].image.ref: naclLogo,
+        width: 55px,
+        height: 56px
+      }
+    }
+
+    height: 360px,
+
+    about {
+      line {
+        contents: "What began as pandemic-era pickup cricket organized by Reza in 2020 with just six teams has grown into a thriving league of nearly 50 teams. Located at 1111 Felipe Avenue in San Jose, the 6,000-square-foot NACL Sports Center features three cricket lanes built for training sessions and box tournaments."
+      }
+    }
+
+    site {
+      label {
+        contents: "NACLSPORTSCENTER.COM ↗"
+      }
+    }
+  }
+
+  words {
+    heads {
+      role {
+        contents: "PARTNER"
+      }
+
+      person {
+        contents: "REZA ALI KHAN"
+      }
+
+      position {
+        contents: "FOUNDER AND OWNER, NACL"
+      }
+    }
+
+    thanks {
+      contents: "Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made."
+    }
+  }
+
+  phoneThanks {
+    contents: "Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made."
+  }
+}
+
+export partnerFeatureTablet = frame : partnerFeature {
+  left: 2500px,
+  top: 0px,
+  width: 772px,
+  layout.stack.item-gap: 32px,
+  layout.stack.justify-content: .end,
+  layout.stack.line-gap: 24px,
+  layout.stack.wrap: .true,
+
+  company {
+    border[0].sides: .top,
+    width: 466px,
+    height: .auto,
+    padding-top: 25px,
+    padding-left: 0px
+  }
+
+  portrait {
+    width: 208px,
+    height: 250px
+  }
+
+  words {
+    width: 466px
+  }
+}
+
+@context(media="mobile")
+export partnerFeatureMobile = frame : partnerFeature {
+  left: 3400px,
+  top: 0px,
+  width: 358px,
+  padding-top: 21px,
+  padding-left: 21px,
+  padding-bottom: 21px,
+  padding-right: 21px,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: 20px,
+  layout.stack.line-gap: 20px,
+  layout.stack.wrap: .true,
+
+  company {
+    border[0].sides: .top,
+    width: 316px,
+    height: .auto,
+    padding-top: 25px,
+    padding-left: 0px
+  }
+
+  portrait {
+    width: 120px,
+    height: 144px
+  }
+
+  words {
+    width: 176px,
+
+    thanks {
+      display: .none
+    }
+
+    heads {
+      person {
+        font-size: 30
+      }
+    }
+  }
+
+  phoneThanks {
+    display: .visible
+  }
+}
+
+export naclFeatureTablet = frame : naclFeature {
+  left: 2500px,
+  top: 760px,
+  width: 772px,
+  layout.stack.item-gap: 32px,
+  layout.stack.justify-content: .end,
+  layout.stack.line-gap: 24px,
+  layout.stack.wrap: .true,
+
+  company {
+    border[0].sides: .top,
+    width: 466px,
+    height: .auto,
+    padding-top: 25px,
+    padding-left: 0px
+  }
+
+  portrait {
+    width: 208px,
+    height: 250px
+  }
+
+  words {
+    width: 466px
+  }
+}
+
+@context(media="mobile")
+export naclFeatureMobile = frame : naclFeature {
+  left: 3400px,
+  top: 860px,
+  width: 358px,
+  padding-top: 21px,
+  padding-left: 21px,
+  padding-bottom: 21px,
+  padding-right: 21px,
+  layout.stack.align-items: .center,
+  layout.stack.item-gap: 20px,
+  layout.stack.line-gap: 20px,
+  layout.stack.wrap: .true,
+
+  company {
+    border[0].sides: .top,
+    width: 316px,
+    height: .auto,
+    padding-top: 25px,
+    padding-left: 0px
+  }
+
+  portrait {
+    width: 120px,
+    height: 144px
+  }
+
+  words {
+    width: 176px,
+
+    thanks {
+      display: .none
+    }
+
+    heads {
+      person {
+        font-size: 30
+      }
+    }
+  }
+
+  phoneThanks {
+    display: .visible
   }
 }

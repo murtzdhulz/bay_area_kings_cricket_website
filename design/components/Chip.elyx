@@ -20,7 +20,7 @@ export chip = frame {
     font-family: "Barlow Condensed SemiBold",
     font-style: "Regular",
     line-height: 1.3333,
-    letter-spacing: 10%
+    letter-spacing: 5%
   }
 }
 

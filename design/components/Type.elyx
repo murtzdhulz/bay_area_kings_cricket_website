@@ -16,7 +16,7 @@ export eyebrow = text {
   font-family: "Barlow Condensed SemiBold",
   font-style: "Regular",
   line-height: 1.4286,
-  letter-spacing: 25%
+  letter-spacing: 5%
 }
 
 export eyebrowSmall = text {
@@ -220,4 +220,18 @@ export label14 = text {
   font-style: "Regular",
   line-height: 1.4286,
   letter-spacing: 5%
+}
+
+// A link on its own line (the site's textlink class). The underline says it's a link, so it needs no arrow.
+export lineLink = text {
+  left: 480px,
+  top: 420px,
+  fill: c.colors.gold,
+  contents: "LINE LINK",
+  font-size: 16,
+  font-family: "Barlow Condensed SemiBold",
+  font-style: "Regular",
+  line-height: 1.5,
+  letter-spacing: 5%,
+  underline: .single
 }

@@ -87,9 +87,8 @@ export journeyStepPhoto = frame {
         contents: "Our first tournament away from home. Bay Area Kings won the Saifee Cricket Championship."
       }
 
-      link = text : t.textLink {
-        contents: "TOURNAMENT STORY →",
-        letter-spacing: 10%
+      link = text : t.lineLink {
+        contents: "TOURNAMENT STORY"
       }
     }
 
@@ -131,27 +130,24 @@ export journeyStepPhotoMobile = frame : journeyStepPhoto {
   left: 1200px,
   top: 260px,
   width: 346px,
-  padding-top: 0px,
   padding-left: 34px,
-  padding-bottom: 56px,
-  padding-right: 0px,
 
   content {
+    photo {
+      width: 100%,
+      height: 235px
+    }
+
     copy {
       width: 100%,
-
-      title {
-        width: 100%
-      }
 
       body {
         width: 100%
       }
-    }
 
-    photo {
-      width: 100%,
-      height: 235px
+      title {
+        width: 100%
+      }
     }
 
     layout.stack.direction: .column,

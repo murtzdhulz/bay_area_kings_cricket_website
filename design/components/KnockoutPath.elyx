@@ -1,0 +1,458 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/images/knockout-wires.svg" as wires
+import "design/images/trophy-fade.webp" as trophy
+
+// One league place in the road to the final. The top three go through.
+@variants(placeOut)
+export place = frame {
+  left: 1200px,
+  top: 0px,
+  width: 222px,
+  height: 44px,
+  layout: {stack: {align-items: .center}},
+  fill: opacity(c.colors.gold, 7%),
+  border: {color: c.colors.line, sides: .top},
+  padding: [0px, 20px],
+  children: label,
+
+  label = text {
+    fill: c.colors.cream,
+    contents: "1st",
+    font-size: 20,
+    font-family: "Barlow Condensed",
+    font-style: "Bold",
+    line-height: 1.4
+  }
+}
+
+export placeOut = frame : place {
+  left: 1200px,
+  top: 80px,
+  fill[0].visible: .false,
+
+  label {
+    fill[0].color: c.colors.muted,
+    contents: "4th",
+    font-family: "Barlow Condensed Medium",
+    font-style: "Regular"
+  }
+}
+
+// A league place on phones and tablets.
+@variants(placeTileOut)
+export placeTile = frame {
+  left: 1460px,
+  top: 0px,
+  width: 122px,
+  height: 48px,
+  layout: {stack: {justify-content: .center, align-items: .center}},
+  fill: opacity(c.colors.gold, 7%),
+  border: c.tints.gold-60,
+  corner-radius: 12px,
+  children: label,
+
+  label = text {
+    fill: c.colors.cream,
+    contents: "1st",
+    font-size: 20,
+    font-family: "Barlow Condensed",
+    font-style: "Bold",
+    line-height: 1.4
+  }
+}
+
+export placeTileOut = frame : placeTile {
+  left: 1460px,
+  top: 80px,
+  border[0].color: c.colors.line,
+  fill[0].visible: .false,
+
+  label {
+    fill[0].color: c.colors.muted,
+    contents: "4th",
+    font-family: "Barlow Condensed Medium",
+    font-style: "Regular"
+  }
+}
+
+// The road to the final on the CalCup home: league places, the semi-final, then the final and its trophy.
+export knockoutPath = frame {
+  meta: {code: "src/components/KnockoutPath.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1104px,
+  height: 320px,
+  children: [lines, league, semi, final],
+
+  lines = frame {
+    left: 224px,
+    top: 0px,
+    width: 416px,
+    height: 320px,
+    fill: {image: {ref: wires, sizing: .stretch}}
+  }
+
+  league = frame {
+    left: 0px,
+    top: 0px,
+    width: 224px,
+    height: 320px,
+    layout: {stack: {direction: .column}},
+    fill: c.colors.panel,
+    border: c.colors.line,
+    corner-radius: 16px,
+    overflow: .clip,
+    padding: 1px,
+    children: [head, first, second, third, fourth, fifth, sixth],
+
+    head = frame {
+      width: 100%,
+      height: 54px,
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
+      padding: [0px, 20px],
+      children: [title, count],
+
+      title = text : t.display24 {
+        contents: "LEAGUE"
+      }
+
+      count = text : t.body14 {
+        contents: "15 matches"
+      }
+    }
+
+    first = frame : place {}
+
+    second = frame : place {
+      label {
+        contents: "2nd"
+      }
+    }
+
+    third = frame : place {
+      label {
+        contents: "3rd"
+      }
+    }
+
+    fourth = frame : placeOut {}
+
+    fifth = frame : placeOut {
+      label {
+        contents: "5th"
+      }
+    }
+
+    sixth = frame : placeOut {
+      label {
+        contents: "6th"
+      }
+    }
+  }
+
+  semi = frame {
+    left: 304px,
+    top: 132px,
+    width: 256px,
+    height: 136px,
+    layout: {stack: {direction: .column, justify-content: .center}},
+    fill: c.colors.panel,
+    border: c.colors.line,
+    corner-radius: 16px,
+    padding: [0px, 21px],
+    children: [title, sides, played],
+
+    title = text : t.display30 {
+      contents: "SEMI-FINAL"
+    }
+
+    sides = frame {
+      layout: {stack: {}},
+      padding: [8px, 0px, 0px],
+      children: line,
+
+      line = text : t.body18 {
+        contents: "2nd v 3rd",
+        fill[0].color: opacity(c.colors.cream, 85%)
+      }
+    }
+
+    played = text : t.body14 {
+      contents: "Sunday 2:20 PM, Anthony 1"
+    }
+  }
+
+  final = frame {
+    left: 640px,
+    top: 0px,
+    width: 464px,
+    height: 320px,
+    fill: c.colors.panel,
+    border: c.tints.gold-60,
+    corner-radius: 16px,
+    overflow: .clip,
+    children: [cup, copy],
+
+    cup = frame {
+      top: 1px,
+      right: 1px,
+      width: 320px,
+      height: 318px,
+      fill: {image: {ref: trophy}}
+    }
+
+    copy = frame {
+      left: 25px,
+      bottom: 25px,
+      layout: {stack: {direction: .column}},
+      children: [title, sides, played],
+
+      title = text : t.display72 {
+        contents: "FINAL",
+        font-size: 60,
+        fill[0].color: c.colors.gold
+      }
+
+      sides = frame {
+        layout: {stack: {}},
+        padding: [12px, 0px, 0px],
+        children: line,
+
+        line = text : t.body18 {
+          contents: "1st v semi-final winner",
+          fill[0].color: c.colors.cream
+        }
+      }
+
+      played = text : t.body14 {
+        contents: "Sunday 4:30 PM, Anthony 1",
+        fill[0].color: c.tints.cream-75
+      }
+    }
+  }
+}
+
+// The same road from top to bottom, on phones and tablets.
+@variants(knockoutPathMobile)
+export knockoutPathStacked = frame {
+  meta: {code: "src/components/KnockoutPath.astro"},
+  left: 0px,
+  top: 400px,
+  width: 772px,
+  layout: {stack: {direction: .column}},
+  children: [head, places, middle, final],
+
+  head = frame {
+    width: 100%,
+    height: 25px,
+    layout: {stack: {justify-content: .space-between, align-items: .end}},
+    children: [title, count],
+
+    title = text : t.display24 {
+      contents: "LEAGUE"
+    }
+
+    count = text : t.body14 {
+      contents: "15 matches"
+    }
+  }
+
+  places = frame {
+    width: 100%,
+    layout: {
+      grid: {
+        columns: [1fr, 1fr, 1fr, 1fr, 1fr, 1fr],
+        column-gap: 8px,
+        justify-items: .stretch
+      }
+    },
+    padding: [12px, 0px, 0px],
+    children: [first, second, third, fourth, fifth, sixth],
+
+    first = frame : placeTile {
+      width: .auto
+    }
+
+    second = frame : placeTile {
+      width: .auto,
+
+      label {
+        contents: "2nd"
+      }
+    }
+
+    third = frame : placeTile {
+      width: .auto,
+
+      label {
+        contents: "3rd"
+      }
+    }
+
+    fourth = frame : placeTileOut {
+      width: .auto
+    }
+
+    fifth = frame : placeTileOut {
+      width: .auto,
+
+      label {
+        contents: "5th"
+      }
+    }
+
+    sixth = frame : placeTileOut {
+      width: .auto,
+
+      label {
+        contents: "6th"
+      }
+    }
+  }
+
+  middle = frame {
+    width: 100%,
+    height: 164.5px,
+    children: [wireOne, wireTwo, wireThree, wireDown, semi],
+
+    wireOne = frame {
+      left: 60px,
+      top: 0px,
+      width: 1.5px,
+      height: 100%,
+      fill: c.tints.gold-60
+    }
+
+    wireTwo = frame {
+      left: 190px,
+      top: 0px,
+      width: 1.5px,
+      height: 24px,
+      fill: c.tints.gold-60
+    }
+
+    wireThree = frame {
+      left: 320px,
+      top: 0px,
+      width: 1.5px,
+      height: 24px,
+      fill: c.tints.gold-60
+    }
+
+    wireDown = frame {
+      left: 450px,
+      bottom: 0px,
+      width: 1.5px,
+      height: 24px,
+      fill: c.tints.gold-60
+    }
+
+    semi = frame {
+      top: 24px,
+      right: 0px,
+      width: 642px,
+      height: 116.5px,
+      layout: {stack: {direction: .column}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      padding: [17px, 21px],
+      children: [title, sides, played],
+
+      title = text : t.display30 {
+        contents: "SEMI-FINAL"
+      }
+
+      sides = frame {
+        layout: {stack: {}},
+        padding: [6px, 0px, 0px],
+        children: line,
+
+        line = text : t.body18 {
+          contents: "2nd v 3rd",
+          fill[0].color: opacity(c.colors.cream, 85%)
+        }
+      }
+
+      played = text : t.body14 {
+        contents: "Sunday 2:20 PM, Anthony 1"
+      }
+    }
+  }
+
+  final = frame {
+    width: 100%,
+    height: 256px,
+    fill: c.colors.panel,
+    border: c.tints.gold-60,
+    corner-radius: 16px,
+    overflow: .clip,
+    children: [cup, copy],
+
+    cup = frame {
+      top: 1px,
+      right: 1px,
+      width: 256px,
+      height: 254px,
+      fill: {image: {ref: trophy}}
+    }
+
+    copy = frame {
+      left: 21px,
+      bottom: 21px,
+      layout: {stack: {direction: .column}},
+      children: [title, sides, played],
+
+      title = text : t.display48 {
+        contents: "FINAL",
+        fill[0].color: c.colors.gold
+      }
+
+      sides = frame {
+        layout: {stack: {}},
+        padding: [8px, 0px, 0px],
+        children: line,
+
+        line = text : t.body18 {
+          contents: "1st v semi-final winner",
+          fill[0].color: c.colors.cream
+        }
+      }
+
+      played = text : t.body14 {
+        contents: "Sunday 4:30 PM, Anthony 1",
+        fill[0].color: c.tints.cream-75
+      }
+    }
+  }
+}
+
+@context(media="mobile")
+export knockoutPathMobile = frame : knockoutPathStacked {
+  left: 900px,
+  top: 400px,
+  width: 358px,
+
+  middle {
+    wireOne {
+      left: 25.75px
+    }
+
+    wireTwo {
+      left: 86.75px
+    }
+
+    wireThree {
+      left: 147.75px
+    }
+
+    wireDown {
+      left: 208.75px
+    }
+
+    semi {
+      width: 297px
+    }
+  }
+}

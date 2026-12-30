@@ -1,0 +1,1073 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/opponents/chicago-panthers.webp" as panthersLogo
+import "src/assets/opponents/burhani-lions.webp" as lionsLogo
+import "src/assets/opponents/houston-falcons.webp" as falconsLogo
+import "src/assets/opponents/chicago-jaguars.webp" as jaguarsLogo
+import "src/assets/opponents/chicago-warriors.webp" as warriorsLogo
+import "src/assets/opponents/shujaee-texans.webp" as texansLogo
+import "src/assets/opponents/houston-smashers.webp" as smashersLogo
+import "src/assets/opponents/fakhri-tigers.webp" as fakhriLogo
+import "src/assets/opponents/hussaini-warriors.webp" as hussainiLogo
+import "src/assets/opponents/qutbi-sunrisers.webp" as qutbiLogo
+import "src/assets/opponents/burhani-giants.webp" as giantsLogo
+import "src/assets/opponents/badri-challengers.webp" as badriLogo
+import "src/assets/opponents/saifee-titans.webp" as titansLogo
+import "design/components/RoadMatch.elyx" as road
+
+// Houston 2026's road to the title: every match in order, a row per day, ending with the final.
+@variants(houstonRoadTablet, houstonRoadMobile)
+export houstonRoad = frame {
+  meta: {code: "src/components/TitleRoad.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1104px,
+  layout: {stack: {direction: .column, item-gap: 24px}},
+  padding: [56px, 0px, 0px],
+  children: [heading, days],
+
+  heading = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    children: [title, note],
+
+    title = text : t.display36 {
+      contents: "ROAD TO THE TITLE"
+    }
+
+    note = text : t.body16 {
+      contents: "Every match, in order. Taheri Royals’ score comes first."
+    }
+  }
+
+  days = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    children: [friday, saturday, sunday],
+
+    friday = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      children: [label, matches],
+
+      label = frame {
+        width: 144px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, record],
+
+        day = text : t.display30 {
+          contents: "FRIDAY"
+        }
+
+        record = text : t.body16 {
+          contents: "1 won, 2 lost"
+        }
+      }
+
+      matches = frame {
+        width: 940px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 12px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two, three],
+
+        one = frame : road.roadMatch {
+          width: .auto,
+
+          body {
+            result {
+              line {
+                fill[0].color: c.tints.cream-75,
+                contents: "Lost by 4 runs"
+              }
+            }
+
+            score {
+              contents: "98/5 v 102/4"
+            }
+          }
+        }
+
+        two = frame : road.roadMatch {
+          width: .auto,
+
+          body {
+            result {
+              line {
+                fill[0].color: c.tints.cream-75,
+                contents: "Lost by 7 wickets"
+              }
+            }
+
+            score {
+              contents: "76/5 v 81/3"
+            }
+
+            name {
+              contents: "BURHANI GIANTS"
+            }
+          }
+
+          logo {
+            fill[0].image.ref: giantsLogo
+          }
+        }
+
+        three = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: fakhriLogo
+          }
+
+          body {
+            name {
+              contents: "FAKHRI TIGERS"
+            }
+
+            result {
+              line {
+                contents: "Won by 46 runs"
+              }
+            }
+
+            score {
+              contents: "129/4 v 83/7"
+            }
+          }
+        }
+      }
+    }
+
+    saturday = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      children: [label, matches],
+
+      label = frame {
+        width: 144px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, record],
+
+        day = text : t.display30 {
+          contents: "SATURDAY"
+        }
+
+        record = text : t.body16 {
+          contents: "2 won, 1 abandoned"
+        }
+      }
+
+      matches = frame {
+        width: 940px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 12px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two, three],
+
+        one = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: hussainiLogo
+          }
+
+          body {
+            name {
+              contents: "HUSSAINI WARRIORS"
+            }
+
+            result {
+              line {
+                contents: "Won by 9 wickets"
+              }
+            }
+
+            score {
+              contents: "92/1 v 88/5"
+            }
+          }
+        }
+
+        two = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: qutbiLogo
+          }
+
+          body {
+            name {
+              contents: "QUTBI SUNRISERS"
+            }
+
+            score {
+              contents: "52/0 v 51 all out"
+            }
+          }
+        }
+
+        three = frame : road.roadMatch {
+          width: .auto,
+
+          body {
+            result {
+              line {
+                fill[0].color: c.tints.cream-75,
+                contents: "Abandoned"
+              }
+            }
+
+            score {
+              display: .none
+            }
+
+            name {
+              contents: "BADRI CHALLENGERS"
+            }
+          }
+
+          logo {
+            fill[0].image.ref: badriLogo
+          }
+        }
+      }
+    }
+
+    sunday = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      children: [label, matches],
+
+      label = frame {
+        width: 144px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, record],
+
+        day = text : t.display30 {
+          contents: "SUNDAY"
+        }
+
+        record = text : t.body16 {
+          contents: "3 won"
+        }
+      }
+
+      matches = frame {
+        width: 940px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 12px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two, three],
+
+        one = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: titansLogo
+          }
+
+          body {
+            name {
+              contents: "SAIFEE TITANS"
+            }
+
+            result {
+              line {
+                contents: "Won by 8 wickets"
+              }
+            }
+
+            score {
+              contents: "98/2 v 97/2"
+            }
+          }
+        }
+
+        two = frame : road.roadMatch {
+          width: .auto,
+
+          body {
+            result {
+              line {
+                contents: "Won the qualifier by 10 wickets"
+              }
+            }
+          }
+        }
+
+        three = frame : road.roadFinal {
+          width: .auto,
+
+          body {
+            score {
+              contents: "78/1 v 77/4"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Chicago 2025's road to the title.
+@variants(chicagoRoadTablet, chicagoRoadMobile)
+export chicagoRoad = frame {
+  meta: {code: "src/components/TitleRoad.astro"},
+  left: 0px,
+  top: 640px,
+  width: 1104px,
+  layout: {stack: {direction: .column, item-gap: 24px}},
+  padding: [56px, 0px, 0px],
+  children: [heading, days],
+
+  heading = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    children: [title, note],
+
+    title = text : t.display36 {
+      contents: "ROAD TO THE TITLE"
+    }
+
+    note = text : t.body16 {
+      contents: "Every match, in order. Bay Area Kings’ score comes first."
+    }
+  }
+
+  days = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 12px}},
+    children: [friday, saturday, sunday],
+
+    friday = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      children: [label, matches],
+
+      label = frame {
+        width: 144px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, record],
+
+        day = text : t.display30 {
+          contents: "FRIDAY"
+        }
+
+        record = text : t.body16 {
+          contents: "2 won, 1 tied"
+        }
+      }
+
+      matches = frame {
+        width: 940px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 12px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two, three],
+
+        one = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: smashersLogo,
+            corner-radius: 0px
+          }
+
+          body {
+            name {
+              contents: "HOUSTON SMASHERS"
+            }
+
+            result {
+              line {
+                contents: "Won by 2 runs"
+              }
+            }
+
+            score {
+              contents: "91/5 v 89/2"
+            }
+          }
+        }
+
+        two = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: lionsLogo,
+            corner-radius: 0px
+          }
+
+          body {
+            name {
+              contents: "BURHANI LIONS"
+            }
+
+            result {
+              line {
+                contents: "Won by 51 runs"
+              }
+            }
+
+            score {
+              contents: "102/2 v 51/8"
+            }
+          }
+        }
+
+        three = frame : road.roadMatch {
+          width: .auto,
+
+          body {
+            result {
+              line {
+                fill[0].color: c.tints.cream-75,
+                contents: "Tied"
+              }
+            }
+
+            score {
+              contents: "84/4 v 84/7"
+            }
+
+            name {
+              contents: "SHUJAEE TEXANS"
+            }
+          }
+
+          logo {
+            fill[0].image.ref: texansLogo,
+            corner-radius: 0px
+          }
+        }
+      }
+    }
+
+    saturday = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      children: [label, matches],
+
+      label = frame {
+        width: 144px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, record],
+
+        day = text : t.display30 {
+          contents: "SATURDAY"
+        }
+
+        record = text : t.body16 {
+          contents: "2 won"
+        }
+      }
+
+      matches = frame {
+        width: 940px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 12px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two],
+
+        one = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: falconsLogo
+          }
+
+          body {
+            score {
+              display: .none
+            }
+
+            name {
+              contents: "HOUSTON FALCONS"
+            }
+
+            result {
+              line {
+                contents: "Won by forfeit"
+              }
+            }
+          }
+        }
+
+        two = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: warriorsLogo,
+            corner-radius: 0px
+          }
+
+          body {
+            name {
+              contents: "BURHANI WARRIORS"
+            }
+
+            result {
+              line {
+                contents: "Won by 9 wickets"
+              }
+            }
+
+            score {
+              contents: "50/1 v 49 all out"
+            }
+          }
+        }
+      }
+    }
+
+    sunday = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 20px}},
+      children: [label, matches],
+
+      label = frame {
+        width: 144px,
+        layout: {stack: {direction: .column, item-gap: 4px}},
+        children: [day, record],
+
+        day = text : t.display30 {
+          contents: "SUNDAY"
+        }
+
+        record = text : t.body16 {
+          contents: "3 won, 1 lost"
+        }
+      }
+
+      matches = frame {
+        width: 940px,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: 12px,
+            row-gap: 12px,
+            justify-items: .stretch
+          }
+        },
+        children: [one, two, three, four],
+
+        one = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: jaguarsLogo,
+            corner-radius: 0px
+          }
+
+          body {
+            name {
+              contents: "BURHANI JAGUARS"
+            }
+
+            result {
+              line {
+                contents: "Won by 31 runs"
+              }
+            }
+
+            score {
+              contents: "83/3 v 52/9"
+            }
+          }
+        }
+
+        two = frame : road.roadMatch {
+          width: .auto,
+
+          body {
+            result {
+              line {
+                fill[0].color: c.tints.cream-75,
+                contents: "Lost by 3 runs"
+              }
+            }
+
+            score {
+              contents: "88/3 v 91/6"
+            }
+
+            name {
+              contents: "BURHANI PANTHERS"
+            }
+          }
+
+          logo {
+            fill[0].image.ref: panthersLogo,
+            corner-radius: 0px
+          }
+        }
+
+        three = frame : road.roadMatch {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: panthersLogo,
+            corner-radius: 0px
+          }
+
+          body {
+            name {
+              contents: "BURHANI PANTHERS"
+            }
+
+            result {
+              line {
+                contents: "Won the semi-final by 6 wickets"
+              }
+            }
+
+            score {
+              contents: "73/4 v 72/7"
+            }
+          }
+        }
+
+        four = frame : road.roadFinal {
+          width: .auto,
+
+          logo {
+            fill[0].image.ref: lionsLogo,
+            corner-radius: 0px
+          }
+
+          body {
+            name {
+              contents: "BURHANI LIONS"
+            }
+
+            result {
+              line {
+                contents: "Won the final by 6 runs"
+              }
+            }
+
+            score {
+              contents: "68/8 v 62/5"
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+export houstonRoadTablet = frame : houstonRoad {
+  left: 1300px,
+  top: 0px,
+  width: 772px,
+
+  days {
+    sunday {
+      matches {
+        width: 772px,
+
+        @with-variant(road.roadFinalTablet)
+        three {}
+
+        @with-variant(road.roadMatchTablet)
+        two {}
+
+        @with-variant(road.roadMatchTablet)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.align-items: .start,
+      layout.stack.item-gap: 12px,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    layout.stack.item-gap: 28px,
+
+    saturday {
+      matches {
+        width: 772px,
+
+        @with-variant(road.roadMatchTablet)
+        three {}
+
+        @with-variant(road.roadMatchTablet)
+        two {}
+
+        @with-variant(road.roadMatchTablet)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    friday {
+      matches {
+        width: 772px,
+
+        @with-variant(road.roadMatchTablet)
+        three {}
+
+        @with-variant(road.roadMatchTablet)
+        two {}
+
+        @with-variant(road.roadMatchTablet)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.direction: .row,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px
+      }
+    }
+  }
+}
+
+@context(media="mobile")
+export houstonRoadMobile = frame : houstonRoad {
+  left: 2300px,
+  top: 0px,
+  width: 358px,
+
+  days {
+    sunday {
+      matches {
+        width: 358px,
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: 8px,
+
+        @with-variant(road.roadFinalMobile)
+        three {}
+
+        @with-variant(road.roadMatchMobile)
+        two {}
+
+        @with-variant(road.roadMatchMobile)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    layout.stack.item-gap: 28px,
+
+    saturday {
+      matches {
+        width: 358px,
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: 8px,
+
+        @with-variant(road.roadMatchMobile)
+        three {}
+
+        @with-variant(road.roadMatchMobile)
+        two {}
+
+        @with-variant(road.roadMatchMobile)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    friday {
+      matches {
+        width: 358px,
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: 8px,
+
+        @with-variant(road.roadMatchMobile)
+        three {}
+
+        @with-variant(road.roadMatchMobile)
+        two {}
+
+        @with-variant(road.roadMatchMobile)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+  }
+
+  heading {
+    note {
+      contents: "Every match, in order.\nTaheri Royals’ score comes first."
+    }
+  }
+}
+
+export chicagoRoadTablet = frame : chicagoRoad {
+  left: 1300px,
+  top: 1200px,
+  width: 772px,
+
+  days {
+    sunday {
+      matches {
+        width: 772px,
+
+        @with-variant(road.roadFinalTablet)
+        four {}
+
+        @with-variant(road.roadMatchTablet)
+        three {}
+
+        @with-variant(road.roadMatchTablet)
+        two {}
+
+        @with-variant(road.roadMatchTablet)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.align-items: .start,
+      layout.stack.item-gap: 12px,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    layout.stack.item-gap: 28px,
+
+    saturday {
+      matches {
+        width: 772px,
+
+        @with-variant(road.roadMatchTablet)
+        two {}
+
+        @with-variant(road.roadMatchTablet)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    friday {
+      matches {
+        width: 772px,
+
+        @with-variant(road.roadMatchTablet)
+        three {}
+
+        @with-variant(road.roadMatchTablet)
+        two {}
+
+        @with-variant(road.roadMatchTablet)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.direction: .row,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px
+      }
+    }
+  }
+}
+
+@context(media="mobile")
+export chicagoRoadMobile = frame : chicagoRoad {
+  left: 2300px,
+  top: 1200px,
+  width: 358px,
+
+  days {
+    sunday {
+      matches {
+        width: 358px,
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: 8px,
+
+        @with-variant(road.roadFinalMobile)
+        four {}
+
+        @with-variant(road.roadMatchMobile)
+        three {}
+
+        @with-variant(road.roadMatchMobile)
+        two {}
+
+        @with-variant(road.roadMatchMobile)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    layout.stack.item-gap: 28px,
+
+    saturday {
+      matches {
+        width: 358px,
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: 8px,
+
+        @with-variant(road.roadMatchMobile)
+        two {}
+
+        @with-variant(road.roadMatchMobile)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+
+    friday {
+      matches {
+        width: 358px,
+        layout.grid.columns: 1fr,
+        layout.grid.row-gap: 8px,
+
+        @with-variant(road.roadMatchMobile)
+        three {}
+
+        @with-variant(road.roadMatchMobile)
+        two {}
+
+        @with-variant(road.roadMatchMobile)
+        one {}
+      }
+
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 12px,
+      layout.stack.align-items: .start,
+
+      label {
+        width: 100%,
+        height: 32px,
+        layout.stack.align-items: .end,
+        layout.stack.item-gap: 12px,
+        layout.stack.direction: .row
+      }
+    }
+  }
+
+  heading {
+    note {
+      contents: "Every match, in order.\nBay Area Kings’ score comes first."
+    }
+  }
+}

@@ -40,8 +40,8 @@ export headingRow = frame {
 
   heading = frame : sectionHeading {}
 
-  link = text : t.textLink {
-    contents: "ALL TEAMS →"
+  link = text : t.lineLink {
+    contents: "ALL TEAMS"
   }
 }
 
@@ -86,7 +86,7 @@ export fixturesHeading = frame {
       layout: {stack: {align-items: .center}},
       children: calendarLabel,
 
-      calendarLabel = text : t.textLink {
+      calendarLabel = text : t.lineLink {
         contents: "ADD TO CALENDAR"
       }
     }
@@ -96,8 +96,8 @@ export fixturesHeading = frame {
       layout: {stack: {align-items: .center}},
       children: scheduleLabel,
 
-      scheduleLabel = text : t.textLink {
-        contents: "IN THE SCHEDULE →"
+      scheduleLabel = text : t.lineLink {
+        contents: "IN THE SCHEDULE"
       }
     }
   }

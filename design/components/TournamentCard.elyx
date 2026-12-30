@@ -1,8 +1,8 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "src/assets/kings/chicago-2025.webp" as chicago2025Photo
 import "src/assets/kings/houston-2026.webp" as houston2026Photo
 import "src/assets/kings/chicago-2026.webp" as chicago2026Photo
+import "src/assets/kings/chicago-2025.webp" as chicago2025Photo
 import "design/images/stripes-card.svg" as stripes
 
 export tournamentCard = frame {
@@ -40,7 +40,7 @@ export tournamentCard = frame {
         font-family: "Barlow Condensed",
         font-style: "Bold",
         line-height: 1.4286,
-        letter-spacing: 10%
+        letter-spacing: 5%
       }
     }
   }
@@ -109,9 +109,8 @@ export tournamentCard = frame {
       padding: [4px, 0px, 0px],
       children: link,
 
-      link = text : t.textLink {
-        contents: "READ MORE →",
-        letter-spacing: 10%
+      link = text : t.lineLink {
+        contents: "READ MORE"
       }
     }
   }

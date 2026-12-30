@@ -1,7 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/Crest.elyx" as crests
 import "design/components/Chip.elyx" as chips
+import "design/components/Crest.elyx" as crests
 import "design/images/stripes-team.svg" as stripes
 
 // The opening band of a team page, in the team's colour. The base shows the Giants; each other team is a variant.
@@ -53,9 +53,9 @@ export teamHero = frame {
     layout: {stack: {direction: .column, item-gap: 16px}},
     children: [back, title, tags],
 
-    back = text : t.eyebrow {
+    back = text : t.label14 {
       contents: "← ALL TEAMS",
-      fill[0].color: c.tints.cream-70
+      fill[0].color: c.tints.cream-80
     }
 
     title = text : t.display96 {

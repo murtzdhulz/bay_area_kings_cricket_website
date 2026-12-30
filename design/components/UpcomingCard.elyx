@@ -1,0 +1,200 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/images/stripes-card.svg" as stripes
+import "design/components/Chip.elyx" as chips
+
+// A tournament coming up, on the Kings home: a small version of the Tournaments page card.
+@variants(dallasCard, upcomingCardTablet, upcomingCardMobile)
+export upcomingCard = frame {
+  meta: {code: "src/components/UpcomingCard.astro"},
+  left: 0px,
+  top: 0px,
+  width: 540px,
+  height: 153px,
+  layout: {stack: {align-items: .stretch}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [picture, details],
+
+  picture = frame {
+    width: 176px,
+    height: 100%,
+    layout: {stack: {justify-content: .center, align-items: .center}},
+    fill: [c.colors.espresso, {image: {ref: stripes}}],
+    border: {color: c.colors.line, sides: .right},
+    children: city,
+
+    city = text : t.display36 {
+      contents: "HOUSTON",
+      fill[0].color: c.tints.gold-30
+    }
+  }
+
+  details = frame {
+    width: 362px,
+    layout: {stack: {direction: .column}},
+    padding: 20px,
+    children: [date, name, league, status],
+
+    date = text : t.label14 {
+      contents: "APRIL 2027"
+    }
+
+    name = frame {
+      layout: {stack: {}},
+      padding: [6px, 0px, 4px],
+      children: line,
+
+      line = text : t.display24 {
+        contents: "HOUSTON 2027"
+      }
+    }
+
+    league = text : t.meta16 {
+      width: 100%,
+      contents: "SHUJAEE PREMIER LEAGUE · SEASON 4",
+      letter-spacing: 2.5%,
+      fill[0].color: c.tints.cream-70
+    }
+
+    status = frame {
+      layout: {stack: {}},
+      padding: [12px, 0px, 0px],
+      children: chip,
+
+      chip = frame : chips.goldChip {
+        label {
+          contents: "CONFIRMED"
+        }
+      }
+    }
+  }
+}
+
+@variants(dallasCardTablet, dallasCardMobile)
+export dallasCard = frame : upcomingCard {
+  left: 600px,
+  top: 0px,
+
+  details {
+    status {
+      chip {
+        border[0].color: c.colors.line,
+
+        label {
+          fill[0].color: c.colors.muted,
+          contents: "PLANNED"
+        }
+      }
+    }
+
+    league {
+      contents: "SAIFEE CRICKET CHAMPIONSHIP"
+    }
+
+    name {
+      line {
+        contents: "DALLAS 2027"
+      }
+    }
+
+    date {
+      contents: "SEPTEMBER 2027"
+    }
+  }
+
+  picture {
+    city {
+      contents: "DALLAS"
+    }
+  }
+}
+
+export upcomingCardTablet = frame : upcomingCard {
+  left: 0px,
+  top: 220px,
+  width: 374px,
+  height: 177px,
+
+  picture {
+    width: 128px,
+
+    city {
+      font-size: 30
+    }
+  }
+
+  details {
+    width: 244px
+  }
+}
+
+@context(media="mobile")
+export upcomingCardMobile = frame : upcomingCard {
+  left: 0px,
+  top: 460px,
+  width: 358px,
+  height: 169px,
+
+  picture {
+    width: 112px,
+
+    city {
+      font-size: 24
+    }
+  }
+
+  details {
+    width: 244px,
+    padding-top: 16px,
+    padding-left: 16px,
+    padding-bottom: 16px,
+    padding-right: 16px
+  }
+}
+
+export dallasCardTablet = frame : dallasCard {
+  left: 600px,
+  top: 220px,
+  width: 374px,
+  height: 177px,
+
+  picture {
+    width: 128px,
+
+    city {
+      font-size: 30
+    }
+  }
+
+  details {
+    width: 244px
+  }
+}
+
+@context(media="mobile")
+export dallasCardMobile = frame : dallasCard {
+  left: 600px,
+  top: 460px,
+  width: 358px,
+  height: 145px,
+
+  picture {
+    width: 112px,
+
+    city {
+      font-size: 24
+    }
+  }
+
+  details {
+    width: 244px,
+    padding-top: 16px,
+    padding-left: 16px,
+    padding-bottom: 16px,
+    padding-right: 16px
+  }
+}

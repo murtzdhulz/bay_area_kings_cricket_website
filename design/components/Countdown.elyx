@@ -8,10 +8,8 @@ export unit = frame {
   top: 0px,
   width: 96px,
   layout: {stack: {direction: .column, align-items: .center, item-gap: 4px}},
-  fill: c.colors.panel,
-  border: c.colors.line,
-  corner-radius: 16px,
-  padding: [13px, 1px],
+  border: {color: rgb(86.6667%, 72.549%, 43.5294%, 25%), sides: .right},
+  padding: 0px,
   children: [figure, label],
 
   figure = text : t.display48 {
@@ -22,11 +20,11 @@ export unit = frame {
   label = text {
     fill: c.colors.muted,
     contents: "DAYS",
-    font-size: 12,
-    font-family: "Barlow Condensed Medium",
+    font-size: 14,
+    font-family: "Barlow Condensed SemiBold",
     font-style: "Regular",
-    line-height: 1.3333,
-    letter-spacing: 25%
+    line-height: 1.4286,
+    letter-spacing: 5%
   }
 }
 
@@ -49,11 +47,11 @@ export unitSmall = frame {
   label = text {
     fill: c.colors.muted,
     contents: "DAYS",
-    font-size: 9.6,
-    font-family: "Barlow Condensed Medium",
+    font-size: 12,
+    font-family: "Barlow Condensed SemiBold",
     font-style: "Regular",
-    line-height: 1.5,
-    letter-spacing: 25%
+    line-height: 1.3333,
+    letter-spacing: 5%
   }
 }
 
@@ -63,7 +61,7 @@ export countdown = frame {
   meta: {code: "src/components/Countdown.astro"},
   left: 0px,
   top: 140px,
-  layout: {stack: {item-gap: 20px}},
+  layout: {stack: {}},
   children: [days, hours, mins, secs],
 
   days = frame : unit {
@@ -97,12 +95,14 @@ export countdown = frame {
   }
 
   secs = frame : unit {
-    figure {
-      contents: "50"
-    }
+    border[0].visible: .false,
 
     label {
       contents: "SECS"
+    }
+
+    figure {
+      contents: "50"
     }
   }
 }
@@ -160,7 +160,7 @@ export countdownSmall = frame {
 export unitMobile = frame : unit {
   left: 240px,
   top: 0px,
-  width: 80px,
+  width: 72px,
 
   figure {
     font-size: 36
@@ -171,18 +171,9 @@ export unitMobile = frame : unit {
 export countdownMobile = frame : countdown {
   left: 0px,
   top: 300px,
-  layout.stack.item-gap: 12px,
 
-  days {
-    width: 80px,
-
-    figure {
-      font-size: 36
-    }
-  }
-
-  hours {
-    width: 80px,
+  secs {
+    width: 72px,
 
     figure {
       font-size: 36
@@ -190,15 +181,23 @@ export countdownMobile = frame : countdown {
   }
 
   mins {
-    width: 80px,
+    width: 72px,
 
     figure {
       font-size: 36
     }
   }
 
-  secs {
-    width: 80px,
+  hours {
+    width: 72px,
+
+    figure {
+      font-size: 36
+    }
+  }
+
+  days {
+    width: 72px,
 
     figure {
       font-size: 36

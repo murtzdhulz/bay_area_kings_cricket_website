@@ -8,8 +8,7 @@ import "src/assets/players/haider-raja.webp" as samplePhoto
   valkyriesPlayer,
   warriorsPlayer,
   royalsPlayer,
-  titansPlayer,
-  kingsPlayer
+  titansPlayer
 )
 export playerCard = frame {
   left: 0px,
@@ -139,7 +138,6 @@ export titansPlayer = frame : playerCard {
   }
 }
 
-// A Bay Area Kings player who isn't in a CalCup squad: initials, name and role.
 export rosterCard = frame {
   left: 0px,
   top: 320px,
@@ -184,22 +182,139 @@ export rosterCard = frame {
   }
 }
 
-// A Bay Area Kings player on the Team page, with the photo and details from their CalCup squad. The jersey number is hidden: it belongs to the CalCup team.
-export kingsPlayer = frame : playerCard {
-  left: 300px,
-  top: 320px,
+// A player on the Kings Team page: the whole photo, then the name on two lines, role and styles.
+@variants(rosterInitials, rosterTileTablet, rosterTileMobile)
+export rosterTile = frame {
+  meta: {code: "src/pages/team.astro"},
+  left: 0px,
+  top: 480px,
+  width: 171px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [photo, words],
 
-  photo {
-    border[0].color: c.tints.gold-50,
-    border[0].width: 2px,
-    border[1]: .nil
+  photo = frame {
+    width: 100%,
+    height: 169px,
+    fill: {image: {ref: samplePhoto}}
   }
 
-  info {
-    nameRow {
-      number {
-        display: .none
+  words = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [12px, 16px, 16px],
+    children: [name, roleLine, batting, bowling],
+
+    name = text : t.nameSemi20 {
+      contents: "HAIDER\nRAJA",
+      line-height: 1.25
+    }
+
+    roleLine = frame {
+      layout: {stack: {}},
+      padding: [6px, 0px, 0px],
+      children: role,
+
+      role = text : t.body14 {
+        contents: "All-rounder",
+        line-height: 1.375,
+        fill[0].color: c.colors.gold
       }
     }
+
+    batting = text : t.body14 {
+      contents: "Right-hand bat",
+      line-height: 1.375,
+      fill[0].color: c.tints.cream-75
+    }
+
+    bowling = text : t.body14 {
+      contents: "Right-arm medium",
+      line-height: 1.375,
+      fill[0].color: c.tints.cream-75
+    }
+  }
+}
+
+// A player without a photo yet: initials in its place.
+@variants(rosterInitialsTablet, rosterInitialsMobile)
+export rosterInitials = frame : rosterTile {
+  left: 660px,
+  top: 480px,
+
+  photo {
+    overrides: [insert(initials, after = .nil)],
+    fill[0].color: opacity(c.colors.gold, 10%),
+    layout.stack.justify-content: .center,
+    layout.stack.align-items: .center
+  }
+
+  initials = text {
+    fill: c.colors.gold,
+    contents: "HN",
+    font-size: 60,
+    font-family: "Barlow Condensed",
+    font-style: "Bold",
+    line-height: 1
+  }
+}
+
+export rosterTileTablet = frame : rosterTile {
+  left: 220px,
+  top: 480px,
+  width: 181px,
+
+  photo {
+    height: 179px
+  }
+}
+
+@context(media="mobile")
+export rosterTileMobile = frame : rosterTile {
+  left: 440px,
+  top: 480px,
+  width: 173px,
+
+  photo {
+    height: 171px
+  }
+
+  words {
+    padding-top: 10px,
+    padding-left: 12px,
+    padding-bottom: 12px,
+    padding-right: 12px
+  }
+}
+
+export rosterInitialsTablet = frame : rosterInitials {
+  left: 880px,
+  top: 480px,
+  width: 181px,
+
+  photo {
+    height: 179px
+  }
+}
+
+@context(media="mobile")
+export rosterInitialsMobile = frame : rosterInitials {
+  left: 1100px,
+  top: 480px,
+  width: 173px,
+
+  photo {
+    height: 171px
+  }
+
+  words {
+    padding-top: 10px,
+    padding-left: 12px,
+    padding-bottom: 12px,
+    padding-right: 12px
   }
 }

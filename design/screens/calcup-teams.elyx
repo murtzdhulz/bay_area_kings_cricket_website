@@ -68,7 +68,89 @@ export calcupTeams = frame {
     }
   }
 
-  footer = frame : footers.siteFooter {}
+  footer = frame : footers.calcupFooter {
+    columns {
+      hosting {
+        sponsors {
+          nacl {
+            role {
+              fill[0].opacity: .nil,
+              fill[0].mix-blend-mode: .nil
+            }
+          }
+
+          phizenix {
+            role {
+              fill[0].opacity: .nil,
+              fill[0].mix-blend-mode: .nil
+            }
+          }
+        }
+
+        instagram {
+          label {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+        }
+
+        event {
+          details {
+            place {
+              fill[0].opacity: .nil,
+              fill[0].mix-blend-mode: .nil
+            }
+          }
+        }
+      }
+
+      explore {
+        links {
+          scoresLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          supportLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          galleryLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          tournamentsLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          journeyLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          teamLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+
+          homeLink {
+            fill[0].opacity: .nil,
+            fill[0].mix-blend-mode: .nil
+          }
+        }
+      }
+
+      club {
+        tagline {
+          fill[0].opacity: .nil,
+          fill[0].mix-blend-mode: .nil
+        }
+      }
+    }
+  }
 
   royals = frame : tiles.royalsRow {}
 
@@ -82,7 +164,7 @@ export calcupTeamsMobile = frame : calcupTeams {
   top: 0px,
   width: 390px,
 
-  @with-variant(footers.siteFooterMobile)
+  @with-variant(footers.calcupFooterMobile)
   footer {}
 
   squads {
@@ -191,7 +273,7 @@ export calcupTeamsTablet = frame : calcupTeams {
   top: 0px,
   width: 820px,
 
-  @with-variant(footers.siteFooterTablet)
+  @with-variant(footers.calcupFooterTablet)
   footer {}
 
   squads {

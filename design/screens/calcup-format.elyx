@@ -6,7 +6,7 @@ import "design/blocks/Footer.elyx" as footers
 import "design/blocks/PageHeader.elyx" as pageHeaders
 import "design/components/PointsRow.elyx" as PointsRow
 import "design/components/RuleRow.elyx" as RuleRow
-import "design/components/StepCard.elyx" as steps
+import "design/components/KnockoutPath.elyx" as knockout
 
 // Format and playing conditions, /calcup/format/.
 @variants(calcupFormatMobile, calcupFormatTablet)
@@ -45,49 +45,12 @@ export calcupFormat = frame {
 
   format = frame {
     width: 1104px,
-    layout: {stack: {direction: .column, item-gap: 32px}},
+    layout: {stack: {direction: .column, item-gap: 12px}},
     padding: [56px, 0px, 0px],
-    children: [title, grid],
+    children: [title, line, pathBox],
 
     title = text : t.display36 {
       contents: "TOURNAMENT FORMAT"
-    }
-
-    grid = frame {
-      width: 100%,
-      layout: {
-        grid: {
-          columns: [1fr, 1fr, 1fr],
-          column-gap: 16px,
-          justify-items: .stretch,
-          align-items: .stretch
-        }
-      },
-      children: [sixTeams, twoDays, oneCup],
-
-      sixTeams = frame : steps.stepCard {
-        width: .auto,
-
-        step {
-          display: .none
-        }
-      }
-
-      twoDays = frame : steps.twoDays {
-        width: .auto,
-
-        step {
-          display: .none
-        }
-      }
-
-      oneCup = frame : steps.oneCup {
-        width: .auto,
-
-        step {
-          display: .none
-        }
-      }
     }
   }
 
@@ -243,7 +206,20 @@ export calcupFormat = frame {
     }
   }
 
-  footer = frame : footers.siteFooter {}
+  footer = frame : footers.calcupFooter {}
+
+  line = text : t.body18 {
+    width: 672px,
+    contents: "In the league, every team plays the other five once. The top three go through to the knockouts on Sunday."
+  }
+
+  pathBox = frame {
+    layout: {stack: {}},
+    padding: [36px, 0px, 0px],
+    children: path,
+
+    path = frame : knockout.knockoutPath {}
+  }
 }
 
 // Format & Rules on phones.
@@ -253,7 +229,7 @@ export calcupFormatMobile = frame : calcupFormat {
   top: 0px,
   width: 390px,
 
-  @with-variant(footers.siteFooterMobile)
+  @with-variant(footers.calcupFooterMobile)
   footer {}
 
   conditions {
@@ -313,11 +289,15 @@ export calcupFormatMobile = frame : calcupFormat {
   format {
     width: 358px,
 
-    grid {
-      layout.grid.columns: 1fr,
-      layout.grid.column-gap: 0,
-      layout.grid.row-gap: 16px,
-      layout.grid.align-items: .start
+    pathBox {
+      padding-top: 28px,
+
+      @with-variant(knockout.knockoutPathMobile)
+      path {}
+    }
+
+    line {
+      width: 100%
     }
   }
 
@@ -334,7 +314,7 @@ export calcupFormatTablet = frame : calcupFormat {
   top: 0px,
   width: 820px,
 
-  @with-variant(footers.siteFooterTablet)
+  @with-variant(footers.calcupFooterTablet)
   footer {}
 
   conditions {
@@ -400,7 +380,12 @@ export calcupFormatTablet = frame : calcupFormat {
   }
 
   format {
-    width: 772px
+    width: 772px,
+
+    pathBox {
+      @with-variant(knockout.knockoutPathStacked)
+      path {}
+    }
   }
 
   @with-variant(pageHeaders.pageHeaderTablet)

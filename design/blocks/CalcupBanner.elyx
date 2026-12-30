@@ -81,7 +81,7 @@ export calcupBanner = frame {
     }
 
     actions = frame {
-      layout: {stack: {direction: .column, item-gap: 12px}},
+      layout: {stack: {item-gap: 12px, wrap: .true, line-gap: 12px}},
       padding: [8px, 0px, 0px],
       children: [teamsButton, exploreButton, explorePrimary],
 
@@ -113,10 +113,8 @@ export calcupBanner = frame {
         layout: {stack: {align-items: .center, item-gap: 12px}},
         children: [role, logo],
 
-        role = text : t.eyebrowSmall {
-          contents: "PRESENTED BY",
-          letter-spacing: 30%,
-          fill[0].color: c.tints.cream-60
+        role = text : t.label14 {
+          contents: "PRESENTED BY"
         }
 
         logo = frame {
@@ -130,10 +128,8 @@ export calcupBanner = frame {
         layout: {stack: {align-items: .center, item-gap: 12px}},
         children: [role, logo],
 
-        role = text : t.eyebrowSmall {
-          contents: "PARTNER",
-          letter-spacing: 30%,
-          fill[0].color: c.tints.cream-60
+        role = text : t.label14 {
+          contents: "PARTNER"
         }
 
         logo = frame {

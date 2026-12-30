@@ -1,16 +1,28 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/Crest.elyx" as crests
 import "design/components/Chip.elyx" as chips
+import "design/components/Crest.elyx" as crests
 
-// A team on the CalCup home. The base shows the Giants; each other team is a variant.
+// A team on the CalCup home, its lower half in the team's colour (darkened so the cream name stays readable). The base shows the Giants; each other team is a variant.
 @variants(sharksTile, valkyriesTile, warriorsTile, royalsTile, titansTile)
 export tile = frame {
   left: 0px,
   top: 0px,
   width: 171px,
   layout: {stack: {direction: .column, align-items: .center, item-gap: 12px}},
-  fill: c.colors.panel,
+  fill: [
+    c.colors.panel,
+    {
+      linear-gradient: {
+        angle: 0deg,
+        stops: [
+          stop(0%, rgb(69.0196%, 24.7059%, 8.2353%)),
+          stop(26%, rgb(69.0196%, 24.7059%, 8.2353%)),
+          stop(66%, rgb(69.0196%, 24.7059%, 8.2353%, 0%))
+        ]
+      }
+    }
+  ],
   border: c.colors.line,
   corner-radius: 16px,
   padding: [25px, 1px],
@@ -22,7 +34,7 @@ export tile = frame {
     contents: "GIANTS"
   }
 
-  region = frame : chips.chip {
+  region = frame : chips.creamChip {
     label {
       contents: "BAY AREA"
     }
@@ -32,6 +44,9 @@ export tile = frame {
 export sharksTile = frame : tile {
   left: 200px,
   top: 0px,
+  fill[1].linear-gradient.stops[0].color: rgb(0%, 42.7451%, 45.8824%),
+  fill[1].linear-gradient.stops[1].color: rgb(0%, 42.7451%, 45.8824%),
+  fill[1].linear-gradient.stops[2].color: rgb(0%, 42.7451%, 45.8824%, 0%),
 
   name {
     contents: "SHARKS"
@@ -44,6 +59,9 @@ export sharksTile = frame : tile {
 export valkyriesTile = frame : tile {
   left: 400px,
   top: 0px,
+  fill[1].linear-gradient.stops[0].color: rgb(41.9608%, 36.0784%, 52.9412%),
+  fill[1].linear-gradient.stops[1].color: rgb(41.9608%, 36.0784%, 52.9412%),
+  fill[1].linear-gradient.stops[2].color: rgb(41.9608%, 36.0784%, 52.9412%, 0%),
 
   name {
     contents: "VALKYRIES"
@@ -56,6 +74,9 @@ export valkyriesTile = frame : tile {
 export warriorsTile = frame : tile {
   left: 600px,
   top: 0px,
+  fill[1].linear-gradient.stops[0].color: rgb(11.3725%, 25.8824%, 54.1176%),
+  fill[1].linear-gradient.stops[1].color: rgb(11.3725%, 25.8824%, 54.1176%),
+  fill[1].linear-gradient.stops[2].color: rgb(11.3725%, 25.8824%, 54.1176%, 0%),
 
   name {
     contents: "WARRIORS"
@@ -68,6 +89,9 @@ export warriorsTile = frame : tile {
 export royalsTile = frame : tile {
   left: 800px,
   top: 0px,
+  fill[1].linear-gradient.stops[0].color: rgb(55.6863%, 23.1373%, 22.3529%),
+  fill[1].linear-gradient.stops[1].color: rgb(55.6863%, 23.1373%, 22.3529%),
+  fill[1].linear-gradient.stops[2].color: rgb(55.6863%, 23.1373%, 22.3529%, 0%),
 
   region {
     label {
@@ -86,6 +110,9 @@ export royalsTile = frame : tile {
 export titansTile = frame : tile {
   left: 1000px,
   top: 0px,
+  fill[1].linear-gradient.stops[0].color: rgb(9.4118%, 21.5686%, 36.4706%),
+  fill[1].linear-gradient.stops[1].color: rgb(9.4118%, 21.5686%, 36.4706%),
+  fill[1].linear-gradient.stops[2].color: rgb(9.4118%, 21.5686%, 36.4706%, 0%),
 
   region {
     label {
@@ -137,8 +164,7 @@ export row = frame {
     }
 
     link = text : t.eyebrow {
-      contents: "VIEW SQUAD · 12 →",
-      letter-spacing: 10%
+      contents: "VIEW SQUAD · 12"
     }
   }
 }
@@ -195,7 +221,7 @@ export royalsRow = frame : row {
 
   info {
     link {
-      contents: "VIEW SQUAD · 13 →"
+      contents: "VIEW SQUAD · 13"
     }
 
     name {
@@ -214,7 +240,7 @@ export titansRow = frame : row {
 
   info {
     link {
-      contents: "VIEW SQUAD · 6 →"
+      contents: "VIEW SQUAD · 6"
     }
 
     name {

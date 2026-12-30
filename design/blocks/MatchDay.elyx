@@ -309,36 +309,31 @@ export matchDay = frame {
           children: headTeamText,
 
           headTeamText = text : t.label14 {
-            contents: "TEAM",
-            letter-spacing: 10%
+            contents: "TEAM"
           }
         }
 
         headPlayed = text : t.label14 {
           width: 8.5%,
           contents: "P",
-          letter-spacing: 10%,
           align: .center
         }
 
         headWon = text : t.label14 {
           width: 9.4%,
           contents: "W",
-          letter-spacing: 10%,
           align: .center
         }
 
         headRate = text : t.label14 {
           width: 21.7%,
           contents: "NRR",
-          letter-spacing: 10%,
           align: .center
         }
 
         headPoints = text : t.label14 {
           width: 16.4%,
           contents: "PTS",
-          letter-spacing: 10%,
           align: .center
         }
       }
@@ -544,6 +539,10 @@ export matchDayMobile = frame : matchDay {
   fill[1].radial-gradient.ellipse-scale: 0.166,
 
   columns {
+    tableCard {
+      width: 100%
+    }
+
     main {
       width: 100%,
 
@@ -554,16 +553,14 @@ export matchDayMobile = frame : matchDay {
       actions {
         layout.stack.item-gap: 8px,
 
-        scheduleButton {
+        scorerButton {
           label {
             font-size: 14,
             line-height: 1.4286
           }
 
-          padding-top: 11px,
-          padding-left: 14px,
-          padding-bottom: 11px,
-          padding-right: 14px
+          padding-left: 15px,
+          padding-right: 15px
         }
 
         directionsButton {
@@ -572,35 +569,24 @@ export matchDayMobile = frame : matchDay {
             line-height: 1.4286
           }
 
-          padding-top: 11px,
           padding-left: 15px,
-          padding-bottom: 11px,
           padding-right: 15px
         }
 
-        scorerButton {
+        scheduleButton {
           label {
             font-size: 14,
             line-height: 1.4286
           }
 
-          padding-top: 11px,
-          padding-left: 15px,
-          padding-bottom: 11px,
-          padding-right: 15px
+          padding-left: 14px,
+          padding-right: 14px
         }
       }
     }
 
-    tableCard {
-      width: 100%
-    }
-
     layout.stack.direction: .column,
-    padding-top: 20px,
-    padding-left: 0px,
-    padding-bottom: 0px,
-    padding-right: 0px
+    padding-top: 20px
   }
 
   sponsors {
@@ -627,6 +613,10 @@ export matchDayCompact = frame : matchDay {
     main {
       width: 100%,
 
+      latest {
+        display: .none
+      }
+
       actions {
         scorerButton {
           display: .none
@@ -637,10 +627,6 @@ export matchDayCompact = frame : matchDay {
             contents: "FOLLOW CALCUP"
           }
         }
-      }
-
-      latest {
-        display: .none
       }
     }
 
@@ -679,36 +665,29 @@ export matchDayCompactMobile = frame : matchDayCompact {
       actions {
         layout.stack.item-gap: 8px,
 
-        scheduleButton {
-          label {
-            font-size: 14,
-            line-height: 1.4286
-          }
-
-          padding-top: 11px,
-          padding-left: 14px,
-          padding-bottom: 11px,
-          padding-right: 14px
-        }
-
         directionsButton {
           label {
             font-size: 14,
             line-height: 1.4286
           }
 
-          padding-top: 11px,
           padding-left: 15px,
-          padding-bottom: 11px,
           padding-right: 15px
+        }
+
+        scheduleButton {
+          label {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-left: 14px,
+          padding-right: 14px
         }
       }
     }
 
-    padding-top: 20px,
-    padding-left: 0px,
-    padding-bottom: 0px,
-    padding-right: 0px
+    padding-top: 20px
   }
 
   title {

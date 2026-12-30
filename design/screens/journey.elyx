@@ -36,6 +36,10 @@ export journey = frame {
   }
 
   pageHeader = frame : pageHeaders.pageHeader {
+    padding-top: 40px,
+    padding-bottom: 41px,
+    fill[1].radial-gradient.ellipse-scale: 5.84,
+
     copy {
       intro {
         display: .none
@@ -366,9 +370,8 @@ export journey = frame {
     letter-spacing: 10%
   }
 
-  calcupLink = text : t.textLink {
-    contents: "GO TO CALCUP 2027 →",
-    letter-spacing: 10%
+  calcupLink = text : t.lineLink {
+    contents: "GO TO CALCUP 2027"
   }
 
   netsPhoto = frame {
@@ -387,8 +390,8 @@ export journey = frame {
     connections: {target: partnerScreen.calcupPartners},
     children: label,
 
-    label = text : t.textLink {
-      contents: "READ OUR THANK-YOU →"
+    label = text : t.lineLink {
+      contents: "READ OUR THANK-YOU"
     }
   }
 }
@@ -492,7 +495,11 @@ export journeyMobile = frame : journey {
   }
 
   @with-variant(pageHeaders.pageHeaderMobile)
-  pageHeader {}
+  pageHeader {
+    fill[1].radial-gradient.ellipse-scale: 2.13,
+    padding-top: 32px,
+    padding-bottom: 33px
+  }
 
   @with-variant(headers.kingsHeaderMobile)
   header {}
@@ -612,6 +619,8 @@ export journeyTablet = frame : journey {
 
   @with-variant(pageHeaders.pageHeaderTablet)
   pageHeader {
+    fill[1].radial-gradient.ellipse-scale: 3.3,
+
     copy {
       titles {
         title {

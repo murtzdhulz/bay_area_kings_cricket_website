@@ -1,0 +1,240 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Button.elyx" as buttons
+import "design/images/venue-map.svg" as venueMap
+
+// The venue beside its street map, on the CalCup home and Venue & FAQ. The shapes are OpenStreetMap data, so the credit stays on the map.
+@variants(venueCardTablet, venueCardMobile)
+export venueCard = frame {
+  meta: {code: "src/components/VenueCard.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1104px,
+  height: 322px,
+  layout: {stack: {align-items: .center}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [copy, map],
+
+  copy = frame {
+    width: 551px,
+    layout: {stack: {direction: .column}},
+    padding: 40px,
+    children: [name, address, body, actions],
+
+    name = text : t.display36 {
+      width: 100%,
+      contents: "ANTHONY W. OCHOA MIDDLE SCHOOL"
+    }
+
+    address = frame {
+      width: 100%,
+      layout: {stack: {}},
+      padding: [12px, 0px, 16px],
+      children: line,
+
+      line = text : t.nameSemi20 {
+        width: 100%,
+        contents: "2121 DEPOT RD, HAYWARD, CA 94545",
+        letter-spacing: 2.5%,
+        fill[0].color: c.colors.gold
+      }
+    }
+
+    body = text : t.body16 {
+      width: 471px,
+      contents: "Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days."
+    }
+
+    actions = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 12px, wrap: .true, line-gap: 12px}},
+      padding: [24px, 0px, 0px],
+      children: [directions, second],
+
+      directions = frame : buttons.button {
+        height: 54px,
+
+        label {
+          contents: "GET DIRECTIONS"
+        }
+      }
+
+      second = frame : buttons.ghost {
+        label {
+          contents: "VENUE & FAQ"
+        }
+      }
+    }
+  }
+
+  map = frame {
+    width: 551px,
+    height: 320px,
+    fill: {image: {ref: venueMap}},
+    overflow: .clip,
+    children: [fade, depot, chabot, hesperian, credit],
+
+    fade = frame {
+      left: 0px,
+      top: 0px,
+      width: 100%,
+      height: 100%,
+      fill: {
+        linear-gradient: {
+          angle: 90deg,
+          stops: [
+            stop(0%, c.colors.panel),
+            stop(20%, opacity(c.colors.panel, 0%))
+          ]
+        }
+      }
+    }
+
+    depot = text : t.label14 {
+      left: 117px,
+      top: 270px,
+      contents: "DEPOT RD",
+      font-size: 16,
+      line-height: 1.2,
+      fill[0].color: c.tints.cream-75
+    }
+
+    chabot = text : t.label14 {
+      left: 299px,
+      top: 150px,
+      contents: "CHABOT COLLEGE",
+      font-size: 16,
+      line-height: 1.2,
+      fill[0].color: c.tints.cream-75
+    }
+
+    hesperian = text : t.label14 {
+      left: 467px,
+      top: 49px,
+      transform: [0.4384, -0.8988, 0, 0.8988, 0.4384, 0],
+      contents: "HESPERIAN BLVD",
+      font-size: 16,
+      line-height: 1.2,
+      fill[0].color: c.tints.cream-75
+    }
+
+    credit = text : t.body14 {
+      right: 12px,
+      bottom: 8px,
+      contents: "© OpenStreetMap contributors",
+      font-size: 12,
+      line-height: 1.3333,
+      fill[0].color: c.tints.cream-75
+    }
+  }
+}
+
+export venueCardTablet = frame : venueCard {
+  left: 0px,
+  top: 420px,
+  width: 772px,
+  height: .auto,
+  layout.stack.direction: .column,
+  overrides: [move(venueCard.map, after = .nil)],
+
+  map {
+    hesperian {
+      left: 653px,
+      top: 38px,
+      font-size: 22.4
+    }
+
+    chabot {
+      left: 417px,
+      top: 178px,
+      font-size: 22.4
+    }
+
+    depot {
+      left: 164px,
+      top: 347px,
+      font-size: 22.4
+    }
+
+    width: 770px,
+    height: 385px,
+
+    fade {
+      display: .none
+    }
+  }
+
+  copy {
+    width: 770px,
+
+    body {
+      width: 576px
+    }
+
+    padding-top: 32px,
+    padding-left: 32px,
+    padding-bottom: 32px,
+    padding-right: 32px
+  }
+}
+
+@context(media="mobile")
+export venueCardMobile = frame : venueCard {
+  left: 900px,
+  top: 420px,
+  width: 358px,
+  height: .auto,
+  layout.stack.direction: .column,
+  overrides: [move(venueCard.map, after = .nil)],
+
+  map {
+    fade {
+      fill[0].linear-gradient.from: [50%, 100%],
+      fill[0].linear-gradient.to: [50%, 0%]
+    }
+
+    hesperian {
+      left: 301px,
+      top: 39px,
+      font-size: 12.6
+    }
+
+    chabot {
+      left: 186px,
+      top: 109px,
+      font-size: 12.6
+    }
+
+    depot {
+      left: 72px,
+      top: 187px,
+      font-size: 12.6
+    }
+
+    width: 356px,
+    height: 237px
+  }
+
+  copy {
+    width: 356px,
+
+    body {
+      width: 100%
+    }
+
+    actions {
+      directions {
+        height: 52px
+      }
+    }
+
+    padding-top: 24px,
+    padding-left: 24px,
+    padding-bottom: 24px,
+    padding-right: 24px
+  }
+}

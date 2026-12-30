@@ -18,10 +18,6 @@ before = frame : pages.supportMobile {
 
   pageHeader {
     copy {
-      paymentJump {
-        display: .none
-      }
-
       intro {
         contents: "We’re looking for support for regular practice, player development, equipment and tournament travel."
       }
@@ -34,22 +30,6 @@ before = frame : pages.supportMobile {
     }
 
     padding-bottom: 57px
-  }
-
-  why {
-    levels {
-      heading {
-        title {
-          contents: "SPONSORSHIP LEVELS"
-        }
-      }
-    }
-
-    padding-top: 56px,
-
-    reasons {
-      display: .visible
-    }
   }
 }
 

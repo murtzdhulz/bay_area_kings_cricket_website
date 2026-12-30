@@ -17,7 +17,7 @@ import "src/assets/opponents/chicago-tigers.webp" as tigersLogo
 import "src/assets/opponents/shujaee-texans.webp" as texansLogo
 import "src/assets/opponents/houston-smashers.webp" as smashersLogo
 
-// What follows the facts on a tournament story: write-up, score, awards, teams, photos and results. Shows Chicago 2025.
+// What follows the facts on a tournament story: write-up, score, awards, teams, photos and who played, or every result on stories without a road to the title. Shows Chicago 2025.
 @variants(storyBodyMobile, storyBodyTablet)
 export storyBody = frame {
   left: 0px,
@@ -25,7 +25,7 @@ export storyBody = frame {
   width: 1104px,
   layout: {stack: {direction: .column, item-gap: 56px}},
   padding: [56px, 0px, 0px],
-  children: [upper, teams, gallery, results],
+  children: [upper, teams, gallery, results, whoPlayed],
 
   upper = frame {
     width: 100%,
@@ -312,6 +312,7 @@ export storyBody = frame {
 
   results = frame {
     width: 100%,
+    display: .none,
     layout: {stack: {direction: .column, item-gap: 24px}},
     children: [resultsTitle, tables],
 
@@ -876,6 +877,21 @@ export storyBody = frame {
       }
     }
   }
+
+  whoPlayed = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 16px}},
+    children: [whoTitle, whoList],
+
+    whoTitle = text : t.display36 {
+      contents: "WHO PLAYED"
+    }
+
+    whoList = text : t.body16 {
+      width: 768px,
+      contents: "Aamir Poonawalla, Abdul Kader Kapadia, Abdullah Abbasi, Adnan Plumber, Aziz Khilawala, Hakimuddin Neemuchwala, Hatim Mallu, Idrees Husain Mukadam, Muffadal Lakadawala, Muffadal Daginawala, Murtaza Chunia, Murtaza Dhuliawala, Mustafa Motiwala, Saifuddin Chunia."
+    }
+  }
 }
 
 @context(media="mobile")
@@ -883,6 +899,12 @@ export storyBodyMobile = frame : storyBody {
   left: 1300px,
   top: 0px,
   width: 358px,
+
+  whoPlayed {
+    whoList {
+      width: 100%
+    }
+  }
 
   results {
     tables {

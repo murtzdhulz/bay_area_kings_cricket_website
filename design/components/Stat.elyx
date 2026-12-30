@@ -17,7 +17,7 @@ export stat = frame {
     fill[0].color: c.colors.gold
   }
 
-  label = text : t.meta16 {
+  label = text : t.label14 {
     contents: "TEAMS"
   }
 }
@@ -75,8 +75,8 @@ export statMobile = frame : stat {
 
   label {
     width: 100%,
-    font-size: 14,
-    letter-spacing: 5%,
+    font-size: .nil,
+    letter-spacing: .nil,
     align: .center
   }
 }

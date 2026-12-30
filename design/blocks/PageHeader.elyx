@@ -20,13 +20,13 @@ export pageHeader = frame {
       radial-gradient: {
         at: point(50%, 0%),
         angle: 180deg,
-        radius: [60%, 256%],
+        radius: [60%, 226.2%],
         stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
       }
     }
   ],
   border: {color: c.colors.line, sides: .bottom},
-  padding: [80px, 168px, 81px],
+  padding: [56px, 168px, 57px],
   children: copy,
 
   copy = frame {
@@ -56,11 +56,11 @@ export pageHeaderMobile = frame : pageHeader {
   left: 1600px,
   top: 0px,
   width: 390px,
-  padding-top: 56px,
+  padding-top: 40px,
   padding-left: 16px,
-  padding-bottom: 57px,
+  padding-bottom: 41px,
   padding-right: 16px,
-  fill[1].radial-gradient.ellipse-scale: 1.15,
+  fill[1].radial-gradient.ellipse-scale: 0.94,
 
   copy {
     intro {
@@ -82,5 +82,6 @@ export pageHeaderTablet = frame : pageHeader {
   top: 0px,
   width: 820px,
   padding-left: 24px,
-  padding-right: 24px
+  padding-right: 24px,
+  fill[1].radial-gradient.ellipse-scale: 2.1
 }
