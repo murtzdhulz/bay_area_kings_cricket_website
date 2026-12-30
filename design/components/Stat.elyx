@@ -47,7 +47,7 @@ export factCard = frame {
   left: 680px,
   top: 0px,
   width: 357px,
-  layout: {stack: {direction: .column, item-gap: 4px}},
+  layout: {stack: {direction: .column, justify-content: .center, item-gap: 4px}},
   fill: c.colors.panel,
   border: c.colors.line,
   corner-radius: 16px,
@@ -67,11 +67,16 @@ export factCard = frame {
 export statMobile = frame : stat {
   left: 0px,
   top: 200px,
-  width: 179px,
-  border[0]: .nil,
+  width: 119px,
+  padding-top: 24px,
+  padding-left: 4px,
+  padding-bottom: 24px,
+  padding-right: 4px,
 
   label {
     width: 100%,
+    font-size: 14,
+    letter-spacing: 5%,
     align: .center
   }
 }

@@ -49,7 +49,7 @@ const rgba = (c) => {
   return [g(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s), g(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s), g(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s), alpha];
 };
 const show = (p) => p.map((v) => Math.round(v * 100) / 100).join(' ');
-const noPage = ['calcupMenu', 'kingsMenu', 'galleryPopup', 'scheduleFiltered', 'supportCopied']; // the phone menus, the gallery photo popup and states after a tap
+const noPage = ['calcupMenu', 'kingsMenu', 'galleryPopup', 'scheduleFiltered', 'supportCopied', 'calcupMatchDay', 'homeMatchDay']; // the phone menus, the gallery photo popup, states after a tap and match day
 const pages = await read('pages.json');
 const out = [];
 let texts = 0;

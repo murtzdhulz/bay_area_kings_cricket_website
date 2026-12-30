@@ -32,7 +32,7 @@ export calcupFormat = frame {
   pageHeader = frame : pageHeaders.pageHeader {
     copy {
       intro {
-        contents: "The tournament format is confirmed. The playing conditions below are still a draft for the organizing committee."
+        contents: "How the league and knockouts work, and the playing conditions for every match."
       }
 
       titles {

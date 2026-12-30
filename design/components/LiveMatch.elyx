@@ -1,0 +1,255 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Crest.elyx" as crests
+import "design/components/ScheduleSlot.elyx" as slots
+
+// One side of a match that's on now: crest, name, overs and score.
+export liveSide = frame {
+  left: 0px,
+  top: 0px,
+  width: 265px,
+  height: 44px,
+  layout: {stack: {align-items: .center, item-gap: 12px}},
+  children: [crest, name, tally],
+
+  crest = asset : crests.mark {
+    width: 44px,
+    height: 44px
+  }
+
+  name = text : t.name24 {
+    width: 100%,
+    contents: "GIANTS",
+    line-height: 1
+  }
+
+  tally = frame {
+    layout: {stack: {align-items: .end, item-gap: 8px}},
+    children: [overs, score],
+
+    overs = text : t.body14 {
+      contents: "10 ov"
+    }
+
+    score = text : t.display36 {
+      contents: "96/4",
+      fill[0].color: c.colors.gold
+    }
+  }
+}
+
+// A match that's on now, on match day.
+export liveCard = frame {
+  meta: {code: "src/lib/matchday-view.ts"},
+  left: 0px,
+  top: 120px,
+  width: 307px,
+  layout: {stack: {direction: .column, item-gap: 16px}},
+  fill: c.colors.panel,
+  border: c.tints.gold-50,
+  corner-radius: 16px,
+  padding: 21px,
+  children: [head, sideA, sideB, status],
+
+  head = frame {
+    width: 100%,
+    layout: {stack: {justify-content: .space-between, align-items: .center}},
+    children: [ground, now],
+
+    ground = text : t.textLink {
+      contents: "ANTHONY 1"
+    }
+
+    now = frame {
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [dot, nowLabel],
+
+      dot = frame {
+        width: 8px,
+        height: 8px,
+        fill: c.colors.gold,
+        corner-radius: 999px
+      }
+
+      nowLabel = text : t.textLink {
+        contents: "ON NOW",
+        fill[0].color: c.colors.cream
+      }
+    }
+  }
+
+  sideA = frame : liveSide {
+    width: 100%
+  }
+
+  sideB = frame : liveSide {
+    width: 100%,
+
+    tally {
+      score {
+        contents: "44/3"
+      }
+
+      overs {
+        contents: "5 ov"
+      }
+    }
+
+    name {
+      contents: "LA ROYALS"
+    }
+
+    @with-variant(crests.royalsMark)
+    crest {}
+  }
+
+  status = frame {
+    width: 100%,
+    layout: {stack: {}},
+    border: {color: c.colors.line, sides: .top},
+    padding: [13px, 0px, 0px],
+    children: statusText,
+
+    statusText = text : t.body16 {
+      width: 100%,
+      contents: "LA Royals need 53 from 30 balls"
+    }
+  }
+}
+
+// A match that's next, on match day.
+export nextMatch = frame {
+  left: 0px,
+  top: 420px,
+  width: 630px,
+  layout: {stack: {justify-content: .space-between, align-items: .center}},
+  border: {color: c.colors.line, sides: .bottom},
+  padding: [12px, 0px, 13px],
+  children: [pairing, ground],
+
+  pairing = text : t.name20 {
+    contents: "VALKYRIES VS OC TITANS",
+    subrange[0].fill[0].color: rgb(86.6667%, 72.549%, 43.5294%, 80%),
+    subrange[0].range: [10, 12]
+  }
+
+  ground = text : t.body14 {
+    contents: "Anthony 1"
+  }
+}
+
+// A match that has finished, on match day. The side that batted first comes first; the winner is brighter.
+export finishedMatch = frame {
+  left: 0px,
+  top: 520px,
+  width: 630px,
+  layout: {stack: {direction: .column, item-gap: 6px}},
+  border: {color: c.colors.line, sides: .bottom},
+  padding: [12px, 0px, 13px],
+  children: [firstLine, secondLine, outcome],
+
+  firstLine = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    children: [firstCrest, firstName, firstScore],
+
+    firstCrest = asset : crests.titansMark {
+      width: 28px,
+      height: 28px
+    }
+
+    firstName = text : t.nameSemi20 {
+      width: 100%,
+      contents: "OC TITANS",
+      font-size: 18,
+      line-height: 1.5556,
+      fill[0].color: c.tints.cream-70
+    }
+
+    firstScore = text : t.name20 {
+      contents: "71/8",
+      font-size: 18,
+      line-height: 1.5556,
+      fill[0].color: c.tints.cream-70
+    }
+  }
+
+  secondLine = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 8px}},
+    children: [secondCrest, secondName, secondScore],
+
+    secondCrest = asset : crests.mark {
+      width: 28px,
+      height: 28px
+    }
+
+    secondName = text : t.nameSemi20 {
+      width: 100%,
+      contents: "GIANTS",
+      font-size: 18,
+      line-height: 1.5556
+    }
+
+    secondScore = text : t.name20 {
+      contents: "73/4",
+      font-size: 18,
+      line-height: 1.5556
+    }
+  }
+
+  outcome = text : t.body14 {
+    contents: "Giants won by 6 wickets"
+  }
+}
+
+// One team in the short league table shown on match day.
+export dayTableRow = frame {
+  left: 0px,
+  top: 680px,
+  width: 432px,
+  height: 53px,
+  layout: {stack: {align-items: .center}},
+  border: {color: rgb(22.7451%, 16.4706%, 10.9804%, 60%), sides: .top},
+  children: [club, played, won, runRate, points],
+
+  club = frame {
+    width: 44%,
+    layout: {stack: {align-items: .center, item-gap: 10px}},
+    padding: [0px, 0px, 0px, 16px],
+    children: [clubCrest, clubName],
+
+    clubCrest = asset : crests.mark {
+      width: 32px,
+      height: 32px
+    }
+
+    clubName = text : t.nameSemi20 {
+      contents: "GIANTS",
+      font-size: 18,
+      line-height: 1.5556
+    }
+  }
+
+  played = text : t.body16 {
+    width: 8.5%,
+    contents: "1",
+    align: .center
+  }
+
+  won = text : t.body16 {
+    width: 9.4%,
+    contents: "1",
+    align: .center
+  }
+
+  runRate = text : t.body16 {
+    width: 21.7%,
+    contents: "+0.864",
+    align: .center
+  }
+
+  points = text : slots.pointsFigure {
+    width: 16.4%
+  }
+}

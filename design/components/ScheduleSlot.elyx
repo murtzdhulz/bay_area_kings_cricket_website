@@ -4,7 +4,7 @@ import "design/components/Crest.elyx" as crests
 import "design/components/MatchCard.elyx" as cards
 
 // One time on the schedule: two matches, one per ground.
-@variants(slotMobile)
+@variants(slotMobile, teamSlot)
 export slot = frame {
   left: 0px,
   top: 0px,
@@ -401,4 +401,44 @@ export standingsRowMobile = frame : standingsRow {
     padding-left: 16px,
     padding-right: 0px
   }
+}
+
+// A team page's slot: one full-width match, with the two names kept near each other.
+export teamSlot = frame : slot {
+  left: 0px,
+  top: 880px,
+
+  rail {
+    matches {
+      first {
+        teams {
+          width: 576px
+        }
+
+        layout.stack.align-items: .center
+      }
+
+      second {
+        teams {
+          width: 576px
+        }
+
+        layout.stack.align-items: .center
+      }
+    }
+  }
+}
+
+// A team's points in a league table.
+export pointsFigure = text {
+  left: 0px,
+  top: 1060px,
+  width: 71px,
+  fill: c.colors.gold,
+  contents: "2",
+  font-size: 16,
+  font-family: "Barlow SemiBold",
+  font-style: "Regular",
+  line-height: 1.5,
+  align: .center
 }

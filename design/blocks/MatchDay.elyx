@@ -1,0 +1,717 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "design/components/Button.elyx" as buttons
+import "src/assets/brand/phizenix.png" as phizenixLogo
+import "src/assets/brand/nacl-sports-center.png" as naclLogo
+import "design/components/Crest.elyx" as crests
+import "design/components/LiveMatch.elyx" as live
+
+// Opens the CalCup home over the tournament weekend instead of the usual hero. The scores here are made up.
+@variants(matchDayMobile, matchDayCompact)
+export matchDay = frame {
+  meta: {code: "src/components/MatchDay.astro"},
+  left: 0px,
+  top: 0px,
+  width: 1440px,
+  layout: {stack: {direction: .column, item-gap: 4px}},
+  fill: [
+    {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, c.tints.glow-top), stop(85%, c.colors.ink)]
+      }
+    },
+    {
+      radial-gradient: {
+        at: point(50%, 0%),
+        angle: 180deg,
+        radius: [60%, 75.5%],
+        stops: [stop(0%, c.tints.glow-light), stop(70%, c.tints.glow-clear)]
+      }
+    }
+  ],
+  border: {color: c.colors.line, sides: .bottom},
+  padding: [56px, 168px, 57px],
+  children: [day, title, columns, sponsors],
+
+  day = text : t.textLink {
+    contents: "DAY 1 · SATURDAY, MARCH 20",
+    font-size: 18,
+    line-height: 1.5556
+  }
+
+  title = text : t.display72 {
+    width: 100%,
+    contents: "ON NOW"
+  }
+
+  columns = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 40px}},
+    padding: [28px, 0px, 0px],
+    children: [main, tableCard],
+
+    main = frame {
+      width: 630px,
+      layout: {stack: {direction: .column}},
+      children: [liveMatches, actions, upNext, latest],
+
+      liveMatches = frame {
+        width: 100%,
+        layout: {
+          grid: {
+            columns: [1fr, 1fr],
+            column-gap: 16px,
+            row-gap: 16px,
+            justify-items: .stretch
+          }
+        },
+        children: [liveOne, liveTwo],
+
+        liveOne = frame : live.liveCard {
+          width: .auto
+        }
+
+        liveTwo = frame : live.liveCard {
+          width: .auto,
+
+          status {
+            statusText {
+              contents: "Sharks need 42 from 32 balls"
+            }
+          }
+
+          sideB {
+            tally {
+              score {
+                contents: "41/1"
+              }
+
+              overs {
+                contents: "4.4 ov"
+              }
+            }
+
+            name {
+              contents: "SHARKS"
+            }
+
+            @with-variant(crests.sharksMark)
+            crest {}
+          }
+
+          sideA {
+            tally {
+              score {
+                contents: "82/6"
+              }
+            }
+
+            name {
+              contents: "WARRIORS"
+            }
+
+            @with-variant(crests.warriorsMark)
+            crest {}
+          }
+
+          head {
+            ground {
+              contents: "ANTHONY 2"
+            }
+          }
+        }
+      }
+
+      actions = frame {
+        layout: {stack: {align-items: .stretch, item-gap: 12px}},
+        padding: [20px, 0px, 0px],
+        children: [scheduleButton, directionsButton, scorerButton],
+
+        scheduleButton = frame : buttons.button {
+          padding-top: 11px,
+          padding-left: 20px,
+          padding-bottom: 11px,
+          padding-right: 20px,
+
+          label {
+            contents: "FULL SCHEDULE",
+            font-size: 16,
+            line-height: 1.5
+          }
+        }
+
+        directionsButton = frame : buttons.ghost {
+          padding-top: 11px,
+          padding-left: 21px,
+          padding-bottom: 11px,
+          padding-right: 21px,
+
+          label {
+            contents: "DIRECTIONS",
+            font-size: 16,
+            line-height: 1.5
+          }
+        }
+
+        scorerButton = frame : buttons.ghost {
+          padding-top: 11px,
+          padding-left: 21px,
+          padding-bottom: 11px,
+          padding-right: 21px,
+
+          label {
+            contents: "LIVE SCORER ↗",
+            font-size: 16,
+            line-height: 1.5
+          }
+        }
+      }
+
+      upNext = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        padding: [40px, 0px, 0px],
+        children: [upNextTitle, upNextList],
+
+        upNextTitle = text : t.display30 {
+          contents: "NEXT AT 12:10 PM"
+        }
+
+        upNextList = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          border: {color: c.colors.line, sides: .top},
+          children: [nextOne, nextTwo],
+
+          nextOne = frame : live.nextMatch {
+            width: 100%
+          }
+
+          nextTwo = frame : live.nextMatch {
+            width: 100%,
+
+            pairing {
+              subrange[0].range: [7, 9],
+              contents: "SHARKS VS LA ROYALS"
+            }
+
+            ground {
+              contents: "Anthony 2"
+            }
+          }
+        }
+      }
+
+      latest = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 12px}},
+        padding: [40px, 0px, 0px],
+        children: [latestTitle, latestList],
+
+        latestTitle = text : t.display30 {
+          contents: "LATEST RESULTS"
+        }
+
+        latestList = frame {
+          width: 100%,
+          layout: {stack: {direction: .column}},
+          border: {color: c.colors.line, sides: .top},
+          children: [resultOne, resultTwo],
+
+          resultOne = frame : live.finishedMatch {
+            width: 100%
+          }
+
+          resultTwo = frame : live.finishedMatch {
+            width: 100%,
+
+            secondLine {
+              secondScore {
+                fill[0].color: c.tints.cream-70,
+                contents: "79/7"
+              }
+
+              secondName {
+                fill[0].color: c.tints.cream-70,
+                contents: "VALKYRIES"
+              }
+
+              @with-variant(crests.valkyriesMark)
+              secondCrest {}
+            }
+
+            outcome {
+              contents: "Warriors won by 5 runs"
+            }
+
+            firstLine {
+              firstScore {
+                fill[0].color: c.colors.cream,
+                contents: "84/5"
+              }
+
+              firstName {
+                fill[0].color: c.colors.cream,
+                contents: "WARRIORS"
+              }
+
+              @with-variant(crests.warriorsMark)
+              firstCrest {}
+            }
+          }
+        }
+      }
+    }
+
+    tableCard = frame {
+      width: 434px,
+      layout: {stack: {direction: .column}},
+      fill: c.colors.panel,
+      border: c.colors.line,
+      corner-radius: 16px,
+      overflow: .clip,
+      padding: 1px,
+      children: [
+        tableTitle,
+        tableHead,
+        rowGiants,
+        rowWarriors,
+        rowSharks,
+        rowRoyals,
+        rowValkyries,
+        rowTitans,
+        tableNote
+      ],
+
+      tableTitle = frame {
+        width: 100%,
+        layout: {stack: {}},
+        padding: 16px,
+        children: tableTitleText,
+
+        tableTitleText = text : t.name24 {
+          contents: "LEAGUE TABLE"
+        }
+      }
+
+      tableHead = frame {
+        width: 100%,
+        height: 45px,
+        layout: {stack: {align-items: .center}},
+        border: {color: c.colors.line, sides: .top},
+        children: [headTeam, headPlayed, headWon, headRate, headPoints],
+
+        headTeam = frame {
+          width: 44%,
+          layout: {stack: {}},
+          padding: [0px, 0px, 0px, 16px],
+          children: headTeamText,
+
+          headTeamText = text : t.label14 {
+            contents: "TEAM",
+            letter-spacing: 10%
+          }
+        }
+
+        headPlayed = text : t.label14 {
+          width: 8.5%,
+          contents: "P",
+          letter-spacing: 10%,
+          align: .center
+        }
+
+        headWon = text : t.label14 {
+          width: 9.4%,
+          contents: "W",
+          letter-spacing: 10%,
+          align: .center
+        }
+
+        headRate = text : t.label14 {
+          width: 21.7%,
+          contents: "NRR",
+          letter-spacing: 10%,
+          align: .center
+        }
+
+        headPoints = text : t.label14 {
+          width: 16.4%,
+          contents: "PTS",
+          letter-spacing: 10%,
+          align: .center
+        }
+      }
+
+      rowGiants = frame : live.dayTableRow {
+        width: 100%
+      }
+
+      rowWarriors = frame : live.dayTableRow {
+        width: 100%,
+
+        runRate {
+          contents: "+0.500"
+        }
+
+        club {
+          clubName {
+            contents: "WARRIORS"
+          }
+
+          @with-variant(crests.warriorsMark)
+          clubCrest {}
+        }
+      }
+
+      rowSharks = frame : live.dayTableRow {
+        width: 100%,
+
+        points {
+          contents: "0"
+        }
+
+        runRate {
+          contents: "0.000"
+        }
+
+        won {
+          contents: "0"
+        }
+
+        played {
+          contents: "0"
+        }
+
+        club {
+          clubName {
+            contents: "SHARKS"
+          }
+
+          @with-variant(crests.sharksMark)
+          clubCrest {}
+        }
+      }
+
+      rowRoyals = frame : live.dayTableRow {
+        width: 100%,
+        border[0].color: c.tints.gold-50,
+
+        points {
+          contents: "0"
+        }
+
+        runRate {
+          contents: "0.000"
+        }
+
+        won {
+          contents: "0"
+        }
+
+        played {
+          contents: "0"
+        }
+
+        club {
+          clubName {
+            contents: "LA ROYALS"
+          }
+
+          @with-variant(crests.royalsMark)
+          clubCrest {}
+        }
+      }
+
+      rowValkyries = frame : live.dayTableRow {
+        width: 100%,
+
+        points {
+          contents: "0"
+        }
+
+        runRate {
+          contents: "-0.500"
+        }
+
+        won {
+          contents: "0"
+        }
+
+        club {
+          clubName {
+            contents: "VALKYRIES"
+          }
+
+          @with-variant(crests.valkyriesMark)
+          clubCrest {}
+        }
+      }
+
+      rowTitans = frame : live.dayTableRow {
+        width: 100%,
+
+        points {
+          contents: "0"
+        }
+
+        runRate {
+          contents: "-0.864"
+        }
+
+        won {
+          contents: "0"
+        }
+
+        club {
+          clubName {
+            contents: "OC TITANS"
+          }
+
+          @with-variant(crests.titansMark)
+          clubCrest {}
+        }
+      }
+
+      tableNote = frame {
+        width: 100%,
+        layout: {stack: {}},
+        border: {color: c.colors.line, sides: .top},
+        padding: [13px, 16px, 12px],
+        children: tableNoteText,
+
+        tableNoteText = text : t.body14 {
+          contents: "The top three reach the knockouts."
+        }
+      }
+    }
+  }
+
+  sponsors = frame {
+    width: 100%,
+    layout: {stack: {direction: .column}},
+    padding: [36px, 0px, 0px],
+    children: sponsorRow,
+
+    sponsorRow = frame {
+      width: 100%,
+      layout: {stack: {align-items: .center, item-gap: 32px}},
+      border: {color: c.colors.line, sides: .top},
+      padding: [25px, 0px, 0px],
+      children: [presented, partnered],
+
+      presented = frame {
+        layout: {stack: {align-items: .center, item-gap: 12px}},
+        children: [presentedLabel, presentedLogo],
+
+        presentedLabel = text : t.label14 {
+          contents: "PRESENTED BY"
+        }
+
+        presentedLogo = frame {
+          width: 201px,
+          height: 24px,
+          fill: {image: {ref: phizenixLogo, sizing: .fit}}
+        }
+      }
+
+      partnered = frame {
+        layout: {stack: {align-items: .center, item-gap: 12px}},
+        children: [partneredLabel, partneredLogo],
+
+        partneredLabel = text : t.label14 {
+          contents: "PARTNER"
+        }
+
+        partneredLogo = frame {
+          width: 40px,
+          height: 40px,
+          fill: {image: {ref: naclLogo, sizing: .fit}}
+        }
+      }
+    }
+  }
+}
+
+export matchDayMobile = frame : matchDay {
+  left: 1700px,
+  top: 0px,
+  width: 390px,
+  padding-top: 32px,
+  padding-left: 16px,
+  padding-bottom: 33px,
+  padding-right: 16px,
+  fill[1].radial-gradient.ellipse-scale: 0.166,
+
+  columns {
+    main {
+      width: 100%,
+
+      liveMatches {
+        layout.grid.columns: 1fr
+      }
+
+      actions {
+        layout.stack.item-gap: 8px,
+
+        scheduleButton {
+          label {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 11px,
+          padding-left: 14px,
+          padding-bottom: 11px,
+          padding-right: 14px
+        }
+
+        directionsButton {
+          label {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 11px,
+          padding-left: 15px,
+          padding-bottom: 11px,
+          padding-right: 15px
+        }
+
+        scorerButton {
+          label {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 11px,
+          padding-left: 15px,
+          padding-bottom: 11px,
+          padding-right: 15px
+        }
+      }
+    }
+
+    tableCard {
+      width: 100%
+    }
+
+    layout.stack.direction: .column,
+    padding-top: 20px,
+    padding-left: 0px,
+    padding-bottom: 0px,
+    padding-right: 0px
+  }
+
+  sponsors {
+    sponsorRow {
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 16px,
+      layout.stack.align-items: .start
+    }
+  }
+
+  title {
+    font-size: 48
+  }
+}
+
+// The shorter version, above the usual hero on the Kings home.
+@variants(matchDayCompactMobile)
+export matchDayCompact = frame : matchDay {
+  left: 0px,
+  top: 1300px,
+  fill[1].radial-gradient.ellipse-scale: 1.18,
+
+  columns {
+    main {
+      width: 100%,
+
+      actions {
+        scorerButton {
+          display: .none
+        }
+
+        scheduleButton {
+          label {
+            contents: "FOLLOW CALCUP"
+          }
+        }
+      }
+
+      latest {
+        display: .none
+      }
+    }
+
+    tableCard {
+      display: .none
+    }
+  }
+
+  sponsors {
+    display: .none
+  }
+
+  title {
+    contents: "CALCUP IS ON NOW"
+  }
+}
+
+export matchDayCompactMobile = frame : matchDayCompact {
+  left: 1700px,
+  top: 2000px,
+  width: 390px,
+  padding-top: 32px,
+  padding-left: 16px,
+  padding-bottom: 33px,
+  padding-right: 16px,
+  fill[1].radial-gradient.ellipse-scale: 0.259,
+
+  columns {
+    layout.stack.direction: .column,
+
+    main {
+      liveMatches {
+        layout.grid.columns: 1fr
+      }
+
+      actions {
+        layout.stack.item-gap: 8px,
+
+        scheduleButton {
+          label {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 11px,
+          padding-left: 14px,
+          padding-bottom: 11px,
+          padding-right: 14px
+        }
+
+        directionsButton {
+          label {
+            font-size: 14,
+            line-height: 1.4286
+          }
+
+          padding-top: 11px,
+          padding-left: 15px,
+          padding-bottom: 11px,
+          padding-right: 15px
+        }
+      }
+    }
+
+    padding-top: 20px,
+    padding-left: 0px,
+    padding-bottom: 0px,
+    padding-right: 0px
+  }
+
+  title {
+    font-size: 48
+  }
+}

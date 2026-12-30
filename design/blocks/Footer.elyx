@@ -1,7 +1,7 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/Soundtrack.elyx" as player
 import "src/assets/kings/logo.png" as kingsLogo
+import "design/components/Soundtrack.elyx" as player
 import "design/images/instagram.svg" as instagramIcon
 import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
 import "src/assets/brand/phizenix.png" as phizenixLogo
@@ -37,7 +37,7 @@ export siteFooter = frame {
 
     tagline = text : t.body16 {
       width: 320px,
-      contents: "A small group became a cricket community. Cricket in San Jose & Fremont, CA.",
+      contents: "Dawoodi Bohra cricket in San Jose and Fremont since 2025.",
       fill[0].color: c.colors.muted
     }
   }

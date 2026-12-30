@@ -4,9 +4,9 @@ import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
-import "design/components/Stat.elyx" as stats
 import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
+import "design/components/Stat.elyx" as stats
 import "design/components/FaqRow.elyx" as FaqRow
 
 // Venue and questions, /calcup/info/.
@@ -51,8 +51,8 @@ export calcupInfo = frame {
     children: [place, facts],
 
     place = frame {
-      width: 731px,
-      height: 442px,
+      width: 544px,
+      height: .auto,
       layout: {stack: {direction: .column, item-gap: 14px}},
       fill: c.colors.panel,
       border: c.colors.line,
@@ -78,7 +78,7 @@ export calcupInfo = frame {
       }
 
       body = text : t.body16 {
-        width: 576px,
+        width: 100%,
         contents: "All 17 matches are played on the school’s field, across two grounds: Anthony 1 and Anthony 2. The semi-final and the final are on Anthony 1."
       }
 
@@ -102,13 +102,27 @@ export calcupInfo = frame {
     }
 
     facts = frame {
-      width: 357px,
-      layout: {stack: {direction: .column, item-gap: 16px}},
+      width: 544px,
+      layout: {
+        grid: {
+          columns: [1fr, 1fr],
+          column-gap: 16px,
+          row-gap: 16px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
+      },
       children: [dates, firstBall, grounds, final],
 
-      dates = frame : stats.factCard {}
+      dates = frame : stats.factCard {
+        width: .auto,
+        height: 129px
+      }
 
       firstBall = frame : stats.factCard {
+        width: .auto,
+        height: 129px,
+
         figure {
           contents: "8:00 AM"
         }
@@ -119,6 +133,9 @@ export calcupInfo = frame {
       }
 
       grounds = frame : stats.factCard {
+        width: .auto,
+        height: 129px,
+
         figure {
           contents: "2"
         }
@@ -129,6 +146,9 @@ export calcupInfo = frame {
       }
 
       final = frame : stats.factCard {
+        width: .auto,
+        height: 129px,
+
         figure {
           contents: "SUN 4:30 PM"
         }
@@ -260,28 +280,30 @@ export calcupInfoMobile = frame : calcupInfo {
       width: 100%,
 
       final {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
 
       grounds {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
 
       firstBall {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
 
       dates {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
+
+      layout.grid.columns: 1fr
     }
 
     place {
       width: 100%,
-
-      body {
-        width: 100%
-      }
 
       heading {
         width: 100%,
@@ -290,8 +312,6 @@ export calcupInfoMobile = frame : calcupInfo {
           width: 100%
         }
       }
-
-      height: .auto,
 
       actions {
         layout.stack.direction: .column,
@@ -357,36 +377,42 @@ export calcupInfoTablet = frame : calcupInfo {
     width: 772px,
 
     facts {
-      width: 236px,
+      width: 100%,
 
       final {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
 
       grounds {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
 
       firstBall {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
 
       dates {
-        width: 100%
+        width: 100%,
+        height: .auto
       }
     }
 
     place {
-      width: 489px,
+      width: 100%,
 
       body {
-        width: 100%
+        width: 576px
       }
 
       heading {
         width: 100%
       }
     }
+
+    layout.stack.direction: .column
   }
 
   @with-variant(pageHeaders.pageHeaderTablet)

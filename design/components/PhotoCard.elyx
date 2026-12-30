@@ -3,6 +3,7 @@ import "design/components/Type.elyx" as t
 import "src/assets/kings/chicago-2025.webp" as samplePhoto
 
 // A gallery photo. On the site it opens larger when clicked.
+@variants(photoCardMobile)
 export photoCard = frame {
   left: 0px,
   top: 0px,
@@ -36,5 +37,37 @@ export photoCard = frame {
       contents: "Bay Area Kings championship group with trophies.",
       line-height: 1.6
     }
+  }
+}
+
+// On phones, two photos per row, all the same shape. The place and date are the small line and the caption leads.
+export photoCardMobile = frame : photoCard {
+  left: 420px,
+  top: 0px,
+  width: 173px,
+
+  copy {
+    caption {
+      fill[0].color: rgb(96.4706%, 94.1176%, 89.0196%, 85%),
+      line-height: 1.375
+    }
+
+    layout.stack.item-gap: 4px,
+    padding-top: 8px,
+    padding-left: 10px,
+    padding-bottom: 8px,
+    padding-right: 10px,
+
+    title {
+      fill[0].color: c.colors.gold,
+      width: 100%,
+      font-size: 14,
+      line-height: 1.25,
+      letter-spacing: 2.5%
+    }
+  }
+
+  photo {
+    height: 128.3px
   }
 }

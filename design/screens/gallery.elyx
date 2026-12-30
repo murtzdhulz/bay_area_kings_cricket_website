@@ -306,82 +306,13 @@ export galleryMobile = frame : gallery {
   left: 1760px,
   top: 0px,
   width: 390px,
+  overrides: [insert(photoGrid, after = gallery.pageHeader)],
 
   @with-variant(footers.siteFooterMobile)
   footer {}
 
   photoColumns {
-    width: 358px,
-
-    third {
-      width: 100%,
-
-      practice {
-        photo {
-          height: 267px
-        }
-      }
-
-      together {
-        photo {
-          height: 165px
-        }
-      }
-
-      chicagoBowler {
-        photo {
-          height: 475px
-        }
-      }
-
-      knights {
-        photo {
-          height: 165px
-        }
-      }
-    }
-
-    second {
-      width: 100%,
-
-      lift {
-        photo {
-          height: 233px
-        }
-      }
-
-      houston2026 {
-        photo {
-          height: 237px
-        }
-      }
-    }
-
-    first {
-      width: 100%,
-
-      ground {
-        photo {
-          height: 267px
-        }
-      }
-
-      mvp {
-        photo {
-          height: 473px
-        }
-      }
-
-      chicago2025 {
-        photo {
-          height: 268px
-        }
-      }
-    }
-
-    layout.stack.direction: .column,
-    layout.stack.justify-content: .start,
-    layout.stack.item-gap: 16px
+    display: .none
   }
 
   @with-variant(pageHeaders.pageHeaderMobile)
@@ -389,6 +320,231 @@ export galleryMobile = frame : gallery {
 
   @with-variant(headers.kingsHeaderMobile)
   header {}
+
+  photoGrid = frame {
+    width: 358px,
+    layout: {
+      grid: {
+        columns: [1fr, 1fr],
+        column-gap: 12px,
+        row-gap: 12px,
+        justify-items: .stretch,
+        align-items: .stretch
+      }
+    },
+    padding: [48px, 0px, 96px],
+    children: [m01, m02, m03, m04, m05, m06, m07, m08, m09, m10, m11, m12, m13],
+
+    m01 = frame : photos.photoCardMobile {
+      width: .auto
+    }
+
+    m02 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: mvpPhoto,
+        fill[0].image.sizing: {scale: 0.2138, offset: [0px, 19.8px]}
+      }
+
+      copy {
+        caption {
+          contents: "Muffadal Daginawala with the trophies."
+        }
+      }
+    }
+
+    m03 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: groundPhoto
+      }
+
+      copy {
+        caption {
+          contents: "The team at the ground."
+        }
+      }
+    }
+
+    m04 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: nightPhoto
+      }
+
+      copy {
+        caption {
+          contents: "Celebrating under the lights."
+        }
+      }
+    }
+
+    m05 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: houstonPhoto
+      }
+
+      copy {
+        title {
+          contents: "HOUSTON · APRIL 2026"
+        }
+
+        caption {
+          contents: "The Houston championship group, which competed under the Taheri Royals name."
+        }
+      }
+    }
+
+    m06 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: liftPhoto
+      }
+
+      copy {
+        title {
+          contents: "HOUSTON · APRIL 2026"
+        }
+
+        caption {
+          contents: "Murtaza Chunia, lifted after winning the final."
+        }
+      }
+    }
+
+    m07 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: cheerPhoto
+      }
+
+      copy {
+        title {
+          contents: "HOUSTON · APRIL 2026"
+        }
+
+        caption {
+          contents: "The celebrations begin."
+        }
+      }
+    }
+
+    m08 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: houstonBowlerPhoto
+      }
+
+      copy {
+        title {
+          contents: "HOUSTON · APRIL 2026"
+        }
+
+        caption {
+          contents: "Muffadal Daginawala receives the Best Bowler award."
+        }
+      }
+    }
+
+    m09 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: chicago2026Photo
+      }
+
+      copy {
+        title {
+          contents: "CHICAGO · SEPTEMBER 2026"
+        }
+
+        caption {
+          contents: "Players from Bay Area Kings and Bay Area Knights together in Chicago."
+        }
+      }
+    }
+
+    m10 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: knightsPhoto
+      }
+
+      copy {
+        title {
+          contents: "CHICAGO · SEPTEMBER 2026"
+        }
+
+        caption {
+          contents: "Kings and Knights in one huddle."
+        }
+      }
+    }
+
+    m11 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: chicagoBowlerPhoto,
+        fill[0].image.sizing: {scale: 0.2138, offset: [0px, 20px]}
+      }
+
+      copy {
+        title {
+          contents: "CHICAGO · SEPTEMBER 2026"
+        }
+
+        caption {
+          contents: "Abdul Kader Kapadia receives the Best Bowler trophy."
+        }
+      }
+    }
+
+    m12 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: huddlePhoto
+      }
+
+      copy {
+        title {
+          contents: "TOGETHER AT PRACTICE"
+        }
+
+        caption {
+          contents: "The team joins hands before cricket."
+        }
+      }
+    }
+
+    m13 = frame : photos.photoCardMobile {
+      width: .auto,
+
+      photo {
+        fill[0].image.ref: practicePhoto
+      }
+
+      copy {
+        title {
+          contents: "PRACTICE · AUGUST 2025"
+        }
+
+        caption {
+          contents: "Getting ready for Chicago."
+        }
+      }
+    }
+  }
 }
 
 @context(media="tablet")

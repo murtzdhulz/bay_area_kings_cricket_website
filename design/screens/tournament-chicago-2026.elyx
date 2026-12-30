@@ -3,16 +3,12 @@ import "design/components/Type.elyx" as t
 import "design/blocks/Header.elyx" as headers
 import "src/assets/kings/logo.png" as kingsLogo
 import "design/blocks/Footer.elyx" as footers
-import "design/components/PagerCard.elyx" as pagers
-import "design/components/Stat.elyx" as stats
 import "src/assets/kings/chicago-2026.webp" as chicagoPhoto
+import "design/components/Stat.elyx" as stats
+import "design/components/PagerCard.elyx" as pagers
 import "design/blocks/StoryBody.elyx" as recaps
 import "src/assets/players/muffadal-daginawala.webp" as daginawala
 import "src/assets/players/abdul-kader-kapadia.webp" as kapadia
-import "design/blocks/TournamentStory.elyx" as template
-import "src/assets/players/murtaza-chunia.webp" as chunia
-import "src/assets/kings/chicago-2026-huddle.webp" as huddleShot
-import "src/assets/kings/chicago-2026-best-bowler.webp" as bowlerShot
 import "src/assets/opponents/chicago-panthers.webp" as panthersLogo
 import "design/components/TeamLogo.elyx" as teamLogos
 import "src/assets/opponents/burhani-lions.webp" as lionsLogo
@@ -21,6 +17,10 @@ import "src/assets/opponents/chicago-warriors.webp" as warriorsLogo
 import "src/assets/opponents/chicago-tigers.webp" as tigersLogo
 import "src/assets/opponents/shujaee-texans.webp" as texansLogo
 import "src/assets/opponents/houston-smashers.webp" as smashersLogo
+import "design/blocks/TournamentStory.elyx" as template
+import "src/assets/players/murtaza-chunia.webp" as chunia
+import "src/assets/kings/chicago-2026-huddle.webp" as huddleShot
+import "src/assets/kings/chicago-2026-best-bowler.webp" as bowlerShot
 import "src/assets/opponents/bay-area-knights.webp" as knightsLogo
 
 // Chicago 2026 story, /tournaments/chicago-2026/.
@@ -290,7 +290,7 @@ export chicago2026 = frame : template.tournamentStory {
           width: 532px,
 
           squadTwo {
-            contents: "Played: Aziz Khilawala, Haider Raja, Hatim Mallu, Huzaifa Galely, Idrees Mukadam, Mansur Motorwala, Mohammed Khambaty, Murtaza Chunia, Murtaza Partapurwala, Mustafa Motiwala, Mustansir Lokhandwala, Raj Makda, Saifuddin Chunia."
+            contents: "Played: Aziz Khilawala, Haider Raja, Hatim Mallu, Huzaifa Galely, Idrees Husain Mukadam, Mansur Motorwala, Mohammed Khambaty, Murtaza Chunia, Murtaza Partapurwala, Mustafa Motiwala, Mustansir Lokhandwala, Raj Makda, Saifuddin Chunia."
           }
 
           tableTwoTitle {

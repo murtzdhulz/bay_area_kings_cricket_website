@@ -2,9 +2,9 @@ import "design/tokens/colors.elyx" as c
 import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
 import "design/components/PagerCard.elyx" as pagers
 import "design/components/Crest.elyx" as crests
-import "design/components/SectionHeading.elyx" as headings
 import "design/components/PlayerCard.elyx" as players
 import "design/components/TeamSide.elyx" as sides
 import "design/blocks/TeamHero.elyx" as heroes
@@ -17,9 +17,9 @@ import "src/assets/players/hatim-mallu.webp" as photo03
 import "src/assets/players/mohammed-khambaty.webp" as photo06
 import "src/assets/players/murtaza-partapurwala.webp" as photo08
 import "src/assets/players/mustafa-motiwala.webp" as photo10
+import "src/assets/players/murtaza-dhuliawala.webp" as photo07
 import "src/assets/players/husain-husna.webp" as photo04
 import "src/assets/players/idris-kothari.webp" as photo05
-import "src/assets/players/murtaza-dhuliawala.webp" as photo07
 import "src/assets/players/muslim-saherwala.webp" as photo09
 import "src/assets/players/raj-fakhri.webp" as photo11
 import "src/assets/players/amir-fakhri.webp" as photo12
@@ -74,13 +74,6 @@ export teamWarriors = frame {
 
       p01 = frame : players.warriorsPlayer {
         width: .auto,
-        border[0].color: c.tints.gold-60,
-        fill[1].linear-gradient.from: [32.04%, -32.04%],
-        fill[1].linear-gradient.stops[0].color: c.tints.gold-10,
-        fill[1].linear-gradient.stops[0].position: 0%,
-        fill[1].linear-gradient.stops[1].color: c.colors.panel,
-        fill[1].linear-gradient.stops[1].position: 100%,
-        fill[1].linear-gradient.to: [67.96%, 132.04%],
 
         photo {
           fill[0].image.ref: photo01
@@ -415,7 +408,7 @@ export teamWarriors = frame {
 
   firstHead = frame : days.dayOne {}
 
-  slotA = frame : slots.slot {
+  slotA = frame : slots.teamSlot {
     rail {
       matches {
         second {
@@ -444,7 +437,7 @@ export teamWarriors = frame {
     }
   }
 
-  slotB = frame : slots.slot {
+  slotB = frame : slots.teamSlot {
     rail {
       matches {
         layout.grid.columns: 1fr,
@@ -489,7 +482,7 @@ export teamWarriors = frame {
     }
   }
 
-  slotC = frame : slots.slot {
+  slotC = frame : slots.teamSlot {
     padding-bottom: 0px,
 
     rail {
@@ -544,7 +537,7 @@ export teamWarriors = frame {
 
   secondHead = frame : days.dayTwo {}
 
-  slotD = frame : slots.slot {
+  slotD = frame : slots.teamSlot {
     rail {
       matches {
         second {
@@ -589,7 +582,7 @@ export teamWarriors = frame {
     }
   }
 
-  slotE = frame : slots.slot {
+  slotE = frame : slots.teamSlot {
     padding-bottom: 0px,
 
     rail {
@@ -709,21 +702,6 @@ export teamWarriorsMobile = frame : teamWarriors {
     matchesHeading {}
   }
 
-  squad {
-    grid {
-      p01 {
-        fill[1].linear-gradient.from: [39.49%, -39.49%],
-        fill[1].linear-gradient.to: [60.51%, 139.49%]
-      }
-
-      layout.grid.columns: 1fr,
-      layout.grid.column-gap: 0,
-      layout.grid.align-items: .start
-    }
-
-    width: 358px
-  }
-
   hero {
     fill[0].linear-gradient.from: [-13.17%, 24.42%],
 
@@ -762,6 +740,16 @@ export teamWarriorsMobile = frame : teamWarriors {
     padding-bottom: 49px,
     padding-right: 16px,
     layout.stack.align-items: .start
+  }
+
+  squad {
+    width: 358px,
+
+    grid {
+      layout.grid.columns: 1fr,
+      layout.grid.column-gap: 0,
+      layout.grid.align-items: .start
+    }
   }
 
   @with-variant(headers.calcupHeaderMobile)

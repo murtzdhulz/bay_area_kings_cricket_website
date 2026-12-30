@@ -13,7 +13,7 @@ export calcupBanner = frame {
   left: 0px,
   top: 0px,
   width: 1104px,
-  layout: {stack: {align-items: .center, item-gap: 40px}},
+  layout: {stack: {align-items: .center, item-gap: 32px}},
   fill: [
     {
       linear-gradient: {
@@ -33,7 +33,7 @@ export calcupBanner = frame {
   border: c.tints.gold-40,
   corner-radius: 16px,
   overflow: .clip,
-  padding: 49px,
+  padding: 41px,
   children: [logo, copy, aside],
 
   logo = asset {
@@ -165,6 +165,7 @@ export calcupBannerMobile = frame : calcupBanner {
   padding-right: 33px,
   fill[1].radial-gradient.ellipse-scale: 0.4,
   layout.stack.direction: .column,
+  layout.stack.item-gap: 40px,
 
   logo {
     width: 176px,
@@ -179,6 +180,10 @@ export calcupBannerMobile = frame : calcupBanner {
   }
 
   copy {
+    dates {
+      contents: "MARCH 20–21, 2027 ·\nHAYWARD, CA"
+    }
+
     titles {
       title {
         font-size: 48
@@ -192,8 +197,13 @@ export calcupBannerTablet = frame : calcupBanner {
   left: 1850px,
   top: 0px,
   width: 772px,
+  padding-top: 49px,
+  padding-left: 49px,
+  padding-bottom: 49px,
+  padding-right: 49px,
   fill[1].radial-gradient.ellipse-scale: 0.8,
   layout.stack.direction: .column,
+  layout.stack.item-gap: 40px,
 
   copy {
     body {

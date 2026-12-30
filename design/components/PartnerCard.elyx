@@ -12,66 +12,61 @@ export phizenixCard = frame {
   left: 0px,
   top: 0px,
   width: 540px,
-  height: 548px,
-  layout: {stack: {}},
+  height: 511px,
+  layout: {stack: {direction: .column}},
   fill: c.colors.panel,
   border: c.colors.line,
   corner-radius: 16px,
   overflow: .clip,
-  padding: 1px,
-  children: [photo, body],
+  padding: 29px,
+  children: [top, message],
 
-  photo = frame {
-    width: 208px,
-    height: 100%,
-    fill: {image: {ref: jumanaPhoto}}
+  top = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 24px}},
+    children: [portrait, heads],
+
+    portrait = frame {
+      width: 160px,
+      height: 192px,
+      fill: {image: {ref: jumanaPhoto}},
+      corner-radius: 12px
+    }
+
+    heads = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 6px}},
+      children: [role, person, position],
+
+      role = text : t.eyebrow {
+        contents: "PRESENTING SPONSOR"
+      }
+
+      person = text : t.display30 {
+        contents: "JUMANA BEN GHADIALI"
+      }
+
+      position = text : t.label14 {
+        contents: "OWNER, PHIZENIX"
+      }
+    }
   }
 
-  body = frame {
+  message = frame {
     width: 100%,
     height: 100%,
     layout: {stack: {direction: .column, justify-content: .space-between}},
-    padding: 28px,
-    children: [copy, footer],
+    padding: [24px, 0px, 0px],
+    children: [thanks, links],
 
-    copy = frame {
+    thanks = text : t.body16 {
       width: 100%,
-      layout: {stack: {direction: .column, item-gap: 16px}},
-      children: [heads, thanks],
-
-      heads = frame {
-        width: 100%,
-        layout: {stack: {direction: .column, item-gap: 6px}},
-        children: [role, person, position],
-
-        role = text : t.eyebrow {
-          contents: "PRESENTING SPONSOR"
-        }
-
-        person = text : t.display30 {
-          contents: "JUMANA BEN GHADIALI"
-        }
-
-        position = text {
-          fill: c.colors.muted,
-          contents: "OWNER, PHIZENIX",
-          font-size: 14,
-          font-family: "Barlow Condensed SemiBold",
-          font-style: "Regular",
-          line-height: 1.4286,
-          letter-spacing: 5%
-        }
-      }
-
-      thanks = text : t.body16 {
-        width: 100%,
-        contents: "Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community."
-      }
+      contents: "Jumana Ben has backed our team since our very first tournament, sponsoring our matches, kits, and jerseys along the way. She made history as the first female sponsor and owner at the Shujaee Premier League in Houston, where we went on to become champions. Now, through Phizenix, she is proud to serve as the presenting sponsor and key funder for CalCup 2027, continuing her commitment to growing cricket in our community."
     }
 
-    footer = frame {
+    links = frame {
       width: 100%,
-      layout: {stack: {direction: .column, item-gap: 16px}},
+      layout: {stack: {justify-content: .space-between, align-items: .center}},
       border: {color: c.colors.line, sides: .top},
       padding: [21px, 0px, 0px],
       children: [logo, website],
@@ -95,8 +90,8 @@ export naclCard = frame : phizenixCard {
   left: 600px,
   top: 0px,
 
-  body {
-    footer {
+  message {
+    links {
       logo {
         fill[0].image.ref: naclLogo,
         width: 55px,
@@ -108,29 +103,29 @@ export naclCard = frame : phizenixCard {
       }
     }
 
-    copy {
-      thanks {
-        contents: "Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made."
-      }
-
-      heads {
-        position {
-          contents: "FOUNDER AND OWNER, NACL"
-        }
-
-        person {
-          contents: "REZA ALI KHAN"
-        }
-
-        role {
-          contents: "PARTNER"
-        }
-      }
+    thanks {
+      contents: "Reza generously opened the NACL Sports Center to our team, giving us access to indoor nets for consistent practice. Beyond the facility, he has helped us secure grounds for practice matches whenever we needed, which has played a pivotal role in the progress we have made."
     }
   }
 
-  photo {
-    fill[0].image.ref: rezaPhoto
+  top {
+    portrait {
+      fill[0].image.ref: rezaPhoto
+    }
+
+    heads {
+      position {
+        contents: "FOUNDER AND OWNER, NACL"
+      }
+
+      person {
+        contents: "REZA ALI KHAN"
+      }
+
+      role {
+        contents: "PARTNER"
+      }
+    }
   }
 }
 
@@ -140,22 +135,45 @@ export phizenixCardMobile = frame : phizenixCard {
   top: 620px,
   width: 358px,
   height: .auto,
-  layout.stack.direction: .column,
+  padding-top: 1px,
+  padding-left: 1px,
+  padding-bottom: 1px,
+  padding-right: 1px,
 
-  photo {
-    fill[0].image.sizing: {scale: 0.2967, offset: [0px, 32px]},
-    width: 100%,
-    height: 267px
+  top {
+    portrait {
+      fill[0].image.sizing: {scale: 0.2967, offset: [0px, 32px]},
+      width: 100%,
+      height: 267px,
+      corner-radius: 0px
+    }
+
+    layout.stack.direction: .column,
+
+    heads {
+      padding-top: 0px,
+      padding-left: 24px,
+      padding-bottom: 0px,
+      padding-right: 24px
+    }
   }
 
-  body {
+  message {
     height: .auto,
-    layout.stack.justify-content: .start,
+
+    links {
+      layout.stack.direction: .column,
+      layout.stack.item-gap: 16px,
+      layout.stack.justify-content: .start,
+      layout.stack.align-items: .start
+    }
+
     layout.stack.item-gap: 24px,
-    padding-top: 24px,
+    padding-top: 16px,
     padding-left: 24px,
     padding-bottom: 24px,
-    padding-right: 24px
+    padding-right: 24px,
+    layout.stack.justify-content: .start
   }
 }
 
@@ -165,29 +183,36 @@ export naclCardMobile = frame : naclCard {
   top: 620px,
   width: 358px,
   height: .auto,
-  layout.stack.direction: .column,
+  padding-top: 1px,
+  padding-left: 1px,
+  padding-bottom: 1px,
+  padding-right: 1px,
 
-  photo {
-    fill[0].image.sizing: {scale: 0.6268, offset: [0px, 48px]},
-    width: 100%,
-    height: 267px
-  }
-
-  body {
-    height: .auto,
-
-    footer {
-      layout.stack.justify-content: .space-between,
-      layout.stack.align-items: .center,
-      layout.stack.direction: .row,
-      layout.stack.item-gap: 0
+  top {
+    portrait {
+      fill[0].image.sizing: {scale: 0.6268, offset: [0px, 48px]},
+      width: 100%,
+      height: 267px,
+      corner-radius: 0px
     }
 
-    layout.stack.justify-content: .start,
+    layout.stack.direction: .column,
+
+    heads {
+      padding-top: 0px,
+      padding-left: 24px,
+      padding-bottom: 0px,
+      padding-right: 24px
+    }
+  }
+
+  message {
+    height: .auto,
     layout.stack.item-gap: 24px,
-    padding-top: 24px,
+    padding-top: 16px,
     padding-left: 24px,
     padding-bottom: 24px,
-    padding-right: 24px
+    padding-right: 24px,
+    layout.stack.justify-content: .start
   }
 }

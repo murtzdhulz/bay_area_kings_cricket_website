@@ -1,7 +1,10 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
+import "design/screens/kings-home.elyx" as homeScreen
 import "design/screens/support.elyx" as support
+import "design/screens/calcup-overview.elyx" as overviewScreen
 import "design/screens/calcup-schedule.elyx" as schedule
+import "design/blocks/MatchDay.elyx" as matchDays
 
 export scheduleFiltered = frame : schedule.calcupSchedule {
   left: 0px,
@@ -203,18 +206,20 @@ export supportCopied = frame : support.support {
 
   cards {
     payment {
-      note {
-        overrides: [
-          insert(copied, after = support.support.cards.payment.note.caution)
-        ]
+      zelle {
+        copyRow {
+          overrides: [
+            insert(
+              copiedNote,
+              after = support.support.cards.payment.zelle.copyButton
+            )
+          ]
+        }
       }
     }
   }
 
-  copied = text : t.body14 {
-    left: 0px,
-    top: -12px,
-    ignore-stack: .true,
+  copiedNote = text : t.body14 {
     contents: "Copied.",
     fill[0].color: c.colors.gold
   }
@@ -226,19 +231,79 @@ export supportCopiedMobile = frame : support.supportMobile {
 
   cards {
     payment {
-      note {
-        overrides: [
-          insert(copied, after = support.support.cards.payment.note.caution)
-        ]
+      zelle {
+        copyRow {
+          overrides: [
+            insert(
+              copiedNote,
+              after = support.support.cards.payment.zelle.copyButton
+            )
+          ]
+        }
       }
     }
   }
 
-  copied = text : t.body14 {
-    left: 0px,
-    top: -12px,
-    ignore-stack: .true,
+  copiedNote = text : t.body14 {
     contents: "Copied.",
     fill[0].color: c.colors.gold
   }
+}
+
+// The CalCup home over the tournament weekend. The match day panel takes the place of the hero and the opening matches.
+export calcupMatchDay = frame : overviewScreen.calcupOverview {
+  left: 5000px,
+  top: 0px,
+  overrides: [insert(panel, after = overviewScreen.calcupOverview.header)],
+
+  opening {
+    display: .none
+  }
+
+  hero {
+    display: .none
+  }
+
+  panel = frame : matchDays.matchDay {}
+}
+
+export calcupMatchDayMobile = frame : overviewScreen.calcupOverviewMobile {
+  left: 6800px,
+  top: 0px,
+  overrides: [insert(panel, after = overviewScreen.calcupOverview.header)],
+
+  opening {
+    display: .none
+  }
+
+  hero {
+    display: .none
+  }
+
+  panel = frame : matchDays.matchDayMobile {}
+}
+
+// The Kings home over the tournament weekend. The shorter panel sits above the hero, and the CalCup banner is hidden.
+export homeMatchDay = frame : homeScreen.kingsHome {
+  left: 7600px,
+  top: 0px,
+  overrides: [insert(panel, after = homeScreen.kingsHome.header)],
+
+  bannerWrap {
+    display: .none
+  }
+
+  panel = frame : matchDays.matchDayCompact {}
+}
+
+export homeMatchDayMobile = frame : homeScreen.kingsHomeMobile {
+  left: 9400px,
+  top: 0px,
+  overrides: [insert(panel, after = homeScreen.kingsHome.header)],
+
+  bannerWrap {
+    display: .none
+  }
+
+  panel = frame : matchDays.matchDayCompactMobile {}
 }

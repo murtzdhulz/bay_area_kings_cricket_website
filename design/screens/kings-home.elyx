@@ -5,13 +5,15 @@ import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
 import "src/assets/kings/logo.png" as kingsLogo
 import "design/blocks/Footer.elyx" as footers
-import "design/components/Stat.elyx" as stats
 import "design/components/SectionHeading.elyx" as headings
 import "src/assets/kings/huddle.webp" as huddlePhoto
+import "design/components/Stat.elyx" as stats
 import "design/blocks/CalcupBanner.elyx" as banners
 import "design/components/TournamentCard.elyx" as tournaments
 import "design/components/Chip.elyx" as chips
 import "design/screens/support.elyx" as supportScreen
+import "src/assets/kings/chicago-night.webp" as nightPhoto
+import "design/components/StoryCard.elyx" as stories
 
 @variants(kingsHomeMobile, kingsHomeTablet)
 export kingsHome = frame {
@@ -160,7 +162,7 @@ export kingsHome = frame {
       border[0].visible: .false,
 
       label {
-        contents: "TOURNAMENTS PLAYED"
+        contents: "TOURNAMENTS"
       }
 
       figure {
@@ -232,7 +234,12 @@ export kingsHome = frame {
     grid = frame {
       width: 100%,
       layout: {
-        grid: {columns: [1fr, 1fr], column-gap: 24px, justify-items: .stretch}
+        grid: {
+          columns: [1.35fr, 1fr],
+          column-gap: 24px,
+          justify-items: .stretch,
+          align-items: .stretch
+        }
       },
       children: [first, second, third, previousResults],
 
@@ -249,7 +256,7 @@ export kingsHome = frame {
         }
 
         photo {
-          height: 336px
+          height: 386.5px
         }
       }
 
@@ -530,59 +537,30 @@ export kingsHome = frame {
 
   previousResults = frame {
     width: 100%,
-    layout: {stack: {direction: .column}},
-    border: {color: c.colors.line, sides: .top},
-    children: [houston, chicago],
+    layout: {stack: {direction: .column, item-gap: 24px}},
+    children: [houstonCard, chicagoCard]
+  }
 
-    houston = frame {
-      width: 100%,
-      layout: {stack: {justify-content: .space-between, align-items: .center}},
-      border: {color: c.colors.line, sides: .bottom},
-      padding: [16px, 0px, 17px],
-      children: [houstonCopy, houstonArrow],
+  houstonCard = frame : stories.storyCard {
+    width: 100%
+  }
 
-      houstonCopy = frame {
-        layout: {stack: {direction: .column, item-gap: 4px}},
-        children: [houstonTitle, houstonResult],
+  chicagoCard = frame : stories.storyCard {
+    width: 100%,
 
-        houstonTitle = text : t.name24 {
-          contents: "HOUSTON 2026"
-        }
-
-        houstonResult = text : t.body14 {
-          contents: "Champions · as Taheri Royals"
-        }
-      }
-
-      houstonArrow = text : t.textLink {
-        contents: "READ STORY →",
-        letter-spacing: 10%
-      }
+    photo {
+      fill[0].image.ref: nightPhoto
     }
 
-    chicago = frame {
-      width: 100%,
-      layout: {stack: {justify-content: .space-between, align-items: .center}},
-      border: {color: c.colors.line, sides: .bottom},
-      padding: [16px, 0px, 17px],
-      children: [chicagoCopy, chicagoArrow],
-
-      chicagoCopy = frame {
-        layout: {stack: {direction: .column, item-gap: 4px}},
-        children: [chicagoTitle, chicagoResult],
-
-        chicagoTitle = text : t.name24 {
+    copy {
+      words {
+        title {
           contents: "CHICAGO 2025"
         }
 
-        chicagoResult = text : t.body14 {
+        result {
           contents: "Champions"
         }
-      }
-
-      chicagoArrow = text : t.textLink {
-        contents: "READ STORY →",
-        letter-spacing: 10%
       }
     }
   }
@@ -718,6 +696,21 @@ export kingsHomeMobile = frame : kingsHome {
     width: 358px,
 
     grid {
+      layout.grid.columns: 1fr,
+
+      previousResults {
+        layout.stack.item-gap: 16px,
+
+        @with-variant(stories.storyCardMobile)
+        chicagoCard {}
+
+        @with-variant(stories.storyCardMobile)
+        houstonCard {}
+      }
+
+      layout.grid.row-gap: 24px,
+      layout.grid.column-gap: 0,
+
       third {
         photo {
           height: 223px
@@ -735,10 +728,6 @@ export kingsHomeMobile = frame : kingsHome {
           height: 223px
         }
       }
-
-      layout.grid.columns: 1fr,
-      layout.grid.row-gap: 24px,
-      layout.grid.column-gap: 0
     }
 
     layout.stack.item-gap: 24px,
@@ -755,7 +744,6 @@ export kingsHomeMobile = frame : kingsHome {
   facts {
     width: 390px,
     layout.stack.justify-content: .start,
-    layout.stack.wrap: .true,
     padding-left: 16px,
     padding-right: 16px,
 
@@ -765,17 +753,17 @@ export kingsHomeMobile = frame : kingsHome {
     @with-variant(stats.statMobile)
     played {
       border[0].color: .black,
-      width: 357px
+      width: 119.3px
     }
 
     @with-variant(stats.statMobile)
     championships {
-      width: 178px
+      width: 119.3px
     }
 
     @with-variant(stats.statMobile)
     players {
-      width: 178px
+      width: 119.3px
     }
   }
 
@@ -870,11 +858,31 @@ export kingsHomeTablet = frame : kingsHome {
   record {
     width: 772px,
 
-    heading {
-      width: 100%
-    }
-
     grid {
+      previousResults {
+        houstonCard {
+          copy {
+            words {
+              width: 154px,
+
+              result {
+                width: 100%
+              }
+            }
+          }
+
+          photo {
+            height: 179px
+          }
+        }
+
+        chicagoCard {
+          photo {
+            height: 179px
+          }
+        }
+      }
+
       third {
         photo {
           height: 151px
@@ -889,9 +897,13 @@ export kingsHomeTablet = frame : kingsHome {
 
       first {
         photo {
-          height: 233px
+          height: 267px
         }
       }
+    }
+
+    heading {
+      width: 100%
     }
   }
 

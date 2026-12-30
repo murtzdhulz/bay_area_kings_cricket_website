@@ -5,6 +5,7 @@ import "design/components/Button.elyx" as buttons
 import "design/blocks/Footer.elyx" as footers
 import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
+import "src/assets/partners/jumana-ghadiali.jpg" as jumanaPhoto
 import "design/components/TierRow.elyx" as TierRow
 
 @variants(supportMobile, supportTablet)
@@ -196,7 +197,7 @@ export support = frame {
     children: [payment, contact],
 
     payment = frame {
-      layout: {stack: {direction: .column, item-gap: 20px}},
+      layout: {stack: {direction: .column, item-gap: 16px}},
       fill: [
         {
           linear-gradient: {
@@ -232,7 +233,8 @@ export support = frame {
 
       zelle = frame {
         layout: {stack: {direction: .column, item-gap: 12px}},
-        children: [account, copyButton],
+        padding: [4px, 0px, 0px],
+        children: [account, copyRow],
 
         account = text : t.body18 {
           contents: "bayareakings53@gmail.com",
@@ -242,9 +244,7 @@ export support = frame {
         }
 
         copyButton = frame : buttons.ghostSmall {
-          padding-top: 7px,
           padding-left: 25px,
-          padding-bottom: 7px,
           padding-right: 25px,
 
           label {
@@ -256,7 +256,7 @@ export support = frame {
       note = frame {
         width: 100%,
         layout: {stack: {}},
-        padding: [16px, 0px, 0px],
+        padding: 0px,
         children: caution,
 
         caution = text : t.body14 {
@@ -283,9 +283,11 @@ export support = frame {
       details = frame {
         width: 100%,
         layout: {stack: {direction: .column, item-gap: 8px}},
-        children: [heading, credit, sponsorNote],
+        children: [contactPerson, heading, credit, sponsorNote],
 
         heading = frame : headings.sectionHeadingSmall {
+          display: .none,
+
           eyebrow {
             display: .none,
             contents: "CONTACT"
@@ -315,8 +317,33 @@ export support = frame {
 
   sponsorNote = text : t.body16 {
     width: 100%,
-    contents: "Interested in sponsoring CalCup 2027? Call Jumana to discuss.",
+    contents: "Interested in sponsoring CalCup 2027? Call Jumana Ben to discuss.",
     fill[0].color: c.tints.cream-80
+  }
+
+  contactPerson = frame {
+    width: 100%,
+    layout: {stack: {align-items: .center, item-gap: 16px}},
+    padding: [0px, 0px, 8px],
+    children: [portrait, contactName],
+
+    portrait = frame {
+      width: 72px,
+      height: 72px,
+      fill: {image: {ref: jumanaPhoto}},
+      border: c.tints.gold-40,
+      corner-radius: 999px
+    }
+
+    contactName = text : t.display30 {
+      width: 100%,
+      contents: "JUMANA BEN GHADIALI"
+    }
+  }
+
+  copyRow = frame {
+    layout: {stack: {align-items: .center, item-gap: 12px}},
+    children: cards.payment.zelle.copyButton
   }
 }
 

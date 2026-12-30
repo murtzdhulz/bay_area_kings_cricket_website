@@ -9,8 +9,8 @@ import "design/images/instagram.svg" as instagramIcon
 import "src/assets/brand/saifee-burhani-calcup-on-dark.svg" as calcupLogo
 import "src/assets/brand/phizenix.png" as phizenixLogo
 import "src/assets/brand/nacl-sports-center.png" as naclLogo
-import "design/components/Stat.elyx" as stats
 import "design/components/SectionHeading.elyx" as headings
+import "design/components/Stat.elyx" as stats
 import "design/components/Countdown.elyx" as timer
 import "design/components/TeamSide.elyx" as sides
 import "design/components/ScheduleSlot.elyx" as slots
@@ -828,7 +828,6 @@ export calcupOverviewMobile = frame : calcupOverview {
   facts {
     width: 390px,
     layout.stack.justify-content: .start,
-    layout.stack.wrap: .true,
     padding-left: 16px,
     padding-right: 16px,
 
@@ -838,26 +837,35 @@ export calcupOverviewMobile = frame : calcupOverview {
     @with-variant(stats.statMobile)
     days {
       border[0].color: .black,
-      width: 357px
+      width: 119.3px
     }
 
     @with-variant(stats.statMobile)
     teamCount {
-      width: 178px
+      width: 119.3px
     }
 
     @with-variant(stats.statMobile)
     overs {
-      width: 178px
+      width: 119.3px
     }
   }
 
   hero {
-    fill[1].radial-gradient.ellipse-scale: 0.3833,
+    overrides: [insert(below, after = calcupOverview.hero.actions)],
+    fill[1].radial-gradient.ellipse-scale: 0.303,
     width: 390px,
-    padding-top: 64px,
+
+    actions {
+      listen {
+        display: .none
+      }
+    }
+
+    layout.stack.item-gap: 20px,
+    padding-top: 24px,
     padding-left: 16px,
-    padding-bottom: 65px,
+    padding-bottom: 49px,
     padding-right: 16px,
 
     @with-variant(timer.countdownMobile)
@@ -882,36 +890,41 @@ export calcupOverviewMobile = frame : calcupOverview {
           font-size: 30
         }
       }
+
+      padding-top: 13px,
+      padding-bottom: 13px
     }
 
     bayArea {
       left: -5px,
-      top: 55px,
+      top: 15px,
       width: 400px,
       font-size: 93.6
     }
 
     floodRight {
       left: 211px,
-      top: -180px,
+      top: -139px,
       width: 234px,
       height: 234px
     }
 
     floodLeft {
       left: -55px,
-      top: -180px,
+      top: -139px,
       width: 234px,
       height: 234px
     }
 
     identity {
       logo {
-        width: 256px,
-        height: 242px
+        width: 176px,
+        height: 166.7px
       }
 
       intro {
+        display: .none,
+
         tagline {
           font-size: 18,
           line-height: 1.5556
@@ -938,16 +951,75 @@ export calcupOverviewMobile = frame : calcupOverview {
         }
       }
 
+      height: 72px,
+
       divider {
         height: 64px
       }
 
-      layout.stack.item-gap: 24px
+      layout.stack.item-gap: 24px,
+      layout.stack.align-items: .start
     }
   }
 
   @with-variant(headers.calcupHeaderMobile)
   header {}
+
+  below = frame {
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 24px}},
+    padding: [12px, 0px, 0px],
+    children: [belowIntro, belowListen],
+
+    belowIntro = frame {
+      layout: {
+        stack: {direction: .column, align-items: .center, item-gap: 12px}
+      },
+      children: [belowTagline, belowHost, belowInstagram],
+
+      belowTagline = text : t.body18 {
+        contents: "The Bay is calling. Bring your game.",
+        fill[0].color: c.tints.cream-80
+      }
+
+      belowHost = text : t.eyebrow {
+        contents: "HOSTED BY BAY AREA KINGS"
+      }
+
+      belowInstagram = frame {
+        layout: {stack: {align-items: .center, item-gap: 8px}},
+        children: [belowGlyph, belowHandle],
+
+        belowGlyph = asset {
+          width: 16px,
+          height: 16px,
+          fill: c.tints.cream-70,
+          contents: instagramIcon
+        }
+
+        belowHandle = text : t.body14 {
+          contents: "Follow @bayareacalcup",
+          fill[0].color: c.tints.cream-70
+        }
+      }
+    }
+
+    belowListen = frame {
+      opacity: 0.8,
+      layout: {stack: {align-items: .center, item-gap: 8px}},
+      children: [belowPlay, belowSoundtrack],
+
+      belowPlay = asset {
+        width: 16px,
+        height: 16px,
+        fill: c.colors.gold,
+        contents: playIcon
+      }
+
+      belowSoundtrack = text : t.eyebrow {
+        contents: "HEAR THE CALCUP SOUNDTRACK"
+      }
+    }
+  }
 }
 
 @context(media="tablet")
@@ -985,12 +1057,12 @@ export calcupOverviewTablet = frame : calcupOverview {
 
       nacl {
         width: 772px,
-        height: 352px
+        height: 447px
       }
 
       phizenix {
         width: 772px,
-        height: 392px
+        height: 463px
       }
 
       layout.stack.direction: .column

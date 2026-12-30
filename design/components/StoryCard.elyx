@@ -1,0 +1,79 @@
+import "design/tokens/colors.elyx" as c
+import "design/components/Type.elyx" as t
+import "src/assets/kings/houston-2026-lift.webp" as samplePhoto
+
+// A smaller tournament card on the Kings home, beside the newest one.
+@variants(storyCardMobile)
+export storyCard = frame {
+  meta: {code: "src/pages/index.astro"},
+  left: 0px,
+  top: 0px,
+  width: 460px,
+  layout: {stack: {direction: .column}},
+  fill: c.colors.panel,
+  border: c.colors.line,
+  corner-radius: 16px,
+  overflow: .clip,
+  padding: 1px,
+  children: [photo, copy],
+
+  photo = frame {
+    width: 100%,
+    height: 236.5px,
+    fill: {image: {ref: samplePhoto}}
+  }
+
+  copy = frame {
+    width: 100%,
+    layout: {
+      stack: {
+        justify-content: .space-between,
+        align-items: .center,
+        item-gap: 16px
+      }
+    },
+    padding: [16px, 20px],
+    children: [words, link],
+
+    words = frame {
+      layout: {stack: {direction: .column}},
+      children: [title, result],
+
+      title = text : t.name24 {
+        contents: "HOUSTON 2026"
+      }
+
+      result = text : t.body14 {
+        contents: "Champions · as Taheri Royals"
+      }
+    }
+
+    link = text : t.textLink {
+      contents: "READ STORY →",
+      letter-spacing: 10%
+    }
+  }
+}
+
+export storyCardMobile = frame : storyCard {
+  left: 520px,
+  top: 0px,
+  width: 358px,
+  layout.stack.direction: .row,
+
+  photo {
+    width: 128px,
+    height: 116px
+  }
+
+  copy {
+    layout.stack.direction: .column,
+    layout.stack.item-gap: 8px,
+    padding-top: 16px,
+    padding-left: 16px,
+    padding-bottom: 16px,
+    padding-right: 16px,
+    layout.stack.justify-content: .start,
+    layout.stack.align-items: .start
+  }
+}

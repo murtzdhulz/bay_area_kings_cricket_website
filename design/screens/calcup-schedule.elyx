@@ -1,13 +1,14 @@
 import "design/tokens/colors.elyx" as c
 import "design/components/Type.elyx" as t
-import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/Header.elyx" as headers
 import "design/components/NavItem.elyx" as nav
 import "design/components/Button.elyx" as buttons
+import "design/images/chevron-down.svg" as chevronIcon
 import "design/blocks/Footer.elyx" as footers
+import "design/components/SectionHeading.elyx" as headings
 import "design/blocks/PageHeader.elyx" as pageHeaders
-import "design/components/TeamSide.elyx" as sides
 import "design/components/Crest.elyx" as crests
+import "design/components/TeamSide.elyx" as sides
 import "design/components/ScheduleSlot.elyx" as slots
 
 @variants(calcupScheduleMobile, calcupScheduleTablet)
@@ -792,14 +793,14 @@ export calcupSchedule = frame {
       }
 
       select = frame {
-        width: 114px,
-        height: 39px,
+        width: 160px,
+        height: 42px,
         layout: {stack: {justify-content: .space-between, align-items: .center}},
         fill: c.colors.panel,
         border: c.colors.line,
         corner-radius: 999px,
         padding: [0px, 16px],
-        children: [choice, chevron],
+        children: [choice, chevronGlyph],
 
         choice = text {
           fill: c.colors.cream,
@@ -809,11 +810,6 @@ export calcupSchedule = frame {
           font-style: "Regular",
           line-height: 1.5,
           letter-spacing: 2.5%
-        }
-
-        chevron = text : t.body14 {
-          contents: "⌄",
-          fill[0].color: c.colors.cream
         }
       }
     }
@@ -875,6 +871,13 @@ export calcupSchedule = frame {
     layout: {stack: {align-items: .center, item-gap: 20px}},
     children: [calendar.appleLink, calendar.googleLink]
   }
+
+  chevronGlyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.colors.gold,
+    contents: chevronIcon
+  }
 }
 
 // The Schedule on phones.
@@ -883,6 +886,7 @@ export calcupScheduleMobile = frame : calcupSchedule {
   left: 1760px,
   top: 0px,
   width: 390px,
+  overrides: [insert(jumpBar, after = calcupSchedule.pageHeader)],
 
   @with-variant(footers.siteFooterMobile)
   footer {}
@@ -969,6 +973,7 @@ export calcupScheduleMobile = frame : calcupSchedule {
 
   day2 {
     width: 358px,
+    padding-top: 40px,
 
     slots2 {
       padding-top: 24px,
@@ -1001,6 +1006,7 @@ export calcupScheduleMobile = frame : calcupSchedule {
 
   day1 {
     width: 358px,
+    padding-top: 40px,
 
     slots1 {
       padding-top: 24px,
@@ -1041,23 +1047,16 @@ export calcupScheduleMobile = frame : calcupSchedule {
 
   @with-variant(pageHeaders.pageHeaderMobile)
   pageHeader {
-    fill[1].radial-gradient.ellipse-scale: 0.485,
+    fill[1].radial-gradient.ellipse-scale: 0.547,
 
     toolbar {
       controls {
-        teamFilter {
-          right: 0px,
-          bottom: 2px,
-          ignore-stack: .true
-        }
+        height: .auto,
 
         jumps {
-          width: 100%,
-          layout.stack.wrap: .true,
-          layout.stack.line-gap: 12px
+          display: .none
         }
 
-        height: .auto,
         layout.stack.justify-content: .start,
         layout.stack.align-items: .start
       }
@@ -1072,6 +1071,61 @@ export calcupScheduleMobile = frame : calcupSchedule {
 
   @with-variant(headers.calcupHeaderMobile)
   header {}
+
+  // Stays under the header while the page scrolls.
+  jumpBar = frame {
+    width: 390px,
+    layout: {stack: {item-gap: 6px}},
+    fill: c.colors.ink,
+    border: {color: c.colors.line, sides: .bottom},
+    padding: [6px, 16px, 7px],
+    children: [jumpOne, jumpTwo, jumpTable],
+
+    jumpOne = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      border: c.tints.gold-50,
+      corner-radius: 999px,
+      children: jumpOneLabel,
+
+      jumpOneLabel = text : t.textLink {
+        contents: "DAY 1",
+        font-size: 18,
+        letter-spacing: 2.5%
+      }
+    }
+
+    jumpTwo = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      border: c.tints.gold-50,
+      corner-radius: 999px,
+      children: jumpTwoLabel,
+
+      jumpTwoLabel = text : t.textLink {
+        contents: "DAY 2",
+        font-size: 18,
+        letter-spacing: 2.5%
+      }
+    }
+
+    jumpTable = frame {
+      width: 100%,
+      height: 44px,
+      layout: {stack: {justify-content: .center, align-items: .center}},
+      border: c.tints.gold-50,
+      corner-radius: 999px,
+      children: jumpTableLabel,
+
+      jumpTableLabel = text : t.textLink {
+        contents: "TABLE",
+        font-size: 18,
+        letter-spacing: 2.5%
+      }
+    }
+  }
 }
 
 @context(media="tablet")
