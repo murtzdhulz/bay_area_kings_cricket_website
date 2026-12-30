@@ -23,7 +23,7 @@ const players = roster.players.map((p) => {
     name: calcup?.name ?? p.name,
     role,
     photo: calcup?.photo ?? kingsPhoto,
-    details: [role, calcup?.batting ?? p.batting, calcup?.bowling ?? p.bowling].filter(Boolean).join(' · '),
+    style: [calcup?.batting ?? p.batting, calcup?.bowling ?? p.bowling].filter(Boolean),
     // Search finds a player by either spelling.
     search: `${calcup?.name ?? ''} ${p.name}`.toLowerCase(),
   };
@@ -57,21 +57,30 @@ const initials = (n: string) =>
   </PageHeader>
 
   <section class="wrap pt-12">
-    <ul data-reveal-items class="grid gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+    {/* The photos are square and about 360px wide, so they're shown whole and small enough to stay sharp. */}
+    <ul data-reveal-items class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
       {
-        players.map((p) => (
-          <li class="card flex items-center gap-4 p-4" data-player data-name={p.search} data-role={p.role}>
-            {p.photo ? (
-              <Image src={p.photo} alt={p.name} width={112} height={112} class="size-14 shrink-0 rounded-full object-cover ring-2 ring-gold/50" />
-            ) : (
-              <span class="grid size-14 shrink-0 place-items-center rounded-full bg-gold/15 font-display text-xl font-bold text-gold ring-2 ring-gold/50">{initials(p.name)}</span>
-            )}
-            <span class="min-w-0 flex-1">
-              <span class="block font-display text-xl leading-tight font-semibold uppercase">{p.name}</span>
-              <span class="mt-1 block text-sm leading-snug text-muted">{p.details}</span>
-            </span>
-          </li>
-        ))
+        players.map((p) => {
+          // The last name goes on its own line, so every name takes two lines.
+          const words = p.name.split(' ');
+          const last = words.pop();
+          return (
+            <li class="card overflow-hidden" data-player data-name={p.search} data-role={p.role}>
+              {p.photo ? (
+                <Image src={p.photo} alt="" width={360} height={360} class="aspect-square w-full object-cover" />
+              ) : (
+                <span class="grid aspect-square w-full place-items-center bg-gold/10 font-display text-6xl font-bold text-gold" aria-hidden="true">{initials(p.name)}</span>
+              )}
+              <div class="px-3 pt-2.5 pb-3 max-[350px]:px-2.5 sm:px-4 sm:pt-3 sm:pb-4">
+                <h2 class="font-display text-xl leading-tight font-semibold uppercase">
+                  {words.join(' ')} <span class="block">{last}</span>
+                </h2>
+                <p class="mt-1.5 text-sm leading-snug text-gold">{p.role}</p>
+                {p.style.map((line) => <p class="text-sm leading-snug text-cream/75">{line}</p>)}
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
     <p id="roster-empty" class="mt-6 text-muted" hidden>No players match those filters.</p>
