@@ -111,33 +111,27 @@ html[data-matchday] .matchday-off {
 }
 
 /* ---------- Motion ----------
-   Borrowed from the Team Hero video: floodlights flicker on, Phizenix fades up,
-   then the logo builds (stumps rise, bails drop, deck and cables draw, letters land) and a gold streak sweeps past.
+   Borrowed from the Team Hero video. On the CalCup home the opening film plays (HeroStage.astro) while the logo builds:
+   stumps rise, bails drop, deck and cables draw, letters land. The floodlights flicker on over the 404 page.
    Everything below runs only for visitors who have not asked their system for reduced motion. */
 :root {
   --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --t-logo: 0.9s;
+  --t-logo: 0.6s;
 }
 
-@keyframes cc-grow-y { from { transform: scaleY(0.01); } to { transform: scaleY(1); } }
-@keyframes cc-grow-x { from { transform: scaleX(0.01); } to { transform: scaleX(1); } }
+@keyframes cc-grow-y { from { transform: scaleY(0.01); opacity: 0; } 5% { opacity: 1; } to { transform: scaleY(1); } }
+@keyframes cc-grow-x { from { transform: scaleX(0.01); opacity: 0; } 5% { opacity: 1; } to { transform: scaleX(1); } }
 @keyframes cc-drop { from { transform: translateY(-24px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes cc-rise { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes cc-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes cc-pop { from { scale: 0.94; opacity: 0; } to { scale: 1; opacity: 1; } }
 @keyframes cc-up { from { translate: 0 18px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 @keyframes cc-flood { 0% { opacity: 0; } 14% { opacity: 0.9; } 22% { opacity: 0.25; } 34% { opacity: 1; } 100% { opacity: 1; } }
-@keyframes cc-streak {
-  0% { transform: translateX(-60vw) rotate(-14deg); opacity: 0; }
-  12% { opacity: 1; }
-  100% { transform: translateX(160vw) rotate(-14deg); opacity: 0; }
-}
 @keyframes cc-sheen { from { background-position: 200% 0; } to { background-position: -100% 0; } }
 @keyframes cc-eq { 0%, 100% { transform: scaleY(0.25); } 50% { transform: scaleY(1); } }
 
-/* Two stadium floodlights behind the hero */
+/* Two stadium floodlights (404 page) */
 .hero-flood::before,
 .hero-flood::after {
   content: '';
@@ -151,18 +145,6 @@ html[data-matchday] .matchday-off {
 }
 .hero-flood::before { left: -14%; }
 .hero-flood::after { right: -14%; }
-
-.hero-streak {
-  position: absolute;
-  top: 46%;
-  left: 0;
-  width: 55vw;
-  height: 2px;
-  pointer-events: none;
-  opacity: 0;
-  background: linear-gradient(90deg, transparent, rgb(247 231 191 / 0.9) 55%, transparent);
-  box-shadow: 0 0 18px 4px rgb(221 185 111 / 0.35);
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .cc-logo * { transform-box: fill-box; }
@@ -178,9 +160,7 @@ html[data-matchday] .matchday-off {
 
   .hero-flood::before { animation: cc-flood 1.3s linear both 0.05s; }
   .hero-flood::after { animation: cc-flood 1.3s linear both 0.3s; }
-  .hero-presented { animation: cc-pop 0.8s var(--ease-out) both 0.6s; }
-  .hero-streak { animation: cc-streak 1.6s var(--ease-out) 2.1s 1; }
-  [data-hero-in] { animation: cc-up 0.6s var(--ease-out) both; animation-delay: calc(2.2s + var(--i, 0) * 0.09s); }
+  [data-hero-in] { animation: cc-up 0.6s var(--ease-out) both; animation-delay: calc(1.4s + var(--i, 0) * 0.12s); }
 
   /* Gold buttons catch the light on hover, like the metallic type in the flyers */
   [data-calcup] .btn-gold { background-image: linear-gradient(110deg, transparent 35%, rgb(255 248 230 / 0.55) 50%, transparent 65%); background-size: 250% 100%; background-repeat: no-repeat; background-position: 200% 0; }
