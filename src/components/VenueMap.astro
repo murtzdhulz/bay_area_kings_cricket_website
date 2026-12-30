@@ -1,0 +1,30 @@
+---
+// The streets around the venue, with the school grounds picked out in gold. The shapes are real map data from
+// OpenStreetMap (src/data/venue-map.json, in metres), so the credit has to stay with the map.
+import map from '../data/venue-map.json';
+import { calcup } from '../data/site';
+---
+
+<div class="relative aspect-3/2 overflow-hidden sm:aspect-2/1 lg:aspect-auto lg:h-full lg:min-h-80">
+  <svg viewBox="330 130 960 640" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 size-full" role="img" aria-label={`Map: ${calcup.venue} is on Depot Road, next to Chabot College and west of Hesperian Boulevard`}>
+    <path d={map.college} fill="#f6f0e3" fill-opacity="0.045" />
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d={map.roads.minor} stroke="#33261b" stroke-width="5" />
+      <path d={map.roads.mid} stroke="#574230" stroke-width="10" />
+      <path d={map.roads.main} stroke="#574230" stroke-width="13" />
+    </g>
+    <path d={map.school} fill="#ddb96f" fill-opacity="0.18" stroke="#ddb96f" stroke-width="3.5" stroke-linejoin="round" />
+    <path d={map.buildings} fill="#ddb96f" fill-opacity="0.35" />
+    {/* The pin's point sits on the middle of the grounds. */}
+    <path d="M669 432c-26-36-42-56-42-80a42 42 0 1 1 84 0c0 24-16 44-42 80Z" fill="#ddb96f" stroke="#1a120c" stroke-width="6" />
+    <circle cx="669" cy="352" r="15" fill="#1a120c" />
+    <g fill="#f6f0e3" fill-opacity="0.75" text-anchor="middle" class="font-display text-[34px] font-semibold tracking-wider uppercase sm:text-[28px]">
+      <text x="588" y="670">Depot Rd</text>
+      <text x="945" y="460">Chabot College</text>
+      <text transform="translate(1158 352) rotate(64)">Hesperian Blvd</text>
+    </g>
+  </svg>
+  {/* Fades the streets into the card. */}
+  <div class="pointer-events-none absolute inset-0 bg-linear-to-t from-panel to-transparent to-20% sm:from-transparent lg:bg-linear-to-r lg:from-panel"></div>
+  <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="absolute right-0 bottom-0 px-3 py-2 text-xs text-cream/75 hover:text-cream hover:underline">© OpenStreetMap contributors</a>
+</div>
