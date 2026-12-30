@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import TitleRoad from '../../components/TitleRoad.astro';
 import { getTournaments, tournamentHref, type Tournament } from '../../lib/tournaments';
 import { crumbs } from '../../lib/schema';
 import { url } from '../../lib/url';
@@ -63,6 +64,8 @@ const facts = [
       }
     </dl>
   </section>
+
+  {t.road && <TitleRoad tournament={tournament} />}
 
   <section class:list={['wrap grid gap-10 pt-14', hasStory && 'lg:grid-cols-[minmax(0,1fr)_24rem]']}>
     {
@@ -179,7 +182,7 @@ const facts = [
   }
 
   {
-    t.results.length > 0 && (
+    t.results.length > 0 && !t.road && (
       <section class="wrap pt-14">
         <h2 data-reveal class="display text-4xl">Results</h2>
         <div class:list={['mt-6 grid gap-10', t.results.length > 1 && 'lg:grid-cols-2']}>
@@ -210,6 +213,15 @@ const facts = [
         </div>
       </section>
     )
+  }
+
+  {
+    t.road && t.results.map((r) => r.squad && (
+      <section class="wrap pt-14">
+        <h2 data-reveal class="display text-4xl">Who played</h2>
+        <p data-reveal class="mt-4 max-w-3xl text-cream/75">{r.squad}.</p>
+      </section>
+    ))
   }
 
   <nav data-reveal class="wrap mt-16 grid grid-cols-2 gap-4" aria-label="Other tournaments">

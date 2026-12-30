@@ -102,6 +102,8 @@ const tournaments = defineCollection({
       results: z
         .array(z.object({ title: z.string(), matches: z.array(z.object({ match: z.string(), result: z.string() })), squad: z.string().optional() }))
         .default([]),
+      // Shows the results as a "Road to the title" near the top of the page, in place of the list at the bottom.
+      road: z.boolean().default(false),
       people: z.array(z.object({ name: z.string(), note: z.string(), photo: image() })).default([]),
       // position: CSS object-position, for photos that crop badly from the center.
       photos: z.array(z.object({ image: image(), alt: z.string(), caption: z.string(), position: z.string().optional() })).default([]),
