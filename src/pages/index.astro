@@ -37,7 +37,7 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
 
   <!-- Hero -->
   <section class="glow relative overflow-hidden border-b border-line">
-    <div data-reveal class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.2fr_1fr]">
+    <div data-reveal class="wrap relative grid items-center gap-10 py-14 sm:py-20 lg:grid-cols-[1.2fr_1fr]">
       <div>
         <h1 class="display text-6xl sm:text-7xl lg:text-8xl">
           A small group became a <span class="text-gold">cricket community.</span>
@@ -45,17 +45,6 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
         <p class="mt-6 max-w-xl text-lg text-cream/80">
           Dawoodi Bohra cricket in San Jose and Fremont, California.
         </p>
-        <ul class="mt-7 flex divide-x divide-gold/40" aria-label="Titles">
-          {titles.map((t) => (
-            <li class="pr-5 pl-5 first:pl-0 max-[350px]:pr-3 max-[350px]:pl-3 sm:pr-8 sm:pl-8">
-              <a href={tournamentHref(t)} class="group block">
-                <span class="eyebrow block">Champions</span>
-                <span class="display mt-1 block text-2xl whitespace-nowrap group-hover:text-gold sm:text-3xl">{t.data.short}</span>
-                {t.data.playedAs && <span class="mt-1 block text-sm text-muted">as {t.data.playedAs}</span>}
-              </a>
-            </li>
-          ))}
-        </ul>
         <div class="mt-8 flex flex-wrap gap-3">
           <a href={url('journey/')} class="btn-gold">Our journey</a>
           <a href={url('team/')} class="btn-ghost">Meet the team</a>
