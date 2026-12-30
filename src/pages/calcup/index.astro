@@ -7,6 +7,7 @@ import MatchDay from '../../components/MatchDay.astro';
 import Countdown from '../../components/Countdown.astro';
 import { Image } from 'astro:assets';
 import KnockoutPath from '../../components/KnockoutPath.astro';
+import VenueCard from '../../components/VenueCard.astro';
 import PartnerCard from '../../components/PartnerCard.astro';
 import InstagramFeed from '../../components/InstagramFeed.astro';
 import InstagramIcon from '../../components/InstagramIcon.astro';
@@ -167,21 +168,15 @@ const facts = [
     <div class="mt-10 sm:mt-12"><KnockoutPath matches={matches} teams={teams} /></div>
   </section>
 
-  <!-- Venue band -->
-  <section class="wrap">
-    <div class="flex flex-col items-start gap-8 border-t border-line pt-8 md:flex-row md:items-center md:justify-between" data-reveal>
-      <div class="flex flex-col gap-3 md:max-w-[28.125rem] lg:max-w-[35.5rem]">
-        <h2 class="display text-4xl sm:text-5xl">{calcup.venue}</h2>
-        <p class="font-display text-xl font-semibold tracking-wide text-gold uppercase">{calcup.address}</p>
-        <p class="max-w-lg text-cream/75">
-          Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days.
-        </p>
-      </div>
-      <div class="flex shrink-0 flex-col items-start gap-1 md:items-end">
+  <!-- Venue -->
+  <section class="wrap" data-reveal>
+    <VenueCard>
+      Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days.
+      <Fragment slot="actions">
         <a href={calcup.directions.google} class="btn-gold" target="_blank" rel="noopener">Get directions</a>
-        <a href={calcupUrl('info/')} class="textlink inline-flex min-h-11 items-center">Venue & FAQ</a>
-      </div>
-    </div>
+        <a href={calcupUrl('info/')} class="btn-ghost">Venue & FAQ</a>
+      </Fragment>
+    </VenueCard>
   </section>
 
   <!-- Latest Instagram posts, once the account is connected (scripts/fetch-instagram.mjs) -->
