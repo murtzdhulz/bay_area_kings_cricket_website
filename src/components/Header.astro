@@ -42,19 +42,19 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
   <div class="wrap flex h-16 items-center justify-between gap-6">
     {
       inCalcup ? (
-        <a href={calcupUrl()} class="flex items-center gap-3" aria-label="Saifee Burhani CalCup 2027 overview">
+        <a href={calcupUrl()} class="flex items-center gap-3" aria-label="Saifee Burhani CalCup T10 · 2027, overview">
           <img src={mark.src} alt="" class="h-[42px] w-auto" />
           <span class="leading-none">
-            <span class="block font-display text-[0.6rem] font-semibold tracking-[0.3em] text-gold">SAIFEE BURHANI</span>
-            <span class="block font-display text-2xl font-semibold tracking-[0.18em] text-cream">CALCUP</span>
+            <span class="block font-display text-[0.6rem] font-semibold tracking-[0.3em] text-gold">SAIFEE BURHANI</span>{' '}
+            <span class="block font-display text-2xl font-semibold tracking-[0.18em] text-cream">CALCUP</span>{' '}
             <span class="block font-display text-[0.65rem] font-semibold tracking-[0.35em] text-gold">T10 · 2027</span>
           </span>
         </a>
       ) : (
-        <a href={url('')} class="flex items-center gap-3" aria-label="Bay Area Kings home">
+        <a href={url('')} class="flex items-center gap-3" aria-label="Bay Area Kings, home">
           <Image src={logo} alt="" width={84} class="h-11 w-auto" />
           <span class="leading-none">
-            <span class="block font-display text-[0.65rem] font-semibold tracking-[0.35em] text-gold">BAY AREA</span>
+            <span class="block font-display text-[0.65rem] font-semibold tracking-[0.35em] text-gold">BAY AREA</span>{' '}
             <span class="block font-display text-2xl font-semibold tracking-[0.18em] text-cream">KINGS</span>
           </span>
         </a>
