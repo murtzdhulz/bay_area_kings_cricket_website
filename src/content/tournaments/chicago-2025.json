@@ -80,45 +80,40 @@
     "note": "Final, 10 overs a side. Kings won by 6 runs."
   },
   "road": true,
-  "roadRows": [
-    "First day",
-    "Next three",
-    "Last three"
-  ],
   "results": [
     {
       "title": "Before the final",
       "matches": [
         {
-          "match": "Semi-final: Burhani Panthers 72/7",
+          "match": "Sun: Semi-final, Burhani Panthers 72/7",
           "result": "Won by 6 wickets, 73/4"
         },
         {
-          "match": "Burhani Panthers 91/6",
+          "match": "Sun: Burhani Panthers 91/6",
           "result": "Lost by 3 runs, 88/3"
         },
         {
-          "match": "Burhani Jaguars 52/9",
+          "match": "Sun: Burhani Jaguars 52/9",
           "result": "Won by 31 runs, 83/3"
         },
         {
-          "match": "Burhani Warriors 49 all out",
+          "match": "Sat: Burhani Warriors 49 all out",
           "result": "Won by 9 wickets, 50/1"
         },
         {
-          "match": "Houston Falcons",
+          "match": "Sat: Houston Falcons",
           "result": "Won by forfeit"
         },
         {
-          "match": "Shujaee Texans 84/7",
+          "match": "Fri: Shujaee Texans 84/7",
           "result": "Tied, 84/4"
         },
         {
-          "match": "Burhani Lions 51/8",
+          "match": "Fri: Burhani Lions 51/8",
           "result": "Won by 51 runs, 102/2"
         },
         {
-          "match": "Houston Smashers 89/2",
+          "match": "Fri: Houston Smashers 89/2",
           "result": "Won by 2 runs, 91/5"
         }
       ],
