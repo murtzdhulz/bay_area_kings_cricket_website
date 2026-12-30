@@ -25,9 +25,13 @@ const Tag = href ? 'a' : 'article';
     {
       t.image ? (
         <Image src={t.image} alt={t.imageAlt ?? ''} width={720} class="size-full object-cover transition duration-500 group-hover:scale-105" />
-      ) : (
+      ) : t.status === 'hosting' ? (
         <div class="glow grid size-full place-items-center">
           <img src={calcupLogo.src} alt="Saifee Burhani CalCup 2027" class="h-3/4 w-auto" />
+        </div>
+      ) : (
+        <div class="grid size-full place-items-center bg-[repeating-linear-gradient(135deg,transparent_0_22px,rgb(221_185_111/0.05)_22px_44px)]">
+          <span class="display text-5xl text-gold/30">{t.location.split(',')[0]}</span>
         </div>
       )
     }

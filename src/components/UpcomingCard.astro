@@ -1,0 +1,22 @@
+---
+import type { Tournament } from '../lib/tournaments';
+
+// A small version of the Tournaments page card, for the home page: the striped city picture on the left, details on the right.
+interface Props {
+  tournament: Tournament;
+}
+const t = Astro.props.tournament.data;
+const confirmed = t.participation === 'confirmed';
+---
+
+<article class="card flex overflow-hidden">
+  <div aria-hidden="true" class="grid w-28 shrink-0 place-items-center border-r border-line bg-espresso bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(221_185_111/0.05)_14px_28px)] sm:w-44 md:w-32 lg:w-44">
+    <span class="display text-2xl text-gold/30 sm:text-4xl md:text-3xl lg:text-4xl">{t.location.split(',')[0]}</span>
+  </div>
+  <div class="flex min-w-0 flex-1 flex-col items-start p-4 sm:p-5">
+    <p class="label">{t.date}</p>
+    <h3 class="display mt-1.5 text-2xl">{t.short}</h3>
+    <p class="mt-1 font-display text-base tracking-wide text-cream/70 uppercase">{t.name}</p>
+    <span class:list={['chip mt-3', confirmed && '!border-gold/60 !text-gold']}>{confirmed ? 'Confirmed' : 'Planned'}</span>
+  </div>
+</article>
