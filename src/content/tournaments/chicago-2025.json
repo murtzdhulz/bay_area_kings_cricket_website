@@ -79,6 +79,12 @@
     ],
     "note": "Final, 10 overs a side. Kings won by 6 runs."
   },
+  "road": true,
+  "roadRows": [
+    "First day",
+    "Next three",
+    "Last three"
+  ],
   "results": [
     {
       "title": "Before the final",

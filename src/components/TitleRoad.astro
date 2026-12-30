@@ -1,5 +1,6 @@
 ---
-// Every match of a title-winning tournament, a row per day, ending with the final in gold. It's read from the
+// Every match of a title-winning tournament, a row per day (or per three matches, with
+// "roadRows"), ending with the final in gold. It's read from the
 // tournament's own "results" and "scorecard", so the scores are only written down once. Turn it on with "road": true.
 import { Image } from 'astro:assets';
 import type { Tournament } from '../lib/tournaments';
@@ -9,16 +10,16 @@ interface Props {
 }
 const { data: t } = Astro.props.tournament;
 const names: Record<string, string> = { Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
-type Played = { day: string; stage?: string; opponent: string; result: string; ours?: string; theirs?: string };
+type Played = { day?: string; stage?: string; opponent: string; result: string; ours?: string; theirs?: string };
 
-// "Sun: Qualifier, Haideri Knights 119/1" and "Won by 10 wickets, 120/0"
+// "Sun: Qualifier, Haideri Knights 119/1" or "Semi-final: Burhani Panthers 72/7", and "Won by 10 wickets, 120/0"
 const matches: Played[] = t.results
   .flatMap((r) => r.matches)
   .reverse()
   .map((m) => {
     const opponent = t.teams.find((team) => m.match.includes(team.name))?.name;
-    const parts = opponent && m.match.match(new RegExp(`^(Fri|Sat|Sun): (?:(.+), )?${opponent}(?: (.+))?$`));
-    if (!opponent || !parts) throw new Error(`${t.short}: can't read "${m.match}" for the road to the title`);
+    const parts = opponent && m.match.match(new RegExp(`^(?:(Fri|Sat|Sun): )?(?:(.+)[,:] )?${opponent}(?: (.+))?$`));
+    if (!opponent || !parts || !(parts[1] || t.roadRows)) throw new Error(`${t.short}: can't read "${m.match}" for the road to the title`);
     const [result, ours] = m.result.split(', ');
     return { day: parts[1], stage: parts[2], opponent, result, ours, theirs: parts[3] };
   });
@@ -27,20 +28,24 @@ const margin = t.scorecard!.note.match(/won (by [^.]+)\./)![1];
 matches.push({ day: matches[matches.length - 1].day, stage: 'Final', opponent: them.name, result: `Won ${margin}`, ours: us.score, theirs: them.score });
 
 const count = (list: Played[], word: string) => list.filter((m) => m.result.startsWith(word)).length;
-const days = [...new Set(matches.map((m) => m.day))].map((day) => {
-  const list = matches.filter((m) => m.day === day);
+const rows = t.roadRows
+  ? t.roadRows.map((name, i) => ({ name, list: matches.slice(i * 3, i * 3 + 3) }))
+  : [...new Set(matches.map((m) => m.day!))].map((day) => ({ name: names[day], list: matches.filter((m) => m.day === day) }));
+if (rows.flatMap((r) => r.list).length !== matches.length) throw new Error(`${t.short}: "roadRows" needs a name for every three matches`);
+const days = rows.map(({ name, list }) => {
   const won = count(list, 'Won');
   const lost = count(list, 'Lost');
+  const tied = count(list, 'Tied');
   const off = count(list, 'Abandoned');
-  const record = [won && `${won} won`, lost && `${lost} lost`, off && `${off} abandoned`].filter(Boolean).join(', ');
-  return { name: names[day], record, list };
+  const record = [won && `${won} won`, lost && `${lost} lost`, tied && `${tied} tied`, off && `${off} abandoned`].filter(Boolean).join(', ');
+  return { name, record, list };
 });
 ---
 
 <section class="wrap pt-14" aria-labelledby="title-road">
   <div data-reveal>
     <h2 id="title-road" class="display text-4xl">Road to the title</h2>
-    <p class="mt-2 text-balance text-cream/75">Every match, in order. {us.name}’ score comes first.</p>
+    <p class="mt-2 text-cream/75">Every match, in order. <span class="inline-block">{us.name}’ score comes first.</span></p>
   </div>
   <div class="mt-6 grid gap-y-7 lg:gap-y-3">
     {
@@ -55,7 +60,7 @@ const days = [...new Set(matches.map((m) => m.day))].map((day) => {
               const team = t.teams.find((x) => x.name === m.opponent)!;
               const final = m.stage === 'Final';
               return (
-                <li class:list={['flex items-center gap-4 rounded-xl px-4 py-3 sm:flex-col sm:py-4 sm:items-start sm:gap-3 lg:flex-row lg:items-center lg:gap-3 lg:px-4', final ? 'bg-gold text-ink' : 'bg-panel']}>
+                <li class:list={['flex items-center gap-4 rounded-xl px-4 py-3 sm:flex-col sm:py-4 sm:items-start sm:gap-3 lg:flex-row lg:items-center lg:gap-3 lg:pr-2', final ? 'bg-gold text-ink' : 'bg-panel']}>
                   {team.logo && <Image src={team.logo} alt="" height={112} class:list={['size-12 shrink-0 object-contain sm:max-lg:size-14', team.tile && 'rounded-lg']} />}
                   {/* On phones the score sits beside the name, to keep the list short. */}
                   <div class="min-w-0 flex-1 min-[360px]:max-sm:grid min-[360px]:max-sm:grid-cols-[1fr_auto] min-[360px]:max-sm:items-baseline min-[360px]:max-sm:gap-x-3">
