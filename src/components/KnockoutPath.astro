@@ -1,39 +1,98 @@
 ---
-import type { Match } from '../lib/teams';
+import { Image } from 'astro:assets';
+import type { Match, Team } from '../lib/teams';
+// The campaign trophy, cropped from the calcup repo's CalCup2027_Art_Launch_TrophyPlate.png.
+import trophy from '../assets/brand/calcup-trophy.webp';
 
-// The two knockout matches as blocks: each block is a match, with its two sides stacked inside.
-// The semi-final sits half a step lower, so one straight line runs from it to "Semi-final winner" in the final.
+// The road to the final as blocks: the league places, the semi-final and the final. 1st goes straight through,
+// 2nd and 3rd meet first. Left to right on laptops, top to bottom on smaller screens. Screen readers get the list.
 interface Props {
   matches: Match[];
+  teams: Team[];
 }
-const { matches } = Astro.props;
+const { matches, teams } = Astro.props;
+const league = matches.filter((m) => m.data.stage === 'League').length;
 const semi = matches.find((m) => m.data.stage === 'Semi-final')!.data;
 const final = matches.find((m) => m.data.stage === 'Final')!.data;
-
-const blocks = [
-  { name: 'Semi-final', match: semi, sides: ['2nd in the league', '3rd in the league'] },
-  { name: 'Final', match: final, sides: ['1st in the league', 'Semi-final winner'] },
-];
+const places = teams.map((_, i) => ['1st', '2nd', '3rd'][i] ?? `${i + 1}th`);
+const wire = 'h-full w-full fill-none stroke-gold/60';
 ---
 
-<ol data-reveal class="grid gap-y-8 md:grid-cols-2 md:gap-x-16 md:gap-y-0">
-  {
-    blocks.map((b, i) => {
-      const isFinal = i === 1;
-      return (
-        <li class:list={['relative h-42', !isFinal && 'md:mt-14']}>
-          {isFinal && (
-            <span aria-hidden="true" class="absolute -top-8 left-1/2 h-8 border-l border-gold/50 md:top-[8.75rem] md:right-full md:left-auto md:h-0 md:w-16 md:border-t md:border-l-0" />
-          )}
-          <div class:list={['card h-full divide-y divide-line overflow-hidden', isFinal && '!border-gold/50']}>
-            <div class="flex h-14 items-center justify-between gap-4 px-5">
-              <h3 class:list={['display text-2xl', isFinal && 'text-gold']}>{b.name}</h3>
-              <p class="text-sm text-muted">Sunday {b.match.time}<span class="max-[350px]:hidden">, {b.match.ground}</span></p>
-            </div>
-            {b.sides.map((side) => <p class="flex h-14 items-center px-5 text-lg text-cream/85">{side}</p>)}
-          </div>
-        </li>
-      );
-    })
+<div data-reveal>
+  <ol class="sr-only">
+    <li>League: {teams.length} teams, {league} matches. The top three go through.</li>
+    <li>Semi-final, Sunday {semi.time}, {semi.ground}: 2nd plays 3rd.</li>
+    <li>Final, Sunday {final.time}, {final.ground}: 1st plays the semi-final winner.</li>
+  </ol>
+
+  <!-- Laptops. The header is 54px and each place 44px, so 1st, 2nd and 3rd sit at 77, 121 and 165. -->
+  <div aria-hidden="true" class="hidden h-80 grid-rows-[100%] grid-cols-[14rem_5rem_16rem_5rem_1fr] lg:grid">
+    <div class="card overflow-hidden">
+      <div class="flex h-[54px] items-center justify-between px-5">
+        <p class="display text-2xl">League</p>
+        <p class="text-sm text-muted">{league} matches</p>
+      </div>
+      {places.map((p, i) => (
+        <p class:list={['flex h-11 items-center border-t border-line px-5 font-display text-xl', i < 3 ? 'bg-gold/[0.07] font-bold text-cream' : 'font-medium text-muted']}>{p}</p>
+      ))}
+    </div>
+    <svg viewBox="0 0 80 320" class={wire} stroke-width="1.5"><path d="M0 77h80M0 121h28a12 12 0 0 1 12 12v55a12 12 0 0 0 12 12h28M0 165h28a12 12 0 0 1 12 12" /></svg>
+    <div class="relative">
+      <svg viewBox="0 0 80 320" preserveAspectRatio="none" class:list={['absolute inset-0', wire]} stroke-width="1.5"><path d="M0 77h80" /></svg>
+      <div class="card absolute inset-x-0 top-[8.25rem] flex h-34 flex-col justify-center px-5">
+        <p class="display text-3xl">Semi-final</p>
+        <p class="mt-2 text-lg text-cream/85">2nd v 3rd</p>
+        <p class="text-sm text-muted">Sunday {semi.time}, {semi.ground}</p>
+      </div>
+    </div>
+    <svg viewBox="0 0 80 320" class={wire} stroke-width="1.5"><path d="M0 77h80M0 200h80" /></svg>
+    <div class="card relative overflow-hidden !border-gold/60">
+      <Image src={trophy} alt="" width={640} class="trophy absolute inset-y-0 -right-20 h-full w-80 object-cover xl:right-0" />
+      <div class="relative flex h-full flex-col justify-end p-6">
+        <p class="display text-6xl text-gold">Final</p>
+        <p class="mt-3 text-lg text-cream">1st v semi-final winner</p>
+        <p class="text-sm text-cream/75">Sunday {final.time}, {final.ground}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Phones and tablets -->
+  <div aria-hidden="true" class="lg:hidden">
+    <div class="flex items-baseline justify-between">
+      <p class="display text-2xl">League</p>
+      <p class="text-sm text-muted">{league} matches</p>
+    </div>
+    <div class="mt-3 grid grid-cols-6 gap-2">
+      {places.map((p, i) => (
+        <p class:list={['grid h-12 place-items-center rounded-xl border font-display text-xl', i < 3 ? 'border-gold/60 bg-gold/[0.07] font-bold text-cream' : 'border-line font-medium text-muted']}>{p}</p>
+      ))}
+    </div>
+    <div class="grid grid-cols-6 gap-x-2">
+      <span class="col-start-1 row-span-3 row-start-1 justify-self-center border-l-[1.5px] border-gold/60"></span>
+      <span class="col-start-2 h-6 justify-self-center border-l-[1.5px] border-gold/60"></span>
+      <span class="col-start-3 h-6 justify-self-center border-l-[1.5px] border-gold/60"></span>
+      <div class="card col-span-5 col-start-2 row-start-2 px-5 py-4">
+        <p class="display text-3xl">Semi-final</p>
+        <p class="mt-1.5 text-lg text-cream/85">2nd v 3rd</p>
+        <p class="text-sm text-muted">Sunday {semi.time}, {semi.ground}</p>
+      </div>
+      <span class="col-span-5 col-start-2 row-start-3 h-6 justify-self-center border-l-[1.5px] border-gold/60"></span>
+    </div>
+    <div class="card relative h-64 overflow-hidden !border-gold/60">
+      <Image src={trophy} alt="" width={640} class="trophy absolute inset-y-0 right-0 h-full w-64 object-cover max-[375px]:-right-16" />
+      <div class="relative flex h-full flex-col justify-end p-5">
+        <p class="display text-5xl text-gold">Final</p>
+        <p class="mt-2 text-lg text-cream">1st v semi-final winner</p>
+        <p class="text-sm text-cream/75">Sunday {final.time}, {final.ground}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* The trophy keeps its own light and melts into the block on the text side and at the foot. */
+  .trophy {
+    mask-image: linear-gradient(90deg, transparent 5%, #000 65%), linear-gradient(0deg, rgb(0 0 0 / 0.15), #000 50%);
+    mask-composite: intersect;
   }
-</ol>
+</style>
