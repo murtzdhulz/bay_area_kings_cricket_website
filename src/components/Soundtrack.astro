@@ -16,7 +16,7 @@ import { url } from '../lib/url';
     type="button"
     data-soundtrack-toggle
     aria-pressed="false"
-    aria-label={`Play the ${calcup.soundtrack.title}`}
+    aria-label={`Play ${calcup.soundtrack.title}`}
     class="flex items-center gap-3 rounded-full text-gold shadow-2xl transition sm:border sm:border-gold/50 sm:bg-ink/85 sm:py-2 sm:pr-4 sm:pl-2 sm:backdrop-blur sm:hover:border-gold"
   >
     <span class="grid size-11 place-items-center rounded-full bg-gold text-espresso sm:size-9">
@@ -26,7 +26,7 @@ import { url } from '../lib/url';
     </span>
     <span class="soundtrack-eq max-sm:!hidden" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span class="hidden text-left leading-tight sm:block">
-      <span data-soundtrack-state class="block font-display text-[0.6rem] font-semibold tracking-[0.3em] text-cream/60 uppercase">Play</span>
+      <span data-soundtrack-state class="block font-display text-[0.6rem] font-semibold tracking-[0.3em] text-cream/60 uppercase">Play</span>{' '}
       <span class="block font-display text-sm font-bold tracking-wider uppercase">{calcup.soundtrack.title}</span>
     </span>
   </button>
@@ -46,7 +46,7 @@ import { url } from '../lib/url';
       el.querySelector('[data-icon="pause"]')?.classList.toggle('hidden', !playing);
       const state = el.querySelector('[data-soundtrack-state]');
       if (state) state.textContent = playing ? 'Now playing' : 'Play';
-      if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', `${playing ? 'Pause' : 'Play'} the CalCup Soundtrack`);
+      if (el.hasAttribute('aria-label')) el.setAttribute('aria-label', playing ? 'Now playing CalCup Soundtrack, pause' : 'Play CalCup Soundtrack');
     });
   };
 
