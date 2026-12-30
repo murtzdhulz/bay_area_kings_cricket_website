@@ -4,30 +4,35 @@ import logo from '../assets/kings/logo.png';
 import calcupLogo from '../assets/brand/saifee-burhani-calcup-on-dark.svg';
 import phizenix from '../assets/brand/phizenix.png';
 import nacl from '../assets/brand/nacl-sports-center.png';
-import { calcup, club, nav } from '../data/site';
+import { calcup, calcupNav, club, nav } from '../data/site';
 import { calcupUrl, url } from '../lib/url';
 import InstagramIcon from './InstagramIcon.astro';
+
+// Like the header, the footer links to the pages of the section you are in.
+const inCalcup = Astro.url.pathname.startsWith(calcupUrl());
+const links = inCalcup
+  ? [...calcupNav.map((item) => ({ href: calcupUrl(item.href), label: item.label })), { href: url(''), label: 'Bay Area Kings' }]
+  : [...nav.map((item) => ({ href: url(item.href), label: item.label })), { href: url('support/'), label: 'Support us' }];
 
 // The site is rebuilt every few hours, so the year keeps itself up to date.
 const year = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Angeles', year: 'numeric' });
 ---
 
-<footer class="mt-24 border-t border-line bg-espresso/60">
-  <div class="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1.2fr]">
-    <div>
-      <Image src={logo} alt="Bay Area Kings" width={240} class="h-28 w-auto" />
-      <p class="mt-5 max-w-xs text-muted">Dawoodi Bohra cricket in San&nbsp;Jose and Fremont since 2025.</p>
+<footer class="mt-20 border-t sm:mt-24 border-line bg-espresso/60">
+  <div class="wrap grid gap-8 py-10 md:grid-cols-[1.3fr_1fr_1.2fr] md:gap-10 md:py-14">
+    <div class="flex items-center gap-4 md:block">
+      <a href={url('')} class="shrink-0"><Image src={logo} alt="Bay Area Kings" width={240} class="h-20 w-auto md:h-28" /></a>
+      <p class="max-w-xs text-muted md:mt-5">Dawoodi Bohra cricket in San&nbsp;Jose and Fremont since 2025.</p>
     </div>
     <div>
-      <p class="eyebrow mb-4">Explore</p>
-      <ul class="space-y-2">
-        {nav.map((item) => <li><a class="text-cream/80 hover:text-gold" href={url(item.href)}>{item.label}</a></li>)}
-        <li><a class="text-cream/80 hover:text-gold" href={url('support/')}>Support us</a></li>
-        <li><a class="text-cream/80 hover:text-gold" href={club.scorer} target="_blank" rel="noopener noreferrer">Scores on CalCup Scorer ↗</a></li>
+      <p class="eyebrow mb-3 md:mb-4">{inCalcup ? 'CalCup 2027' : 'Explore'}</p>
+      <ul class="grid grid-cols-2 gap-x-4 md:grid-cols-1 md:gap-y-2">
+        {links.map((item) => <li><a class="inline-block text-cream/80 hover:text-gold max-md:py-2" href={item.href}>{item.label}</a></li>)}
+        <li class="max-md:col-span-2"><a class="inline-block text-cream/80 hover:text-gold max-md:py-2" href={club.scorer} target="_blank" rel="noopener noreferrer">Scores on CalCup Scorer ↗</a></li>
       </ul>
     </div>
     <div>
-      <p class="eyebrow mb-4">We’re hosting</p>
+      <p class="eyebrow mb-3 md:mb-4">{inCalcup ? 'Tournament weekend' : 'We’re hosting'}</p>
       <a href={calcupUrl()} class="group flex items-center gap-4">
         <img src={calcupLogo.src} alt={calcup.name} class="h-20 w-auto" />
         <span>
@@ -41,17 +46,17 @@ const year = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Ang
       </a>
       <div class="mt-6 flex flex-wrap items-start gap-x-8 gap-y-4">
         <a href={calcupUrl('partners/#phizenix')}>
-          <span class="eyebrow mb-3 block !text-xs !text-muted">CalCup presented by</span>
+          <span class="label mb-2 block">CalCup presented by</span>
           <span class="flex h-12 items-center"><img src={phizenix.src} alt="Phizenix" class="h-7 w-auto" /></span>
         </a>
         <a href={calcupUrl('partners/#nacl')}>
-          <span class="eyebrow mb-3 block !text-xs !text-muted">Partner</span>
+          <span class="label mb-2 block">Partner</span>
           <Image src={nacl} alt="NACL" width={120} class="h-12 w-auto" />
         </a>
       </div>
     </div>
   </div>
   <div class="border-t border-line/60">
-    <div class="wrap pt-5 pb-24 text-sm text-muted sm:pb-5">{/* room under the soundtrack player docked on phones */}© {year} Bay Area Kings</div>
+    <div class="wrap pt-4 pb-22 text-sm text-muted sm:pb-5">{/* room under the soundtrack player docked on phones */}© {year} Bay Area Kings</div>
   </div>
 </footer>

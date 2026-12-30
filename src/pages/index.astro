@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import MatchDay from '../components/MatchDay.astro';
 import CalcupBanner from '../components/CalcupBanner.astro';
 import TournamentCard from '../components/TournamentCard.astro';
+import UpcomingCard from '../components/UpcomingCard.astro';
 import logo from '../assets/kings/logo.png';
 import chicagoNight from '../assets/kings/chicago-night.webp';
 import houstonLift from '../assets/kings/houston-2026-lift.webp';
@@ -58,7 +59,7 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
         facts.map((f) => (
           <div class="px-1 py-6 text-center sm:px-4 sm:py-8">
             <p class="display text-5xl text-gold">{f.value}</p>
-            <p class="mt-1 font-display text-sm tracking-wider text-muted uppercase sm:text-base sm:tracking-[0.2em]">{f.label}</p>
+            <p class="label mt-1">{f.label}</p>
           </div>
         ))
       }
@@ -73,7 +74,7 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
       <div>
         <h2 class="display text-5xl">Recent tournaments</h2>
       </div>
-      <a href={url('tournaments/')} class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">All tournaments →</a>
+      <a href={url('tournaments/')} class="textlink">All tournaments</a>
     </div>
     {featured && (
       <div data-reveal-items class:list={['mt-6 grid gap-6 sm:mt-10', earlier.length > 0 && 'md:grid-cols-[1.35fr_1fr]']}>
@@ -95,7 +96,7 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
                         <span class="block font-display text-2xl font-bold uppercase">{t.data.short}</span>
                         <span class="block text-sm text-muted">{t.data.result}{t.data.playedAs && ` · as ${t.data.playedAs}`}</span>
                       </span>
-                      <span aria-hidden="true" class="mt-1 shrink-0 font-display font-semibold tracking-widest text-gold uppercase group-hover:underline md:mt-0">Read story →</span>
+                      <span aria-hidden="true" class="textlink mt-1 shrink-0 group-hover:decoration-gold md:mt-0">Read story</span>
                     </span>
                   </a>
                 </li>
@@ -110,21 +111,8 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
   <!-- Upcoming -->
   <section class="wrap pb-14 sm:pb-20">
     <h2 data-reveal class="display text-5xl">2027 on the calendar</h2>
-    <div data-reveal-items class="mt-6 divide-y divide-line border-y border-line sm:mt-8">
-      {
-        upcoming.map((t) => (
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-5">
-              <span class="display w-40 text-2xl text-gold">{t.data.date.replace(/\d+–\d+, /, '')}</span>
-              <span class="flex-1">
-                <span class="block font-display text-2xl font-bold uppercase">{t.data.name}</span>
-                <span class="text-muted">{t.data.location}</span>
-              </span>
-              <span class:list={['chip', t.data.participation === 'confirmed' && '!border-gold/60 !text-gold']}>
-                Participation {t.data.participation}
-              </span>
-            </div>
-          ))
-      }
+    <div data-reveal-items class="mt-6 grid gap-4 sm:mt-8 md:grid-cols-2 md:gap-6">
+      {upcoming.map((t) => <UpcomingCard tournament={t} />)}
     </div>
   </section>
 
