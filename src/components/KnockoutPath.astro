@@ -1,98 +1,52 @@
 ---
-import Crest from './Crest.astro';
 import type { Match, Team } from '../lib/teams';
 
-// How the league leads to the final, drawn as a path. Two drawings of the same thing: left to right on wide screens,
-// top to bottom on phones. Screen readers get the short list instead.
+// How the league leads to the final, drawn as a plain tournament bracket: names sit on thin lines, and only the
+// final is gold. The same drawing works on every screen. Screen readers get the short list instead.
 interface Props {
   matches: Match[];
   teams: Team[];
 }
 const { matches, teams } = Astro.props;
-const league = matches.filter((m) => !['Semi-final', 'Final'].includes(m.data.stage));
 const semi = matches.find((m) => m.data.stage === 'Semi-final')!.data;
 const final = matches.find((m) => m.data.stage === 'Final')!.data;
-const line = 'stroke-gold/60';
+
+// Line heights in px. The semi-final sits midway between 2nd and 3rd, the final midway between 1st and the semi-final.
+const y = { first: 40, second: 136, third: 208, semi: 172, final: 106 };
+const line = 'absolute border-gold/35';
 ---
 
 <div data-reveal>
   <ol class="sr-only">
-    <li>League: {teams.length} teams, {league.length} matches. Every team plays the other five once.</li>
+    <li>League: {teams.length} teams, and every team plays the other five once.</li>
     <li>Semi-final, Sunday {semi.time}, {semi.ground}: 2nd in the league plays 3rd.</li>
     <li>Final, Sunday {final.time}, {final.ground}: 1st in the league plays the semi-final winner.</li>
   </ol>
 
-  <!-- Wide screens. Rows are 80px with 16px gaps, so the lines meet the boxes at 40, 136 and 232. -->
-  <div aria-hidden="true" class="hidden h-68 grid-cols-[17.5rem_2.5rem_6rem_17rem_2.5rem_1fr] lg:grid">
-    <div class="flex flex-col justify-center">
-      <p class="eyebrow">League</p>
-      <p class="display mt-1 text-3xl">{teams.length} teams, {league.length} matches</p>
-      <div class="mt-5 grid grid-cols-3 gap-y-4">
-        {teams.map((team) => <Crest team={team} class="size-19" />)}
-      </div>
-    </div>
-    <svg viewBox="0 0 40 272" class:list={['h-full w-full fill-none', line]} stroke-width="2"><path d="M0 136h40M20 40v192M20 40h20M20 232h20" /></svg>
-    <div class="grid grid-rows-3 gap-4">
-      {['1st', '2nd', '3rd'].map((p) => <span class="card display grid place-items-center text-3xl text-gold">{p}</span>)}
-    </div>
-    <div class="relative">
-      <div class="absolute inset-x-0 top-[39px] border-t-2 border-gold/60"></div>
-      <p class="label absolute top-2.5 left-5">Straight to the final</p>
-      <svg viewBox="0 0 40 272" class:list={['absolute inset-y-0 left-0 h-full w-10 fill-none', line]} stroke-width="2"><path d="M0 136h20v96H0M20 184h20" /></svg>
-      <div class="card absolute top-32 right-0 left-10 flex h-28 flex-col justify-center px-5">
-        <p class="eyebrow">Semi-final</p>
-        <p class="display mt-1 text-3xl">2nd v 3rd</p>
-        <p class="mt-1.5 text-sm whitespace-nowrap text-muted">Sunday {semi.time}, {semi.ground}</p>
-      </div>
-    </div>
-    <svg viewBox="0 0 40 272" class:list={['h-full w-full fill-none', line]} stroke-width="2"><path d="M0 40h20v144H0M20 112h20" /></svg>
-    <div class="relative">
-      <div class="absolute inset-x-0 top-7 flex h-42 flex-col justify-center rounded-2xl bg-gold px-6 text-espresso">
-        <p class="display text-6xl">Final</p>
-        <p class="mt-2 font-display text-xl leading-tight font-bold uppercase">1st v semi-final winner</p>
-        <p class="mt-1.5 text-sm font-medium">Sunday {final.time}, {final.ground}</p>
-      </div>
-    </div>
-  </div>
+  <div aria-hidden="true" class="relative h-54 [--a:21%] [--b:60%] sm:[--a:28%] sm:[--b:64%]">
+    <!-- Lines -->
+    <div class:list={[line, 'left-0 w-(--b) border-t']} style={`top:${y.first}px`}></div>
+    <div class:list={[line, 'left-0 w-(--a) border-y border-r']} style={`top:${y.second}px;height:${y.third - y.second + 1}px`}></div>
+    <div class:list={[line, 'left-(--a) border-t']} style={`top:${y.semi}px;width:calc(var(--b) - var(--a))`}></div>
+    <div class:list={[line, 'left-(--b) border-l']} style={`top:${y.first}px;height:${y.semi - y.first + 1}px`}></div>
+    <div class="absolute right-0 left-(--b) border-t border-gold" style={`top:${y.final}px`}></div>
 
-  <!-- Phones and small tablets -->
-  <div aria-hidden="true" class="mx-auto max-w-lg lg:hidden">
-    <p class="eyebrow">League</p>
-    <p class="display mt-1 text-3xl">{teams.length} teams, {league.length} matches</p>
-    <div class="mt-4 grid grid-cols-6 gap-2">
-      {teams.map((team) => <Crest team={team} class="aspect-square w-full" />)}
+    <!-- Names, each resting on its line -->
+    {
+      [['1st', y.first], ['2nd', y.second], ['3rd', y.third]].map(([place, top]) => (
+        <p class="absolute left-0 -translate-y-full pb-2 whitespace-nowrap" style={`top:${top}px`}>
+          <span class="display text-2xl sm:text-3xl">{place}</span>
+          <span class="ml-1.5 hidden text-muted sm:inline">in the league</span>
+        </p>
+      ))
+    }
+    <div class="absolute left-(--a) pl-4 sm:pl-6" style={`top:${y.semi}px`}>
+      <p class="display absolute bottom-full pb-2 text-2xl whitespace-nowrap max-[350px]:text-xl sm:text-3xl">Semi-final</p>
+      <p class="pt-2 text-sm whitespace-nowrap text-muted sm:text-base">Sun<span class="hidden md:inline">day</span> {semi.time}<span class="hidden md:inline">, {semi.ground}</span></p>
     </div>
-    <div class="-mx-1.5">{/* cancels the tiles' side margins, so the drawing lines up with the page */}
-    <div class="relative mt-3 h-8">
-      <div class="absolute top-0 left-1/2 h-4 border-l-2 border-gold/60"></div>
-      <div class="absolute top-4 right-[16.666%] left-[16.666%] h-4 border-x-2 border-t-2 border-gold/60"></div>
-      <div class="absolute top-4 left-1/2 h-4 border-l-2 border-gold/60"></div>
-    </div>
-    <div class="grid grid-cols-3">
-      {['1st', '2nd', '3rd'].map((p) => <span class="card display mx-1.5 grid h-16 place-items-center text-3xl text-gold">{p}</span>)}
-    </div>
-    <div class="grid grid-cols-3">
-      <div class="relative">
-        <div class="absolute inset-y-0 left-1/2 border-l-2 border-gold/60"></div>
-      </div>
-      <div class="col-span-2">
-        <div class="relative h-8">
-          <div class="absolute top-0 right-1/4 left-1/4 h-4 border-x-2 border-b-2 border-gold/60"></div>
-          <div class="absolute top-4 left-1/2 h-4 border-l-2 border-gold/60"></div>
-        </div>
-        <div class="card mx-1.5 px-4 py-4">
-          <p class="eyebrow">Semi-final</p>
-          <p class="display mt-1 text-3xl">2nd v 3rd</p>
-          <p class="mt-1.5 text-sm whitespace-nowrap text-muted">Sunday {semi.time}, {semi.ground}</p>
-        </div>
-        <div class="relative h-8"><div class="absolute inset-y-0 left-1/2 border-l-2 border-gold/60"></div></div>
-      </div>
-    </div>
-    <div class="mx-1.5 rounded-2xl bg-gold px-5 py-6 text-espresso">
-      <p class="display text-6xl">Final</p>
-      <p class="mt-2 font-display text-xl leading-tight font-bold uppercase">1st v semi-final winner</p>
-      <p class="mt-1.5 text-sm font-medium">Sunday {final.time}, {final.ground}</p>
-    </div>
+    <div class="absolute left-(--b) pl-4 sm:pl-6" style={`top:${y.final}px`}>
+      <p class="display absolute bottom-full pb-2 text-4xl whitespace-nowrap text-gold sm:text-5xl">Final</p>
+      <p class="pt-2 text-sm whitespace-nowrap text-muted sm:text-base">Sun<span class="hidden md:inline">day</span> {final.time}<span class="hidden md:inline">, {final.ground}</span></p>
     </div>
   </div>
 </div>
