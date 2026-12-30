@@ -63,7 +63,6 @@ export calcupOverview = frame {
     children: [
       floodLeft,
       floodRight,
-      bayArea,
       sponsors,
       identity,
       occasion,
@@ -112,21 +111,6 @@ export calcupOverview = frame {
           ]
         }
       }
-    }
-
-    bayArea = text {
-      left: 220px,
-      top: -30px,
-      width: 1000px,
-      ignore-stack: .true,
-      fill: rgb(96.4706%, 94.1176%, 89.0196%, 5.8824%),
-      contents: "BAY AREA",
-      font-size: 240,
-      font-family: "Barlow Condensed ExtraBold",
-      font-style: "Regular",
-      line-height: 1,
-      letter-spacing: -2.5%,
-      align: .center
     }
 
     sponsors = frame {
@@ -733,13 +717,6 @@ export calcupOverviewMobile = frame : calcupOverview {
       padding-top: 20px
     }
 
-    bayArea {
-      left: -5px,
-      top: 15px,
-      width: 400px,
-      font-size: 93.6
-    }
-
     floodRight {
       left: 211px,
       top: -139px,
@@ -904,12 +881,6 @@ export calcupOverviewTablet = frame : calcupOverview {
   }
 
   hero {
-    bayArea {
-      left: -90px,
-      top: -8px,
-      font-size: 196.8
-    }
-
     floodRight {
       left: 443px,
       top: -180px,

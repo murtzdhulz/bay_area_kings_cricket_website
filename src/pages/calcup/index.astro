@@ -40,25 +40,16 @@ const facts = [
   <section class="matchday-off glow hero-flood relative overflow-hidden border-b border-line">
     <div class="hero-streak" aria-hidden="true"></div>
     <div class="wrap relative flex flex-col items-center pt-6 pb-10 text-center sm:pt-12 sm:pb-12 sm:[@media(max-height:820px)]:pt-7">
-      <!-- "BAY AREA" is centred on the Presented by block, so Phizenix sits mid-lettering on every screen width. -->
-      <div class="relative isolate flex flex-col items-center">
-        <div
-          aria-hidden="true"
-          class="hero-bay pointer-events-none absolute top-1/2 left-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[24vw] leading-none font-extrabold tracking-tight text-cream/[0.06] uppercase lg:text-[15rem]"
-        >
-          Bay Area
-        </div>
-        <div class="hero-presented flex items-start justify-center gap-6 sm:gap-10">
-          <a href={calcupUrl('partners/#phizenix')} class="flex flex-col items-center">
-            <span class="label">Presented by</span>
-            <span class="mt-2 flex h-12 items-center sm:h-14"><img src={phizenix.src} alt="Phizenix" class="h-6 w-auto sm:h-9" /></span>
-          </a>
-          <span class="mt-1 h-16 w-px bg-gold/30 sm:h-[4.5rem]" aria-hidden="true"></span>
-          <a href={calcupUrl('partners/#nacl')} class="flex flex-col items-center">
-            <span class="label">Partner</span>
-            <span class="mt-2 flex h-12 items-center sm:h-14"><Image src={nacl} alt="NACL" width={140} class="h-12 w-auto sm:h-14" /></span>
-          </a>
-        </div>
+      <div class="hero-presented flex items-start justify-center gap-6 sm:gap-10">
+        <a href={calcupUrl('partners/#phizenix')} class="flex flex-col items-center">
+          <span class="label">Presented by</span>
+          <span class="mt-2 flex h-12 items-center sm:h-14"><img src={phizenix.src} alt="Phizenix" class="h-6 w-auto sm:h-9" /></span>
+        </a>
+        <span class="mt-1 h-16 w-px bg-gold/30 sm:h-[4.5rem]" aria-hidden="true"></span>
+        <a href={calcupUrl('partners/#nacl')} class="flex flex-col items-center">
+          <span class="label">Partner</span>
+          <span class="mt-2 flex h-12 items-center sm:h-14"><Image src={nacl} alt="NACL" width={140} class="h-12 w-auto sm:h-14" /></span>
+        </a>
       </div>
       <h1 class="mt-4 sm:mt-9">
         <span class="sr-only">{calcup.name}: T10 cricket in {calcup.location}</span>

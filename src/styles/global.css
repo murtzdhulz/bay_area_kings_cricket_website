@@ -111,7 +111,7 @@ html[data-matchday] .matchday-off {
 }
 
 /* ---------- Motion ----------
-   Borrowed from the Team Hero video: floodlights flicker on, the BAY AREA lettering settles, Phizenix fades up,
+   Borrowed from the Team Hero video: floodlights flicker on, Phizenix fades up,
    then the logo builds (stumps rise, bails drop, deck and cables draw, letters land) and a gold streak sweeps past.
    Everything below runs only for visitors who have not asked their system for reduced motion. */
 :root {
@@ -126,7 +126,6 @@ html[data-matchday] .matchday-off {
 @keyframes cc-rise { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes cc-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes cc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes cc-settle { from { scale: 1.06; opacity: 0; } to { scale: 1; opacity: 1; } }
 @keyframes cc-pop { from { scale: 0.94; opacity: 0; } to { scale: 1; opacity: 1; } }
 @keyframes cc-up { from { translate: 0 18px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
 @keyframes cc-flood { 0% { opacity: 0; } 14% { opacity: 0.9; } 22% { opacity: 0.25; } 34% { opacity: 1; } 100% { opacity: 1; } }
@@ -179,7 +178,6 @@ html[data-matchday] .matchday-off {
 
   .hero-flood::before { animation: cc-flood 1.3s linear both 0.05s; }
   .hero-flood::after { animation: cc-flood 1.3s linear both 0.3s; }
-  .hero-bay { animation: cc-settle 1.4s var(--ease-out) both 0.2s; }
   .hero-presented { animation: cc-pop 0.8s var(--ease-out) both 0.6s; }
   .hero-streak { animation: cc-streak 1.6s var(--ease-out) 2.1s 1; }
   [data-hero-in] { animation: cc-up 0.6s var(--ease-out) both; animation-delay: calc(2.2s + var(--i, 0) * 0.09s); }
