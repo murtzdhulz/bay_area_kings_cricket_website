@@ -104,6 +104,8 @@ const tournaments = defineCollection({
         .default([]),
       // Shows the results as a "Road to the title" near the top of the page, in place of the list at the bottom.
       road: z.boolean().default(false),
+      // Names for its rows of three, when the results don't say which day each match was on.
+      roadRows: z.array(z.string()).optional(),
       people: z.array(z.object({ name: z.string(), note: z.string(), photo: image() })).default([]),
       // position: CSS object-position, for photos that crop badly from the center.
       photos: z.array(z.object({ image: image(), alt: z.string(), caption: z.string(), position: z.string().optional() })).default([]),
