@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import TeamFilter from '../../components/TeamFilter.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
 import MatchDayData from '../../components/MatchDayData.astro';
 import Crest from '../../components/Crest.astro';
@@ -49,13 +50,7 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
       <a data-jump-now href="#" hidden class="btn-gold !py-2 !text-base max-sm:!hidden">On now ↓</a>
       {days.map((d) => <a href={`#day-${d.day}`} class="btn-ghost !py-2 !text-base max-sm:!hidden">Day {d.day} · {d.date.split(',')[0]}</a>)}
       <a href="#standings" class="btn-ghost !py-2 !text-base max-sm:!hidden">Standings</a>
-      <label class="flex sm:ml-auto items-center gap-3">
-        <span class="font-display tracking-wider text-muted uppercase">Team</span>
-        <select id="team-filter" class="rounded-full border border-line bg-panel px-4 py-2 font-display text-base tracking-wide uppercase">
-          <option value="">All teams</option>
-          {teams.map((t) => <option value={t.id}>{t.data.name}</option>)}
-        </select>
-      </label>
+      <TeamFilter teams={teams.map((t) => ({ id: t.id, name: t.data.name }))} />
     </div>}
     {days.length > 0 && <p class="mt-6 flex flex-wrap items-center gap-x-5 text-cream/75">
       <span class="w-full sm:w-auto">Add CalCup to your calendar:</span>
@@ -172,7 +167,7 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
   const initial = new URLSearchParams(location.search).get('team');
   if (select && initial) {
     select.value = initial;
-    apply();
+    select.dispatchEvent(new Event('change'));
   }
   });
 
