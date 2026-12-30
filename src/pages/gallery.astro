@@ -15,7 +15,7 @@ const items = await Promise.all((await getGallery()).map(async (g) => ({ ...g, f
     {/* On phones: two photos per row, all the same shape. The place and date repeat, so there they are the small line and the caption leads. */}
     <div data-reveal-items class="grid grid-cols-2 gap-3 sm:block sm:columns-2 sm:gap-4 lg:columns-3">
       {
-        items.map((g) => (
+        items.map((g, i) => (
           <button
             type="button"
             data-gallery-item
@@ -26,7 +26,7 @@ const items = await Promise.all((await getGallery()).map(async (g) => ({ ...g, f
             class="card group block max-sm:flex max-sm:flex-col sm:mb-4 w-full break-inside-avoid overflow-hidden text-left transition hover:border-gold/60"
             aria-label={`Enlarge: ${g.title}`}
           >
-            <Image src={g.image} alt={g.alt} width={720} class="w-full max-sm:aspect-4/3 max-sm:object-cover max-sm:object-[50%_30%] transition duration-500 group-hover:scale-[1.03]" />
+            <Image src={g.image} alt={g.alt} width={720} widths={[400, 560, 720]} sizes="(max-width: 639px) 46vw, 720px" loading={i < 4 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} class="w-full max-sm:aspect-4/3 max-sm:object-cover max-sm:object-[50%_30%] transition duration-500 group-hover:scale-[1.03]" />
             <span class="block p-4 max-sm:px-2.5 max-sm:py-2">
               <span class="block font-display text-xl font-semibold uppercase max-sm:text-sm max-sm:leading-tight max-sm:tracking-wide max-sm:text-gold">{g.title}</span>
               <span class="text-sm text-muted max-sm:mt-1 max-sm:block max-sm:leading-snug max-sm:text-cream/85">{g.caption}</span>
