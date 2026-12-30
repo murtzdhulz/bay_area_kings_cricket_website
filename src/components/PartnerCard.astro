@@ -1,6 +1,5 @@
 ---
-// One partner's thank-you card for the CalCup home's "With thanks" section. The Partners page lays out the same
-// content at full size.
+// One partner's short thank-you for the CalCup home. The Partners page has the full one.
 import { Image } from 'astro:assets';
 import type { Partner } from '../data/partners';
 
@@ -10,28 +9,21 @@ interface Props {
 const { partner: p } = Astro.props;
 ---
 
-<article class="card grid content-start overflow-hidden sm:grid-cols-[auto_1fr] sm:grid-rows-[auto_1fr] sm:gap-x-6 sm:p-7">
-  {/* On phones the photo runs across the top. From tablets up it is the whole portrait, beside the name. */}
-  <Image
-    src={p.photo}
-    alt={p.photoAlt}
-    width={520}
-    class:list={['aspect-[4/3] w-full object-cover sm:aspect-[5/6] sm:w-40 sm:rounded-xl', p.photoPosition]}
-  />
-  <div class="px-6 pt-6 sm:self-center sm:p-0">
-    <p class="eyebrow">{p.role}</p>
-    <h3 class="display mt-2 text-3xl">{p.person}</h3>
-    <p class="mt-1 font-display text-sm font-semibold tracking-wider text-muted uppercase">{p.title}</p>
-  </div>
-  <div class="flex flex-col px-6 pb-6 sm:col-span-2 sm:p-0">
-    <p class="mt-4 text-cream/75 sm:mt-6">{p.thanks}</p>
-    <div class="mt-auto pt-6">
-      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-        <Image src={p.logo} alt={p.company} width={240} class={p.logoClass} />
-        <a href={p.website} target="_blank" rel="noopener noreferrer" class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">
-          {p.websiteLabel} ↗
-        </a>
-      </div>
+<article class="card flex flex-col p-5 sm:p-7">
+  <div class="flex flex-1 items-center gap-4 sm:gap-6">
+    <Image src={p.photo} alt={p.photoAlt} width={320} class="aspect-[5/6] w-24 shrink-0 self-start rounded-xl object-cover sm:w-36" />
+    <div class="min-w-0">
+      <p class="eyebrow">{p.role}</p>
+      <h3 class="display mt-1.5 text-2xl sm:text-3xl">{p.person}</h3>
+      <p class="label mt-1">{p.title}</p>
+      <p class="mt-3 text-cream/75 max-sm:hidden">{p.short}</p>
     </div>
+  </div>
+  <p class="mt-4 text-cream/75 sm:hidden">{p.short}</p>
+  <div class="mt-5 flex min-h-19 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-line pt-5">
+    <Image src={p.logo} alt={p.company} width={240} class={p.logoClass} />
+    <a href={p.website} target="_blank" rel="noopener noreferrer" class="font-display font-semibold tracking-wider text-gold uppercase hover:underline">
+      {p.websiteLabel} ↗
+    </a>
   </div>
 </article>
