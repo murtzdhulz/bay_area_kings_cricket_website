@@ -3,10 +3,9 @@ import { calcup } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import KnockoutPath from '../../components/KnockoutPath.astro';
-import { getMatches, getTeams } from '../../lib/teams';
+import { getMatches } from '../../lib/teams';
 import { points, rules } from '../../data/rules';
 
-const teams = await getTeams();
 const matches = await getMatches();
 ---
 
@@ -16,7 +15,7 @@ const matches = await getMatches();
   <section class="wrap pt-14">
     <h2 data-reveal class="display text-4xl">Tournament format</h2>
     <p data-reveal class="mt-3 max-w-2xl text-lg text-cream/75">In the league, every team plays the other five once. The top three go through to the knockouts on Sunday.</p>
-    <div class="mt-10 sm:mt-12"><KnockoutPath matches={matches} teams={teams} /></div>
+    <div class="mt-10 sm:mt-12"><KnockoutPath matches={matches} /></div>
   </section>
 
   <section class="wrap grid gap-10 pt-16 lg:grid-cols-[1fr_20rem]">

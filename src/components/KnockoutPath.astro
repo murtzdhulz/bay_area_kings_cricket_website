@@ -1,52 +1,39 @@
 ---
-import type { Match, Team } from '../lib/teams';
+import type { Match } from '../lib/teams';
 
-// How the league leads to the final, drawn as a plain tournament bracket: names sit on thin lines, and only the
-// final is gold. The same drawing works on every screen. Screen readers get the short list instead.
+// The two knockout matches as blocks: each block is a match, with its two sides stacked inside.
+// The semi-final sits half a step lower, so one straight line runs from it to "Semi-final winner" in the final.
 interface Props {
   matches: Match[];
-  teams: Team[];
 }
-const { matches, teams } = Astro.props;
+const { matches } = Astro.props;
 const semi = matches.find((m) => m.data.stage === 'Semi-final')!.data;
 const final = matches.find((m) => m.data.stage === 'Final')!.data;
 
-// Line heights in px. The semi-final sits midway between 2nd and 3rd, the final midway between 1st and the semi-final.
-const y = { first: 40, second: 136, third: 208, semi: 172, final: 106 };
-const line = 'absolute border-gold/35';
+const blocks = [
+  { name: 'Semi-final', match: semi, sides: ['2nd in the league', '3rd in the league'] },
+  { name: 'Final', match: final, sides: ['1st in the league', 'Semi-final winner'] },
+];
 ---
 
-<div data-reveal>
-  <ol class="sr-only">
-    <li>League: {teams.length} teams, and every team plays the other five once.</li>
-    <li>Semi-final, Sunday {semi.time}, {semi.ground}: 2nd in the league plays 3rd.</li>
-    <li>Final, Sunday {final.time}, {final.ground}: 1st in the league plays the semi-final winner.</li>
-  </ol>
-
-  <div aria-hidden="true" class="relative h-54 [--a:21%] [--b:60%] sm:[--a:28%] sm:[--b:64%]">
-    <!-- Lines -->
-    <div class:list={[line, 'left-0 w-(--b) border-t']} style={`top:${y.first}px`}></div>
-    <div class:list={[line, 'left-0 w-(--a) border-y border-r']} style={`top:${y.second}px;height:${y.third - y.second + 1}px`}></div>
-    <div class:list={[line, 'left-(--a) border-t']} style={`top:${y.semi}px;width:calc(var(--b) - var(--a))`}></div>
-    <div class:list={[line, 'left-(--b) border-l']} style={`top:${y.first}px;height:${y.semi - y.first + 1}px`}></div>
-    <div class="absolute right-0 left-(--b) border-t border-gold" style={`top:${y.final}px`}></div>
-
-    <!-- Names, each resting on its line -->
-    {
-      [['1st', y.first], ['2nd', y.second], ['3rd', y.third]].map(([place, top]) => (
-        <p class="absolute left-0 -translate-y-full pb-2 whitespace-nowrap" style={`top:${top}px`}>
-          <span class="display text-2xl sm:text-3xl">{place}</span>
-          <span class="ml-1.5 hidden text-muted sm:inline">in the league</span>
-        </p>
-      ))
-    }
-    <div class="absolute left-(--a) pl-4 sm:pl-6" style={`top:${y.semi}px`}>
-      <p class="display absolute bottom-full pb-2 text-2xl whitespace-nowrap max-[350px]:text-xl sm:text-3xl">Semi-final</p>
-      <p class="pt-2 text-sm whitespace-nowrap text-muted sm:text-base">Sun<span class="hidden md:inline">day</span> {semi.time}<span class="hidden md:inline">, {semi.ground}</span></p>
-    </div>
-    <div class="absolute left-(--b) pl-4 sm:pl-6" style={`top:${y.final}px`}>
-      <p class="display absolute bottom-full pb-2 text-4xl whitespace-nowrap text-gold sm:text-5xl">Final</p>
-      <p class="pt-2 text-sm whitespace-nowrap text-muted sm:text-base">Sun<span class="hidden md:inline">day</span> {final.time}<span class="hidden md:inline">, {final.ground}</span></p>
-    </div>
-  </div>
-</div>
+<ol data-reveal class="grid gap-y-8 md:grid-cols-2 md:gap-x-16 md:gap-y-0">
+  {
+    blocks.map((b, i) => {
+      const isFinal = i === 1;
+      return (
+        <li class:list={['relative h-42', !isFinal && 'md:mt-14']}>
+          {isFinal && (
+            <span aria-hidden="true" class="absolute -top-8 left-1/2 h-8 border-l border-gold/50 md:top-[8.75rem] md:right-full md:left-auto md:h-0 md:w-16 md:border-t md:border-l-0" />
+          )}
+          <div class:list={['card h-full divide-y divide-line overflow-hidden', isFinal && '!border-gold/50']}>
+            <div class="flex h-14 items-center justify-between gap-4 px-5">
+              <h3 class:list={['display text-2xl', isFinal && 'text-gold']}>{b.name}</h3>
+              <p class="text-sm text-muted">Sunday {b.match.time}<span class="max-[350px]:hidden">, {b.match.ground}</span></p>
+            </div>
+            {b.sides.map((side) => <p class="flex h-14 items-center px-5 text-lg text-cream/85">{side}</p>)}
+          </div>
+        </li>
+      );
+    })
+  }
+</ol>
