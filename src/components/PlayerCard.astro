@@ -1,47 +1,30 @@
 ---
 // A player's card, opened from the squad list on a team page. It leans towards the pointer and turns over when tapped.
 // The front can be saved or shared as a picture: it is drawn on the visitor's own device, nothing is uploaded.
-import type { Match, Team } from '../lib/teams';
+import type { Team } from '../lib/teams';
 import { teamGround } from '../lib/colour';
 import { calcup } from '../data/site';
 import logo from '../assets/brand/saifee-burhani-calcup-on-dark.svg';
 
 interface Props {
   team: Team;
-  teams: Team[];
-  fixtures: Match[];
 }
-const { team, teams, fixtures } = Astro.props;
-const { name, colours } = team.data;
-// The full crest with the team name. LA Royals and OC Titans have one logo, which already carries their name.
-const crest = team.data.crestFull ?? team.data.crest;
+const { team } = Astro.props;
+const { name, colours, crest: emblem } = team.data;
+// The front has the emblem, the back the full crest with the team name. LA Royals and OC Titans have one logo for both.
+const crest = team.data.crestFull ?? emblem;
 
-// Match times are written in Pacific time, and California is on daylight time (-07:00) by the tournament weekend.
-const at = (date: string, time: string) => {
-  const [, h, m, half] = time.match(/(\d+):(\d+) (AM|PM)/)!;
-  return Date.parse(`${date}T${String((Number(h) % 12) + (half === 'PM' ? 12 : 0)).padStart(2, '0')}:${m}:00-07:00`);
-};
-const matches = fixtures.map(({ data: m }) => {
-  const other = teams.find((t) => t.id === (m.teamA === team.id ? m.teamB : m.teamA));
-  return {
-    end: at(m.date, m.endTime ?? m.time) + (m.endTime ? 0 : 2 * 3600_000),
-    opponent: other?.data.name ?? 'To be decided',
-    when: `${new Date(`${m.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long' })}, ${m.time}`,
-    ground: m.ground,
-  };
-});
 const info = {
   team: name,
   ground: teamGround(colours.primary),
-  crest: crest?.src ?? '',
+  crest: emblem?.src ?? '',
   logo: logo.src,
   dates: calcup.datesShort,
   location: calcup.location,
-  matches,
 };
 ---
 
-<dialog id="player-dialog" class={`pc pc-${team.id}`} aria-label="Player card" data-info={JSON.stringify(info)} style={`--team:${info.ground}`}>
+<dialog id="player-dialog" class="pc" aria-label="Player card" data-info={JSON.stringify(info)} style={`--team:${info.ground}`}>
   <div class="pc-layout">
     <div class="pc-stage">
       <div class="pc-move">
@@ -50,7 +33,7 @@ const info = {
             <span class="pc-face pc-front">
               <img data-pc="photo" alt="" class="pc-photo" draggable="false" />
               <span class="pc-shade"></span>
-              {crest && <img src={crest.src} alt="" class="pc-crest" loading="lazy" draggable="false" />}
+              {emblem && <img src={emblem.src} alt="" class="pc-crest" loading="lazy" draggable="false" />}
               <span class="pc-number" data-pc="number"></span>
               <span class="pc-words">
                 <span class="pc-first" data-pc="first"></span>
@@ -60,11 +43,10 @@ const info = {
               <span class="pc-light"></span>
             </span>
             <span class="pc-face pc-back">
-              {crest && <img src={crest.src} alt="" class="pc-badge" loading="lazy" draggable="false" />}
               <span class="pc-big" data-pc="big"></span>
               <span class="pc-name" data-pc="name"></span>
               <span class="pc-facts" data-pc="facts"></span>
-              <span class="pc-next" data-pc="next"></span>
+              {crest && <img src={crest.src} alt="" class="pc-badge" loading="lazy" draggable="false" />}
               <span class="pc-light"></span>
             </span>
           </button>
@@ -129,12 +111,6 @@ const info = {
     display: flex;
     flex-direction: column;
   }
-  /* The LA Royals logo is red, so its corner of the maroon card is darker. */
-  .pc-la-royals .pc-back {
-    background:
-      radial-gradient(circle at 77% 15%, rgb(9 5 3 / 0.72), transparent 42%),
-      linear-gradient(180deg, var(--team), color-mix(in oklab, var(--team) 35%, var(--color-ink)));
-  }
 
   .pc-photo { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: top; }
   .pc-shade {
@@ -144,20 +120,18 @@ const info = {
       linear-gradient(180deg, rgb(9 5 3 / 0.5), transparent 22%),
       linear-gradient(180deg, transparent 63%, color-mix(in oklab, var(--team) 78%, transparent) 78%, var(--team) 85%, color-mix(in oklab, var(--team) 45%, var(--color-ink)));
   }
-  .pc-crest { position: absolute; top: 4.5cqw; left: 4.5cqw; width: 23cqw; height: 24cqw; object-fit: contain; object-position: top left; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.5)); }
+  .pc-crest { position: absolute; top: 4.5cqw; left: 4.5cqw; width: 18cqw; height: 18cqw; object-fit: contain; object-position: top left; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.5)); }
   .pc-number { position: absolute; top: 4.5cqw; right: 6cqw; font: 800 16cqw / 1 var(--font-display); letter-spacing: -0.02em; text-shadow: 0 2px 10px rgb(0 0 0 / 0.55); }
   .pc-words { position: absolute; inset: auto 6cqw 6.5cqw; display: grid; font-family: var(--font-display); text-transform: uppercase; text-shadow: 0 1px 8px rgb(0 0 0 / 0.35); }
   .pc-first { font-size: 7.5cqw; font-weight: 600; line-height: 1; }
   .pc-last { font-size: var(--last, 16cqw); font-weight: 800; line-height: 0.95; letter-spacing: -0.015em; white-space: nowrap; }
   .pc-meta { margin-top: 2.5cqw; font-size: 5cqw; font-weight: 600; letter-spacing: 0.05em; line-height: 1.1; color: var(--color-gold-soft); }
 
-  .pc-badge { position: absolute; right: 6cqw; top: 6cqw; width: 34cqw; height: 38cqw; object-fit: contain; object-position: top right; filter: drop-shadow(0 3px 10px rgb(0 0 0 / 0.4)); }
-  .pc-big { position: relative; min-height: 38cqw; font: 800 var(--big, 46cqw) / 0.8 var(--font-display); letter-spacing: -0.03em; }
+  .pc-badge { width: 68cqw; height: 48cqw; margin: auto auto 0; object-fit: contain; object-position: bottom; filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.4)); }
+  .pc-big { position: relative; font: 800 42cqw / 0.8 var(--font-display); letter-spacing: -0.03em; }
   .pc-name { position: relative; margin-top: 5cqw; font: 700 7.5cqw / 1.05 var(--font-display); text-transform: uppercase; }
   .pc-facts { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1.6cqw 5cqw; margin-top: 4.5cqw; font-size: 4.7cqw; line-height: 1.25; }
-  .pc-facts :global(b), .pc-next :global(b) { font: 600 4.4cqw / 1.35 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-gold-soft); }
-  .pc-next { position: relative; display: grid; margin-top: auto; font-size: 4.7cqw; line-height: 1.3; }
-  .pc-next :global(strong) { font: 800 8.2cqw / 1.15 var(--font-display); text-transform: uppercase; }
+  .pc-facts :global(b) { font: 600 4.4cqw / 1.35 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-gold-soft); }
 
   /* The light that crosses the card as it leans */
   .pc-light {
@@ -192,8 +166,7 @@ const info = {
 
 <script>
   interface Player { id: string; name: string; number: string; role: string; batting: string; bowling: string; captain: string; photo: string }
-  interface Fixture { end: number; opponent: string; when: string; ground: string }
-  interface Info { team: string; ground: string; crest: string; logo: string; dates: string; location: string; matches: Fixture[] }
+  interface Info { team: string; ground: string; crest: string; logo: string; dates: string; location: string }
 
   // "Abdul Kader Kapadia" -> ["Abdul Kader", "Kapadia"]
   const split = (name: string) => {
@@ -247,7 +220,7 @@ const info = {
 
     c.shadowColor = 'rgb(0 0 0 / 0.5)';
     c.shadowBlur = 22;
-    if (crest) fit(crest, edge - 8, 48, 250);
+    if (crest) fit(crest, edge, 52, 190);
     c.fillStyle = '#f6f0e3';
     c.textAlign = 'right';
     c.textBaseline = 'alphabetic';
@@ -317,8 +290,6 @@ const info = {
       photo.hidden = !p.photo;
       if (p.photo) photo.src = p.photo;
       part('number').textContent = part('big').textContent = p.number;
-      // Three-digit numbers get smaller, so they clear the crest.
-      part('big').style.setProperty('--big', p.number.length > 2 ? '34cqw' : '46cqw');
       part('first').textContent = first;
       part('last').textContent = last;
       // Long surnames get smaller so they stay on one line.
@@ -327,16 +298,6 @@ const info = {
       part('name').textContent = p.name;
       part('facts').replaceChildren(...row('Role', [p.role, p.captain.toLowerCase()].filter(Boolean).join(', ')), ...row('Bats', p.batting.replace('-hand bat', '-handed')), ...row('Bowls', p.bowling));
 
-      const time = (window as { matchdayNow?: number }).matchdayNow ?? Date.now();
-      const next = info.matches.find((m) => m.end > time);
-      part('next').replaceChildren();
-      if (next) {
-        const label = document.createElement('b'), team = document.createElement('strong'), when = document.createElement('span');
-        label.textContent = next === info.matches[0] ? 'First match' : 'Next match';
-        team.textContent = `${info.team} vs ${next.opponent}`;
-        when.textContent = `${next.when}, ${next.ground}`;
-        part('next').append(label, team, when);
-      }
       flip(false);
       history.replaceState(history.state, '', `#${p.id}`);
 
