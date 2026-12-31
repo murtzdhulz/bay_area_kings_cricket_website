@@ -3,6 +3,8 @@ import MatchDayData from '../../../components/MatchDayData.astro';
 import { Image } from 'astro:assets';
 import Base from '../../../layouts/Base.astro';
 import Crest from '../../../components/Crest.astro';
+import PickTeam from '../../../components/PickTeam.astro';
+import { playerId } from '../../../lib/player';
 import PlayerCard from '../../../components/PlayerCard.astro';
 import MatchTimeline from '../../../components/MatchTimeline.astro';
 import { formatDay, getMatches, getTeams, type Team } from '../../../lib/teams';
@@ -41,7 +43,7 @@ const squad = [{ label: '', players: captain ? [captain, ...players.filter((p) =
 const details = (p: (typeof players)[number]) => [p.role, p.batting, p.bowling].filter(Boolean).join(' · ');
 // What the player's card needs (see PlayerCard.astro).
 const cardOf = (p: (typeof players)[number]) => ({
-  id: p.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
+  id: playerId(p.name),
   name: p.name,
   number: p.number ?? '',
   role: p.role ?? '',
@@ -79,6 +81,7 @@ const initials = (n: string) =>
         {placeholder && <p class="mt-5 text-cream/70">Squad to be announced.</p>}
         {squadPending && <p class="mt-5 text-cream/70">More players to be announced.</p>}
         {clubPage && <a href={url(clubPage)} class="btn-ghost mt-6 !py-2 !text-base">Our home team · Meet Bay Area Kings</a>}
+        <div class="mt-6"><PickTeam team={team} label="Make this my team" /></div>
       </div>
     </div>
   </section>

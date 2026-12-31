@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import MyTeam from '../../components/MyTeam.astro';
+import PickTeam from '../../components/PickTeam.astro';
 import Crest from '../../components/Crest.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
 import HeroLogo from '../../components/HeroLogo.astro';
@@ -89,27 +91,30 @@ const facts = [
     </div>
   </section>
 
+  <!-- The visitor's own team, once they pick one below -->
+  <MyTeam teams={teams} matches={matches} />
+
   <!-- Teams -->
-  <section data-page-edge class="wrap py-20">
+  <section id="teams" data-page-edge class="wrap scroll-mt-12 py-20">
     <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Meet the teams</h2>
+        <p class="mt-2 text-lg text-cream/75">Pick yours and follow it through the weekend.</p>
       </div>
       <a href={calcupUrl('teams/')} class="textlink">All teams</a>
     </div>
     <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
       {
         teams.map((team) => (
-          <a
-            href={calcupUrl(`teams/${team.id}/`)}
+          <div
             data-reveal
-            class="team-card card group flex flex-col items-center gap-3 px-3 py-6 text-center transition hover:-translate-y-1 hover:border-gold/60"
+            class="team-card card group relative flex flex-col items-center gap-3 px-3 py-6 text-center transition hover:-translate-y-1 hover:border-gold/60"
             style={`--team:${teamGround(team.data.colours.primary)}`}
           >
             <Crest team={team} variant="full" class="size-28 transition group-hover:scale-105" />
-            <span class="display text-2xl whitespace-nowrap">{team.data.name}</span>
-            <span class="chip !border-cream/25 !text-cream">{team.data.region}</span>
-          </a>
+            <a href={calcupUrl(`teams/${team.id}/`)} class="display text-2xl whitespace-nowrap after:absolute after:inset-0 after:rounded-2xl">{team.data.name}</a>
+            <PickTeam team={team} class="relative z-10" />
+          </div>
         ))
       }
     </div>

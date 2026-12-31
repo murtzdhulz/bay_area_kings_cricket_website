@@ -28,6 +28,7 @@ const teams = await getTeams();
           <div>
             <h2 class="display text-3xl">{team.data.fullName}</h2>
             <p class="eyebrow mt-2">{team.data.players.length ? `View squad · ${team.data.players.length}` : 'Squad to be announced'}</p>
+            <p data-only={team.id} class="mt-2 font-display font-bold tracking-wider uppercase">Your team</p>
           </div>
         </a>
       ))

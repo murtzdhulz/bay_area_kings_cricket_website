@@ -1,0 +1,116 @@
+---
+// "Your team" on the CalCup home, for visitors who have picked one. All six are in the page and only theirs shows
+// (MyTeamStyles.astro), so it never flashes in late.
+import { Image } from 'astro:assets';
+import Crest from './Crest.astro';
+import type { Match, Team } from '../lib/teams';
+import { at } from '../lib/schema';
+import { teamGround } from '../lib/colour';
+import { playerId } from '../lib/player';
+import { calcupUrl } from '../lib/url';
+
+interface Props {
+  teams: Team[];
+  matches: Match[];
+}
+const { teams, matches } = Astro.props;
+const nameOf = (id: string) => teams.find((t) => t.id === id)?.data.name ?? id;
+const panels = teams.map((team) => ({
+  team,
+  fixtures: matches
+    .filter((m) => m.data.teamA === team.id || m.data.teamB === team.id)
+    .map(({ data: m }) => ({
+      start: Date.parse(at(m.date, m.time)),
+      end: m.endTime ? Date.parse(at(m.date, m.endTime)) : Date.parse(at(m.date, m.time)) + 110 * 60_000,
+      title: `vs ${nameOf(m.teamA === team.id ? m.teamB : m.teamA)}`,
+      when: `${new Date(`${m.date}T12:00:00`).toLocaleDateString('en-US', { weekday: 'long' })}, ${m.time} on ${m.ground}`,
+    })),
+  // Captain first, as on the team page.
+  players: [...team.data.players].sort((a, b) => Number(b.captain) - Number(a.captain)),
+}));
+---
+
+<section id="your-team" class="mine wrap" aria-label="Your team">
+  {
+    panels.map(({ team, fixtures, players }) => (
+      <div data-only={team.id} class="mine-panel" style={`--team:${teamGround(team.data.colours.primary)}`}>
+        <Crest team={team} variant="full" class="mine-crest" />
+        <div class="mine-name">
+          <p class="label !text-cream/80">Your team</p>
+          <h2 class="display mt-1 text-5xl sm:text-6xl">{team.data.name}</h2>
+        </div>
+        <div class="mine-words">
+          {fixtures.length > 0 && (
+            <p class="text-lg leading-snug" data-fixtures={JSON.stringify(fixtures)}>
+              <span class="font-semibold"><span data-fixture="label">First match</span> <span data-fixture="title">{fixtures[0].title}</span></span>
+              <span class="block text-cream/80" data-fixture="when">{fixtures[0].when}</span>
+            </p>
+          )}
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6">
+            <a href={calcupUrl(`schedule/?team=${team.id}`)} class="btn-gold !px-5 !py-2.5 !text-base"><span class="max-sm:sr-only">{team.data.name}{" "}</span>matches</a>
+            {fixtures.length > 0 && <a href={calcupUrl(`teams/${team.id}.ics`)} data-astro-reload class="textlink !text-cream inline-flex min-h-11 items-center"><span class="max-sm:sr-only">Add to&nbsp;</span>calendar</a>}
+            <a href="#teams" class="textlink !text-cream inline-flex min-h-11 items-center">Change<span class="max-sm:sr-only">&nbsp;team</span></a>
+          </div>
+        </div>
+        {players.length > 0 && (
+          <ul class="mine-squad" aria-label={`${team.data.name} players`}>
+            {players.map((p) => (
+              <li>
+                <a href={calcupUrl(`teams/${team.id}/#${playerId(p.name)}`)} aria-label={`${p.name}'s card`} title={p.name}>
+                  {p.photo ? <Image src={p.photo} alt="" width={112} height={112} loading="lazy" /> : <span aria-hidden="true">{p.name.split(' ').map((w) => w[0]).join('').slice(0, 2)}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    ))
+  }
+</section>
+
+<style>
+  /* The gap above belongs to the panel, so there is none for visitors without a team. */
+  .mine { scroll-margin-top: 3rem; }
+  .mine-panel {
+    position: relative;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    margin-top: 3.5rem;
+    padding: 1.5rem;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: linear-gradient(115deg, var(--team), color-mix(in oklab, var(--team) 38%, var(--color-ink)));
+  }
+  .mine-panel :global(.mine-crest) { width: 6.5rem; height: 6.5rem; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.45)); }
+  .mine-words, .mine-squad { grid-column: 1 / -1; }
+  .mine-squad { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; }
+  .mine-squad a { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 99px; background: rgb(0 0 0 / 0.25); font: 700 1.1rem var(--font-display); transition: translate 0.3s var(--ease-out), box-shadow 0.2s; }
+  .mine-squad a:hover { translate: 0 -4px; box-shadow: 0 0 0 2px var(--color-cream); }
+  .mine-squad :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 48rem) {
+    .mine-panel { grid-template-rows: 1fr auto auto 1fr auto; column-gap: 2.75rem; row-gap: 0; padding: 2.25rem 2.5rem; }
+    .mine-name { grid-area: 2 / 2; }
+    .mine-words { grid-area: 3 / 2; margin-top: 0.9rem; }
+    .mine-panel :global(.mine-crest) { grid-area: 1 / 1 / 5 / 2; width: 13rem; height: 13rem; }
+    .mine-squad { grid-template-columns: repeat(auto-fit, minmax(3rem, 4rem)); gap: 0.9rem; margin-top: 2rem; }
+  }
+</style>
+
+<script>
+  // Says when a match is on, and moves to the next one once it is over.
+  document.addEventListener('astro:page-load', () => {
+    const time = (window as { matchdayNow?: number }).matchdayNow ?? Date.now();
+    document.querySelectorAll<HTMLElement>('[data-fixtures]').forEach((el) => {
+      const list: { start: number; end: number; title: string; when: string }[] = JSON.parse(el.dataset.fixtures!);
+      const next = list.findIndex((m) => m.end > time);
+      if (next === 0 && time < list[0].start) return;
+      el.hidden = next < 0;
+      if (next < 0) return;
+      const set = (part: string, text: string) => (el.querySelector(`[data-fixture="${part}"]`)!.textContent = text);
+      set('label', time >= list[next].start ? 'On now' : 'Next match');
+      set('title', list[next].title);
+      set('when', list[next].when);
+    });
+  });
+</script>

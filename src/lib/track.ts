@@ -41,6 +41,10 @@ function onClick(event: MouseEvent) {
   if (el.matches('[data-copy-zelle]')) return track('Copy Zelle ID');
   if (el.matches('[data-gallery-item]')) return track('Open photo', { photo: el.dataset.title ?? '' });
   if (el.matches('[data-gallery-step]')) return track('Next photo');
+  if (el.matches('[data-pick]')) {
+    const { pick, name } = el.dataset;
+    return track(document.documentElement.dataset.team === pick ? 'Unpick team' : 'Pick team', { team: name ?? '' });
+  }
   if (el.matches('[data-card-open]')) return track('Open player card', { team: el.dataset.team ?? '' });
   if (el.matches('[data-card-save]')) return track('Save player card', { team: el.dataset.team ?? '' });
   if (el.matches('[data-role-filter]')) return track('Filter players', { role: label(el) });
