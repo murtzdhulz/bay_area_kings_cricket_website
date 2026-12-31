@@ -96,7 +96,7 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
     }
 
     const tall = CUP.height / CUP.width;
-    const landed = finish.y - view.h * (wide ? 0.56 : 0.62);
+    const landed = finish.y - view.h * (wide ? 0.56 : 0.52);
     const bar = row.closest('header')!.offsetHeight;
     const top = start.y - (start.width * tall) / 2;
     // How far it moves with the page before it lets go of the opening.
@@ -117,12 +117,12 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
       const hop = words - bar - small * tall * 0.75;
       // On the way in it comes down the right side, clear of the words, and grows once it is inside the box.
       const box = landing.parentElement!;
-      const near = landed - view.h * 0.16;
+      const near = landed - view.h * 0.38;
       route.push(
         { at: hop, box: { x: ride[0].x, y: bar + 4 + (small * tall) / 2, width: small }, fixed: true },
         { at: hop + 70, box: ride[0], fixed: true },
-        { at: landed - view.h * 0.5, box: ride[1], fixed: true, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
-        { at: near, box: { x: placeOf(box).x + box.offsetWidth - 46, y: placeOf(box).y + 56 - near, width: 58 }, fixed: true, easing: 'cubic-bezier(0.3, 0, 0.3, 1)' },
+        { at: near - view.h * 0.42, box: ride[1], fixed: true, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
+        { at: near, box: { x: placeOf(box).x + box.offsetWidth - 46, y: placeOf(box).y + 56 - near, width: 58 }, fixed: true, easing: 'cubic-bezier(0.35, 0, 0.45, 1)' },
       );
     }
     const steps = [...route, { at: landed, box: finish, fixed: false }, { at: end, box: finish, fixed: false }];
