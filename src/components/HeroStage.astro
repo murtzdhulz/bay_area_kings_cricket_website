@@ -2,7 +2,8 @@
 // The CalCup opening: a ball takes the bails, the lights drop, and the trophy comes up out of the dark.
 // The film is cut from the launch video clips in the calcup repo (2027/Drafts/08 Launch Video), and it ends on the
 // same picture as the still below, so the change from one to the other can't be seen.
-// It plays once per visit. Everyone else (reduced motion, data saver, no JavaScript, a second look) gets the still.
+// It plays once per visit, and again on a refresh. Everyone else (reduced motion, data saver, no JavaScript, coming
+// back from another page) gets the still.
 import { Image } from 'astro:assets';
 import trophy from '../assets/brand/calcup-trophy-stage.webp';
 import { url } from '../lib/url';
@@ -17,7 +18,11 @@ import { url } from '../lib/url';
   (() => {
     const stage = document.querySelector('[data-stage]');
     const root = document.documentElement;
-    if (!stage || 'matchday' in root.dataset || sessionStorage.getItem('opening')) return;
+    // Refreshing this page plays it again. Coming back from another page doesn't.
+    const [load] = performance.getEntriesByType('navigation');
+    const refreshed = !window.calcupOpened && load?.type === 'reload' && new URL(load.name).pathname === location.pathname;
+    window.calcupOpened = true;
+    if (!stage || 'matchday' in root.dataset || (sessionStorage.getItem('opening') && !refreshed)) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
     sessionStorage.setItem('opening', '1');
     stage.classList.add('is-playing');
