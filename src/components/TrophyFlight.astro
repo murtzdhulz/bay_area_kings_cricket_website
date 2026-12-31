@@ -1,6 +1,6 @@
 ---
 // One trophy through the CalCup home: it lifts out of the opening, shrinks, keeps you company down the page,
-// then grows again and lands in the Final box. On laptops it rides in the empty space beside the page. On phones it
+// then goes into the Final box, grows there and stays. On laptops it rides in the empty space beside the page. On phones it
 // sits in the header, between the logo and the menu, so it never covers anything.
 //
 // The movement is tied to the scroll itself (a scroll timeline), so it runs backwards when you scroll up.
@@ -33,8 +33,9 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
     let x = 0;
     let y = 0;
     for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) {
-      x += e.offsetLeft;
-      y += e.offsetTop;
+      // Offsets start inside the parent's border, so that counts too.
+      x += e.offsetLeft + (e === el ? 0 : e.clientLeft);
+      y += e.offsetTop + (e === el ? 0 : e.clientTop);
     }
     return { x, y };
   };
@@ -56,6 +57,7 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
     running.forEach((a) => a.cancel());
     running = [];
     delete document.documentElement.dataset.trophy;
+    document.querySelectorAll<HTMLElement>('[data-cup]').forEach((el) => (el.hidden = true));
   };
 
   const plan = () => {
@@ -96,7 +98,7 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
     }
 
     const tall = CUP.height / CUP.width;
-    const landed = finish.y - view.h * (wide ? 0.56 : 0.52);
+    const landed = finish.y - view.h * (wide ? 0.56 : 0.6);
     const bar = row.closest('header')!.offsetHeight;
     const top = start.y - (start.width * tall) / 2;
     // How far it moves with the page before it lets go of the opening.
@@ -117,7 +119,7 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
       const hop = words - bar - small * tall * 0.75;
       // On the way in it comes down the right side, clear of the words, and grows once it is inside the box.
       const box = landing.parentElement!;
-      const near = landed - view.h * 0.38;
+      const near = landed - view.h * 0.28;
       route.push(
         { at: hop, box: { x: ride[0].x, y: bar + 4 + (small * tall) / 2, width: small }, fixed: true },
         { at: hop + 70, box: ride[0], fixed: true },
@@ -159,13 +161,35 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
 
     const [cup, whole] = flight.querySelectorAll<HTMLElement>('img');
     const riding = steps[wide ? 2 : 3].at;
-    const near = steps[steps.length - 3].at;
-    const gone = landed + view.h * 0.06;
     // The picture in the opening hands over to the cut-out before the trophy starts to shrink, so there is only ever one.
-    fade(cup, [[0, 0], [lift * 0.3, 1], [landed, 1], [gone, 0], [end, 0]]);
-    fade(whole, [[0, 0], [wide ? lift + (riding - lift) * 0.45 : steps[2].at, 0], [riding, 1], [near, 1], [landed - (landed - near) * 0.15, 0], [end, 0]]);
+    // On phones it goes into the box while it is still small and grows in there, so it never sticks out over the edge.
+    // On laptops it comes in from the side at full size. Either way the one in the box takes over in the same spot.
+    const inside = wide ? landed : steps[steps.length - 3].at;
+    fade(cup, [[0, 0], [lift * 0.3, 1], [end, 1]]);
+    fade(whole, [[0, 0], [wide ? lift + (riding - lift) * 0.45 : steps[2].at, 0], [riding, 1], ...(wide ? [[landed - view.h * 0.38, 1], [landed - view.h * 0.06, 0]] as [number, number][] : []), [end, wide ? 0 : 1]]);
+    play(flight, [{ offset: 0, visibility: 'visible' }, { offset: inside / end, visibility: 'visible' }, { offset: inside / end, visibility: 'hidden' }, { offset: 1, visibility: 'hidden' }]);
     fade(stage, [[0, 1], [lift * 0.3, 1], [lift, 0], [end, 0]]);
-    fade(landing, [[0, 0], [landed - view.h * 0.05, 0], [landed, 1], [end, 1]]);
+
+    const box = landing.parentElement!;
+    const home = box.querySelector<HTMLElement>('[data-cup]')!;
+    const corner = { x: placeOf(box).x + box.clientLeft, y: placeOf(box).y + box.clientTop };
+    const size = { width: finish.width, height: finish.width * tall };
+    const inBox = (b: Box, at: number) => `translate(${b.x - corner.x - size.width / 2}px, ${b.y + at - corner.y - size.height / 2}px) scale(${b.width / size.width})`;
+    const arrived = inBox(finish, 0);
+    home.style.width = `${size.width}px`;
+    home.style.height = `${size.height}px`;
+    for (const name of ['--foot-from', '--foot-to']) home.style.setProperty(name, flight.style.getPropertyValue(name));
+    home.hidden = false;
+    play(home, [{ offset: 0, visibility: 'hidden' }, { offset: inside / end, visibility: 'hidden' }, { offset: inside / end, visibility: 'visible' }, { offset: 1, visibility: 'visible' }]);
+    play(home, [
+      { offset: 0, transform: wide ? arrived : inBox(steps[steps.length - 3].box, inside) },
+      { offset: inside / end, transform: wide ? arrived : inBox(steps[steps.length - 3].box, inside), easing: 'cubic-bezier(0.45, 0, 0.3, 1)' },
+      { offset: landed / end, transform: arrived },
+      { offset: 1, transform: arrived },
+    ]);
+    fade(home.lastElementChild as HTMLElement, wide ? [[0, 0], [end, 0]] : [[0, 1], [inside, 1], [landed - view.h * 0.03, 0], [end, 0]]);
+    // The glow behind it comes up only once it stands still, exactly on top of the trophy in that picture.
+    fade(landing, [[0, 0], [landed, 0], [landed + view.h * 0.1, 1], [end, 1]]);
   };
 
   // Pictures, letters and the Instagram posts can change the length of the page, so the route is worked out again.
