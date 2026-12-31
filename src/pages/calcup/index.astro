@@ -29,12 +29,6 @@ const matches = await getMatches();
 const opening = matches.slice(0, 4);
 const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
 
-const facts = [
-  { value: 'T 10', label: 'Ten overs a side' },
-  { value: String(teams.length), label: 'Teams' },
-  { value: '2', label: 'Days of cricket' },
-];
-
 ---
 
 <Base schema={[calcupSchema(matches, teams)]}>
@@ -77,20 +71,6 @@ const facts = [
   </section>
 
   <TrophyFlight />
-
-  <!-- Quick facts -->
-  <section class="border-b border-line bg-espresso/50">
-    <div data-reveal-items class="wrap grid grid-cols-3 divide-x divide-line">
-      {
-        facts.map((f) => (
-          <div class="px-1 py-6 text-center sm:px-4 sm:py-8">
-            <p class="display text-5xl text-gold">{f.value}</p>
-            <p class="label mt-1">{f.label}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
 
   <!-- The visitor's own team, once they pick one below -->
   <MyTeam teams={teams} matches={matches} />

@@ -71,7 +71,8 @@ const wire = 'h-full w-full fill-none stroke-gold/60';
       <span class="col-start-1 row-span-3 row-start-1 justify-self-center border-l-[1.5px] border-gold/60"></span>
       <span class="col-start-2 h-6 justify-self-center border-l-[1.5px] border-gold/60"></span>
       <span class="col-start-3 h-6 justify-self-center border-l-[1.5px] border-gold/60"></span>
-      <div class="card col-span-5 col-start-2 row-start-2 px-5 py-4">
+      {/* In front of the trophy on its way to the Final (TrophyFlight.astro), so it never looks like it landed here. */}
+      <div class="card relative z-[35] col-span-5 col-start-2 row-start-2 px-5 py-4">
         <p class="display text-3xl">Semi-final</p>
         <p class="mt-1.5 text-lg text-cream/85">2nd v 3rd</p>
         <p class="text-sm text-muted">Sunday {semi.time}, {semi.ground}</p>

@@ -150,6 +150,13 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
       transform: `translate(${box.x - start.width / 2}px, ${box.y - height / 2 - (fixed ? 0 : at)}px) scale(${box.width / start.width})`,
     })));
 
+    if (!wide) {
+      // Above the header (40) while it rides there. Once it is clear, below the semi-final card (35), so it goes behind it.
+      const near = steps[steps.length - 3].at;
+      const clear = near - view.h * 0.21;
+      play(flight, [{ offset: 0, zIndex: 45 }, { offset: clear / end, zIndex: 45 }, { offset: clear / end, zIndex: 30 }, { offset: 1, zIndex: 30 }]);
+    }
+
     const [cup, whole] = flight.querySelectorAll<HTMLElement>('img');
     const riding = steps[wide ? 2 : 3].at;
     const near = steps[steps.length - 3].at;
