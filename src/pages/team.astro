@@ -95,7 +95,7 @@ const initials = (n: string) =>
   {/* One player at a time: up from the bottom on phones, in the middle on larger screens. */}
   <dialog id="player" aria-labelledby="player-name" class="player m-auto mb-0 w-full max-w-none overflow-hidden rounded-t-3xl border border-line bg-panel p-0 text-cream backdrop:bg-black/75 sm:mb-auto sm:w-[36rem] sm:rounded-3xl">
     <div data-swipe class="grid touch-pan-y grid-cols-[8.5rem_1fr] items-center gap-5 p-5 max-[350px]:grid-cols-[6.5rem_1fr] max-[350px]:gap-4 sm:grid-cols-[13rem_1fr] sm:gap-7 sm:p-7">
-      <div id="player-face" class="aspect-square overflow-hidden rounded-2xl"></div>
+      <div id="player-face" class="relative aspect-square overflow-hidden rounded-2xl"></div>
       {/* Room for the longest name and details, so the buttons stay put from one player to the next. */}
       <div id="player-text" class="flex min-h-52 flex-col max-[350px]:min-h-60 sm:min-h-54 items-start justify-center">
         <h2 id="player-name" tabindex="-1" autofocus class="font-display text-[1.75rem] leading-none font-bold uppercase outline-none sm:text-4xl sm:leading-none"></h2>
@@ -141,7 +141,11 @@ const initials = (n: string) =>
       const player = shown[current];
       const photo = player.querySelector('[data-face]')!.firstElementChild!.cloneNode(true) as HTMLElement;
       photo.removeAttribute('loading');
-      face.replaceChildren(photo);
+      const slide = !!direction && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // The next face fades in as the last one fades out, so the frame is never empty.
+      const last = slide && (face.lastElementChild as HTMLElement | null);
+      if (last) Object.assign(last.style, { position: 'absolute', inset: '0' });
+      face.replaceChildren(...(last ? [last, photo] : [photo]));
       el('player-name').textContent = player.dataset.player!;
       el('player-role').textContent = player.parentElement!.dataset.role!;
       el('player-style').textContent = player.dataset.style!;
@@ -150,8 +154,12 @@ const initials = (n: string) =>
         link.href = player.dataset.card;
         link.textContent = `${player.dataset.team} at CalCup`;
       }
-      if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        [face, text].forEach((part) => part.animate([{ opacity: 0, translate: `${direction * 24}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' }));
+      if (slide) {
+        photo.style.position = 'relative';
+        const done = () => last && last.remove();
+        if (last) last.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease', fill: 'forwards' });
+        photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' }).finished.then(done, done);
+        text.animate([{ opacity: 0, translate: `${direction * 24}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' });
       }
     };
 

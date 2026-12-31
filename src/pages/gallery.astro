@@ -165,6 +165,18 @@ const groups = await Promise.all(
 
     const show = (index: number, direction = 0) => {
       current = wrap(index);
+      dialog.querySelectorAll('[data-leaving]').forEach((old) => old.remove());
+      if (direction && !still.matches) {
+        // The photo you were on fades out under the next one, so the screen is never empty in between.
+        const old = img.cloneNode() as HTMLImageElement;
+        old.removeAttribute('id');
+        old.alt = '';
+        old.dataset.leaving = '';
+        old.style.pointerEvents = 'none';
+        img.before(old);
+        const gone = () => old.remove();
+        old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease', fill: 'forwards' }).finished.then(gone, gone);
+      }
       const { full, alt, title, caption } = items[current].dataset;
       img.src = full!;
       img.alt = alt!;
@@ -241,6 +253,7 @@ const groups = await Promise.all(
       items[current].scrollIntoView({ block: 'nearest', behavior: 'instant' });
       if (still.matches || zoomed()) return dialog.close();
       closing = true;
+      dialog.querySelectorAll('[data-leaving]').forEach((old) => old.remove());
       [img, glow, ...dialog.querySelectorAll('[data-bar]')].forEach((el) => el.getAnimations().forEach((a) => a.finish()));
       requestAnimationFrame(() => move(false).then(() => (closing = false)));
     };
@@ -289,7 +302,11 @@ const groups = await Promise.all(
       img.style.translate = '';
       const to = e.changedTouches[0];
       const x = from && e.type === 'touchend' ? to.clientX - from.clientX : 0;
-      if (from && Math.abs(x) > 40 && Math.abs(x) > Math.abs(to.clientY - from.clientY) * 1.5) show(current - Math.sign(x), -Math.sign(x));
+      if (from && Math.abs(x) > 40 && Math.abs(x) > Math.abs(to.clientY - from.clientY) * 1.5) {
+        img.style.translate = at; // the old photo fades from where the finger left it
+        show(current - Math.sign(x), -Math.sign(x));
+        img.style.translate = '';
+      }
       else if (at) img.animate([{ translate: at }, { translate: '0 0' }], { duration: 250, easing });
       from = null;
     };

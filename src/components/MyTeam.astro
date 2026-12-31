@@ -47,7 +47,7 @@ const panels = teams.map((team) => ({
             </p>
           )}
           <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:gap-x-6">
-            <a href={calcupUrl(`schedule/?team=${team.id}`)} class="btn-gold !px-5 !py-2.5 !text-base"><span class="max-sm:sr-only">{team.data.name}{" "}</span>matches</a>
+            <a href={calcupUrl(`schedule/?team=${team.id}`)} class="btn-gold !px-5 !py-2.5 !text-base"><span><span class="max-sm:sr-only">{team.data.name}{" "}</span>matches</span></a>
             {fixtures.length > 0 && <a href={calcupUrl(`teams/${team.id}.ics`)} data-astro-reload class="textlink !text-cream inline-flex min-h-11 items-center"><span class="max-sm:sr-only">Add to&nbsp;</span>calendar</a>}
             <a href="#teams" class="textlink !text-cream inline-flex min-h-11 items-center">Change<span class="max-sm:sr-only">&nbsp;team</span></a>
           </div>
