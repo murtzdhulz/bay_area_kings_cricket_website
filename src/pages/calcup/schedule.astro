@@ -53,21 +53,32 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
       <a href="#standings" class="btn-ghost !py-2 !text-base max-sm:!hidden">Standings</a>
       <TeamFilter teams={teams.map((t) => ({ id: t.id, name: t.data.name }))} />
     </div>}
-    {days.length > 0 && <p class="mt-6 flex flex-wrap items-center gap-x-5 text-cream/75">
+    {days.length > 0 && <p class="mt-6 hidden flex-wrap items-center gap-x-5 text-cream/75 sm:flex">
       <span class="w-full sm:w-auto">Add CalCup to your calendar:</span>
       <a href={calcupUrl('calcup-2027.ics')} data-astro-reload class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Apple or Outlook</a>
       <a href={googleCalendar} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Google</a>
     </p>}
   </PageHeader>
 
-  {/* Phones: the same jumps, kept under the header while you scroll. */}
-  {days.length > 0 && <nav id="schedule-bar" class="sticky top-[calc(6.5rem+2px)] z-30 border-b border-line bg-ink sm:hidden" aria-label="Jump to">
+  {/* Phones: tabs, kept under the header while you scroll. Each shows its own day, or the table. */}
+  {days.length > 0 && <nav id="schedule-bar" class="sticky top-[calc(6.5rem+2px)] z-30 border-b border-line bg-ink sm:hidden" aria-label="Show">
     <div class="wrap flex gap-1.5 py-1.5">
-      <a data-jump-now href="#" hidden class="schedule-tab border-transparent bg-gold text-ink">On now ↓</a>
-      {days.map((d) => <a href={`#day-${d.day}`} class="schedule-tab border-gold/50 text-gold aria-[current]:bg-gold/20">Day {d.day}</a>)}
-      <a href="#standings" class="schedule-tab border-gold/50 text-gold aria-[current]:bg-gold/20">Table</a>
+      <a data-jump-now href="#" hidden class="schedule-tab on-now border-transparent text-gold-soft">On now ↓</a>
+      {days.map((d) => <a href={`#day-${d.day}`} class="schedule-tab border-gold/50 text-gold aria-[current]:bg-gold aria-[current]:text-ink">Day {d.day}</a>)}
+      <a href="#standings" class="schedule-tab border-gold/50 text-gold aria-[current]:bg-gold aria-[current]:text-ink">Table</a>
     </div>
   </nav>}
+
+  <div id="schedule-panels">
+  {/* Picks the first tab before anything is drawn: the one in the link, or the day it is on the weekend itself.
+      Without scripts (and on wider screens) everything simply stays on the page. */}
+  <script is:inline data-astro-rerun>
+    (() => {
+      const [, day] = location.hash.match(/^#(?:slot-d|day-)(\d)/) ?? [];
+      const sunday = (window.matchdayNow ? new Date(window.matchdayNow) : new Date()) >= new Date('2027-03-21T00:00-07:00');
+      document.getElementById('schedule-panels').dataset.show = location.hash === '#standings' ? 'standings' : `day-${day ?? (sunday ? 2 : 1)}`;
+    })();
+  </script>
 
   {
     days.length === 0 && (
@@ -90,18 +101,18 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
 
   {
     days.map((d) => (
-      <section id={`day-${d.day}`} class="wrap pt-14 max-sm:scroll-mt-16 max-sm:pt-10">
+      <section id={`day-${d.day}`} data-panel class="wrap pt-14 max-sm:scroll-mt-16 max-sm:pt-8">
         <div data-reveal class="flex items-baseline gap-4 pb-4">
           <h2 class="display text-4xl">Day {d.day}</h2>
           <p class="font-display text-xl tracking-wider text-gold uppercase">{d.date}</p>
         </div>
-        <MatchTimeline matches={d.matches} teams={teams} grounds={grounds} />
+        <MatchTimeline matches={d.matches} teams={teams} grounds={grounds} compact />
         <p class="mt-6 hidden text-muted" data-empty>No matches for this team on Day {d.day}.</p>
       </section>
     ))
   }
 
-  {groups.length > 0 && <section data-reveal id="standings" class="wrap pt-20 max-sm:scroll-mt-6">
+  {groups.length > 0 && <section data-reveal id="standings" data-panel class="wrap pt-20 max-sm:scroll-mt-16 max-sm:pt-8">
     <h2 class="display text-4xl">{isLeague ? 'League standings' : 'Group standings'}</h2>
     <p class="mt-3 text-muted">Win 2 · Tie or no result 1 · Loss 0. Teams level on points are separated by <Term word="net run rate" />, then head-to-head.{isLeague && ' The top three go through to the knockouts.'}</p>
     <div class:list={['mt-8 grid gap-6', !isLeague && 'lg:grid-cols-2']}>
@@ -136,6 +147,13 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
       }
     </div>
   </section>}
+  </div>
+
+  {days.length > 0 && <p class="wrap flex flex-wrap items-center gap-x-5 pt-10 text-cream/75 sm:hidden">
+    <span class="w-full">Add CalCup to your calendar:</span>
+    <a href={calcupUrl('calcup-2027.ics')} data-astro-reload class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Apple or Outlook</a>
+    <a href={googleCalendar} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Google</a>
+  </p>}
   <MatchDayData />
 </Base>
 
@@ -147,6 +165,7 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
   const select = document.getElementById('team-filter') as HTMLSelectElement | null;
   const apply = () => {
     const team = select?.value ?? '';
+    document.getElementById('schedule-panels')?.toggleAttribute('data-one-team', Boolean(team));
     document.querySelectorAll<HTMLElement>('[data-match-list]').forEach((list) => {
       let shown = 0;
       // Hide the other teams' matches, and any time slot left with nothing in it.
@@ -172,19 +191,48 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
   }
   });
 
-  // On phones, mark which day (or the table) is on screen in the bar under the header.
-  let watcher: IntersectionObserver | undefined;
+  // Phones: the tabs. With one team picked, both of its days show together and the tabs move between them.
+  const phone = matchMedia('(width < 40rem)');
+  let page: AbortController | undefined;
   document.addEventListener('astro:page-load', () => {
-    watcher?.disconnect();
+    page?.abort();
+    page = new AbortController();
+    const { signal } = page;
     const bar = document.getElementById('schedule-bar');
-    if (!bar) return;
-    const links = [...bar.querySelectorAll<HTMLAnchorElement>('a:not([data-jump-now])')];
-    watcher = new IntersectionObserver((entries) => entries.forEach((e) => {
-      const link = links.find((l) => l.hash === `#${e.target.id}`);
-      if (e.isIntersecting) link?.setAttribute('aria-current', 'location');
-      else link?.removeAttribute('aria-current');
-    }), { rootMargin: '-35% 0px -65% 0px' });
-    links.forEach((l) => { const target = document.querySelector(l.hash); if (target) watcher!.observe(target); });
+    const panels = document.getElementById('schedule-panels');
+    if (!bar || !panels) return;
+    const tabs = [...bar.querySelectorAll<HTMLAnchorElement>('a:not([data-jump-now])')];
+    const mark = (id: string) => tabs.forEach((t) => (t.hash === `#${id}` ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current')));
+    // Opens the tab that holds this part of the page.
+    const open = (hash: string) => {
+      const target = hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+      const panel = target?.closest<HTMLElement>('[data-panel]');
+      if (!panel) return;
+      panels.dataset.show = panel.id;
+      mark(panel.id);
+      return target!;
+    };
+    mark(panels.dataset.show!);
+    bar.addEventListener('click', (event) => {
+      const link = (event.target as Element).closest('a');
+      const from = scrollY;
+      const target = link && open(link.hash);
+      if (!target || !phone.matches) return;
+      event.preventDefault();
+      history.replaceState(history.state, '', link.hash);
+      // Going down from the top of the page glides. Swapping one long list for another doesn't.
+      const glide = from < bar.offsetTop || target.hasAttribute('data-slot');
+      target.scrollIntoView({ behavior: glide && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 'smooth' : 'instant' });
+    }, { signal });
+    window.addEventListener('hashchange', () => open(location.hash)?.scrollIntoView(), { signal });
+
+    // With both days on the page, the tab follows the scroll.
+    const watcher = new IntersectionObserver((entries) => {
+      if (!panels.hasAttribute('data-one-team') || panels.dataset.show === 'standings') return;
+      for (const e of entries) if (e.isIntersecting) mark(e.target.id);
+    }, { rootMargin: '-35% 0px -65% 0px' });
+    panels.querySelectorAll('[data-panel]').forEach((p) => watcher.observe(p));
+    signal.addEventListener('abort', () => watcher.disconnect());
   });
 
   // On match days, mark the time slot that's on now (or up next) and fade the ones already played.
@@ -225,3 +273,15 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
   });
   document.addEventListener('astro:before-swap', () => window.clearInterval(clockTimer));
 </script>
+
+<style>
+  @media (width < 40rem) {
+    /* A light that's on, so it doesn't look like another picked tab. */
+    .on-now::before { content: ''; width: 0.5rem; height: 0.5rem; margin-right: 0.45rem; border-radius: 50%; background: var(--color-gold); flex: none; }
+    [data-show='standings'] > [data-panel]:not(#standings),
+    [data-show='day-1'] > #standings,
+    [data-show='day-2'] > #standings,
+    [data-show='day-1']:not([data-one-team]) > #day-2,
+    [data-show='day-2']:not([data-one-team]) > #day-1 { display: none; }
+  }
+</style>

@@ -9,8 +9,10 @@ interface Props {
   grounds: string[];
   // One column, each card naming its ground: for a team's page, where ground columns would be mostly empty.
   single?: boolean;
+  // On phones, each match on one line and no line down the side.
+  compact?: boolean;
 }
-const { matches, teams, grounds, single = false } = Astro.props;
+const { matches, teams, grounds, single = false, compact = false } = Astro.props;
 
 // The timeline: matches that start together share a time slot, shown side by side, one column per ground.
 // Each slot carries its exact start and end (Pacific time, with the offset for that date) so the page can mark
@@ -84,9 +86,9 @@ const timelineFor = (list: typeof matches) => {
             </span>
           </p>
         </div>
-        <div class="relative border-l border-line pb-8 pl-5 group-last/slot:pb-0 lg:pl-8">
+        <div class:list={['relative border-l border-line pb-8 pl-5 group-last/slot:pb-0 lg:pl-8', compact && 'max-sm:border-l-0 max-sm:pb-6 max-sm:pl-0']}>
           <span
-            class="absolute top-2 -left-[6px] size-[11px] rounded-full border-2 border-gold/70 bg-ink group-data-[state=now]/slot:animate-pulse group-data-[state=now]/slot:bg-gold group-data-[state=next]/slot:bg-gold lg:top-6"
+            class:list={['absolute top-2 -left-[6px] size-[11px] rounded-full border-2 border-gold/70 bg-ink group-data-[state=now]/slot:animate-pulse group-data-[state=now]/slot:bg-gold group-data-[state=next]/slot:bg-gold lg:top-6', compact && 'max-sm:hidden']}
             aria-hidden="true"
           />
           <div class="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 lg:hidden">
@@ -97,19 +99,19 @@ const timelineFor = (list: typeof matches) => {
             <span class="chip hidden !border-gold/60 !text-gold group-data-[state=now]/slot:inline-flex">On now</span>
             <span class="chip hidden !border-gold/60 !text-gold group-data-[state=next]/slot:inline-flex">Up next</span>
           </div>
-          <div class:list={['grid gap-4', !single && 'md:grid-cols-2']}>
+          <div class:list={['grid gap-4', compact && 'max-sm:gap-2', !single && 'md:grid-cols-2']}>
             {single
-              ? slot.matches.map((match) => <MatchCard match={match} teams={teams} variant="timeline" showGround />)
+              ? slot.matches.map((match) => <MatchCard match={match} teams={teams} variant="timeline" compact={compact} showGround />)
               : slot.knockout
               ? slot.matches.map((match) => (
                   <div class="md:col-span-2">
-                    <MatchCard match={match} teams={teams} variant="timeline" />
+                    <MatchCard match={match} teams={teams} variant="timeline" compact={compact} />
                   </div>
                 ))
               : grounds.map((g, i) => {
                   const match = slot.matches.find((m) => m.data.ground === g);
                   return match ? (
-                    <MatchCard match={match} teams={teams} variant="timeline" class={groundColumn[i]} />
+                    <MatchCard match={match} teams={teams} variant="timeline" compact={compact} class={groundColumn[i]} />
                   ) : (
                     <p
                       class:list={['hidden items-center justify-center rounded-2xl border border-dashed border-line p-5 text-sm text-muted md:flex', groundColumn[i]]}
