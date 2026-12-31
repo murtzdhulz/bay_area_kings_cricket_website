@@ -96,24 +96,24 @@ const facts = [
   <MyTeam teams={teams} matches={matches} />
 
   <!-- Teams -->
-  <section id="teams" data-page-edge class="wrap scroll-mt-12 py-20">
-    <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
+  <section id="teams" class="scroll-mt-12 py-20 lg:pb-0">
+    <div data-reveal data-page-edge class="wrap flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Meet the teams</h2>
         <p class="mt-2 text-lg text-cream/75">Pick yours and follow it through the weekend.</p>
       </div>
       <a href={calcupUrl('teams/')} class="textlink">All teams</a>
     </div>
-    <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    <div class="team-wall wrap mt-8 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-4 lg:grid-cols-6">
       {
         teams.map((team) => (
           <div
             data-reveal
-            class="team-card card group relative flex flex-col items-center gap-3 px-3 py-6 text-center transition hover:-translate-y-1 hover:border-gold/60"
+            class="team-card card group relative flex flex-col items-center gap-3 px-1 py-4 text-center transition sm:px-3 sm:py-6 hover:-translate-y-1 hover:border-gold/60"
             style={`--team:${teamGround(team.data.colours.primary)}`}
           >
-            <Crest team={team} variant="full" class="size-28 transition group-hover:scale-105" />
-            <a href={calcupUrl(`teams/${team.id}/`)} class="display text-2xl whitespace-nowrap after:absolute after:inset-0 after:rounded-2xl">{team.data.name}</a>
+            <Crest team={team} variant="full" class="crest size-20 transition sm:size-28 group-hover:scale-105" />
+            <a href={calcupUrl(`teams/${team.id}/`)} class="display text-xl whitespace-nowrap sm:text-2xl after:absolute after:inset-0 after:rounded-2xl">{team.data.name}</a>
             <PickTeam team={team} class="relative z-10" />
           </div>
         ))
@@ -134,7 +134,7 @@ const facts = [
       {
         opening.length ? (
           <div class="mt-10">
-            <MatchTimeline matches={opening} teams={teams} grounds={grounds} />
+            <MatchTimeline matches={opening} teams={teams} grounds={grounds} compact />
           </div>
         ) : (
           <div class="card mt-10 p-8 text-center">
@@ -164,7 +164,7 @@ const facts = [
       Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days.
       <Fragment slot="actions">
         <a href={calcup.directions.google} class="btn-gold" target="_blank" rel="noopener">Get directions</a>
-        <a href={calcupUrl('info/')} class="btn-ghost">Venue & FAQ</a>
+        <a href={calcupUrl('info/')} class="textlink inline-flex min-h-11 items-center">Venue & FAQ</a>
       </Fragment>
     </VenueCard>
   </section>
@@ -203,6 +203,29 @@ const facts = [
   }
   @media (64rem <= width < 80rem) {
     .hero-count :global(.w-18) { width: 4rem; }
+  }
+
+  /* "Your team" with its tick has to fit a third of a phone. */
+  @media (width < 40rem) {
+    .team-card :global(.pick) { padding-inline: 0.6rem; font-size: 1rem; letter-spacing: 0.03em; max-width: calc(100% - 0.5rem); }
+    .team-card :global(.pick:not([hidden])) { min-width: 4rem; }
+    .team-card :global(.pick svg) { width: 0.85rem; flex: none; }
+    .team-card :global(.pick [data-only]) { gap: 0.25rem; }
+  }
+  @media (width < 23rem) {
+    .team-card .display { font-size: 1.1rem; }
+    .team-card :global(.pick) { padding-inline: 0.4rem; font-size: 0.9rem; letter-spacing: 0; }
+    .team-card :global(.pick svg) { display: none; }
+  }
+
+  /* Laptops: six tall panels across the whole screen, like the teams lined up before the first ball. */
+  @media (min-width: 64rem) {
+    /* In front of the travelling trophy (30), which goes by behind the panels, and under the header (40). */
+    .team-wall { position: relative; z-index: 35; max-width: none; padding-inline: 0; gap: 0; }
+    .team-wall .team-card { border: 0; border-radius: 0; box-shadow: none; justify-content: flex-end; min-height: 24rem; padding-bottom: 2.25rem; }
+    .team-wall .team-card:hover { translate: none; }
+    .team-wall :global(.crest) { width: min(11rem, 13vw); height: min(11rem, 13vw); margin-block: auto; }
+    .team-wall .display { font-size: 2rem; }
   }
 
   /* The crest stays on the dark part, and the team's colour comes up behind its name. */
