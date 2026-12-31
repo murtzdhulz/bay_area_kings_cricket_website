@@ -43,6 +43,8 @@ const teams = defineCollection({
           viceCaptain: z.boolean().default(false),
           // Square headshot in src/assets/players/. Players without one show their initials.
           photo: image().optional(),
+          // Taller 5:6 photo in src/assets/player-cards/, for the player's card. Falls back to the headshot.
+          portrait: image().optional(),
         }),
       ),
     }),

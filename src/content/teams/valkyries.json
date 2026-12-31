@@ -17,7 +17,8 @@
       "number": "23",
       "role": "Batter",
       "batting": "Right-hand bat",
-      "photo": "../../assets/players/aamir-poonawalla.webp"
+      "photo": "../../assets/players/aamir-poonawalla.webp",
+      "portrait": "../../assets/player-cards/aamir-poonawalla.webp"
     },
     {
       "name": "Yusuf Badri",
@@ -25,7 +26,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/yusuf-badri.webp"
+      "photo": "../../assets/players/yusuf-badri.webp",
+      "portrait": "../../assets/player-cards/yusuf-badri.webp"
     },
     {
       "name": "Hussain Khandwala",
@@ -33,7 +35,8 @@
       "role": "All-rounder",
       "batting": "Left-hand bat",
       "bowling": "Left-arm medium",
-      "photo": "../../assets/players/hussain-khandwala.webp"
+      "photo": "../../assets/players/hussain-khandwala.webp",
+      "portrait": "../../assets/player-cards/hussain-khandwala.webp"
     },
     {
       "name": "Mansur Motorwala",
@@ -41,7 +44,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mansur-motorwala.webp"
+      "photo": "../../assets/players/mansur-motorwala.webp",
+      "portrait": "../../assets/player-cards/mansur-motorwala.webp"
     },
     {
       "name": "Muffadal Lakadawala",
@@ -50,7 +54,8 @@
       "batting": "Right-hand bat",
       "bowling": "Right-arm leg spin",
       "captain": true,
-      "photo": "../../assets/players/muffadal-lakadawala.webp"
+      "photo": "../../assets/players/muffadal-lakadawala.webp",
+      "portrait": "../../assets/player-cards/muffadal-lakadawala.webp"
     },
     {
       "name": "Muffi Ghadiali",
@@ -58,14 +63,16 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Left-arm leg spin",
-      "photo": "../../assets/players/muffi-ghadiali.webp"
+      "photo": "../../assets/players/muffi-ghadiali.webp",
+      "portrait": "../../assets/player-cards/muffi-ghadiali.webp"
     },
     {
       "name": "Murtaza Chunia",
       "number": "25",
       "role": "Wicket-keeper",
       "batting": "Right-hand bat",
-      "photo": "../../assets/players/murtaza-chunia.webp"
+      "photo": "../../assets/players/murtaza-chunia.webp",
+      "portrait": "../../assets/player-cards/murtaza-chunia.webp"
     },
     {
       "name": "Murtaza Zafer",
@@ -73,7 +80,8 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/murtaza-zafer.webp"
+      "photo": "../../assets/players/murtaza-zafer.webp",
+      "portrait": "../../assets/player-cards/murtaza-zafer.webp"
     },
     {
       "name": "Mustafa Painter",
@@ -81,7 +89,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mustafa-painter.webp"
+      "photo": "../../assets/players/mustafa-painter.webp",
+      "portrait": "../../assets/player-cards/mustafa-painter.webp"
     },
     {
       "name": "Raj Makda",
@@ -89,7 +98,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Left-arm medium",
-      "photo": "../../assets/players/raj-makda.webp"
+      "photo": "../../assets/players/raj-makda.webp",
+      "portrait": "../../assets/player-cards/raj-makda.webp"
     },
     {
       "name": "Saifuddin Chunia",
@@ -97,7 +107,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Left-arm off spin",
-      "photo": "../../assets/players/saifuddin-chunia.webp"
+      "photo": "../../assets/players/saifuddin-chunia.webp",
+      "portrait": "../../assets/player-cards/saifuddin-chunia.webp"
     },
     {
       "name": "Shabbir Ghadiali",
@@ -105,7 +116,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/shabbir-ghadiali.webp"
+      "photo": "../../assets/players/shabbir-ghadiali.webp",
+      "portrait": "../../assets/player-cards/shabbir-ghadiali.webp"
     }
   ]
 }

@@ -16,7 +16,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/burhanuddin-shabbir.webp"
+      "photo": "../../assets/players/burhanuddin-shabbir.webp",
+      "portrait": "../../assets/player-cards/burhanuddin-shabbir.webp"
     },
     {
       "name": "Hunaid Baliwala",
@@ -24,7 +25,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm leg spin",
-      "photo": "../../assets/players/hunaid-baliwala.webp"
+      "photo": "../../assets/players/hunaid-baliwala.webp",
+      "portrait": "../../assets/player-cards/hunaid-baliwala.webp"
     },
     {
       "name": "Husain Pulav",
@@ -32,7 +34,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/husain-pulav.webp"
+      "photo": "../../assets/players/husain-pulav.webp",
+      "portrait": "../../assets/player-cards/husain-pulav.webp"
     },
     {
       "name": "Hussain Kheriwala",
@@ -40,7 +43,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/hussain-kheriwala.webp"
+      "photo": "../../assets/players/hussain-kheriwala.webp",
+      "portrait": "../../assets/player-cards/hussain-kheriwala.webp"
     },
     {
       "name": "Khozema Campwala",
@@ -48,7 +52,8 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/khozema-campwala.webp"
+      "photo": "../../assets/players/khozema-campwala.webp",
+      "portrait": "../../assets/player-cards/khozema-campwala.webp"
     },
     {
       "name": "Moiz Bootwalla",
@@ -56,7 +61,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/moiz-bootwalla.webp"
+      "photo": "../../assets/players/moiz-bootwalla.webp",
+      "portrait": "../../assets/player-cards/moiz-bootwalla.webp"
     },
     {
       "name": "Mufaddal Hussain",
@@ -64,7 +70,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mufaddal-hussain.webp"
+      "photo": "../../assets/players/mufaddal-hussain.webp",
+      "portrait": "../../assets/player-cards/mufaddal-hussain.webp"
     },
     {
       "name": "Murtaza Tarvadi",
@@ -72,7 +79,8 @@
       "role": "All-rounder",
       "batting": "Left-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/murtaza-tarvadi.webp"
+      "photo": "../../assets/players/murtaza-tarvadi.webp",
+      "portrait": "../../assets/player-cards/murtaza-tarvadi.webp"
     },
     {
       "name": "Mustafa Safdari",
@@ -80,7 +88,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm leg spin",
-      "photo": "../../assets/players/mustafa-safdari.webp"
+      "photo": "../../assets/players/mustafa-safdari.webp",
+      "portrait": "../../assets/player-cards/mustafa-safdari.webp"
     },
     {
       "name": "Saifuddin Tariwala",
@@ -89,6 +98,7 @@
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
       "photo": "../../assets/players/saifuddin-tariwala.webp",
+      "portrait": "../../assets/player-cards/saifuddin-tariwala.webp",
       "captain": true
     },
     {
@@ -97,7 +107,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/shafiq-chandabhai.webp"
+      "photo": "../../assets/players/shafiq-chandabhai.webp",
+      "portrait": "../../assets/player-cards/shafiq-chandabhai.webp"
     },
     {
       "name": "Taha Kapadia",
@@ -105,7 +116,8 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm leg spin",
-      "photo": "../../assets/players/taha-kapadia.webp"
+      "photo": "../../assets/players/taha-kapadia.webp",
+      "portrait": "../../assets/player-cards/taha-kapadia.webp"
     },
     {
       "name": "Taher Chawala",
@@ -113,7 +125,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Left-arm off spin",
-      "photo": "../../assets/players/taher-chawala.webp"
+      "photo": "../../assets/players/taher-chawala.webp",
+      "portrait": "../../assets/player-cards/taher-chawala.webp"
     }
   ]
 }
