@@ -41,6 +41,7 @@ const info = {
                 <span class="pc-meta" data-pc="meta"></span>
               </span>
               <span class="pc-light"></span>
+              <span class="pc-sweep"></span>
             </span>
             <span class="pc-face pc-back">
               <span class="pc-big" data-pc="big"></span>
@@ -97,6 +98,7 @@ const info = {
   .pc-face {
     position: absolute;
     inset: 0;
+    isolation: isolate;
     overflow: hidden;
     border-radius: 5cqw;
     text-align: left;
@@ -142,6 +144,17 @@ const info = {
     background: radial-gradient(60% 45% at var(--lx, 50%) var(--ly, 50%), rgb(255 248 230 / 0.95), transparent);
     transition: opacity 0.4s;
   }
+  /* The band of light that crosses the card once when it opens. It waits off the left edge and stops off the right one,
+     so it never appears or goes out on the card itself. Only its place changes, which phones can move smoothly. */
+  .pc-sweep {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 160%;
+    transform: translateX(-101%);
+    pointer-events: none;
+    /* Even steps of a soft curve, so there is no bright streak down the middle. */
+    background: linear-gradient(110deg, transparent 27%, rgb(255 245 218 / 0.022) 31%, rgb(255 245 218 / 0.081) 35%, rgb(255 245 218 / 0.160) 39%, rgb(255 245 218 / 0.237) 43%, rgb(255 245 218 / 0.288) 47%, rgb(255 245 218 / 0.300) 50%, rgb(255 245 218 / 0.288) 53%, rgb(255 245 218 / 0.237) 57%, rgb(255 245 218 / 0.160) 61%, rgb(255 245 218 / 0.081) 65%, rgb(255 245 218 / 0.022) 69%, transparent 73%);
+  }
   .pc-bar { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
   .pc-bar [data-card-save] { min-width: 10.5rem; justify-content: center; }
   .pc-bar [data-card-save]:disabled { opacity: 0.6; }
@@ -149,15 +162,11 @@ const info = {
   .pc-close:hover { background: rgb(255 255 255 / 0.1); }
   @media (prefers-reduced-motion: reduce) {
     .pc-turn, .pc-tilt { transition: none; }
-    .pc-light { display: none; }
+    .pc-light, .pc-sweep { display: none; }
   }
 </style>
 
 <style is:global>
-  /* Registered so the light can glide instead of jumping. */
-  @property --shine { syntax: '<number>'; inherits: true; initial-value: 0; }
-  @property --lx { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
-  @property --ly { syntax: '<percentage>'; inherits: true; initial-value: 50%; }
   .player { transition: border-color 0.2s, translate 0.3s var(--ease-out); }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .player:has([data-card-open]:hover) { border-color: color-mix(in oklab, var(--color-gold) 60%, transparent); translate: 0 -3px; }
@@ -261,6 +270,7 @@ const info = {
     const move = dialog.querySelector<HTMLElement>('.pc-move')!;
     const tilt = dialog.querySelector<HTMLElement>('.pc-tilt')!;
     const turn = dialog.querySelector<HTMLButtonElement>('[data-card-turn]')!;
+    const sweep = dialog.querySelector<HTMLElement>('.pc-sweep')!;
     const save = dialog.querySelector<HTMLButtonElement>('[data-card-save]')!;
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
     const ease = 'cubic-bezier(.22,1,.36,1)';
@@ -332,8 +342,8 @@ const info = {
       move.animate([{ transform: start }, { transform: 'none' }], { duration: 850, easing: ease });
       dialog.animate([{ backgroundColor: 'transparent' }, {}], { duration: 300, pseudoElement: '::backdrop' });
       dialog.querySelectorAll('.pc-bar, .pc-hint, .pc-close').forEach((el) => el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], 800));
-      // One pass of light once it lands.
-      dialog.animate([{ '--shine': 0, '--lx': '-20%', '--ly': '20%' }, { '--shine': 1, offset: 0.5 }, { '--shine': 0, '--lx': '120%', '--ly': '70%' }] as Keyframe[], { duration: 900, delay: 550 });
+      // One pass of light as it lands.
+      sweep.animate([{ transform: 'translateX(-101%)' }, { transform: 'translateX(63.5%)' }], { duration: 1700, delay: 350, easing: 'cubic-bezier(.4,0,.6,1)' });
     };
 
     const step = async (by: number) => {
@@ -372,7 +382,8 @@ const info = {
     };
     const rest = () => {
       tilt.classList.remove('is-held');
-      tilt.style.cssText = '';
+      // The light fades where it is. Clearing its place too would make it jump to the middle first.
+      ['--rx', '--ry', '--shine'].forEach((name) => tilt.style.removeProperty(name));
     };
     let from: { x: number; y: number } | null = null;
     let swiped = false;
