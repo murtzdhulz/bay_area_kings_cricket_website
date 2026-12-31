@@ -99,7 +99,7 @@ Copy a file in `src/content/tournaments/`, rename it (e.g. `dallas-2027.json`), 
 
 ## Gallery
 
-`src/data/gallery.ts` lists the group and practice photos. Each tournament's other photos come from its file in `src/content/tournaments/`, so a photo added there shows up in the gallery too.
+`src/data/gallery.ts` lists the group and practice photos. Each tournament's other photos come from its file in `src/content/tournaments/`, so a photo added there shows up in the gallery too. Tapping a photo opens it full screen, with a dark blur of the same photo around it.
 
 ## Content rules carried over from the Kings site
 

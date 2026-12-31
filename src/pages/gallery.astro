@@ -5,7 +5,7 @@ import PageHeader from '../components/PageHeader.astro';
 import { getGallery } from '../data/gallery';
 import { tournamentHref } from '../lib/tournaments';
 
-// A larger copy of each photo for the lightbox.
+// A larger copy of each photo, for opening it full screen.
 const groups = await Promise.all(
   (await getGallery()).map(async (group) => ({
     ...group,
@@ -39,13 +39,14 @@ const groups = await Promise.all(
               type="button"
               data-gallery-item
               data-full={g.full}
+              data-ratio={g.image.width / g.image.height}
               data-alt={g.alt}
               data-title={g.title}
               data-caption={g.caption}
               class="card group flex w-full flex-col overflow-hidden text-left transition hover:border-gold/60"
               aria-label={`Enlarge: ${g.title} ${g.caption}`}
             >
-              <span class="block w-full overflow-hidden">
+              <span data-gallery-thumb class="block w-full overflow-hidden">
                 <Image src={g.image} alt={g.alt} width={720} widths={[400, 560, 720]} sizes="(max-width: 1023px) 46vw, 270px" loading={n === 0 ? 'eager' : 'lazy'} fetchpriority={n === 0 && i === 0 ? 'high' : undefined} class="aspect-4/3 w-full object-cover object-[50%_30%] transition duration-500 group-hover:scale-[1.03]" />
               </span>
               <span class="block px-3 py-2.5 text-sm leading-snug text-cream/85 sm:px-4 sm:py-3">{g.caption}</span>
@@ -56,77 +57,243 @@ const groups = await Promise.all(
     ))
   }
 
-  <dialog id="gallery-dialog" aria-label="Photos" class="m-auto w-[min(94vw,72rem)] max-w-none overflow-hidden rounded-2xl border border-line bg-panel p-0 text-cream backdrop:bg-black/85">
-    {/* A fixed height, so the buttons stay put from one photo to the next. */}
-    <img id="dialog-image" src="" alt="" draggable="false" class="h-[58svh] w-full touch-pan-y bg-ink object-contain select-none sm:h-[70svh]" />
-    <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
-      <div class="min-h-[4.75rem] sm:min-h-0" aria-live="polite">
-        <h2 id="dialog-title" class="font-display text-2xl font-semibold uppercase"></h2>
-        <p id="dialog-caption" class="text-muted"></p>
+  {/* Full screen, with the space around the photo filled by a dark blur of that photo. */}
+  <dialog id="gallery-dialog" aria-label="Photos" class="lightbox m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0 text-cream backdrop:bg-transparent">
+    <div id="dialog-glow" class="absolute inset-0 overflow-hidden bg-ink"></div>
+    <div class="lightbox-grid relative grid h-full">
+      <div data-bar class="lightbox-top z-10 flex items-center justify-between">
+        <span id="dialog-count" class="text-cream/85 tabular-nums"></span>
+        <button type="button" data-gallery-close class="round" aria-label="Close">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
       </div>
-      <div class="flex shrink-0 items-center gap-2">
-        <button type="button" data-gallery-step="-1" class="btn-ghost size-11 justify-center !p-0" aria-label="Previous photo">←</button>
-        <span id="dialog-count" class="min-w-16 text-center text-sm text-muted tabular-nums"></span>
-        <button type="button" data-gallery-step="1" class="btn-ghost size-11 justify-center !p-0" aria-label="Next photo">→</button>
-        <form method="dialog" class="ml-auto sm:ml-3"><button class="btn-ghost !py-2 !text-base">Close</button></form>
+      <img id="dialog-image" alt="" draggable="false" class="lightbox-photo h-full min-h-0 w-full min-w-0 object-contain text-transparent select-none" />
+      <div data-bar class="lightbox-words z-10 min-w-0" aria-live="polite">
+        <h2 id="dialog-title" tabindex="-1" autofocus class="font-display text-2xl leading-tight font-semibold uppercase outline-none"></h2>
+        <p id="dialog-caption" class="mt-1 leading-snug text-cream/85"></p>
       </div>
+      <button data-bar type="button" data-gallery-step="-1" class="round lightbox-prev z-10" aria-label="Previous photo">←</button>
+      <button data-bar type="button" data-gallery-step="1" class="round lightbox-next z-10" aria-label="Next photo">→</button>
     </div>
   </dialog>
 </Base>
+
+<style>
+  .round {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(246 240 227 / 0.4);
+    border-radius: 50%;
+    background: rgb(6 4 3 / 0.5);
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .round:hover { border-color: var(--color-gold); background: rgb(6 4 3 / 0.8); }
+
+  /* Two fingers zoom. Once zoomed in, one finger moves around the photo. */
+  .lightbox { touch-action: pinch-zoom; }
+  .lightbox.is-zoomed { touch-action: auto; }
+
+  /* Phones: the words at the bottom left, the arrows at the bottom right. */
+  .lightbox-grid {
+    grid-template: 'top top top' auto 'photo photo photo' minmax(0, 1fr) 'words prev next' auto / minmax(0, 1fr) auto auto;
+    align-items: center;
+  }
+  .lightbox-top { grid-area: top; padding: max(1rem, env(safe-area-inset-top)) 1rem 1rem; }
+  .lightbox-photo { grid-area: photo; background: center / contain no-repeat; }
+  /* Room for two lines of caption, so the photo stays put. The arrows never move. */
+  .lightbox-words { grid-area: words; min-height: 6.5rem; padding: 1rem 1rem max(1rem, env(safe-area-inset-bottom)); }
+  .lightbox-prev, .lightbox-next { align-self: end; margin-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+  .lightbox-prev { grid-area: prev; }
+  .lightbox-next { grid-area: next; margin-inline: 0.5rem 1rem; }
+
+  /* Wide screens: an arrow on each side of the photo. */
+  @media (width >= 50rem), (orientation: landscape) and (height < 31rem) {
+    .lightbox-grid { grid-template: 'top top top' auto 'prev photo next' minmax(0, 1fr) 'words words words' auto / auto minmax(0, 1fr) auto; }
+    .lightbox-top { padding: 1.25rem 2rem; }
+    .lightbox-words { min-height: 0; padding: 1.25rem 2rem; }
+    .lightbox-prev, .lightbox-next { align-self: center; }
+    .lightbox-prev { margin: 0 1.5rem 0 2rem; }
+    .lightbox-next { margin: 0 2rem 0 1.5rem; }
+  }
+  /* A phone on its side: the photo gets the full height above the words. */
+  @media (orientation: landscape) and (height < 31rem) {
+    .lightbox-top { position: absolute; inset: 0 0 auto; padding: 0.75rem max(1rem, env(safe-area-inset-right)) 0.75rem max(1rem, env(safe-area-inset-left)); }
+    .lightbox-photo { grid-row: 1 / 3; }
+    .lightbox-prev, .lightbox-next { grid-row: 1 / -1; }
+    .lightbox-prev { margin: 0 1rem 0 max(1rem, env(safe-area-inset-left)); }
+    .lightbox-next { margin: 0 max(1rem, env(safe-area-inset-right)) 0 1rem; }
+    .lightbox-words { display: flex; align-items: baseline; gap: 1rem; padding: 0.5rem max(1rem, env(safe-area-inset-left)); }
+  }
+
+  #dialog-glow > :global(img) {
+    position: absolute;
+    inset: -12%;
+    width: 124%;
+    max-width: none;
+    height: 124%;
+    object-fit: cover;
+    filter: blur(48px) brightness(0.34) saturate(1.1);
+  }
+</style>
 
 <script>
   // Runs on every visit to this page (the site uses page transitions, so scripts don't re-run on their own).
   document.addEventListener('astro:page-load', () => {
     const dialog = document.getElementById('gallery-dialog') as HTMLDialogElement | null;
-    const img = document.getElementById('dialog-image') as HTMLImageElement | null;
     const items = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery-item]')];
-    if (!dialog || !img || !items.length) return;
+    if (!dialog || !items.length) return;
+    const img = document.getElementById('dialog-image') as HTMLImageElement;
+    const glow = document.getElementById('dialog-glow')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const easing = 'cubic-bezier(.22,1,.36,1)';
     const wrap = (i: number) => (i + items.length) % items.length;
+    const thumb = (i: number) => items[i].querySelector<HTMLElement>('[data-gallery-thumb]')!;
     let current = 0;
+    let closing = false;
+    const zoomed = () => (visualViewport?.scale ?? 1) > 1.01;
+
+    // The small photo is already on the page, so it makes the glow, and it stands in until the large one arrives.
+    const small = (i: number) => {
+      const photo = thumb(i).querySelector('img')!;
+      photo.loading = 'eager';
+      return photo.currentSrc || items[i].dataset.full!;
+    };
 
     const show = (index: number, direction = 0) => {
       current = wrap(index);
       const { full, alt, title, caption } = items[current].dataset;
       img.src = full!;
       img.alt = alt!;
+      img.style.backgroundImage = `url("${small(current)}")`;
       document.getElementById('dialog-title')!.textContent = title!;
       document.getElementById('dialog-caption')!.textContent = caption!;
       document.getElementById('dialog-count')!.textContent = `${current + 1} of ${items.length}`;
-      if (direction && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        img.animate([{ opacity: 0, translate: `${direction * 24}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' });
-      }
+
+      const light = new Image();
+      light.alt = '';
+      light.src = small(current);
+      const before = [...glow.children];
+      glow.append(light);
+      const clear = () => before.forEach((old) => old.remove());
+      if (direction && !still.matches) {
+        light.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease' }).finished.then(clear, clear);
+        img.animate([{ opacity: 0, translate: `${direction * 24}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 250, easing });
+      } else clear();
+
       // Load the photos on either side, so the next one is ready.
-      [current - 1, current + 1].forEach((i) => (new Image().src = items[wrap(i)].dataset.full!));
+      [current - 1, current + 1].map(wrap).forEach((i) => {
+        small(i);
+        new Image().src = items[i].dataset.full!;
+      });
+    };
+
+    // Where the photo sits on the screen, and the same photo cropped and shrunk to its place on the page.
+    const places = () => {
+      const box = img.getBoundingClientRect();
+      const spot = thumb(current).getBoundingClientRect();
+      const ratio = Number(items[current].dataset.ratio);
+      const width = Math.min(box.width, box.height * ratio);
+      const height = width / ratio;
+      const x = (box.width - width) / 2;
+      const y = (box.height - height) / 2;
+      const scale = Math.max(spot.width / width, spot.height / height);
+      const [w, h] = [spot.width / scale, spot.height / scale];
+      const left = x + (width - w) * 0.5; // the page shows each photo at 50% 30%
+      const top = y + (height - h) * 0.3;
+      const corner = 15 / scale;
+      return {
+        photo: { left: box.x + x, right: box.x + x + width, top: box.y + y, bottom: box.y + y + height },
+        page: {
+          transformOrigin: '0 0',
+          transform: `translate(${spot.x - box.x - left * scale}px, ${spot.y - box.y - top * scale}px) scale(${scale})`,
+          clipPath: `inset(${top}px ${box.width - left - w}px ${box.height - top - h}px ${left}px round ${corner}px ${corner}px 0px 0px)`,
+        },
+        screen: { transformOrigin: '0 0', transform: 'translate(0px, 0px) scale(1)', clipPath: `inset(${y}px ${x}px ${y}px ${x}px round 0px 0px 0px 0px)` },
+      };
+    };
+
+    // The photo grows out of its place on the page, and goes back there on closing.
+    const move = (opening: boolean) => {
+      const { page, screen } = places();
+      const spot = thumb(current);
+      spot.style.visibility = 'hidden';
+      const duration = opening ? 420 : 320;
+      const ends = <T,>(from: T, to: T) => (opening ? [from, to] : [to, from]);
+      const fades = [glow, ...dialog.querySelectorAll('[data-bar]')].map((el) => el.animate(ends({ opacity: 0 }, { opacity: 1 }), { duration, easing: 'ease', fill: 'both' }));
+      const grow = img.animate(ends<Keyframe>(page, screen), { duration, easing, fill: 'both' });
+      return grow.finished.then(
+        () => {
+          if (!opening) dialog.close();
+          [grow, ...fades].forEach((a) => a.cancel());
+          spot.style.visibility = '';
+        },
+        () => (spot.style.visibility = ''),
+      );
+    };
+
+    const close = () => {
+      if (closing) return;
+      // The last photo may be further down the page than the first one was.
+      items[current].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      if (still.matches || zoomed()) return dialog.close();
+      closing = true;
+      [img, glow, ...dialog.querySelectorAll('[data-bar]')].forEach((el) => el.getAnimations().forEach((a) => a.finish()));
+      requestAnimationFrame(() => move(false).then(() => (closing = false)));
     };
 
     items.forEach((btn, i) =>
       btn.addEventListener('click', () => {
         show(i);
         dialog.showModal();
+        if (!still.matches) move(true);
       }),
     );
     dialog.querySelectorAll<HTMLButtonElement>('[data-gallery-step]').forEach((btn) => {
       const step = Number(btn.dataset.galleryStep);
-      btn.addEventListener('click', () => show(current + step, step));
+      btn.addEventListener('click', () => closing || show(current + step, step));
     });
+    dialog.querySelector('[data-gallery-close]')!.addEventListener('click', close);
     dialog.addEventListener('keydown', ({ key }) => {
+      if (closing) return;
       if (key === 'ArrowLeft') show(current - 1, -1);
       if (key === 'ArrowRight') show(current + 1, 1);
     });
-    dialog.addEventListener('click', (e) => {
-      if (e.target === dialog) dialog.close();
+    // The Escape key, and the back button on Android.
+    dialog.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      close();
+    });
+    // Anywhere beside the photo closes it.
+    dialog.addEventListener('click', ({ target, clientX: x, clientY: y }) => {
+      if ((target as Element).closest('button, .lightbox-words')) return;
+      const { photo } = places();
+      if (x < photo.left || x > photo.right || y < photo.top || y > photo.bottom) close();
     });
     // Closing returns to the photo that was open last.
-    dialog.addEventListener('close', () => items[current].focus());
+    dialog.addEventListener('close', () => items[current].focus({ preventScroll: true }));
 
-    // Swipe with one finger. Two fingers still zoom, and up and down is ignored.
+    // Swipe with one finger: the photo follows it. Two fingers still zoom.
+    visualViewport?.addEventListener('resize', () => dialog.classList.toggle('is-zoomed', zoomed()));
     let from: Touch | null = null;
-    img.addEventListener('touchstart', ({ touches }) => (from = touches.length === 1 ? touches[0] : null), { passive: true });
-    img.addEventListener('touchend', ({ changedTouches: [to] }) => {
-      if (!from) return;
-      const x = to.clientX - from.clientX;
-      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(to.clientY - from.clientY) * 1.5) show(current - Math.sign(x), -Math.sign(x));
+    img.addEventListener('touchstart', ({ touches }) => (from = touches.length === 1 && !zoomed() ? touches[0] : null), { passive: true });
+    img.addEventListener('touchmove', ({ touches }) => {
+      if (touches.length > 1) from = null;
+      img.style.translate = from && !still.matches ? `${touches[0].clientX - from.clientX}px 0` : '';
+    }, { passive: true });
+    const letGo = (e: TouchEvent) => {
+      const at = img.style.translate;
+      img.style.translate = '';
+      const to = e.changedTouches[0];
+      const x = from && e.type === 'touchend' ? to.clientX - from.clientX : 0;
+      if (from && Math.abs(x) > 40 && Math.abs(x) > Math.abs(to.clientY - from.clientY) * 1.5) show(current - Math.sign(x), -Math.sign(x));
+      else if (at) img.animate([{ translate: at }, { translate: '0 0' }], { duration: 250, easing });
       from = null;
-    });
+    };
+    img.addEventListener('touchend', letGo);
+    img.addEventListener('touchcancel', letGo);
   });
 </script>
