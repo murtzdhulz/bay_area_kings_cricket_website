@@ -45,7 +45,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
         </h1>
         <div data-hero-in style="--i:0">
           <p class="display hero-date">{calcup.datesShort}<span class="block text-gold">{calcup.location}</span></p>
-          <p class="mt-3 text-lg text-cream/80 lg:mt-5 lg:text-xl">{calcup.tagline}</p>
+          <p class="mt-2.5 text-lg text-cream/80 lg:mt-5 lg:text-xl">{calcup.tagline}</p>
         </div>
         <div class="mt-5 flex items-center gap-7 lg:mt-8" data-hero-in style="--i:1">
           <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>
@@ -170,11 +170,26 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
   .hero { background: linear-gradient(180deg, #1c1009 0%, var(--color-ink) 90%); }
   .hero-words { padding-top: var(--stage); }
   .hero-words :global(.hero-logo) { width: 8.5rem; }
-  .hero-date { margin-top: 1rem; font-size: 2.6rem; }
+  .hero-date { margin-top: 0.8rem; font-size: 2.1rem; }
   /* How tall the trophy stands above the words on phones and tablets (HeroStage reads it too). */
-  .hero { --stage: min(76vw, 35svh, 26rem); }
+  .hero { --stage: min(70vw, 31.5svh, 24rem); }
+  /* Short phones: a smaller trophy and logo, so the buttons still fit on the first screen. */
+  @media (width < 40rem) and (height < 38rem) {
+    .hero { --stage: 24svh; }
+    .hero-words :global(.hero-logo) { width: 6.75rem; }
+    .hero-date { margin-top: 0.6rem; font-size: 1.9rem; }
+  }
   @media (40rem <= width < 64rem) {
     .hero { --stage: min(30svh, 26rem); }
+    .hero-date { margin-top: 1rem; font-size: 2.6rem; }
+  }
+  /* Phones and tablets: the warm light of the trophy photo carries on behind the logo and the words, so they share one scene. */
+  @media (width < 64rem) {
+    .hero {
+      background:
+        radial-gradient(130% calc(var(--stage) * 1.8) at 50% var(--stage), rgb(74 45 27 / 0.85) 0%, rgb(48 26 15 / 0.7) 45%, transparent 100%),
+        linear-gradient(180deg, #24140b 0%, #170d07 60%, var(--color-ink) 100%);
+    }
   }
   @media (min-width: 64rem) {
     .hero-words { padding-top: min(2.5rem, 3svh); }

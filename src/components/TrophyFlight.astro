@@ -115,7 +115,7 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
     } else {
       // It shrinks in the space between the header and the words as they come up, then hops into the header.
       const small = 60;
-      const words = placeOf(stage).y + stage.offsetHeight;
+      const words = placeOf(document.querySelector<HTMLElement>('.hero-words h1')!).y;
       const hop = words - bar - small * tall * 0.75;
       // On the way in it comes down the right side, clear of the words, and grows once it is inside the box.
       const box = landing.parentElement!;
@@ -141,8 +141,10 @@ import trophy from '../assets/brand/calcup-trophy-cutout.webp';
     flight.style.height = `${height}px`;
     flight.style.zIndex = wide ? '30' : '45';
     // The foot of the trophy is hidden in the opening, so it stays hidden until the trophy is on its way.
-    flight.style.setProperty('--foot-from', wide ? '57%' : '34%');
-    flight.style.setProperty('--foot-to', wide ? '78%' : '59%');
+    // On phones the picture fades from 40% to about 80% of the way down (HeroStage), so the cut-out does the same.
+    const foot = (part: number) => `${((placeOf(stage).y + stage.offsetHeight * part - top) / height) * 100}%`;
+    flight.style.setProperty('--foot-from', wide ? '57%' : foot(0.4));
+    flight.style.setProperty('--foot-to', wide ? '78%' : foot(0.8));
     flight.hidden = false;
     root.dataset.trophy = 'flying';
 
