@@ -4,6 +4,7 @@ import MyTeam from '../../components/MyTeam.astro';
 import PickTeam from '../../components/PickTeam.astro';
 import Crest from '../../components/Crest.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
+import Howzat from '../../components/Howzat.astro';
 import HeroLogo from '../../components/HeroLogo.astro';
 import HeroStage from '../../components/HeroStage.astro';
 import TrophyFlight from '../../components/TrophyFlight.astro';
@@ -46,7 +47,7 @@ const facts = [
       <div class="hero-words flex flex-1 flex-col items-center justify-center text-center lg:items-start lg:text-left">
         <h1>
           <span class="sr-only">{calcup.name}: T10 cricket in {calcup.location}</span>
-          <span aria-hidden="true"><HeroLogo class="hero-logo" /></span>
+          <Howzat><HeroLogo class="hero-logo" /></Howzat>
         </h1>
         <div data-hero-in style="--i:0">
           <p class="display hero-date">{calcup.datesShort}<span class="block text-gold">{calcup.location}</span></p>

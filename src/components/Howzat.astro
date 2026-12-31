@@ -1,0 +1,101 @@
+---
+// A small surprise: tap the tower in the CalCup logo and a ball takes the bails off. They drop back on, and the logo
+// is as it was. The logo inside isn't changed; only its two bails and three stumps move for a moment.
+// It's decoration (the logo is hidden from screen readers here), so it has no button and nothing announces it.
+---
+
+<span class="howzat" data-howzat aria-hidden="true">
+  <slot />
+  <span class="ball"></span>
+  <span class="call display">Howzat!</span>
+</span>
+
+<script>
+  let playing = false;
+
+  const bowl = async (box: HTMLElement) => {
+    if (playing) return;
+    playing = true;
+    const call = box.querySelector<HTMLElement>('.call')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HIT = 380; // when the ball reaches the stumps
+    const out = { easing: 'cubic-bezier(.2,.7,.4,1)' };
+
+    const shout = call.animate(
+      calm
+        ? [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
+        : [
+            { opacity: 0, transform: 'translate(-50%, 40%) scale(0.6)', easing: 'cubic-bezier(.34,1.56,.64,1)' },
+            { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: 0.2 },
+            { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: 0.8 },
+            { opacity: 0, transform: 'translate(-50%, -25%) scale(1)' },
+          ],
+      { duration: 1700, delay: calm ? 0 : HIT + 60 },
+    );
+    if (!calm) {
+      box.querySelector('.ball')!.animate(
+        [
+          { opacity: 1, transform: 'translate(-9rem, 1.4rem) scale(1.5) rotate(0)' },
+          { opacity: 1, transform: 'none', offset: 0.62, easing: 'ease-out' },
+          { opacity: 0, transform: 'translate(2.2rem, 1.1rem) scale(0.9) rotate(300deg)' },
+        ],
+        { duration: HIT / 0.62 },
+      );
+      box.querySelectorAll<SVGElement>('.cc-stump').forEach((stump, i) => {
+        stump.style.transformOrigin = '50% 100%';
+        stump.animate({ transform: ['none', `rotate(${[3, 4, 5][i]}deg)`, 'rotate(-2deg)', 'rotate(1deg)', 'none'] }, { duration: 520, delay: HIT, ...out });
+      });
+      box.querySelectorAll<SVGElement>('.cc-bail').forEach((bail, i) => {
+        bail.style.transformOrigin = '50% 50%';
+        const [x, up, turn] = [[34, -62, 300], [82, -46, 430]][i];
+        bail.animate(
+          [
+            { transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.7,.5,1)' },
+            { transform: `translate(${x * 0.55}px, ${up}px) rotate(${turn * 0.5}deg)`, opacity: 1, offset: 0.16, easing: 'cubic-bezier(.5,0,.9,.5)' },
+            { transform: `translate(${x}px, 70px) rotate(${turn}deg)`, opacity: 0, offset: 0.34 },
+            { transform: 'translate(0, -30px)', opacity: 0, offset: 0.35 },
+            { transform: 'translate(0, -30px)', opacity: 0, offset: 0.76 + i * 0.05, easing: 'cubic-bezier(.34,1.4,.64,1)' },
+            { transform: 'none', opacity: 1, offset: 0.92 + i * 0.05 },
+            { transform: 'none', opacity: 1 },
+          ],
+          { duration: 2500, delay: HIT },
+        );
+      });
+    }
+    await Promise.allSettled(box.getAnimations({ subtree: true }).map((a) => a.finished).concat(shout.finished));
+    playing = false;
+  };
+
+  document.addEventListener('click', (event) => {
+    const box = (event.target as Element).closest<HTMLElement>('[data-howzat]');
+    if (box) bowl(box);
+  });
+</script>
+
+<style>
+  .howzat { position: relative; display: inline-block; vertical-align: top; -webkit-tap-highlight-color: transparent; user-select: none; }
+  .ball {
+    position: absolute;
+    left: 47%;
+    top: 9%;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent 44%, #f0dcb4 46% 54%, transparent 56%), radial-gradient(circle at 36% 28%, #d4483a, #9f231d 50%, #5a100e);
+  }
+  .call {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    margin-bottom: 0.35rem;
+    font-size: 2.25rem;
+    white-space: nowrap;
+    color: var(--color-gold-soft);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 0);
+    text-shadow: 0 0.1rem 1.2rem rgb(15 9 5 / 0.95), 0 0 0.4rem rgb(15 9 5 / 0.8);
+  }
+</style>
