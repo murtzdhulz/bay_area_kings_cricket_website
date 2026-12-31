@@ -2,6 +2,7 @@
 // Every match of a title-winning tournament, a row per day, ending with the final in gold. It's read from the
 // tournament's own "results" and "scorecard", so the scores are only written down once. Turn it on with "road": true.
 import { Image } from 'astro:assets';
+import { roadOf, type Played } from '../lib/road';
 import type { Tournament } from '../lib/tournaments';
 
 interface Props {
@@ -9,22 +10,8 @@ interface Props {
 }
 const { data: t } = Astro.props.tournament;
 const names: Record<string, string> = { Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' };
-type Played = { day: string; stage?: string; opponent: string; result: string; ours?: string; theirs?: string };
-
-// "Sun: Qualifier, Haideri Knights 119/1" and "Won by 10 wickets, 120/0"
-const matches: Played[] = t.results
-  .flatMap((r) => r.matches)
-  .reverse()
-  .map((m) => {
-    const opponent = t.teams.find((team) => m.match.includes(team.name))?.name;
-    const parts = opponent && m.match.match(new RegExp(`^(Fri|Sat|Sun): (?:(.+), )?${opponent}(?: (.+))?$`));
-    if (!opponent || !parts) throw new Error(`${t.short}: can't read "${m.match}" for the road to the title`);
-    const [result, ours] = m.result.split(', ');
-    return { day: parts[1], stage: parts[2], opponent, result, ours, theirs: parts[3] };
-  });
-const [us, them] = t.scorecard!.teams;
-const margin = t.scorecard!.note.match(/won (by [^.]+)\./)![1];
-matches.push({ day: matches[matches.length - 1].day, stage: 'Final', opponent: them.name, result: `Won ${margin}`, ours: us.score, theirs: them.score });
+const matches = roadOf(Astro.props.tournament);
+const [us] = t.scorecard!.teams;
 
 const count = (list: Played[], word: string) => list.filter((m) => m.result.startsWith(word)).length;
 const days = [...new Set(matches.map((m) => m.day))].map((day) => {
@@ -40,7 +27,7 @@ const days = [...new Set(matches.map((m) => m.day))].map((day) => {
 
 <section class="wrap pt-14" aria-labelledby="title-road">
   <div data-reveal>
-    <h2 id="title-road" class="display text-4xl">Road to the title</h2>
+    <h2 id="title-road" class="display scroll-mt-24 text-4xl">Road to the title</h2>
     <p class="mt-2 text-cream/75">Every match, in order. <span class="inline-block">{us.name}’ score comes first.</span></p>
   </div>
   <div class="mt-6 grid gap-y-7 lg:gap-y-3">

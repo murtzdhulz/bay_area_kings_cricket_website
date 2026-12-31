@@ -106,6 +106,20 @@ const tournaments = defineCollection({
         .default([]),
       // Shows the results as a "Road to the title" near the top of the page, in place of the list at the bottom.
       road: z.boolean().default(false),
+      // "Relive the final" (needs road and scorecard): the words between the scores. Only facts from the scorecards.
+      relive: z
+        .object({
+          start: z.string(),
+          run: z.string(),
+          final: z.string(),
+          margin: z.string(),
+          heroes: z.array(z.object({ name: z.string(), note: z.string(), photo: image() })),
+          photo: image(),
+          photoAlt: z.string(),
+          end: z.string(),
+          endNote: z.string(),
+        })
+        .optional(),
       people: z.array(z.object({ name: z.string(), note: z.string(), photo: image() })).default([]),
       // position: CSS object-position, for photos that crop badly from the center.
       photos: z.array(z.object({ image: image(), alt: z.string(), caption: z.string(), position: z.string().optional() })).default([]),

@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import ReliveFinal from '../../components/ReliveFinal.astro';
 import TitleRoad from '../../components/TitleRoad.astro';
 import { getTournaments, tournamentHref, type Tournament } from '../../lib/tournaments';
 import { crumbs } from '../../lib/schema';
@@ -64,6 +65,8 @@ const facts = [
       }
     </dl>
   </section>
+
+  {t.relive && <ReliveFinal tournament={tournament} />}
 
   {t.road && <TitleRoad tournament={tournament} />}
 

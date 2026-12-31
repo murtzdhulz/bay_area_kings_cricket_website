@@ -93,6 +93,28 @@
     "note": "Final, 10 overs a side. Royals won by 9 wickets."
   },
   "road": true,
+  "relive": {
+    "start": "Two losses on Friday.",
+    "run": "Then they did not lose again.",
+    "final": "Sunday. The final.",
+    "margin": "Won by nine wickets, with 21 balls to spare.",
+    "heroes": [
+      {
+        "name": "Murtaza Chunia",
+        "note": "43 not out from 17 balls",
+        "photo": "../../assets/players/murtaza-chunia.webp"
+      },
+      {
+        "name": "Abdul Kader Kapadia",
+        "note": "22 not out",
+        "photo": "../../assets/players/abdul-kader-kapadia.webp"
+      }
+    ],
+    "photo": "../../assets/kings/houston-2026-lift.webp",
+    "photoAlt": "Players in blue lifting Murtaza Chunia, who holds up a bat",
+    "end": "Champions",
+    "endNote": "Murtaza Chunia, lifted by the team, bat still in hand."
+  },
   "results": [
     {
       "title": "The other matches",
