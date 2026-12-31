@@ -92,9 +92,17 @@ import { url } from '../lib/url';
     .hero-stage > :global(*) { object-position: 50% 40%; }
   }
   /* The trophy settles back as you scroll on, where it can't travel down the page (TrophyFlight.astro). */
-  @supports (animation-timeline: scroll()) {
+  @supports (animation-timeline: scroll(root)) {
     @media (prefers-reduced-motion: no-preference) {
-      :global(html:not([data-trophy])) .hero-stage { animation: stage-back linear both; animation-timeline: scroll(); animation-range: 0 90vh; transform-origin: 50% 60%; }
+      :global(html:not([data-trophy])) .hero-stage {
+        /* Written out in full: the build turns "animation:" plus a timeline into something browsers ignore. */
+        animation-name: stage-back;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90vh;
+        transform-origin: 50% 60%;
+      }
     }
   }
   @keyframes stage-back { to { transform: translateY(9%) scale(0.92); opacity: 0.35; } }
