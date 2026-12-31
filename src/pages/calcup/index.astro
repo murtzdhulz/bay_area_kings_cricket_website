@@ -47,7 +47,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
           <p class="display hero-date">{calcup.datesShort}<span class="block text-gold">{calcup.location}</span></p>
           <p class="mt-2.5 text-lg text-cream/80 lg:mt-5 lg:text-xl">{calcup.tagline}</p>
         </div>
-        <div class="mt-5 flex items-center gap-7 lg:mt-8" data-hero-in style="--i:1">
+        <div class="hero-buttons mt-5 flex items-center gap-7 lg:mt-8" data-hero-in style="--i:1">
           <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>
           <a href={calcupUrl('schedule/')} class="textlink inline-flex min-h-11 items-center text-lg">Schedule</a>
         </div>
@@ -173,11 +173,20 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
   .hero-date { margin-top: 0.8rem; font-size: 2.1rem; }
   /* How tall the trophy stands above the words on phones and tablets (HeroStage reads it too). */
   .hero { --stage: min(70vw, 31.5svh, 24rem); }
-  /* Short phones: a smaller trophy and logo, so the buttons still fit on the first screen. */
-  @media (width < 40rem) and (height < 38rem) {
-    .hero { --stage: 24svh; }
-    .hero-words :global(.hero-logo) { width: 6.75rem; }
-    .hero-date { margin-top: 0.6rem; font-size: 1.9rem; }
+  /* Phones. Each clamp() with * 999 is a switch on the height of the first screen (svh). A height media query would
+     switch while you scroll, when the browser's own bars slide away. */
+  @media (width < 40rem) {
+    /* Under 42rem tall: a smaller trophy, logo and date, and the buttons closer together, so they fit clear of the music button. */
+    .hero { --stage: clamp(46svh - 9.25rem, (100svh - 42rem) * 999, min(70vw, 31.5svh, 24rem)); }
+    .hero-words :global(.hero-logo) { width: clamp(6.25rem, (100svh - 42rem) * 999, 8.5rem); }
+    .hero-date { font-size: clamp(1.8rem, (100svh - 42rem) * 999, 2.1rem); }
+    .hero-buttons { gap: clamp(0.75rem, (100svh - 42rem) * 999, 1.75rem); padding-bottom: min(clamp(0rem, (49rem - 100svh) * 999, 2.75rem), clamp(1.75rem, (100svh - 42rem) * 999, 2.75rem)); }
+    /* The first screen never ends halfway through the sponsors. Under 49rem tall it's the words alone, then the words
+       and the sponsors, and from 58rem the countdown fits as well. */
+    .hero-words {
+      --with-sponsors: clamp(0px, (58rem - 100svh) * 999, 100svh - 13.75rem);
+      min-height: clamp(var(--with-sponsors), (49rem - 100svh) * 999, 100svh - 6.625rem);
+    }
   }
   @media (40rem <= width < 64rem) {
     .hero { --stage: min(30svh, 26rem); }
