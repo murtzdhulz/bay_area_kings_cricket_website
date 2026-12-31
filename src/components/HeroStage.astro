@@ -39,6 +39,13 @@ import { url } from '../lib/url';
     }, { once: true });
     film.addEventListener('ended', finish, { once: true });
     film.addEventListener('error', finish, { once: true });
+    // Someone who scrolls on mid-film gets the trophy straight away: it is about to leave with them.
+    const onScroll = () => {
+      if (scrollY < 40) return;
+      removeEventListener('scroll', onScroll);
+      finish();
+    };
+    addEventListener('scroll', onScroll, { passive: true });
     stage.append(film);
     film.play().catch(finish);
   })();
@@ -84,10 +91,10 @@ import { url } from '../lib/url';
     }
     .hero-stage > :global(*) { object-position: 50% 40%; }
   }
-  /* The trophy settles back as you scroll on to the teams. */
+  /* The trophy settles back as you scroll on, where it can't travel down the page (TrophyFlight.astro). */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      .hero-stage { animation: stage-back linear both; animation-timeline: scroll(); animation-range: 0 90vh; transform-origin: 50% 60%; }
+      :global(html:not([data-trophy])) .hero-stage { animation: stage-back linear both; animation-timeline: scroll(); animation-range: 0 90vh; transform-origin: 50% 60%; }
     }
   }
   @keyframes stage-back { to { transform: translateY(9%) scale(0.92); opacity: 0.35; } }

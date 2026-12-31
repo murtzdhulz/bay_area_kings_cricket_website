@@ -1,0 +1,200 @@
+---
+// One trophy through the CalCup home: it lifts out of the opening, shrinks, keeps you company down the page,
+// then grows again and lands in the Final box. On laptops it rides in the empty space beside the page. On phones it
+// sits in the header, between the logo and the menu, so it never covers anything.
+//
+// The movement is tied to the scroll itself (a scroll timeline), so it runs backwards when you scroll up.
+// Browsers without scroll timelines, small laptops, reduced motion and match day keep the two still pictures.
+import { Image } from 'astro:assets';
+// The same trophy as the opening and the Final box, on its own: CalCup2027_Art_Launch_TrophyPlate.png in the calcup repo,
+// cut out with the shape of CalCup2027_Art_GoldenTrophy_Cutout.png.
+import trophy from '../assets/brand/calcup-trophy-cutout.webp';
+---
+
+<div class="flight" data-flight aria-hidden="true" hidden>
+  <Image src={trophy} alt="" widths={[460, 920]} sizes="(min-width: 64rem) 46vw, 80vw" loading="lazy" class="flight-cup" />
+  <Image src={trophy} alt="" widths={[460, 920]} sizes="(min-width: 64rem) 46vw, 80vw" loading="lazy" class="flight-whole" />
+</div>
+
+<script>
+  // Where the cut-out sits inside the two pictures it leaves from and lands in, in the pixels of each picture.
+  const CUP = { width: 920, height: 1320 };
+  const IN_OPENING = { x: 80, y: 160, width: 1080, height: 1380 };
+  const IN_FINAL = { x: 60, y: 100, width: 1050, height: 1050 };
+
+  type Box = { x: number; y: number; width: number }; // middle of the trophy, and how wide it is
+  type Step = { at: number; box: Box; fixed: boolean; easing?: string };
+
+  let running: Animation[] = [];
+  let watcher: ResizeObserver | undefined;
+
+  /** Place on the page, ignoring any animation that is moving the element right now. */
+  const placeOf = (el: HTMLElement) => {
+    let x = 0;
+    let y = 0;
+    for (let e: HTMLElement | null = el; e; e = e.offsetParent as HTMLElement | null) {
+      x += e.offsetLeft;
+      y += e.offsetTop;
+    }
+    return { x, y };
+  };
+
+  /** Where the trophy is inside a picture that fills its frame (object-fit: cover). */
+  const trophyIn = (img: HTMLElement, art: typeof IN_OPENING): Box => {
+    const { x, y } = placeOf(img);
+    const [w, h] = [img.offsetWidth, img.offsetHeight];
+    const scale = Math.max(w / art.width, h / art.height);
+    const [px, py] = getComputedStyle(img).objectPosition.split(' ').map((v) => parseFloat(v) / 100);
+    return {
+      x: x + (w - art.width * scale) * px + (art.x + CUP.width / 2) * scale,
+      y: y + (h - art.height * scale) * py + (art.y + CUP.height / 2) * scale,
+      width: CUP.width * scale,
+    };
+  };
+
+  const stop = () => {
+    running.forEach((a) => a.cancel());
+    running = [];
+    delete document.documentElement.dataset.trophy;
+  };
+
+  const plan = () => {
+    stop();
+    const flight = document.querySelector<HTMLElement>('[data-flight]');
+    const stage = document.querySelector<HTMLElement>('[data-stage]');
+    const still = stage?.querySelector<HTMLElement>('.hero-stage-still');
+    const landing = [...document.querySelectorAll<HTMLElement>('[data-trophy-home]')].find((el) => el.offsetParent);
+    const row = document.querySelector<HTMLElement>('[data-header-row]');
+    if (!flight || !stage || !still || !landing || !row) return;
+    flight.hidden = true;
+    if (!stage.offsetParent || !('ScrollTimeline' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const root = document.documentElement;
+    const view = { w: root.clientWidth, h: root.clientHeight };
+    const end = root.scrollHeight - view.h;
+    const start = trophyIn(still, IN_OPENING);
+    const finish = trophyIn(landing, IN_FINAL);
+
+    // Where it rides on the way: beside the page if there is room, otherwise in the header.
+    const page = document.querySelector<HTMLElement>('[data-page-edge]')!;
+    const style = getComputedStyle(page);
+    const edge = placeOf(page).x + page.offsetWidth - parseFloat(style.paddingRight);
+    const beside = view.w - edge;
+    let ride: [Box, Box];
+    const wide = beside >= 80;
+    if (wide) {
+      const width = Math.min(beside * 0.66, 190);
+      const x = edge + Math.min(beside / 2, 170);
+      ride = [{ x, y: view.h * 0.42, width }, { x, y: view.h * 0.56, width }];
+    } else {
+      if (view.w >= 1024) return; // small laptops: no room beside the page, and the way to the header crosses the sponsors
+      const logo = row.firstElementChild!.getBoundingClientRect();
+      const next = [...row.children].slice(1).find((el) => (el as HTMLElement).offsetWidth)!.getBoundingClientRect();
+      if (next.left - logo.right < 48) return;
+      const box = { x: (logo.right + next.left) / 2, y: row.offsetTop + row.offsetHeight / 2, width: 38 };
+      ride = [box, box];
+    }
+
+    const tall = CUP.height / CUP.width;
+    const landed = finish.y - view.h * (wide ? 0.56 : 0.62);
+    const bar = row.closest('header')!.offsetHeight;
+    const top = start.y - (start.width * tall) / 2;
+    // How far it moves with the page before it lets go of the opening.
+    const lift = Math.max(24, wide ? view.h * 0.07 : top - bar - 4);
+    const route: Step[] = [{ at: 0, box: start, fixed: false }, { at: lift, box: start, fixed: false }];
+    if (wide) {
+      route[1].easing = 'cubic-bezier(0.4, 0, 0.3, 1)';
+      route.push(
+        { at: view.h * 0.6, box: ride[0], fixed: true },
+        { at: landed - view.h * 0.55, box: ride[1], fixed: true, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
+        // Down to the level of the Final box first, then sideways into it.
+        { at: landed - view.h * 0.2, box: { ...ride[1], y: view.h * 0.74 }, fixed: true, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' },
+      );
+    } else {
+      // It shrinks in the space between the header and the words as they come up, then hops into the header.
+      const small = 60;
+      const words = placeOf(stage).y + stage.offsetHeight;
+      const hop = words - bar - small * tall * 0.75;
+      // On the way in it comes down the right side, clear of the words, and grows once it is inside the box.
+      const box = landing.parentElement!;
+      const near = landed - view.h * 0.16;
+      route.push(
+        { at: hop, box: { x: ride[0].x, y: bar + 4 + (small * tall) / 2, width: small }, fixed: true },
+        { at: hop + 70, box: ride[0], fixed: true },
+        { at: landed - view.h * 0.5, box: ride[1], fixed: true, easing: 'cubic-bezier(0.4, 0, 0.6, 1)' },
+        { at: near, box: { x: placeOf(box).x + box.offsetWidth - 46, y: placeOf(box).y + 56 - near, width: 58 }, fixed: true, easing: 'cubic-bezier(0.3, 0, 0.3, 1)' },
+      );
+    }
+    const steps = [...route, { at: landed, box: finish, fixed: false }, { at: end, box: finish, fixed: false }];
+    // On a very tall window the page can run out before the trophy gets there.
+    if (steps.some((s, i) => i && s.at <= steps[i - 1].at)) return;
+
+    const timeline = new (window as any).ScrollTimeline({ source: root, axis: 'block' }) as AnimationTimeline;
+    const play = (el: HTMLElement, frames: Keyframe[]) => running.push(el.animate(frames, { timeline, fill: 'both' }));
+    const fade = (el: HTMLElement, points: [number, number][]) =>
+      play(el, points.map(([at, opacity]) => ({ offset: Math.min(1, Math.max(0, at / end)), opacity })));
+
+    const height = start.width * tall;
+    flight.style.width = `${start.width}px`;
+    flight.style.height = `${height}px`;
+    flight.style.zIndex = wide ? '30' : '45';
+    // The foot of the trophy is hidden in the opening, so it stays hidden until the trophy is on its way.
+    flight.style.setProperty('--foot-from', wide ? '57%' : '34%');
+    flight.style.setProperty('--foot-to', wide ? '78%' : '59%');
+    flight.hidden = false;
+    root.dataset.trophy = 'flying';
+
+    play(flight, steps.map(({ at, box, fixed, easing }) => ({
+      offset: at / end,
+      easing: easing ?? 'linear',
+      transform: `translate(${box.x - start.width / 2}px, ${box.y - height / 2 - (fixed ? 0 : at)}px) scale(${box.width / start.width})`,
+    })));
+
+    const [cup, whole] = flight.querySelectorAll<HTMLElement>('img');
+    const riding = steps[wide ? 2 : 3].at;
+    const near = steps[steps.length - 3].at;
+    const gone = landed + view.h * 0.06;
+    // The picture in the opening hands over to the cut-out before the trophy starts to shrink, so there is only ever one.
+    fade(cup, [[0, 0], [lift * 0.3, 1], [landed, 1], [gone, 0], [end, 0]]);
+    fade(whole, [[0, 0], [wide ? lift + (riding - lift) * 0.45 : steps[2].at, 0], [riding, 1], [near, 1], [landed - (landed - near) * 0.15, 0], [end, 0]]);
+    fade(stage, [[0, 1], [lift * 0.3, 1], [lift, 0], [end, 0]]);
+    fade(landing, [[0, 0], [landed - view.h * 0.05, 0], [landed, 1], [end, 1]]);
+  };
+
+  // Pictures, letters and the Instagram posts can change the length of the page, so the route is worked out again.
+  const begin = () => {
+    watcher?.disconnect();
+    if (!document.querySelector('[data-flight]')) return;
+    let wait = 0;
+    watcher = new ResizeObserver(() => {
+      cancelAnimationFrame(wait);
+      wait = requestAnimationFrame(plan);
+    });
+    watcher.observe(document.body);
+    watcher.observe(document.documentElement);
+  };
+  document.addEventListener('astro:page-load', begin);
+  document.addEventListener('astro:before-swap', () => {
+    watcher?.disconnect();
+    stop();
+  });
+  addEventListener('resize', () => document.querySelector('[data-flight]') && requestAnimationFrame(plan));
+</script>
+
+<style>
+  .flight {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .flight > :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+  .flight > :global(.flight-cup) { mask-image: linear-gradient(180deg, #000 var(--foot-from), transparent var(--foot-to)); }
+</style>

@@ -4,6 +4,7 @@ import Crest from '../../components/Crest.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
 import HeroLogo from '../../components/HeroLogo.astro';
 import HeroStage from '../../components/HeroStage.astro';
+import TrophyFlight from '../../components/TrophyFlight.astro';
 import MatchDay from '../../components/MatchDay.astro';
 import Countdown from '../../components/Countdown.astro';
 import { Image } from 'astro:assets';
@@ -72,6 +73,8 @@ const facts = [
     </div>
   </section>
 
+  <TrophyFlight />
+
   <!-- Quick facts -->
   <section class="border-b border-line bg-espresso/50">
     <div data-reveal-items class="wrap grid grid-cols-3 divide-x divide-line">
@@ -87,7 +90,7 @@ const facts = [
   </section>
 
   <!-- Teams -->
-  <section class="wrap py-20">
+  <section data-page-edge class="wrap py-20">
     <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Meet the teams</h2>
