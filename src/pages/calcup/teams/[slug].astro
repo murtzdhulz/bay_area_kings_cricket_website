@@ -159,7 +159,7 @@ const initials = (n: string) =>
               <h3 class="display text-3xl">Day {d.day}</h3>
               <p class="font-display text-lg tracking-wider text-gold uppercase">{d.date}</p>
             </div>
-            <MatchTimeline matches={d.matches} teams={teams} grounds={grounds} single />
+            <MatchTimeline matches={d.matches} teams={teams} grounds={grounds} single compact />
           </div>
         ))
       ) : (
