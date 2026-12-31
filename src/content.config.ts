@@ -126,6 +126,9 @@ const tournaments = defineCollection({
       notes: z.array(z.string()).default([]),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      // The trophy we brought home, cut out of a real photo. It puts the tournament on a shelf in the trophy room.
+      // The shelf edge hides the last few pixels, so crop the picture just above any grass or hands.
+      trophy: z.object({ image: image(), alt: z.string(), line: z.string() }).optional(),
       cutout: image().optional(),
       participation: z.enum(['confirmed', 'planned']).optional(),
       draft: z.boolean().default(false),

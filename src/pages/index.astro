@@ -76,7 +76,10 @@ const cardPhotos: Record<string, { src: ImageMetadata; alt: string }> = {
       <div>
         <h2 class="display text-5xl">Titles and tournaments</h2>
       </div>
-      <a href={url('tournaments/')} class="textlink">All tournaments</a>
+      <div class="flex gap-6">
+        <a href={url('tournaments/#trophy-room')} class="textlink">Trophy room</a>
+        <a href={url('tournaments/')} class="textlink">All tournaments</a>
+      </div>
     </div>
     {featured && (
       <div data-reveal-items class:list={['mt-6 grid gap-6 sm:mt-10', earlier.length > 0 && 'md:grid-cols-[1.35fr_1fr]']}>

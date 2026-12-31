@@ -30,6 +30,11 @@
   ],
   "image": "../../assets/kings/houston-2026.webp",
   "imageAlt": "Houston championship group gathered with tournament awards",
+  "trophy": {
+    "image": "../../assets/kings/houston-2026-trophy.webp",
+    "alt": "Wooden trophy shaped like two sails, with Shujaee Premier League Champions on the base",
+    "line": "Beat Haideri Knights by nine wickets in the final, playing as Taheri Royals."
+  },
   "cutout": "../../assets/kings/houston-cutout.webp",
   "venue": "Shipcom Cup. Badri Cricket Ground, Houston, Texas. April 3–5, 2026.",
   "captain": "Murtaza Chunia",
