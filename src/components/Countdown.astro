@@ -2,6 +2,7 @@
 import { calcup } from '../data/site';
 
 // Live countdown to CalCup's first ball. `size="sm"` is the compact version for banners.
+// Each digit turns over on its own when it changes.
 interface Props {
   size?: 'sm' | 'lg';
 }
@@ -21,27 +22,57 @@ const sm = size === 'sm';
 </div>
 
 <script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // The digit tips away, changes while it's edge-on, and tips back.
+  const turn = (digit: HTMLElement, value: string) => {
+    if (digit.dataset.value === value) return;
+    digit.dataset.value = value;
+    if (calm.matches || document.hidden) {
+      digit.textContent = value;
+      return;
+    }
+    const away = digit.animate({ transform: ['perspective(12rem) rotateX(0)', 'perspective(12rem) rotateX(-90deg)'] }, { duration: 130, easing: 'ease-in' });
+    away.onfinish = () => {
+      digit.textContent = digit.dataset.value!;
+      digit.animate({ transform: ['perspective(12rem) rotateX(90deg)', 'perspective(12rem) rotateX(0)'] }, { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' });
+    };
+  };
+
+  const show = (node: HTMLElement, n: number) => {
+    const text = String(n).padStart(2, '0');
+    if (node.childElementCount !== text.length) {
+      // First time, or 100 days became 99: write the digits without turning them.
+      node.replaceChildren(...[...text].map((d) => {
+        const digit = document.createElement('span');
+        digit.className = 'inline-block';
+        digit.dataset.value = digit.textContent = d;
+        return digit;
+      }));
+      return;
+    }
+    [...text].forEach((d, i) => turn(node.children[i] as HTMLElement, d));
+  };
+
   // Runs on a normal page load and again after each CalCup page change (the CalCup section uses page transitions).
-  let timers: number[] = [];
+  let timer: number | undefined;
   const start = () => {
-    timers.forEach((t) => clearInterval(t));
-    timers = [];
-    document.querySelectorAll<HTMLElement>('[data-countdown]').forEach((el) => {
-      const start = new Date(el.dataset.countdown!).getTime();
-      const set = (unit: string, n: number) => {
-        const node = el.querySelector(`[data-unit="${unit}"]`);
-        if (node) node.textContent = String(n).padStart(2, '0');
-      };
-      const tick = () => {
-        const ms = Math.max(0, start - Date.now());
-        set('days', Math.floor(ms / 86_400_000));
-        set('hours', Math.floor(ms / 3_600_000) % 24);
-        set('mins', Math.floor(ms / 60_000) % 60);
-        set('secs', Math.floor(ms / 1000) % 60);
-      };
-      tick();
-      timers.push(window.setInterval(tick, 1000));
-    });
+    clearTimeout(timer);
+    const clocks = document.querySelectorAll<HTMLElement>('[data-countdown]');
+    if (!clocks.length) return;
+    const tick = () => {
+      clocks.forEach((el) => {
+        const s = Math.max(0, Math.ceil((new Date(el.dataset.countdown!).getTime() - Date.now()) / 1000));
+        const units = { days: Math.floor(s / 86_400), hours: Math.floor(s / 3600) % 24, mins: Math.floor(s / 60) % 60, secs: s % 60 };
+        for (const [unit, n] of Object.entries(units)) {
+          const node = el.querySelector<HTMLElement>(`[data-unit="${unit}"]`);
+          if (node) show(node, n);
+        }
+      });
+      // Wait for the next full second, so no second is skipped or shown twice.
+      timer = window.setTimeout(tick, 1005 - (Date.now() % 1000));
+    };
+    tick();
   };
   start();
   document.addEventListener('astro:after-swap', start);

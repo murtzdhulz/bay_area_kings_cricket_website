@@ -2,6 +2,7 @@
 import { calcup } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import Explained from '../../components/Explained.astro';
 import KnockoutPath from '../../components/KnockoutPath.astro';
 import { getMatches, getTeams } from '../../lib/teams';
 import { points, rules } from '../../data/rules';
@@ -27,7 +28,7 @@ const matches = await getMatches();
           rules.map((r) => (
             <div data-reveal class="grid gap-1 py-5 sm:grid-cols-[10rem_1fr]">
               <dt class="font-display text-lg font-bold tracking-wider text-gold uppercase">{r.title}</dt>
-              <dd class="text-cream/80">{r.body}</dd>
+              <dd class="text-cream/80"><Explained text={r.body} term={r.term} /></dd>
             </div>
           ))
         }
@@ -40,7 +41,7 @@ const matches = await getMatches();
           {
             points.map((p) => (
               <tr class="border-t border-line/60">
-                <td class="py-3 text-cream/80">{p.result}</td>
+                <td class="py-3 text-cream/80"><Explained text={p.result} term={p.term} /></td>
                 <td class="display py-3 text-right text-3xl text-gold">{p.pts}</td>
               </tr>
             ))
