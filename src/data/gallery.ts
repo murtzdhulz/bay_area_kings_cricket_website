@@ -61,8 +61,8 @@ const morePhotos: Record<string, Omit<Photo, 'title'>[]> = {
     },
     {
       image: houstonStump,
-      caption: 'The champions trophy and a stump to take home.',
-      alt: 'Player in blue kneeling behind the champions trophy and holding up a stump',
+      caption: 'Murtaza Chunia with the champions trophy and a stump to take home.',
+      alt: 'Murtaza Chunia kneeling behind the champions trophy and holding up a stump',
     },
     {
       image: houstonAfter,
