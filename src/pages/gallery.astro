@@ -17,7 +17,7 @@ const groups = await Promise.all(
 <Base title="Gallery" description="Photos of Bay Area Kings cricket: the Chicago and Houston championship celebrations, tournament nights and practice.">
   <PageHeader title="Gallery" />
 
-  {/* One section per tournament. Every photo is the same shape: two per row on phones and tablets, one row of up to four on laptops. */}
+  {/* One section per tournament. Every photo is the same shape: two per row on phones and tablets, rows of four on laptops. */}
   {
     groups.map(({ title, tournament, photos }, n) => (
       <section class="wrap pt-12 sm:pt-16" aria-labelledby={`gallery-${n}`}>
