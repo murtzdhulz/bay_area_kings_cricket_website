@@ -17,7 +17,8 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/adnan-ezzi.webp"
+      "photo": "../../assets/players/adnan-ezzi.webp",
+      "portrait": "../../assets/player-cards/adnan-ezzi.webp"
     },
     {
       "name": "Aziz Rangwala",
@@ -25,7 +26,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
-      "photo": "../../assets/players/aziz-rangwala.webp"
+      "photo": "../../assets/players/aziz-rangwala.webp",
+      "portrait": "../../assets/player-cards/aziz-rangwala.webp"
     },
     {
       "name": "Huzefa Bagdadi",
@@ -34,6 +36,7 @@
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
       "photo": "../../assets/players/huzefa-bagdadi.webp",
+      "portrait": "../../assets/player-cards/huzefa-bagdadi.webp",
       "captain": true
     },
     {
@@ -42,7 +45,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/imran-zulfiquarwala.webp"
+      "photo": "../../assets/players/imran-zulfiquarwala.webp",
+      "portrait": "../../assets/player-cards/imran-zulfiquarwala.webp"
     },
     {
       "name": "Mohammed Nomani",
@@ -50,7 +54,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mohammed-nomani.webp"
+      "photo": "../../assets/players/mohammed-nomani.webp",
+      "portrait": "../../assets/player-cards/mohammed-nomani.webp"
     },
     {
       "name": "Mustafa Samiwala",
@@ -58,7 +63,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mustafa-samiwala.webp"
+      "photo": "../../assets/players/mustafa-samiwala.webp",
+      "portrait": "../../assets/player-cards/mustafa-samiwala.webp"
     }
   ]
 }

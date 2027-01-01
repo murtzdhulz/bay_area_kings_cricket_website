@@ -1,7 +1,7 @@
 // Counts what visitors use, as named events in Umami (Base.astro loads the script). Page views, page speed and errors
 // are counted by Umami itself. Umami's own data-umami-event attribute is not used, because on links it reloads the
 // whole page, which would stop the soundtrack.
-// Never send personal details: no search text, payment IDs or phone numbers.
+// Never send personal details: no names of players, payment IDs or phone numbers.
 type Data = Record<string, string>;
 type Umami = { track: (name: string, data?: Data) => void };
 
@@ -41,6 +41,13 @@ function onClick(event: MouseEvent) {
   if (el.matches('[data-copy-zelle]')) return track('Copy Zelle ID');
   if (el.matches('[data-gallery-item]')) return track('Open photo', { photo: el.dataset.title ?? '' });
   if (el.matches('[data-gallery-step]')) return track('Next photo');
+  if (el.matches('[data-pick]')) {
+    const { pick, name } = el.dataset;
+    return track(document.documentElement.dataset.team === pick ? 'Unpick team' : 'Pick team', { team: name ?? '' });
+  }
+  if (el.matches('[data-card-open]')) return track('Open player card', { team: el.dataset.team ?? '' });
+  if (el.matches('[data-card-save]')) return track('Save player card', { team: el.dataset.team ?? '' });
+  if (el.matches('[data-player]')) return track('Open Kings player');
   if (el.matches('[data-role-filter]')) return track('Filter players', { role: label(el) });
 }
 
@@ -62,7 +69,6 @@ export function trackVisit() {
     if (target instanceof HTMLSelectElement && target.id === 'team-filter') {
       track('Filter schedule', { team: label(target.selectedOptions[0]) });
     }
-    if (target instanceof HTMLInputElement && target.id === 'player-search' && target.value) track('Search players');
   });
   document.addEventListener('astro:before-swap', () => (depths = []));
   document.addEventListener('astro:page-load', () => (depths = [0.5, 0.95]));

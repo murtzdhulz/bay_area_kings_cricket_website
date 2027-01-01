@@ -1,0 +1,116 @@
+---
+// The CalCup opening: a ball takes the bails, the lights drop, and the trophy comes up out of the dark.
+// The film is cut from the launch video clips in the calcup repo (2027/Drafts/08 Launch Video), and it ends on the
+// same picture as the still below, so the change from one to the other can't be seen.
+// It plays once per visit, and again on a refresh. Everyone else (reduced motion, data saver, no JavaScript, coming
+// back from another page) gets the still.
+import { Image } from 'astro:assets';
+import trophy from '../assets/brand/calcup-trophy-stage.webp';
+import { url } from '../lib/url';
+---
+
+<div class="hero-stage" data-stage data-small={url('video/calcup-opening-720.mp4')} data-large={url('video/calcup-opening-1080.mp4')} aria-hidden="true">
+  <Image src={trophy} alt="" widths={[540, 810, 1080]} sizes="(min-width: 64rem) 54vw, 100vw" loading="eager" fetchpriority="high" class="hero-stage-still" />
+</div>
+
+<script is:inline data-astro-rerun>
+  // Runs before the first paint, so the trophy never shows for a moment ahead of the film.
+  (() => {
+    const stage = document.querySelector('[data-stage]');
+    const root = document.documentElement;
+    // Refreshing this page plays it again. Coming back from another page doesn't.
+    const [load] = performance.getEntriesByType('navigation');
+    const refreshed = !window.calcupOpened && load?.type === 'reload' && new URL(load.name).pathname === location.pathname;
+    window.calcupOpened = true;
+    if (!stage || 'matchday' in root.dataset || (sessionStorage.getItem('opening') && !refreshed)) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+    sessionStorage.setItem('opening', '1');
+    stage.classList.add('is-playing');
+    const film = document.createElement('video');
+    film.muted = true;
+    film.playsInline = true;
+    film.preload = 'auto';
+    film.tabIndex = -1;
+    film.src = stage.offsetWidth * Math.min(devicePixelRatio, 2) > 900 ? stage.dataset.large : stage.dataset.small;
+    const finish = () => {
+      stage.classList.remove('is-playing');
+      setTimeout(() => film.remove(), 700);
+    };
+    // Slow signal, or a phone that won't play it (low power mode): the trophy comes straight up instead.
+    const late = setTimeout(finish, 2500);
+    film.addEventListener('playing', () => {
+      clearTimeout(late);
+      setTimeout(finish, 9000); // in case the signal drops halfway
+    }, { once: true });
+    film.addEventListener('ended', finish, { once: true });
+    film.addEventListener('error', finish, { once: true });
+    // Someone who scrolls on mid-film gets the trophy straight away: it is about to leave with them.
+    const onScroll = () => {
+      if (scrollY < 40) return;
+      removeEventListener('scroll', onScroll);
+      finish();
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    stage.append(film);
+    film.play().catch(finish);
+  })();
+</script>
+
+<style>
+  .hero-stage {
+    position: absolute;
+    inset: 0 0 auto;
+    /* Taller than the space kept for it, so the foot of the trophy fades out slowly behind the logo. */
+    height: calc(var(--stage) * 1.5);
+    pointer-events: none;
+    --fade: linear-gradient(180deg, #000 40%, rgb(0 0 0 / 0.86) 48%, rgb(0 0 0 / 0.55) 58%, rgb(0 0 0 / 0.24) 68%, rgb(0 0 0 / 0.08) 80%, transparent 96%);
+    mask-image: var(--fade);
+  }
+  .hero-stage > :global(*) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+  }
+  .hero-stage-still { transition: opacity 0.6s ease-out; }
+  .is-playing .hero-stage-still { opacity: 0; transition: none; }
+
+  /* Tablets: only as wide as the trophy needs, fading out on both sides. */
+  @media (40rem <= width < 64rem) {
+    .hero-stage {
+      inset-inline: calc(50% - 17rem);
+      mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), var(--fade);
+      mask-composite: intersect;
+    }
+  }
+
+  /* Desktop: the stage takes the right side and melts into the page on its way to the words. */
+  @media (min-width: 64rem) {
+    .hero-stage {
+      inset: 0 0 0 auto;
+      width: min(56vw, 62rem);
+      right: max(0px, calc(50vw - 58rem));
+      height: auto;
+      mask-image: linear-gradient(90deg, transparent, #000 34%, #000 82%, transparent), linear-gradient(180deg, #000 74%, transparent 100%);
+      mask-composite: intersect;
+    }
+    .hero-stage > :global(*) { object-position: 50% 40%; }
+  }
+  /* The trophy settles back as you scroll on, where it can't travel down the page (TrophyFlight.astro). */
+  @supports (animation-timeline: scroll(root)) {
+    @media (prefers-reduced-motion: no-preference) {
+      :global(html:not([data-trophy])) .hero-stage {
+        /* Written out in full: the build turns "animation:" plus a timeline into something browsers ignore. */
+        animation-name: stage-back;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range: 0 90vh;
+        transform-origin: 50% 60%;
+      }
+    }
+  }
+  @keyframes stage-back { to { transform: translateY(9%) scale(0.92); opacity: 0.35; } }
+</style>

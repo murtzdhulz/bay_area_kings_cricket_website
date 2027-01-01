@@ -1,0 +1,11 @@
+---
+// A sentence with one of its words made tappable (see Term.astro).
+import Term from './Term.astro';
+
+interface Props { text: string; term?: string }
+const { text, term } = Astro.props;
+const at = term ? text.indexOf(term) : -1;
+if (term && at < 0) throw new Error(`"${term}" isn't in "${text}"`);
+---
+
+{term ? <Fragment>{text.slice(0, at)}<Term word={term} />{text.slice(at + term.length)}</Fragment> : text}

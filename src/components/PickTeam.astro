@@ -1,0 +1,44 @@
+---
+// "Pick your team": the button on the team cards and team pages. The choice is kept on the visitor's own device
+// (localStorage) and marked on <html data-team="..."> before the page is drawn. See MyTeamStyles.astro and MyTeam.astro.
+import type { Team } from '../lib/teams';
+import { teamGround } from '../lib/colour';
+interface Props {
+  team: Team;
+  /** What the button says before it is picked. */
+  label?: string;
+  class?: string;
+}
+const { team, label = 'Pick', class: className } = Astro.props;
+const { name, colours } = team.data;
+const crest = team.data.crestFull ?? team.data.crest;
+---
+
+<button type="button" class:list={['pick', className]} data-pick={team.id} data-name={name} data-colour={teamGround(colours.primary)} data-crest={crest?.src}>
+  <span data-unless={team.id}>{label}<span class="sr-only">{label === 'Pick' && ` ${name} as your team`}</span></span>
+  <span data-only={team.id}>
+    <svg viewBox="0 0 20 20" class="size-4" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9" /></svg>
+    Your team<span class="sr-only">, {name}. Press to undo</span>
+  </span>
+</button>
+
+<style>
+  .pick {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.15rem;
+    border: 1px solid rgb(246 240 227 / 0.45);
+    border-radius: 99px;
+    font: 700 1.05rem / 1 var(--font-display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-cream);
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pick:hover { border-color: var(--color-cream); background: rgb(246 240 227 / 0.14); }
+  .pick [data-only] { align-items: center; gap: 0.4rem; }
+</style>

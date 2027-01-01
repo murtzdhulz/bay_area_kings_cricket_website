@@ -17,7 +17,8 @@
       "number": "10",
       "role": "Batter",
       "batting": "Right-hand bat",
-      "photo": "../../assets/players/adnan-plumber.webp"
+      "photo": "../../assets/players/adnan-plumber.webp",
+      "portrait": "../../assets/player-cards/adnan-plumber.webp"
     },
     {
       "name": "Adnan Sura",
@@ -25,7 +26,8 @@
       "role": "Wicket-keeper",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/adnan-sura.webp"
+      "photo": "../../assets/players/adnan-sura.webp",
+      "portrait": "../../assets/player-cards/adnan-sura.webp"
     },
     {
       "name": "Hatim Kapdawala",
@@ -34,7 +36,8 @@
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
       "captain": true,
-      "photo": "../../assets/players/hatim-kapdawala.webp"
+      "photo": "../../assets/players/hatim-kapdawala.webp",
+      "portrait": "../../assets/player-cards/hatim-kapdawala.webp"
     },
     {
       "name": "Husain Lohawala",
@@ -42,7 +45,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/husain-lohawala.webp"
+      "photo": "../../assets/players/husain-lohawala.webp",
+      "portrait": "../../assets/player-cards/husain-lohawala.webp"
     },
     {
       "name": "Huzefa Amreliwala",
@@ -50,7 +54,8 @@
       "role": "Wicket-keeper",
       "batting": "Right-hand bat",
       "bowling": "Right-arm leg spin",
-      "photo": "../../assets/players/huzefa-amreliwala.webp"
+      "photo": "../../assets/players/huzefa-amreliwala.webp",
+      "portrait": "../../assets/player-cards/huzefa-amreliwala.webp"
     },
     {
       "name": "Ibrahim Rupawala",
@@ -58,7 +63,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/ibrahim-rupawala.webp"
+      "photo": "../../assets/players/ibrahim-rupawala.webp",
+      "portrait": "../../assets/player-cards/ibrahim-rupawala.webp"
     },
     {
       "name": "Idrees Husain Mukadam",
@@ -66,7 +72,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/idrees-husain-mukadam.webp"
+      "photo": "../../assets/players/idrees-husain-mukadam.webp",
+      "portrait": "../../assets/player-cards/idrees-husain-mukadam.webp"
     },
     {
       "name": "Idris Saylawala",
@@ -74,14 +81,16 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
-      "photo": "../../assets/players/idris-saylawala.webp"
+      "photo": "../../assets/players/idris-saylawala.webp",
+      "portrait": "../../assets/player-cards/idris-saylawala.webp"
     },
     {
       "name": "Mohammed Suterwala",
       "number": "81",
       "role": "Batter",
       "batting": "Right-hand bat",
-      "photo": "../../assets/players/mohammed-suterwala.webp"
+      "photo": "../../assets/players/mohammed-suterwala.webp",
+      "portrait": "../../assets/player-cards/mohammed-suterwala.webp"
     },
     {
       "name": "Moiz Navsariwala",
@@ -89,7 +98,8 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/moiz-navsariwala.webp"
+      "photo": "../../assets/players/moiz-navsariwala.webp",
+      "portrait": "../../assets/player-cards/moiz-navsariwala.webp"
     },
     {
       "name": "Muffadal Daginawala",
@@ -97,7 +107,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/muffadal-daginawala.webp"
+      "photo": "../../assets/players/muffadal-daginawala.webp",
+      "portrait": "../../assets/player-cards/muffadal-daginawala.webp"
     },
     {
       "name": "Shabbir Suterwala",
@@ -105,7 +116,8 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/shabbir-suterwala.webp"
+      "photo": "../../assets/players/shabbir-suterwala.webp",
+      "portrait": "../../assets/player-cards/shabbir-suterwala.webp"
     }
   ]
 }

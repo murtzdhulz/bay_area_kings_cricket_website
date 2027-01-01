@@ -28,6 +28,11 @@
   ],
   "image": "../../assets/kings/chicago-2025.webp",
   "imageAlt": "Bay Area Kings players gathered with trophies in Chicago",
+  "trophy": {
+    "image": "../../assets/kings/chicago-2025-trophy.webp",
+    "alt": "Tall gold cup with two handles and a Saifee Cricket Championship badge on the lid",
+    "line": "Beat Burhani Lions by six runs in the final."
+  },
   "cutout": "../../assets/kings/chicago-cutout.webp",
   "venue": "Commissioners Park, Naperville, Illinois, and Indian Boundary Park. August 29–31, 2025.",
   "captain": "Abdul Kader Kapadia",

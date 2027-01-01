@@ -18,7 +18,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/abdulqadir-ahmedabadwala.webp"
+      "photo": "../../assets/players/abdulqadir-ahmedabadwala.webp",
+      "portrait": "../../assets/player-cards/abdulqadir-ahmedabadwala.webp"
     },
     {
       "name": "Haider Raja",
@@ -26,7 +27,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/haider-raja.webp"
+      "photo": "../../assets/players/haider-raja.webp",
+      "portrait": "../../assets/player-cards/haider-raja.webp"
     },
     {
       "name": "Husain Kalyaniwala",
@@ -34,7 +36,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
-      "photo": "../../assets/players/husain-kalyaniwala.webp"
+      "photo": "../../assets/players/husain-kalyaniwala.webp",
+      "portrait": "../../assets/player-cards/husain-kalyaniwala.webp"
     },
     {
       "name": "Hussain Ali",
@@ -42,14 +45,16 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
-      "photo": "../../assets/players/hussain-ali.webp"
+      "photo": "../../assets/players/hussain-ali.webp",
+      "portrait": "../../assets/player-cards/hussain-ali.webp"
     },
     {
       "name": "Huzaifa Galely",
       "number": "19",
       "role": "Wicket-keeper",
       "batting": "Right-hand bat",
-      "photo": "../../assets/players/huzaifa-galely.webp"
+      "photo": "../../assets/players/huzaifa-galely.webp",
+      "portrait": "../../assets/player-cards/huzaifa-galely.webp"
     },
     {
       "name": "Khouzema Unchwaniwala",
@@ -58,7 +63,8 @@
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
       "captain": true,
-      "photo": "../../assets/players/khouzema-unchwaniwala.webp"
+      "photo": "../../assets/players/khouzema-unchwaniwala.webp",
+      "portrait": "../../assets/player-cards/khouzema-unchwaniwala.webp"
     },
     {
       "name": "Moiz Sonasath",
@@ -66,7 +72,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/moiz-sonasath.webp"
+      "photo": "../../assets/players/moiz-sonasath.webp",
+      "portrait": "../../assets/player-cards/moiz-sonasath.webp"
     },
     {
       "name": "Mufaddal Jhaveri",
@@ -74,7 +81,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mufaddal-jhaveri.webp"
+      "photo": "../../assets/players/mufaddal-jhaveri.webp",
+      "portrait": "../../assets/player-cards/mufaddal-jhaveri.webp"
     },
     {
       "name": "Mufaddal Saifee",
@@ -82,7 +90,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
-      "photo": "../../assets/players/mufaddal-saifee.webp"
+      "photo": "../../assets/players/mufaddal-saifee.webp",
+      "portrait": "../../assets/player-cards/mufaddal-saifee.webp"
     },
     {
       "name": "Murtaza Pitalwala",
@@ -90,7 +99,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/murtaza-pitalwala.webp"
+      "photo": "../../assets/players/murtaza-pitalwala.webp",
+      "portrait": "../../assets/player-cards/murtaza-pitalwala.webp"
     },
     {
       "name": "Mustansir Lokhandwala",
@@ -98,7 +108,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mustansir-lokhandwala.webp"
+      "photo": "../../assets/players/mustansir-lokhandwala.webp",
+      "portrait": "../../assets/player-cards/mustansir-lokhandwala.webp"
     },
     {
       "name": "Tahir Kanchwala",
@@ -106,7 +117,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/tahir-kanch.webp"
+      "photo": "../../assets/players/tahir-kanch.webp",
+      "portrait": "../../assets/player-cards/tahir-kanch.webp"
     }
   ]
 }

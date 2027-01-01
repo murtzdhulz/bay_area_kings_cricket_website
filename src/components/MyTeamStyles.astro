@@ -1,0 +1,34 @@
+---
+// One small rule set per team, so a visitor's team shows from the first frame, before any script has loaded.
+//   data-only="giants"    shown when Giants is their team      data-unless="giants"   hidden then
+//   data-teams="a b"      match cards                          data-team-row="giants" league table rows
+import { getTeams } from '../lib/teams';
+import { teamGround } from '../lib/colour';
+const teams = await getTeams();
+const css = [
+  '[data-only]{display:none}',
+  // Without JavaScript nothing can be picked, so the buttons stay away.
+  'html:not([data-team]) [data-pick]{visibility:hidden}',
+  ...teams.map(({ id, data }) => {
+    const on = `html[data-team="${id}"]`;
+    return `${on}{--mine:${teamGround(data.colours.primary)}}${on} [data-only="${id}"]{display:flex}${on} .mine-panel[data-only="${id}"]{display:grid}${on} [data-unless="${id}"]{display:none}
+${on} [data-calcup] button[data-pick="${id}"]{background:var(--color-cream);border-color:var(--color-cream);color:var(--color-espresso)}
+${on} [data-calcup] [data-teams~="${id}"]{border-color:color-mix(in oklab,var(--mine) 80%,white);background-image:linear-gradient(100deg,color-mix(in oklab,var(--mine) 62%,transparent),transparent 78%)}
+${on} [data-calcup] [data-team-row="${id}"]{background:color-mix(in oklab,var(--mine) 55%,transparent)}`;
+  }),
+].join('\n');
+---
+
+<style is:inline set:html={css}></style>
+<script is:inline>
+  // Marks the page with the visitor's team before it is drawn, and again after each page change.
+  (() => {
+    const mark = () => {
+      let team = '';
+      try { team = localStorage.getItem('team') || ''; } catch {}
+      document.documentElement.dataset.team = team;
+    };
+    mark();
+    document.addEventListener('astro:after-swap', mark);
+  })();
+</script>

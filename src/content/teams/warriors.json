@@ -18,7 +18,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm fast",
-      "photo": "../../assets/players/abdul-kader-kapadia.webp"
+      "photo": "../../assets/players/abdul-kader-kapadia.webp",
+      "portrait": "../../assets/player-cards/abdul-kader-kapadia.webp"
     },
     {
       "name": "Aziz Khilawala",
@@ -27,7 +28,8 @@
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
       "captain": true,
-      "photo": "../../assets/players/aziz-khilawala.webp"
+      "photo": "../../assets/players/aziz-khilawala.webp",
+      "portrait": "../../assets/player-cards/aziz-khilawala.webp"
     },
     {
       "name": "Hatim Mallu",
@@ -35,14 +37,16 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/hatim-mallu.webp"
+      "photo": "../../assets/players/hatim-mallu.webp",
+      "portrait": "../../assets/player-cards/hatim-mallu.webp"
     },
     {
       "name": "Husain Husna",
       "number": "11",
       "role": "Wicket-keeper",
       "batting": "Right-hand bat",
-      "photo": "../../assets/players/husain-husna.webp"
+      "photo": "../../assets/players/husain-husna.webp",
+      "portrait": "../../assets/player-cards/husain-husna.webp"
     },
     {
       "name": "Idris Kothari",
@@ -50,7 +54,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
-      "photo": "../../assets/players/idris-kothari.webp"
+      "photo": "../../assets/players/idris-kothari.webp",
+      "portrait": "../../assets/player-cards/idris-kothari.webp"
     },
     {
       "name": "Mohammed Khambaty",
@@ -58,14 +63,16 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm off spin",
-      "photo": "../../assets/players/mohammed-khambaty.webp"
+      "photo": "../../assets/players/mohammed-khambaty.webp",
+      "portrait": "../../assets/player-cards/mohammed-khambaty.webp"
     },
     {
       "name": "Murtaza Dhuliawala",
       "number": "5",
       "role": "Batter",
       "batting": "Right-hand bat",
-      "photo": "../../assets/players/murtaza-dhuliawala.webp"
+      "photo": "../../assets/players/murtaza-dhuliawala.webp",
+      "portrait": "../../assets/player-cards/murtaza-dhuliawala.webp"
     },
     {
       "name": "Murtaza Partapurwala",
@@ -73,7 +80,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/murtaza-partapurwala.webp"
+      "photo": "../../assets/players/murtaza-partapurwala.webp",
+      "portrait": "../../assets/player-cards/murtaza-partapurwala.webp"
     },
     {
       "name": "Muslim Saherwala",
@@ -81,7 +89,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm leg spin",
-      "photo": "../../assets/players/muslim-saherwala.webp"
+      "photo": "../../assets/players/muslim-saherwala.webp",
+      "portrait": "../../assets/player-cards/muslim-saherwala.webp"
     },
     {
       "name": "Mustafa Motiwala",
@@ -89,7 +98,8 @@
       "role": "All-rounder",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/mustafa-motiwala.webp"
+      "photo": "../../assets/players/mustafa-motiwala.webp",
+      "portrait": "../../assets/player-cards/mustafa-motiwala.webp"
     },
     {
       "name": "Raj Fakhri",
@@ -97,7 +107,8 @@
       "role": "Bowler",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/raj-fakhri.webp"
+      "photo": "../../assets/players/raj-fakhri.webp",
+      "portrait": "../../assets/player-cards/raj-fakhri.webp"
     },
     {
       "name": "Amir Fakhri",
@@ -105,7 +116,8 @@
       "role": "Batter",
       "batting": "Right-hand bat",
       "bowling": "Right-arm medium",
-      "photo": "../../assets/players/amir-fakhri.webp"
+      "photo": "../../assets/players/amir-fakhri.webp",
+      "portrait": "../../assets/player-cards/amir-fakhri.webp"
     }
   ]
 }

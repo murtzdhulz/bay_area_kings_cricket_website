@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import roster from '../data/players.json';
 import { getTeams } from '../lib/teams';
+import { playerId } from '../lib/player';
+import { calcupUrl } from '../lib/url';
 
 // CricTrack calls batters "Batsman"; we show "Batter" to match the rest of the site.
 const roleLabel = (role: string) => (role === 'Batsman' ? 'Batter' : role);
@@ -12,9 +14,10 @@ const roleLabel = (role: string) => (role === 'Batsman' ? 'Batter' : role);
 // src/content/teams, so both sites agree. Jersey numbers are left out: they belong to the CalCup teams. The rest show
 // their name and role from players.json (plus `batting` and `bowling` if set), with the `photo` in players.json (a file in src/assets/kings/players/) or initials.
 const kingsPhotos = import.meta.glob<{ default: ImageMetadata }>('../assets/kings/players/*.webp', { eager: true });
-const squads = (await getTeams()).flatMap((t) => t.data.players);
+const teams = await getTeams();
+const squads = teams.flatMap((t) => t.data.players.map((player) => ({ player, team: t })));
 const players = roster.players.map((p) => {
-  const calcup = squads.find((s) => s.name === p.calcup);
+  const { player: calcup, team } = squads.find((s) => s.player.name === p.calcup) ?? {};
   if (p.calcup && !calcup) throw new Error(`players.json: no CalCup player named "${p.calcup}"`);
   const kingsPhoto = p.photo ? kingsPhotos[`../assets/kings/players/${p.photo}`]?.default : undefined;
   if (p.photo && !kingsPhoto) throw new Error(`players.json: no photo at src/assets/kings/players/${p.photo}`);
@@ -24,8 +27,8 @@ const players = roster.players.map((p) => {
     role,
     photo: calcup?.photo ?? kingsPhoto,
     style: [calcup?.batting ?? p.batting, calcup?.bowling ?? p.bowling].filter(Boolean),
-    // Search finds a player by either spelling.
-    search: `${calcup?.name ?? ''} ${p.name}`.toLowerCase(),
+    // Their own player card on the CalCup team page.
+    card: calcup && team && { href: calcupUrl(`teams/${team.id}/#${playerId(calcup.name)}`), team: team.data.name },
   };
 });
 const roles = [...new Set(players.map((p) => p.role))].sort();
@@ -40,78 +43,166 @@ const initials = (n: string) =>
 
 <Base title="Team" description={`Meet the ${players.length} Bay Area Kings players from San Jose and Fremont, California, with their roles, batting and bowling.`}>
   <PageHeader title="Meet the team" intro="The players who make up Bay Area Kings.">
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <label class="flex items-center gap-3">
-        <span class="sr-only">Search players</span>
-        <input id="player-search" type="search" placeholder="Search by name" autocomplete="off" class="rounded-full border border-line bg-panel px-4 py-2 placeholder:text-muted" />
-      </label>
-      <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by role">
-        {['All', ...roles].map((r, i) => (
-          <button type="button" data-role-filter={r === 'All' ? '' : r} aria-pressed={i === 0 ? 'true' : 'false'} class="rounded-full border border-line px-4 py-2 font-display font-semibold tracking-wider text-cream/80 uppercase aria-pressed:border-gold aria-pressed:bg-gold/15 aria-pressed:text-gold">
-            {r === 'All' ? 'All' : `${r}s`}
-          </button>
-        ))}
-      </div>
-      <p id="roster-count" class="ml-auto text-sm text-muted" aria-live="polite">Showing {players.length} players</p>
+    {/* One row. On phones it slides sideways. */}
+    <div class="role-row -mx-4 mt-7 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:mt-8 sm:px-0" role="group" aria-label="Filter by role">
+      {['All', ...roles].map((r, i) => (
+        <button type="button" data-role-filter={r === 'All' ? '' : r} aria-pressed={i === 0 ? 'true' : 'false'} class="min-h-11 shrink-0 rounded-full border border-line px-4 font-display font-semibold tracking-wider text-cream/80 uppercase aria-pressed:border-gold aria-pressed:bg-gold/15 aria-pressed:text-gold">
+          {r === 'All' ? 'All' : `${r}s`}
+        </button>
+      ))}
     </div>
+    <p id="roster-count" class="sr-only" aria-live="polite"></p>
   </PageHeader>
 
-  <section class="wrap pt-12">
-    {/* The photos are square and about 360px wide, so they're shown whole and small enough to stay sharp. */}
-    <ul data-reveal-items class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
+  <section class="wrap pt-6 sm:pt-12">
+    {/* The whole team together, with only a photo and a name each. Tapping a player opens the rest. */}
+    <ul data-reveal-items class="grid grid-cols-3 gap-2 sm:grid-cols-4 sm:gap-3 md:grid-cols-6 lg:grid-cols-8">
       {
         players.map((p) => {
           // The last name goes on its own line, so every name takes two lines.
           const words = p.name.split(' ');
           const last = words.pop();
           return (
-            <li class="card overflow-hidden" data-player data-name={p.search} data-role={p.role}>
-              {p.photo ? (
-                <Image src={p.photo} alt="" width={360} height={360} class="aspect-square w-full object-cover" />
-              ) : (
-                <span class="grid aspect-square w-full place-items-center bg-gold/10 font-display text-6xl font-bold text-gold" aria-hidden="true">{initials(p.name)}</span>
-              )}
-              <div class="px-3 pt-2.5 pb-3 max-[350px]:px-2.5 sm:px-4 sm:pt-3 sm:pb-4">
-                <h2 class="font-display text-xl leading-tight font-semibold uppercase">
+            <li data-role={p.role}>
+              <button
+                type="button"
+                data-player={p.name}
+                data-style={p.style.join('\n')}
+                data-card={p.card?.href}
+                data-team={p.card?.team}
+                aria-haspopup="dialog"
+                class="card group block h-full w-full cursor-pointer overflow-hidden text-left transition hover:border-gold/60"
+              >
+                <span data-face class="block aspect-square overflow-hidden">
+                  {p.photo ? (
+                    <Image src={p.photo} alt="" width={360} height={360} class="size-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+                  ) : (
+                    <span class="grid size-full place-items-center bg-gold/10 font-display text-5xl font-bold text-gold" aria-hidden="true">{initials(p.name)}</span>
+                  )}
+                </span>
+                <span class="block px-2 py-2 font-display text-[0.95rem] leading-tight font-semibold uppercase max-[350px]:px-1.5 max-[350px]:text-[0.8rem] sm:px-2.5 sm:py-2.5">
                   {words.join(' ')} <span class="block">{last}</span>
-                </h2>
-                <p class="mt-1.5 text-sm leading-snug text-gold">{p.role}</p>
-                {p.style.map((line) => <p class="text-sm leading-snug text-cream/75">{line}</p>)}
-              </div>
+                </span>
+                <span class="sr-only">{p.role}</span>
+              </button>
             </li>
           );
         })
       }
     </ul>
-    <p id="roster-empty" class="mt-6 text-muted" hidden>No players match those filters.</p>
   </section>
+
+  {/* One player at a time: up from the bottom on phones, in the middle on larger screens. */}
+  <dialog id="player" aria-labelledby="player-name" class="player m-auto mb-0 w-full max-w-none overflow-hidden rounded-t-3xl border border-line bg-panel p-0 text-cream backdrop:bg-black/75 sm:mb-auto sm:w-[36rem] sm:rounded-3xl">
+    <div data-swipe class="grid touch-pan-y grid-cols-[8.5rem_1fr] items-center gap-5 p-5 max-[350px]:grid-cols-[6.5rem_1fr] max-[350px]:gap-4 sm:grid-cols-[13rem_1fr] sm:gap-7 sm:p-7">
+      <div id="player-face" class="relative aspect-square overflow-hidden rounded-2xl"></div>
+      {/* Room for the longest name and details, so the buttons stay put from one player to the next. */}
+      <div id="player-text" class="flex min-h-52 flex-col max-[350px]:min-h-60 sm:min-h-54 items-start justify-center">
+        <h2 id="player-name" tabindex="-1" autofocus class="font-display text-[1.75rem] leading-none font-bold uppercase outline-none sm:text-4xl sm:leading-none"></h2>
+        <p id="player-role" class="mt-2.5 text-gold"></p>
+        <p id="player-style" class="mt-1 whitespace-pre-line text-cream/75"></p>
+        <a id="player-card" href={calcupUrl('teams/')} class="textlink mt-2 inline-flex min-h-11 items-center"></a>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-7 sm:pb-7">
+      <button type="button" data-step="-1" class="btn-ghost size-11 justify-center !p-0" aria-label="Previous player">←</button>
+      <button type="button" data-step="1" class="btn-ghost size-11 justify-center !p-0" aria-label="Next player">→</button>
+      <form method="dialog" class="ml-auto"><button class="btn-ghost !py-2 !text-base">Close</button></form>
+    </div>
+  </dialog>
 </Base>
+
+<style>
+  .role-row { scrollbar-width: none; }
+  .role-row::-webkit-scrollbar { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .player[open] { animation: player-in 0.35s var(--ease-out); }
+    .player[open]::backdrop { animation: player-dim 0.35s ease; }
+  }
+  @keyframes player-in { from { opacity: 0; translate: 0 3rem; } }
+  @keyframes player-dim { from { opacity: 0; } }
+</style>
 
 <script>
   // Runs on every visit to this page (the site uses page transitions, so scripts don't re-run on their own).
   document.addEventListener('astro:page-load', () => {
-    const search = document.getElementById('player-search') as HTMLInputElement | null;
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
-    const count = document.getElementById('roster-count');
-    const empty = document.getElementById('roster-empty');
-    let role = '';
-    const apply = () => {
-      const q = (search?.value ?? '').trim().toLowerCase();
-      let shown = 0;
-      document.querySelectorAll<HTMLElement>('[data-player]').forEach((card) => {
-        const match = card.dataset.name!.includes(q) && (!role || card.dataset.role === role);
-        card.hidden = !match;
-        if (match) shown++;
-      });
-      if (count) count.textContent = `Showing ${shown} player${shown === 1 ? '' : 's'}`;
-      if (empty) empty.hidden = shown > 0;
+    const dialog = document.getElementById('player') as HTMLDialogElement | null;
+    if (!dialog) return;
+    const all = [...document.querySelectorAll<HTMLButtonElement>('[data-player]')];
+    const el = (id: string) => document.getElementById(id)!;
+    const face = el('player-face');
+    const text = el('player-text');
+    const link = el('player-card') as HTMLAnchorElement;
+    let shown = all; // the players the filter leaves on the page
+    let current = 0;
+
+    const show = (index: number, direction = 0) => {
+      current = (index + shown.length) % shown.length;
+      const player = shown[current];
+      const photo = player.querySelector('[data-face]')!.firstElementChild!.cloneNode(true) as HTMLElement;
+      photo.removeAttribute('loading');
+      const slide = !!direction && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // The next face fades in as the last one fades out, so the frame is never empty.
+      const last = slide && (face.lastElementChild as HTMLElement | null);
+      if (last) Object.assign(last.style, { position: 'absolute', inset: '0' });
+      face.replaceChildren(...(last ? [last, photo] : [photo]));
+      el('player-name').textContent = player.dataset.player!;
+      el('player-role').textContent = player.parentElement!.dataset.role!;
+      el('player-style').textContent = player.dataset.style!;
+      link.hidden = !player.dataset.card;
+      if (player.dataset.card) {
+        link.href = player.dataset.card;
+        link.textContent = `${player.dataset.team} at CalCup`;
+      }
+      if (slide) {
+        photo.style.position = 'relative';
+        const done = () => last && last.remove();
+        if (last) last.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, easing: 'ease', fill: 'forwards' });
+        photo.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' }).finished.then(done, done);
+        text.animate([{ opacity: 0, translate: `${direction * 24}px 0` }, { opacity: 1, translate: '0 0' }], { duration: 250, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
     };
-    search?.addEventListener('input', apply);
-    buttons.forEach((b) =>
-      b.addEventListener('click', () => {
-        role = b.dataset.roleFilter ?? '';
-        buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
-        apply();
+
+    all.forEach((button) =>
+      button.addEventListener('click', () => {
+        show(shown.indexOf(button));
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
+      const step = Number(button.dataset.step);
+      button.addEventListener('click', () => show(current + step, step));
+    });
+    dialog.addEventListener('keydown', ({ key }) => {
+      if (key === 'ArrowLeft') show(current - 1, -1);
+      if (key === 'ArrowRight') show(current + 1, 1);
+    });
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog || (e.target as Element).closest('#player-card')) dialog.close();
+    });
+    // Closing returns to the player that was open last.
+    dialog.addEventListener('close', () => shown[current].focus());
+
+    // Swipe sideways for the next player.
+    const swipe = dialog.querySelector<HTMLElement>('[data-swipe]')!;
+    let from: Touch | null = null;
+    swipe.addEventListener('touchstart', ({ touches }) => (from = touches.length === 1 ? touches[0] : null), { passive: true });
+    swipe.addEventListener('touchend', ({ changedTouches: [to] }) => {
+      if (!from) return;
+      const x = to.clientX - from.clientX;
+      if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(to.clientY - from.clientY) * 1.5) show(current - Math.sign(x), -Math.sign(x));
+      from = null;
+    });
+
+    const filters = document.querySelectorAll<HTMLButtonElement>('[data-role-filter]');
+    filters.forEach((filter) =>
+      filter.addEventListener('click', () => {
+        const role = filter.dataset.roleFilter;
+        filters.forEach((other) => other.setAttribute('aria-pressed', String(other === filter)));
+        all.forEach(({ parentElement: item }) => (item!.hidden = !!role && item!.dataset.role !== role));
+        shown = all.filter((player) => !player.parentElement!.hidden);
+        el('roster-count').textContent = `Showing ${shown.length} players`;
+        filter.scrollIntoView({ block: 'nearest', inline: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }),
     );
   });

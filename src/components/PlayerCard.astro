@@ -1,0 +1,432 @@
+---
+// A player's card, opened from the squad list on a team page. It leans towards the pointer and turns over when tapped.
+// The front can be saved or shared as a picture: it is drawn on the visitor's own device, nothing is uploaded.
+import type { Team } from '../lib/teams';
+import { teamGround } from '../lib/colour';
+import { calcup } from '../data/site';
+import logo from '../assets/brand/saifee-burhani-calcup-on-dark.svg';
+
+interface Props {
+  team: Team;
+}
+const { team } = Astro.props;
+const { name, colours, crest: emblem } = team.data;
+// The front has the emblem, the back the full crest with the team name. LA Royals and OC Titans have one logo for both.
+const crest = team.data.crestFull ?? emblem;
+
+const info = {
+  team: name,
+  ground: teamGround(colours.primary),
+  crest: emblem?.src ?? '',
+  logo: logo.src,
+  dates: calcup.datesShort,
+  location: calcup.location,
+};
+---
+
+<dialog id="player-dialog" class="pc" aria-label="Player card" data-info={JSON.stringify(info)} style={`--team:${info.ground}`}>
+  <div class="pc-layout">
+    <div class="pc-stage">
+      <div class="pc-move">
+        <div class="pc-tilt">
+          <button type="button" class="pc-turn" data-card-turn aria-pressed="false">
+            <span class="pc-face pc-front">
+              <img data-pc="photo" alt="" class="pc-photo" draggable="false" />
+              <span class="pc-shade"></span>
+              {emblem && <img src={emblem.src} alt="" class="pc-crest" loading="lazy" draggable="false" />}
+              <span class="pc-number" data-pc="number"></span>
+              <span class="pc-words">
+                <span class="pc-first" data-pc="first"></span>
+                <span class="pc-last" data-pc="last"></span>
+                <span class="pc-meta" data-pc="meta"></span>
+              </span>
+              <span class="pc-light"></span>
+              <span class="pc-sweep"></span>
+            </span>
+            <span class="pc-face pc-back">
+              <span class="pc-big" data-pc="big"></span>
+              <span class="pc-name" data-pc="name"></span>
+              <span class="pc-facts" data-pc="facts"></span>
+              {crest && <img src={crest.src} alt="" class="pc-badge" loading="lazy" draggable="false" />}
+              <span class="pc-light"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="pc-bar">
+      <button type="button" data-card-step="-1" class="btn-ghost size-11 justify-center !p-0" aria-label="Previous player">←</button>
+      <button type="button" data-card-save data-team={name} class="btn-gold !px-5 !py-2 !text-base" disabled>Save picture</button>
+      <button type="button" data-card-step="1" class="btn-ghost size-11 justify-center !p-0" aria-label="Next player">→</button>
+    </div>
+    <p class="pc-hint text-sm text-muted">Tap the card to turn it over</p>
+    <button type="button" data-card-close class="pc-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+    </button>
+  </div>
+  <p class="sr-only" aria-live="polite" data-pc="status"></p>
+</dialog>
+
+<style>
+  .pc {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    overflow: hidden;
+    color: var(--color-cream);
+    background: radial-gradient(70% 55% at 50% 42%, color-mix(in oklab, var(--team) 55%, transparent), transparent 75%);
+  }
+  .pc::backdrop { background: rgb(9 5 3 / 0.96); }
+  .pc-layout {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: clamp(1rem, 3svh, 1.75rem);
+    height: 100%;
+    padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  }
+  .pc-stage { width: min(82vw, 23.5rem, calc((100svh - 11.5rem) * 5 / 7)); aspect-ratio: 5 / 7; perspective: 1100px; container-type: inline-size; }
+  .pc-move, .pc-tilt, .pc-turn { width: 100%; height: 100%; transform-style: preserve-3d; }
+  .pc-tilt { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.5s var(--ease-out); }
+  .pc-tilt.is-held { transition-duration: 0.09s; }
+  .pc-turn { position: relative; display: block; cursor: pointer; border-radius: 5cqw; touch-action: pan-y; transition: transform 0.75s cubic-bezier(0.3, 1.25, 0.5, 1); }
+  .pc-turn[aria-pressed='true'] { transform: rotateY(180deg); }
+  .pc-face {
+    position: absolute;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 5cqw;
+    text-align: left;
+    background: linear-gradient(180deg, var(--team), color-mix(in oklab, var(--team) 35%, var(--color-ink)));
+    box-shadow: 0 1.5rem 3.5rem rgb(0 0 0 / 0.55), inset 0 0 0 1px rgb(255 255 255 / 0.14);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .pc-back {
+    transform: rotateY(180deg);
+    padding: 7cqw;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pc-photo { width: 100%; aspect-ratio: 5 / 6; object-fit: cover; object-position: top; }
+  .pc-shade {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(9 5 3 / 0.5), transparent 22%),
+      linear-gradient(180deg, transparent 63%, color-mix(in oklab, var(--team) 78%, transparent) 78%, var(--team) 85%, color-mix(in oklab, var(--team) 45%, var(--color-ink)));
+  }
+  .pc-crest { position: absolute; top: 4.5cqw; left: 4.5cqw; width: 18cqw; height: 18cqw; object-fit: contain; object-position: top left; filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.5)); }
+  .pc-number { position: absolute; top: 4.5cqw; right: 6cqw; font: 800 16cqw / 1 var(--font-display); letter-spacing: -0.02em; text-shadow: 0 2px 10px rgb(0 0 0 / 0.55); }
+  .pc-words { position: absolute; inset: auto 6cqw 6.5cqw; display: grid; font-family: var(--font-display); text-transform: uppercase; text-shadow: 0 1px 8px rgb(0 0 0 / 0.35); }
+  .pc-first { font-size: 7.5cqw; font-weight: 600; line-height: 1; }
+  .pc-last { font-size: var(--last, 16cqw); font-weight: 800; line-height: 0.95; letter-spacing: -0.015em; white-space: nowrap; }
+  .pc-meta { margin-top: 2.5cqw; font-size: 5cqw; font-weight: 600; letter-spacing: 0.05em; line-height: 1.1; color: var(--color-gold-soft); }
+
+  .pc-badge { width: 40cqw; height: 29cqw; margin-top: auto; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 4px 14px rgb(0 0 0 / 0.4)); }
+  .pc-big { position: relative; font: 800 46cqw / 0.8 var(--font-display); letter-spacing: -0.03em; }
+  .pc-name { position: relative; margin-top: 5cqw; font: 700 7.5cqw / 1.05 var(--font-display); text-transform: uppercase; }
+  .pc-facts { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 1.6cqw 5cqw; margin-top: 4.5cqw; font-size: 4.7cqw; line-height: 1.25; }
+  .pc-facts :global(b) { font: 600 4.4cqw / 1.35 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-gold-soft); }
+
+  /* The light that crosses the card as it leans */
+  .pc-light {
+    position: absolute;
+    inset: 0;
+    opacity: var(--shine, 0);
+    mix-blend-mode: soft-light;
+    background: radial-gradient(60% 45% at var(--lx, 50%) var(--ly, 50%), rgb(255 248 230 / 0.95), transparent);
+    transition: opacity 0.4s;
+  }
+  /* The band of light that crosses the card once when it opens. It waits off the left edge and stops off the right one,
+     so it never appears or goes out on the card itself. Only its place changes, which phones can move smoothly. */
+  .pc-sweep {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 160%;
+    transform: translateX(-101%);
+    pointer-events: none;
+    /* Even steps of a soft curve, so there is no bright streak down the middle. */
+    background: linear-gradient(110deg, transparent 27%, rgb(255 245 218 / 0.022) 31%, rgb(255 245 218 / 0.081) 35%, rgb(255 245 218 / 0.160) 39%, rgb(255 245 218 / 0.237) 43%, rgb(255 245 218 / 0.288) 47%, rgb(255 245 218 / 0.300) 50%, rgb(255 245 218 / 0.288) 53%, rgb(255 245 218 / 0.237) 57%, rgb(255 245 218 / 0.160) 61%, rgb(255 245 218 / 0.081) 65%, rgb(255 245 218 / 0.022) 69%, transparent 73%);
+  }
+  .pc-bar { display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+  .pc-bar [data-card-save] { min-width: 10.5rem; justify-content: center; }
+  .pc-bar [data-card-save]:disabled { opacity: 0.6; }
+  .pc-close { position: absolute; top: max(0.75rem, env(safe-area-inset-top)); right: 0.75rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; cursor: pointer; }
+  .pc-close:hover { background: rgb(255 255 255 / 0.1); }
+  @media (prefers-reduced-motion: reduce) {
+    .pc-turn, .pc-tilt { transition: none; }
+    .pc-light, .pc-sweep { display: none; }
+  }
+</style>
+
+<style is:global>
+  .player { transition: border-color 0.2s, translate 0.3s var(--ease-out); }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .player:has([data-card-open]:hover) { border-color: color-mix(in oklab, var(--color-gold) 60%, transparent); translate: 0 -3px; }
+  }
+</style>
+
+<script>
+  interface Player { id: string; name: string; number: string; role: string; batting: string; bowling: string; captain: string; photo: string }
+  interface Info { team: string; ground: string; crest: string; logo: string; dates: string; location: string }
+
+  // "Abdul Kader Kapadia" -> ["Abdul Kader", "Kapadia"]
+  const split = (name: string) => {
+    const words = name.split(' ');
+    return [words.slice(0, -1).join(' '), words.at(-1)!];
+  };
+  const metaOf = (p: Player, team: string) => [p.captain || p.role, team].filter(Boolean).join(' · ');
+  const loadImage = async (src: string) => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+    return img;
+  };
+
+  // The picture people save: 1080 x 1350, which fits WhatsApp and an Instagram post.
+  async function draw(p: Player, info: Info): Promise<Blob> {
+    const W = 1080, H = 1350, edge = 64;
+    const canvas = Object.assign(document.createElement('canvas'), { width: W, height: H });
+    const c = canvas.getContext('2d')!;
+    const font = (weight: number, size: number) => `${weight} ${size}px "Barlow Condensed", sans-serif`;
+    const [photo, crest, logo] = await Promise.all([
+      p.photo ? loadImage(p.photo) : null,
+      info.crest ? loadImage(info.crest) : null,
+      loadImage(info.logo),
+      ...[600, 700, 800].map((w) => document.fonts.load(font(w, 60))),
+    ] as [Promise<HTMLImageElement> | null, Promise<HTMLImageElement> | null, Promise<HTMLImageElement>]);
+    const fit = (img: HTMLImageElement, x: number, y: number, box: number, right = false) => {
+      const scale = box / Math.max(img.naturalWidth, img.naturalHeight);
+      const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+      c.drawImage(img, right ? x - w : x, right ? y + (box - h) / 2 : y, w, h);
+    };
+    const wash = (from: number, to: number, stops: [number, string][]) => {
+      const g = c.createLinearGradient(0, from, 0, to);
+      stops.forEach(([at, colour]) => g.addColorStop(at, colour));
+      c.fillStyle = g;
+      c.fillRect(0, from, W, to - from);
+    };
+    const clear = info.ground.replace(')', ' / 0)');
+
+    c.fillStyle = info.ground;
+    c.fillRect(0, 0, W, H);
+    if (photo) {
+      // Fill the width from the top. A square headshot is cropped at the sides instead of leaving a gap.
+      const h = 1270, scale = Math.max(W / photo.naturalWidth, h / photo.naturalHeight);
+      const sw = W / scale, sh = h / scale;
+      c.drawImage(photo, (photo.naturalWidth - sw) / 2, 0, sw, sh, 0, 0, W, h);
+    }
+    wash(0, 300, [[0, 'rgb(9 5 3 / 0.5)'], [1, 'rgb(9 5 3 / 0)']]);
+    wash(860, H, [[0, clear], [0.38, info.ground.replace(')', ' / 0.78)')], [0.62, info.ground], [1, info.ground]]);
+    wash(1080, H, [[0, 'rgb(15 9 5 / 0)'], [1, 'rgb(15 9 5 / 0.72)']]);
+
+    c.shadowColor = 'rgb(0 0 0 / 0.5)';
+    c.shadowBlur = 22;
+    if (crest) fit(crest, edge, 52, 190);
+    c.fillStyle = '#f6f0e3';
+    c.textAlign = 'right';
+    c.textBaseline = 'alphabetic';
+    c.font = font(800, 176);
+    if (p.number) c.fillText(p.number, W - edge, 188);
+    c.shadowColor = 'transparent';
+
+    c.textAlign = 'left';
+    const [first, last] = split(p.name);
+    let size = 190;
+    do c.font = font(800, (size -= 2));
+    while (c.measureText(last.toUpperCase()).width > W - edge * 2);
+    const base = 1172;
+    c.shadowColor = 'rgb(0 0 0 / 0.35)';
+    c.shadowBlur = 16;
+    c.fillText(last.toUpperCase(), edge - 4, base);
+    c.font = font(600, 82);
+    c.fillText(first.toUpperCase(), edge, base - size * 0.72 - 22);
+    c.fillStyle = '#f7e7bf';
+    c.font = font(600, 50);
+    c.fillText(metaOf(p, info.team).toUpperCase(), edge, base + 62);
+    c.shadowColor = 'transparent';
+    c.fillStyle = '#f6f0e3';
+    c.font = font(600, 38);
+    c.fillText(`${info.dates} · ${info.location}`.toUpperCase(), edge, H - 56);
+    fit(logo, W - edge, H - 56 - 122, 138, true);
+    return new Promise((done, fail) => canvas.toBlob((b) => (b ? done(b) : fail(new Error('No picture'))), 'image/jpeg', 0.92));
+  }
+
+  // Runs on every visit to a team page (the site uses page transitions, so scripts don't re-run on their own).
+  document.addEventListener('astro:page-load', () => {
+    const dialog = document.getElementById('player-dialog') as HTMLDialogElement | null;
+    const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-card-open]')];
+    if (!dialog || !openers.length) return;
+    const info: Info = JSON.parse(dialog.dataset.info!);
+    const players: Player[] = openers.map((b) => JSON.parse(b.dataset.player!));
+    const part = <T extends HTMLElement>(name: string) => dialog.querySelector<T>(`[data-pc="${name}"]`)!;
+    const move = dialog.querySelector<HTMLElement>('.pc-move')!;
+    const tilt = dialog.querySelector<HTMLElement>('.pc-tilt')!;
+    const turn = dialog.querySelector<HTMLButtonElement>('[data-card-turn]')!;
+    const sweep = dialog.querySelector<HTMLElement>('.pc-sweep')!;
+    const save = dialog.querySelector<HTMLButtonElement>('[data-card-save]')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const ease = 'cubic-bezier(.22,1,.36,1)';
+    const wrap = (i: number) => (i + players.length) % players.length;
+    const canShare = matchMedia('(pointer: coarse)').matches && !!navigator.canShare?.({ files: [new File([], 'a.jpg', { type: 'image/jpeg' })] });
+    let current = 0;
+    let file: File | null = null;
+
+    const flip = (over: boolean) => {
+      turn.setAttribute('aria-pressed', String(over));
+      // Screen readers hear the side that faces you.
+      dialog.querySelector('.pc-front')!.setAttribute('aria-hidden', String(over));
+      dialog.querySelector('.pc-back')!.setAttribute('aria-hidden', String(!over));
+    };
+    const row = (label: string, value: string) => {
+      const b = document.createElement('b'), s = document.createElement('span');
+      b.textContent = label;
+      s.textContent = value;
+      return value ? [b, s] : [];
+    };
+
+    const fill = (index: number) => {
+      current = wrap(index);
+      const p = players[current];
+      const [first, last] = split(p.name);
+      const photo = part<HTMLImageElement>('photo');
+      photo.hidden = !p.photo;
+      if (p.photo) photo.src = p.photo;
+      part('number').textContent = part('big').textContent = p.number;
+      part('first').textContent = first;
+      part('last').textContent = last;
+      // Long surnames get smaller so they stay on one line.
+      part('last').style.setProperty('--last', `${Math.min(19, 172 / last.length)}cqw`);
+      part('meta').textContent = metaOf(p, info.team);
+      part('name').textContent = p.name;
+      part('facts').replaceChildren(...row('Role', [p.role, p.captain.toLowerCase()].filter(Boolean).join(', ')), ...row('Bats', p.batting.replace('-hand bat', '-handed')), ...row('Bowls', p.bowling));
+
+      flip(false);
+      history.replaceState(history.state, '', `#${p.id}`);
+
+      // Drawn ahead of the tap: phones only open the share sheet straight after one.
+      file = null;
+      save.disabled = true;
+      save.textContent = canShare ? 'Share card' : 'Save picture';
+      draw(p, info).then(
+        (blob) => {
+          if (players[current] !== p) return;
+          file = new File([blob], `calcup-2027-${p.id}.jpg`, { type: 'image/jpeg' });
+          save.disabled = false;
+        },
+        () => {},
+      );
+      // The players on either side, so the next card is ready.
+      [current - 1, current + 1].forEach((i) => players[wrap(i)].photo && (new Image().src = players[wrap(i)].photo));
+    };
+
+    const open = (index: number, from?: HTMLElement) => {
+      fill(index);
+      dialog.showModal();
+      turn.focus({ preventScroll: true });
+      if (calm.matches) return;
+      // The card grows out of the player's photo in the list, turning as it comes.
+      const card = move.getBoundingClientRect();
+      const spot = from?.closest('li')?.firstElementChild?.getBoundingClientRect();
+      const start = spot
+        ? `translate(${spot.x + spot.width / 2 - card.x - card.width / 2}px, ${spot.y + spot.height / 2 - card.y - card.height / 2}px) scale(${spot.width / card.width}) rotateY(-170deg)`
+        : 'translateY(40px) scale(.9) rotateY(-60deg)';
+      // No fading here: see-through elements are drawn flat, which would show the front in mirror image.
+      move.animate([{ transform: start }, { transform: 'none' }], { duration: 850, easing: ease });
+      dialog.animate([{ backgroundColor: 'transparent' }, {}], { duration: 300, pseudoElement: '::backdrop' });
+      dialog.querySelectorAll('.pc-bar, .pc-hint, .pc-close').forEach((el) => el.animate([{ opacity: 0 }, { opacity: 0, offset: 0.5 }, { opacity: 1 }], 800));
+      // One pass of light as it lands.
+      sweep.animate([{ transform: 'translateX(-101%)' }, { transform: 'translateX(63.5%)' }], { duration: 1700, delay: 350, easing: 'cubic-bezier(.4,0,.6,1)' });
+    };
+
+    const step = async (by: number) => {
+      if (!calm.matches) await move.animate([{}, { transform: `translateX(${-by * 40}%) rotateY(${by * 35}deg)`, opacity: 0 }], { duration: 150, easing: 'ease-in' }).finished.catch(() => {});
+      fill(current + by);
+      part('status').textContent = players[current].name;
+      if (!calm.matches) move.animate([{ transform: `translateX(${by * 40}%) rotateY(${-by * 35}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: ease });
+    };
+
+    document.querySelector<HTMLElement>('[data-card-hint]')!.hidden = false;
+    openers.forEach((button, i) => {
+      button.hidden = false;
+      button.addEventListener('click', () => open(i, button));
+      button.addEventListener('pointerenter', () => players[i].photo && (new Image().src = players[i].photo), { once: true });
+    });
+    dialog.querySelectorAll<HTMLButtonElement>('[data-card-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.cardStep))));
+    dialog.querySelector('[data-card-close]')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', ({ target }) => (target as Element).matches('.pc, .pc-layout') && dialog.close());
+    dialog.addEventListener('keydown', ({ key }) => {
+      if (key === 'ArrowLeft') step(-1);
+      if (key === 'ArrowRight') step(1);
+    });
+    dialog.addEventListener('close', () => {
+      history.replaceState(history.state, '', location.pathname + location.search);
+      openers[current].focus();
+    });
+
+    // Lean towards the pointer or finger, with the light following it.
+    const lean = (event: PointerEvent) => {
+      if (calm.matches) return;
+      const box = move.getBoundingClientRect();
+      const x = Math.min(1, Math.max(0, (event.clientX - box.x) / box.width)), y = Math.min(1, Math.max(0, (event.clientY - box.y) / box.height));
+      const back = turn.getAttribute('aria-pressed') === 'true';
+      tilt.classList.add('is-held');
+      tilt.style.cssText = `--ry:${(x - 0.5) * 22}deg;--rx:${(0.5 - y) * 16}deg;--lx:${(back ? 1 - x : x) * 100}%;--ly:${y * 100}%;--shine:.9`;
+    };
+    const rest = () => {
+      tilt.classList.remove('is-held');
+      // The light fades where it is. Clearing its place too would make it jump to the middle first.
+      ['--rx', '--ry', '--shine'].forEach((name) => tilt.style.removeProperty(name));
+    };
+    let from: { x: number; y: number } | null = null;
+    let swiped = false;
+    turn.addEventListener('pointerdown', (e) => {
+      from = { x: e.clientX, y: e.clientY };
+      swiped = false;
+    });
+    turn.addEventListener('pointermove', lean);
+    turn.addEventListener('pointerleave', rest);
+    turn.addEventListener('pointercancel', rest);
+    // A quick swipe goes to the next player.
+    turn.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'mouse') return;
+      rest();
+      const x = from ? e.clientX - from.x : 0;
+      if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(e.clientY - from!.y) * 1.5) {
+        swiped = true;
+        step(-Math.sign(x));
+      }
+    });
+    turn.addEventListener('click', () => {
+      if (!swiped) flip(turn.getAttribute('aria-pressed') !== 'true');
+      swiped = false;
+    });
+
+    save.addEventListener('click', async () => {
+      if (!file) return;
+      const p = players[current];
+      if (canShare) {
+        try {
+          return await navigator.share({ files: [file], text: `${p.name}, ${info.team}. CalCup 2027\n${location.href}` });
+        } catch (error) {
+          if ((error as Error).name === 'AbortError') return;
+        }
+      }
+      const href = URL.createObjectURL(file);
+      Object.assign(document.createElement('a'), { href, download: file.name }).click();
+      setTimeout(() => URL.revokeObjectURL(href), 10_000);
+      if (!canShare) save.textContent = 'Saved';
+    });
+
+    // A shared link opens straight on the player's card.
+    const linked = players.findIndex((p) => `#${p.id}` === location.hash);
+    if (linked >= 0) open(linked);
+  });
+</script>

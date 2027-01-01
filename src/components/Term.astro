@@ -1,0 +1,84 @@
+---
+// A cricket word you can tap for a one-line explanation. The words and notes are in data/terms.ts.
+// The browser's own popover does the opening and closing (Esc, or a tap anywhere else); the script only puts it by the word.
+import { terms } from '../data/terms';
+
+interface Props { word: string }
+const { word } = Astro.props;
+const term = terms[word];
+if (!term) throw new Error(`No explanation for "${word}" in data/terms.ts`);
+const id = `term-${word.toLowerCase().replaceAll(' ', '-')}`;
+---
+
+<button type="button" class="term" popovertarget={id}>{word}</button><span id={id} popover class="term-note" data-term-note><strong>{term.title}</strong>{term.note}</span>
+
+<script>
+  // Toggle events don't bubble, so they are caught on the way down. One listener covers every page.
+  document.addEventListener('beforetoggle', (event) => {
+    const note = event.target as HTMLElement;
+    if (!note.matches?.('[data-term-note]') || (event as ToggleEvent).newState !== 'open') return;
+    requestAnimationFrame(() => {
+      const word = document.querySelector(`[popovertarget="${note.id}"]`)!.getBoundingClientRect();
+      const width = document.documentElement.clientWidth;
+      const left = Math.min(Math.max(16, word.left + word.width / 2 - note.offsetWidth / 2), width - note.offsetWidth - 16);
+      const above = word.top - note.offsetHeight - 10;
+      const header = 72;
+      // Page coordinates, so the note stays with its word while scrolling.
+      note.style.left = `${left + scrollX}px`;
+      note.style.top = `${(above > header ? above : word.bottom + 10) + scrollY}px`;
+    });
+  }, true);
+</script>
+
+<style>
+  .term {
+    position: relative;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    cursor: help;
+    text-decoration: underline dotted var(--color-gold);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    transition: color 0.2s;
+  }
+  /* A bigger area to tap, without moving the text. */
+  .term::after { content: ''; position: absolute; inset: -0.6rem -0.35rem; }
+  .term:hover, .term:has(+ :popover-open) { color: var(--color-gold); }
+  .term-note {
+    position: absolute;
+    inset: auto;
+    width: max-content;
+    max-width: min(19rem, 100vw - 2rem);
+    margin: 0;
+    padding: 0.9rem 1.1rem 1rem;
+    border: 1px solid rgb(221 185 111 / 0.45);
+    border-radius: 1rem;
+    background: #241810;
+    color: var(--color-cream);
+    box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 0.6);
+    font: 400 1rem/1.45 var(--font-sans);
+    letter-spacing: normal;
+    text-align: left;
+    text-transform: none;
+    white-space: normal;
+  }
+  .term-note strong {
+    display: block;
+    margin-bottom: 0.2rem;
+    font: 700 1.125rem/1.2 var(--font-display);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .term-note:popover-open { transition: opacity 0.2s, translate 0.25s var(--ease-out); }
+    @starting-style { .term-note:popover-open { opacity: 0; translate: 0 6px; } }
+  }
+  /* Older browsers without popovers: plain text, no note. */
+  @supports not selector(:popover-open) {
+    .term { text-decoration: none; cursor: inherit; }
+    .term-note { display: none; }
+  }
+</style>

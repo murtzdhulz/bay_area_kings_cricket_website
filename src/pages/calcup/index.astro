@@ -1,8 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import MyTeam from '../../components/MyTeam.astro';
+import PickTeam from '../../components/PickTeam.astro';
 import Crest from '../../components/Crest.astro';
 import MatchTimeline from '../../components/MatchTimeline.astro';
+import Howzat from '../../components/Howzat.astro';
 import HeroLogo from '../../components/HeroLogo.astro';
+import HeroStage from '../../components/HeroStage.astro';
+import TrophyFlight from '../../components/TrophyFlight.astro';
 import MatchDay from '../../components/MatchDay.astro';
 import Countdown from '../../components/Countdown.astro';
 import { Image } from 'astro:assets';
@@ -10,14 +15,13 @@ import KnockoutPath from '../../components/KnockoutPath.astro';
 import VenueCard from '../../components/VenueCard.astro';
 import PartnerCard from '../../components/PartnerCard.astro';
 import InstagramFeed from '../../components/InstagramFeed.astro';
-import InstagramIcon from '../../components/InstagramIcon.astro';
 import phizenix from '../../assets/brand/phizenix.png';
 import nacl from '../../assets/brand/nacl-sports-center.png';
 import { partners } from '../../data/partners';
 import { calcup } from '../../data/site';
 import { getMatches, getTeams } from '../../lib/teams';
 import { calcupSchema } from '../../lib/schema';
-import { calcupUrl, url } from '../../lib/url';
+import { calcupUrl } from '../../lib/url';
 import { teamGround } from '../../lib/colour';
 
 const teams = await getTeams();
@@ -25,98 +29,73 @@ const matches = await getMatches();
 const opening = matches.slice(0, 4);
 const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
 
-const facts = [
-  { value: 'T 10', label: 'Ten overs a side' },
-  { value: String(teams.length), label: 'Teams' },
-  { value: '2', label: 'Days of cricket' },
-];
-
 ---
 
 <Base schema={[calcupSchema(matches, teams)]}>
   <MatchDay />
 
-  <!-- Hero: who presents it, the logo, when and where, the countdown and two buttons, all on the first screen. -->
-  <section class="matchday-off glow hero-flood relative overflow-hidden border-b border-line">
-    <div class="hero-streak" aria-hidden="true"></div>
-    <div class="wrap relative flex flex-col items-center pt-6 pb-10 text-center sm:pt-12 sm:pb-12 sm:[@media(max-height:820px)]:pt-7">
-      <div class="hero-presented flex items-start justify-center gap-6 sm:gap-10">
-        <a href={calcupUrl('partners/#phizenix')} class="flex flex-col items-center">
-          <span class="label">Presented by</span>
-          <span class="mt-2 flex h-12 items-center sm:h-14"><img src={phizenix.src} alt="Phizenix" class="h-6 w-auto sm:h-9" /></span>
-        </a>
-        <span class="mt-1 h-16 w-px bg-gold/30 sm:h-[4.5rem]" aria-hidden="true"></span>
-        <a href={calcupUrl('partners/#nacl')} class="flex flex-col items-center">
-          <span class="label">Partner</span>
-          <span class="mt-2 flex h-12 items-center sm:h-14"><Image src={nacl} alt="NACL" width={140} class="h-12 w-auto sm:h-14" /></span>
-        </a>
-      </div>
-      <h1 class="mt-4 sm:mt-9">
-        <span class="sr-only">{calcup.name}: T10 cricket in {calcup.location}</span>
-        <span aria-hidden="true"><HeroLogo class="w-44 sm:w-72 sm:[@media(max-height:820px)]:w-52" /></span>
-      </h1>
-
-      <div class="mt-5 sm:mt-8" data-hero-in style="--i:0">
-        <p class="display flex items-center justify-center gap-3 text-[1.7rem] whitespace-nowrap max-[350px]:text-2xl sm:gap-5 sm:text-4xl">
-          <span>{calcup.datesShort}</span>
-          <span class="h-[0.8em] w-px bg-gold/50" aria-hidden="true"></span>
-          <span>{calcup.location}</span>
-        </p>
-        <p class="mt-3 text-lg text-cream/80">{calcup.tagline}</p>
+  <!-- Hero: the trophy, the logo, when and where, and one thing to press. The countdown and who presents it sit along the foot. -->
+  <section class="matchday-off hero relative isolate overflow-hidden border-b border-line">
+    <HeroStage />
+    <div class="wrap relative flex min-h-[calc(100svh-7rem)] flex-col lg:max-h-[58rem]">
+      <div class="hero-words flex flex-1 flex-col items-center justify-center text-center lg:items-start lg:text-left">
+        <h1>
+          <span class="sr-only">{calcup.name}: T10 cricket in {calcup.location}</span>
+          <Howzat><HeroLogo class="hero-logo" /></Howzat>
+        </h1>
+        <div data-hero-in style="--i:0">
+          <p class="display hero-date">{calcup.datesShort}<span class="block text-gold">{calcup.location}</span></p>
+          <p class="mt-2.5 text-lg text-cream/80 lg:mt-5 lg:text-xl">{calcup.tagline}</p>
+        </div>
+        <div class="hero-buttons mt-5 flex items-center gap-7 lg:mt-8" data-hero-in style="--i:1">
+          <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>
+          <a href={calcupUrl('schedule/')} class="textlink inline-flex min-h-11 items-center text-lg">Schedule</a>
+        </div>
       </div>
 
-      <div class="mt-5 sm:mt-7" data-hero-in style="--i:1"><Countdown /></div>
-
-      <div class="mt-5 flex flex-wrap justify-center gap-3 sm:mt-7" data-hero-in style="--i:2">
-        <a href={calcupUrl('teams/')} class="btn-gold max-[350px]:!px-4">Meet the teams</a>
-        <a href={calcupUrl('schedule/')} class="btn-ghost max-[350px]:!px-4">Schedule</a>
-      </div>
-
-      <div class="mt-5 flex items-center justify-center gap-x-6 text-sm max-sm:flex-col text-cream/70" data-hero-in style="--i:3">
-        <a href={url('')} class="inline-flex min-h-11 items-center hover:text-gold">Hosted by Bay Area Kings</a>
-        <a href={calcup.instagram.url} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 hover:text-gold">
-          <InstagramIcon class="size-4" />
-          Follow {calcup.instagram.handle}
-        </a>
+      <!-- On the left on desktop: the trophy's foot and the music button have the right. -->
+      <div class="flex flex-col items-center gap-6 pt-6 pb-8 lg:flex-row lg:gap-10 lg:pb-7 xl:gap-14 xl:[@media(min-height:800px)]:pb-10" data-hero-in style="--i:2">
+        <div class="flex items-center gap-5 sm:gap-7">
+          <a href={calcupUrl('partners/#phizenix')} class="flex flex-col items-center lg:items-start">
+            <span class="label">Presented by</span>
+            <span class="mt-1 flex h-11 items-center"><img src={phizenix.src} alt="Phizenix" class="h-6 w-auto sm:h-7 xl:h-8" /></span>
+          </a>
+          <a href={calcupUrl('partners/#nacl')} class="flex flex-col items-center">
+            <span class="label">Partner</span>
+            <span class="mt-1 flex h-11 items-center"><Image src={nacl} alt="NACL" width={140} class="h-11 w-auto" /></span>
+          </a>
+        </div>
+        <div class="hero-count"><Countdown /></div>
       </div>
     </div>
   </section>
 
-  <!-- Quick facts -->
-  <section class="border-b border-line bg-espresso/50">
-    <div data-reveal-items class="wrap grid grid-cols-3 divide-x divide-line">
-      {
-        facts.map((f) => (
-          <div class="px-1 py-6 text-center sm:px-4 sm:py-8">
-            <p class="display text-5xl text-gold">{f.value}</p>
-            <p class="label mt-1">{f.label}</p>
-          </div>
-        ))
-      }
-    </div>
-  </section>
+  <TrophyFlight />
+
+  <!-- The visitor's own team, once they pick one below -->
+  <MyTeam teams={teams} matches={matches} />
 
   <!-- Teams -->
-  <section class="wrap py-20">
-    <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
+  <section id="teams" class="scroll-mt-12 py-20 lg:pb-0">
+    <div data-reveal data-page-edge class="wrap flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Meet the teams</h2>
+        <p class="mt-2 text-lg text-cream/75">Pick yours and follow it through the weekend.</p>
       </div>
       <a href={calcupUrl('teams/')} class="textlink">All teams</a>
     </div>
-    <div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+    <div class="team-wall wrap mt-8 grid grid-cols-3 gap-2 sm:mt-10 sm:gap-4 lg:grid-cols-6">
       {
         teams.map((team) => (
-          <a
-            href={calcupUrl(`teams/${team.id}/`)}
+          <div
             data-reveal
-            class="team-card card group flex flex-col items-center gap-3 px-3 py-6 text-center transition hover:-translate-y-1 hover:border-gold/60"
+            class="team-card card group relative flex flex-col items-center gap-3 px-1 py-4 text-center transition sm:px-3 sm:py-6 hover:-translate-y-1 hover:border-gold/60"
             style={`--team:${teamGround(team.data.colours.primary)}`}
           >
-            <Crest team={team} variant="full" class="size-28 transition group-hover:scale-105" />
-            <span class="display text-2xl whitespace-nowrap">{team.data.name}</span>
-            <span class="chip !border-cream/25 !text-cream">{team.data.region}</span>
-          </a>
+            <Crest team={team} variant="full" class="crest size-20 transition sm:size-28 group-hover:scale-105" />
+            <a href={calcupUrl(`teams/${team.id}/`)} class="display text-xl whitespace-nowrap sm:text-2xl after:absolute after:inset-0 after:rounded-2xl">{team.data.name}</a>
+            <PickTeam team={team} class="relative z-10" />
+          </div>
         ))
       }
     </div>
@@ -135,7 +114,7 @@ const facts = [
       {
         opening.length ? (
           <div class="mt-10">
-            <MatchTimeline matches={opening} teams={teams} grounds={grounds} />
+            <MatchTimeline matches={opening} teams={teams} grounds={grounds} compact />
           </div>
         ) : (
           <div class="card mt-10 p-8 text-center">
@@ -165,7 +144,7 @@ const facts = [
       Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days.
       <Fragment slot="actions">
         <a href={calcup.directions.google} class="btn-gold" target="_blank" rel="noopener">Get directions</a>
-        <a href={calcupUrl('info/')} class="btn-ghost">Venue & FAQ</a>
+        <a href={calcupUrl('info/')} class="textlink inline-flex min-h-11 items-center">Venue & FAQ</a>
       </Fragment>
     </VenueCard>
   </section>
@@ -188,6 +167,71 @@ const facts = [
 </Base>
 
 <style>
+  .hero { background: linear-gradient(180deg, #1c1009 0%, var(--color-ink) 90%); }
+  .hero-words { padding-top: var(--stage); }
+  .hero-words :global(.hero-logo) { width: 8.5rem; }
+  .hero-date { margin-top: 0.8rem; font-size: 2.1rem; }
+  /* How tall the trophy stands above the words on phones and tablets (HeroStage reads it too). */
+  .hero { --stage: min(70vw, 31.5svh, 24rem); }
+  /* Phones. Each clamp() with * 999 is a switch on the height of the first screen (svh). A height media query would
+     switch while you scroll, when the browser's own bars slide away. */
+  @media (width < 40rem) {
+    /* Under 42rem tall: a smaller trophy, logo and date, and the buttons closer together, so they fit clear of the music button. */
+    .hero { --stage: clamp(46svh - 9.25rem, (100svh - 42rem) * 999, min(70vw, 31.5svh, 24rem)); }
+    .hero-words :global(.hero-logo) { width: clamp(6.25rem, (100svh - 42rem) * 999, 8.5rem); }
+    .hero-date { font-size: clamp(1.8rem, (100svh - 42rem) * 999, 2.1rem); }
+    .hero-buttons { gap: clamp(0.75rem, (100svh - 42rem) * 999, 1.75rem); padding-bottom: min(clamp(0rem, (49rem - 100svh) * 999, 2.75rem), clamp(1.75rem, (100svh - 42rem) * 999, 2.75rem)); }
+    /* The first screen never ends halfway through the sponsors. Under 49rem tall it's the words alone, then the words
+       and the sponsors, and from 58rem the countdown fits as well. */
+    .hero-words {
+      --with-sponsors: clamp(0px, (58rem - 100svh) * 999, 100svh - 13.75rem);
+      min-height: clamp(var(--with-sponsors), (49rem - 100svh) * 999, 100svh - 6.625rem);
+    }
+  }
+  @media (40rem <= width < 64rem) {
+    .hero { --stage: min(30svh, 26rem); }
+    .hero-date { margin-top: 1rem; font-size: 2.6rem; }
+  }
+  /* Phones and tablets: the warm light of the trophy photo carries on behind the logo and the words, so they share one scene. */
+  @media (width < 64rem) {
+    .hero {
+      background:
+        radial-gradient(130% calc(var(--stage) * 1.8) at 50% var(--stage), rgb(74 45 27 / 0.85) 0%, rgb(48 26 15 / 0.7) 45%, transparent 100%),
+        linear-gradient(180deg, #24140b 0%, #170d07 60%, var(--color-ink) 100%);
+    }
+  }
+  @media (min-width: 64rem) {
+    .hero-words { padding-top: min(2.5rem, 3svh); }
+    .hero-words :global(.hero-logo) { width: min(15rem, 21svh); }
+    .hero-date { margin-top: min(2.25rem, 3.5svh); font-size: clamp(3.25rem, min(6vw, 10.5svh), 5.9rem); }
+  }
+  @media (64rem <= width < 80rem) {
+    .hero-count :global(.w-18) { width: 4rem; }
+  }
+
+  /* "Your team" with its tick has to fit a third of a phone. */
+  @media (width < 40rem) {
+    .team-card :global(.pick) { padding-inline: 0.6rem; font-size: 1rem; letter-spacing: 0.03em; max-width: calc(100% - 0.5rem); }
+    .team-card :global(.pick:not([hidden])) { min-width: 4rem; }
+    .team-card :global(.pick svg) { width: 0.85rem; flex: none; }
+    .team-card :global(.pick [data-only]) { gap: 0.25rem; }
+  }
+  @media (width < 23rem) {
+    .team-card .display { font-size: 1.1rem; }
+    .team-card :global(.pick) { padding-inline: 0.4rem; font-size: 0.9rem; letter-spacing: 0; }
+    .team-card :global(.pick svg) { display: none; }
+  }
+
+  /* Laptops: six tall panels across the whole screen, like the teams lined up before the first ball. */
+  @media (min-width: 64rem) {
+    /* In front of the travelling trophy (30), which goes by behind the panels, and under the header (40). */
+    .team-wall { position: relative; z-index: 35; max-width: none; padding-inline: 0; gap: 0; }
+    .team-wall .team-card { border: 0; border-radius: 0; box-shadow: none; justify-content: flex-end; min-height: 24rem; padding-bottom: 2.25rem; }
+    .team-wall .team-card:hover { translate: none; }
+    .team-wall :global(.crest) { width: min(11rem, 13vw); height: min(11rem, 13vw); margin-block: auto; }
+    .team-wall .display { font-size: 2rem; }
+  }
+
   /* The crest stays on the dark part, and the team's colour comes up behind its name. */
   .team-card {
     background-image: linear-gradient(0deg, var(--team) 0%, var(--team) 26%, transparent 66%);

@@ -5,6 +5,8 @@ import { calcupUrl, url } from '../lib/url';
 // GitHub Pages serves this page for any address that does not exist.
 // "Lost ball" is the cricket call for a ball nobody can find: the zero is the ball, sitting in the long grass.
 
+// It is also a game: keep the ball out of the grass by tapping it (lib/tap-ups.ts).
+
 // Grass blades. The same seed every time, so each build draws the same grass.
 let seed = 53;
 const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
@@ -25,7 +27,7 @@ const front = blades(300, 105, 7);
   <section class="glow relative flex h-full flex-col overflow-hidden">
     <div class="hero-flood pointer-events-none absolute inset-0" aria-hidden="true"></div>
     <div class="wrap relative pt-12 sm:pt-14">
-      <svg viewBox="0 0 1000 460" class="mx-auto block w-full max-w-3xl overflow-visible" role="img" aria-label="404">
+      <svg data-field viewBox="0 0 1000 460" class="mx-auto block w-full max-w-3xl overflow-visible" role="img" aria-label="404">
         <defs>
           <linearGradient id="nf-gold" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#f7e7bf" />
@@ -55,6 +57,7 @@ const front = blades(300, 105, 7);
           <text x="696" y="411">4</text>
         </g>
 
+        <g data-ball class="nf-ball">
         <g class="nf-travel">
           <g class="nf-bounce">
             <circle cx="500" cy="235" r="176" fill="url(#nf-leather)" />
@@ -69,27 +72,43 @@ const front = blades(300, 105, 7);
             </g>
           </g>
         </g>
+        </g>
 
         <path class="nf-sway" d={front} fill="url(#nf-front)" />
       </svg>
+      <p data-score class="display nf-score" aria-hidden="true"></p>
     </div>
 
     <div class="relative flex-1 bg-ink">
       <div class="wrap pt-6 pb-24 text-center sm:pt-8">
         <h1 class="display text-6xl sm:text-7xl">Lost ball</h1>
-        <p class="mx-auto mt-4 max-w-md text-lg text-cream/80">
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-pretty text-cream/80">
           We can't find that page. The link may be old, or the address may have a typo.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a href={url('')} class="btn-gold">Back to home</a>
           <a href={calcupUrl()} class="btn-ghost">CalCup 2027</a>
         </div>
+        <div data-game class="mt-5 flex flex-wrap items-center justify-center gap-x-4" hidden>
+          <p data-result class="text-cream/75" role="status"></p>
+          <button type="button" data-play class="textlink min-h-11">Tap the ball to keep it up</button>
+        </div>
       </div>
     </div>
   </section>
 </Base>
 
+<script>
+  import { tapUps } from '../lib/tap-ups';
+  document.addEventListener('astro:page-load', tapUps);
+</script>
+
 <style>
+  [data-game][hidden] { display: none; }
+  .nf-ball { cursor: pointer; }
+  .nf-score { position: absolute; inset: 0.75rem 0 auto; text-align: center; font-size: 3.5rem; color: var(--color-gold-soft); pointer-events: none; }
+  [data-field].is-playing { touch-action: none; }
+  .is-playing .nf-travel, .is-playing .nf-bounce, .is-playing .nf-spin { animation: none; }
   /* The ball is hit in from the left, bounces twice and rolls to rest as the zero. */
   @media (prefers-reduced-motion: no-preference) {
     .nf-travel { animation: nf-travel 1.7s cubic-bezier(0.25, 0.6, 0.4, 1) both 0.3s; }

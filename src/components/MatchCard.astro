@@ -13,8 +13,10 @@ interface Props {
   class?: string;
   // Keeps the ground's name on wide screens, where no column heading gives it.
   showGround?: boolean;
+  // On phones, both teams on one line.
+  compact?: boolean;
 }
-const { match, teams, variant = 'card', class: className, showGround = false } = Astro.props;
+const { match, teams, variant = 'card', class: className, showGround = false, compact = false } = Astro.props;
 const timeline = variant === 'timeline';
 const m = match.data;
 const side = (key: string) => teams.find((t) => t.id === key);
@@ -34,7 +36,7 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
 ---
 
 <article
-  class:list={['card flex flex-col gap-4 p-5', knockout && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel', isFinal && 'final-card relative isolate overflow-hidden', className]}
+  class:list={['card flex flex-col gap-4 p-5', knockout && 'border-gold/40 bg-gradient-to-br from-gold/10 to-panel', isFinal && 'final-card relative isolate overflow-hidden', compact && 'compact', className]}
   data-match={match.id}
   data-teams={`${m.teamA} ${m.teamB}`}
 >
@@ -47,7 +49,7 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
         <span class="font-display tracking-wider text-muted uppercase">Match {m.number}</span>
       </div>
     ) : (
-      <div class:list={['flex items-center gap-3 text-sm', !isFinal && 'justify-between']}>
+      <div class:list={['flex items-center gap-3 text-sm', isFinal ? compact && 'max-sm:justify-between' : 'justify-between']}>
         <span class:list={['chip', knockout && '!border-gold/50 !text-gold']}>{m.stage}</span>
         <span class="font-display tracking-wider text-muted uppercase">{timeline ? `${m.ground} · Match ${m.number}` : `Match ${m.number}`}</span>
       </div>
@@ -56,6 +58,7 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
   {/* In the timeline below 1024px wide the two teams stack, one per line, so long names don't wrap. */}
   <div
     class:list={[
+      'sides',
       timeline ? 'grid gap-2.5 lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-3' : 'grid grid-cols-[1fr_auto_1fr] items-center gap-3',
       timeline && knockout && ['w-full lg:mx-auto', isFinal ? 'lg:max-w-xl xl:max-w-2xl' : 'lg:max-w-2xl'],
       // Full-width cards on the team pages: keep the two names near each other.
@@ -65,21 +68,21 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
     {
       sides.map(({ key, team }, i) => { const score = timeline && <span data-score={i ? 'b' : 'a'} hidden class="ml-auto font-display text-2xl font-bold text-gold tabular-nums lg:mx-auto lg:text-lg xl:text-2xl" />; return (
         <Fragment>
-          {i === 1 && <span class:list={['font-display text-lg font-bold text-gold/80', timeline && 'hidden lg:block']}>VS</span>}
+          {i === 1 && <span class:list={['vs font-display text-lg font-bold text-gold/80', timeline && 'hidden lg:block']}>VS</span>}
           {team ? (
             <a
               href={calcupUrl(`teams/${team.id}/`)}
-              class:list={['group flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}
+              class:list={['side group flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}
             >
               <Crest team={team} class={timeline ? 'size-10 shrink-0 lg:size-12' : 'size-12 shrink-0'} />
               <span class="font-display text-xl font-bold whitespace-nowrap uppercase group-hover:text-gold">{team.data.name}</span>
               {score}
             </a>
           ) : (
-            <div class:list={['flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse' : 'flex-row-reverse')]}><div data-slot-team={i ? 'b' : 'a'} class:list={['flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}>
+            <div class:list={['side side-open flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse' : 'flex-row-reverse')]}><div data-slot-team={i ? 'b' : 'a'} class:list={['flex items-center gap-3', i === 1 && (timeline ? 'lg:flex-row-reverse lg:text-right' : 'flex-row-reverse text-right')]}>
               <span
                 class:list={[
-                  'grid shrink-0 place-items-center rounded-full border border-dashed border-gold/40 font-display text-sm font-bold text-gold',
+                  'badge grid shrink-0 place-items-center rounded-full border border-dashed border-gold/40 font-display text-sm font-bold text-gold',
                   timeline ? 'size-10 lg:size-12' : 'size-12',
                 ]}
               >
@@ -109,6 +112,38 @@ const slot = m.endTime ? `${m.time} – ${m.endTime}` : m.time;
     mask-image: radial-gradient(closest-side, #000 30%, transparent 94%);
     mix-blend-mode: screen;
     opacity: 0.7;
+  }
+  /* Phones: crest and name on each side of a "v". Scores go under the names once there are some. */
+  @media (width < 40rem) {
+    .compact { gap: 0.5rem; padding: 0.7rem 0.9rem 0.8rem; }
+    .compact .sides { grid-template-columns: 1fr auto 1fr; align-items: start; gap: 0.5rem; }
+    .compact .vs { display: block; font-size: 0.875rem; line-height: 2rem; }
+    .compact .side { display: grid; grid-template-columns: 2rem 1fr; align-items: center; gap: 0 0.5rem; min-width: 0; min-height: 2rem; }
+    .compact .side > :global(:first-child) { width: 2rem; height: 2rem; }
+    .compact .side > :global(span) { font-size: 1.125rem; line-height: 1.1; }
+    .compact .side [data-score] { grid-column: 2; margin: 0.1rem 0 0; font-size: 1.375rem; }
+    .compact .vs ~ .side { grid-template-columns: 1fr 2rem; text-align: right; }
+    .compact .vs ~ .side > :global(:first-child) { order: 1; }
+    .compact .vs ~ .side [data-score] { grid-column: 1; order: 2; }
+    /* Knockout places before the teams are known: "2nd in league" says it all, so the round badge goes. */
+    .compact .side-open, .compact .vs ~ .side-open { display: block; }
+    .compact .side-open > :global([data-slot-team]) { width: auto; height: auto; min-height: 2rem; gap: 0.5rem; }
+    .compact .vs ~ .side-open > :global([data-slot-team]) { flex-direction: row-reverse; }
+    .compact .badge { display: none; }
+    .compact .side-open :global([data-slot-team] img) { width: 2rem; height: 2rem; }
+    .compact .side-open :global([data-slot-team] span) { font-size: 1.125rem; line-height: 1.1; }
+    .compact .side-open [data-score] { display: block; padding-inline: 2.5rem; }
+    .compact .side-open [data-score][hidden] { display: none; }
+    .compact [data-result] { padding-top: 0.5rem; }
+    /* The final: the trophy stands between the two teams, in place of the "vs". */
+    .compact.final-card { padding-block: 1.1rem; }
+    .compact .final-trophy { inset: 50% auto auto 50%; width: 6.25rem; height: 6.25rem; translate: -50% -50%; }
+    .compact.final-card:has([data-score]:not([hidden])) .final-trophy { top: 42%; opacity: 0.7; }
+    .compact.final-card .vs { font-size: 0; width: 2.5rem; }
+  }
+  @media (width < 22rem) {
+    .compact { padding-inline: 0.7rem; }
+    .compact .side > :global(span), .compact .side-open :global([data-slot-team] span) { font-size: 1rem; }
   }
   /* On phones and tablets the scores sit on the right, so the trophy steps back once there are some. */
   @media (width < 64rem) {

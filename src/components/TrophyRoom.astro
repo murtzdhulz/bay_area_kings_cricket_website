@@ -1,0 +1,171 @@
+---
+// The trophies we've won, on a lit shelf, and an empty space for CalCup until it has been played.
+// A tournament gets a place here by having a `trophy` in its JSON file.
+import { Image } from 'astro:assets';
+import { getTournaments, tournamentHref } from '../lib/tournaments';
+
+const tournaments = await getTournaments();
+const won = tournaments.filter((t) => t.data.trophy);
+const hosting = tournaments.find((t) => t.data.status === 'hosting');
+---
+
+<section id="trophy-room" class="room" aria-labelledby="trophy-room-title">
+  <div class="wrap">
+    <h2 id="trophy-room-title" class="display text-5xl">The trophy room</h2>
+    <ul class="bays">
+      {
+        won.map((t, i) => (
+          <li class="bay" data-bay style={`--i:${i}`}>
+            <a href={tournamentHref(t)} class="bay-link group">
+              <span class="stand">
+                <span class="lamp" aria-hidden="true" />
+                <Image
+                  src={t.data.trophy!.image}
+                  alt={t.data.trophy!.alt}
+                  width={t.data.trophy!.image.width}
+                  loading="eager"
+                  class="cup"
+                  style={`--ratio:${t.data.trophy!.image.width / t.data.trophy!.image.height}`}
+                />
+              </span>
+              <span class="shelf" aria-hidden="true" />
+              <span class="plate">
+                <span class="label block">{t.data.date}</span>
+                <span role="heading" aria-level="3" class="display mt-1 block text-3xl">{t.data.short}</span>
+                <span class="mt-2 block text-cream/75">{t.data.trophy!.line}</span>
+                <span class="textlink mt-3 inline-block group-hover:decoration-gold">Read the story</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+      {
+        hosting && (
+          <li class="bay" data-bay style={`--i:${won.length}`}>
+            <a href={tournamentHref(hosting)} class="bay-link group">
+              <span class="stand">
+                <span class="lamp" aria-hidden="true" />
+              </span>
+              <span class="shelf" aria-hidden="true" />
+              <span class="plate">
+                <span class="label block">{hosting.data.date}</span>
+                <span role="heading" aria-level="3" class="display mt-1 block text-3xl">{hosting.data.short}</span>
+                <span class="mt-2 block text-cream/75">This space is waiting. Six teams play for this one, here at home.</span>
+                <span class="textlink mt-3 inline-block group-hover:decoration-gold">Go to CalCup</span>
+              </span>
+            </a>
+          </li>
+        )
+      }
+    </ul>
+  </div>
+</section>
+
+{/* The room starts dark and each light comes on as its shelf scrolls into view. Without scripts everything is simply lit. */}
+<script is:inline data-astro-rerun>
+  (() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bays = document.querySelectorAll('[data-bay]');
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          e.target.classList.remove('is-off');
+          seen.unobserve(e.target);
+        }
+      },
+      { threshold: 0.45 },
+    );
+    for (const bay of bays) {
+      bay.classList.add('is-off');
+      seen.observe(bay);
+    }
+  })();
+</script>
+
+<style>
+  .room {
+    padding-block: 3.5rem 1rem;
+    overflow-x: clip;
+    background: linear-gradient(180deg, #0a0603, var(--color-ink));
+  }
+  .bays { margin-top: 1.5rem; }
+  .bay-link { display: grid; grid-template-columns: 9.5rem 1fr; column-gap: 1.25rem; }
+  .stand {
+    --cup: 14.5rem;
+    position: relative;
+    display: flex;
+    height: 17.5rem;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .plate { order: 1; align-self: end; padding-bottom: 1.75rem; position: relative; }
+  .shelf {
+    display: block;
+    order: 2;
+    grid-column: 1 / -1;
+    position: relative;
+    height: 0.8rem;
+    overflow: hidden;
+    margin-top: -4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #6b4a28, #2e1d10 35%, #1d120a);
+    box-shadow: 0 1.4rem 1.6rem -0.6rem rgb(0 0 0 / 0.8);
+  }
+  /* Light catching the front edge under each lamp. */
+  .shelf::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto auto var(--at, 4.75rem);
+    width: 15rem;
+    height: 2px;
+    translate: -50%;
+    background: radial-gradient(closest-side, #fff1cf, rgb(221 185 111 / 0.6) 45%, transparent);
+    transition: opacity 0.9s var(--ease-out) calc(var(--i) * var(--gap, 0s) + 0.15s);
+  }
+  /* The lamp: a cone from above, a warm patch on the wall and a pool where the cup stands. */
+  .lamp {
+    position: absolute;
+    inset: 0 -4rem;
+    pointer-events: none;
+    background:
+      radial-gradient(38% 7% at 50% 100%, rgb(255 219 150 / 0.6), transparent),
+      radial-gradient(42% 60% at 50% 64%, rgb(226 160 78 / 0.26), transparent),
+      radial-gradient(9% 2.5% at 50% 0%, rgb(255 241 207 / 0.75), transparent);
+    transition: opacity 0.9s var(--ease-out) calc(var(--i) * var(--gap, 0s) + 0.15s);
+  }
+  .lamp::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    /* A soft-edged beam: light fading out to both sides of a narrow cone. */
+    background: conic-gradient(from 180deg at 50% -12%, rgb(255 214 145 / 0.34), transparent 6.2% 93.8%, rgb(255 214 145 / 0.34));
+    mask-image: linear-gradient(180deg, #000, rgb(0 0 0 / 0.35) 80%, rgb(0 0 0 / 0.15));
+  }
+  .cup {
+    position: relative;
+    /* Same rough scale for a tall cup and a wide one. */
+    height: min(var(--cup), var(--cup) * 0.62 / var(--ratio));
+    width: auto;
+    max-width: none;
+    /* Both states list the same filters in the same order, or the browser jumps instead of fading. */
+    filter: brightness(1) saturate(1) drop-shadow(0 0 1.2rem rgb(0 0 0 / 0.55));
+    transition: filter 0.9s var(--ease-out) calc(var(--i) * var(--gap, 0s) + 0.15s);
+  }
+  .is-off .lamp, .is-off .shelf::before { opacity: 0; }
+  .is-off .cup { filter: brightness(0.16) saturate(0.5) drop-shadow(0 0 1.2rem rgb(0 0 0 / 0.55)); }
+  @media (hover: hover) {
+    .bay-link:hover .cup { filter: brightness(1.12) saturate(1) drop-shadow(0 0 1.6rem rgb(221 185 111 / 0.35)); transition-duration: 0.35s; transition-delay: 0s; }
+  }
+
+  @media (width >= 48rem) {
+    .room { --gap: 0.35s; padding-block: 4.5rem 1rem; }
+    .bays { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; margin-top: 1.75rem; }
+    .bay-link { display: block; }
+    .stand { --cup: 21rem; width: min(100%, 17rem); height: 26rem; }
+    .shelf { --at: min(50%, 8.5rem); border-radius: 0; height: 1rem; }
+    .bay:first-child .shelf { border-radius: 2px 0 0 2px; }
+    .bay:last-child .shelf { border-radius: 0 2px 2px 0; }
+    .plate { display: block; padding: 1.75rem 1.5rem 0 0; }
+  }
+</style>
