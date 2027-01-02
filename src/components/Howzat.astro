@@ -12,7 +12,7 @@
 
 <script>
   const HIT = 380; // when the ball reaches the stumps
-  const BACK = 2250; // when the bails go back on, as the shout fades
+  const BACK = 2480; // when the bails drop back on, once the shout has gone
   const FLIGHT = 560;
 
   // A bail's path once it's hit: one throw, up and then down, as [sideways, up, turn] per second in the logo's own units.
@@ -64,9 +64,10 @@
     box.querySelectorAll<SVGElement>('.cc-bail').forEach((bail, i) => {
       bail.style.transformOrigin = '50% 50%';
       bail.animate(flight([[-190, 400, -520], [235, 430, 640]][i]), { duration: FLIGHT, delay: HIT });
-      // Out of sight until the shout is over, then both settle back together, without a bounce.
-      bail.animate([{ opacity: 0 }, { opacity: 0 }], { duration: BACK - HIT - FLIGHT, delay: HIT + FLIGHT });
-      bail.animate([{ opacity: 0, transform: 'translateY(-9px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: BACK, easing: 'ease-out' });
+      // Out of sight until the shout is over, then they drop back on, one after the other.
+      const back = BACK + i * 125;
+      bail.animate([{ opacity: 0 }, { opacity: 0 }], { duration: back - HIT - FLIGHT, delay: HIT + FLIGHT });
+      bail.animate([{ opacity: 0, transform: 'translate(0, -30px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: back, easing: 'cubic-bezier(.34,1.4,.64,1)' });
     });
   };
 
