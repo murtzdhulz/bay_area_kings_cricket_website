@@ -39,11 +39,11 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
     )
   }
 
-  <div data-header-row class="wrap flex h-16 items-center justify-between gap-6">
+  <div data-header-row class="wrap flex h-16 items-center justify-between gap-6 max-[350px]:gap-3">
     {
       inCalcup ? (
-        <a href={calcupUrl()} class="flex items-center gap-3" aria-label="Saifee Burhani CalCup T10 · 2027, overview">
-          <img src={mark.src} alt="" class="h-[42px] w-auto" />
+        <a href={calcupUrl()} class="flex shrink-0 items-center gap-3 whitespace-nowrap max-[350px]:gap-2" aria-label="Saifee Burhani CalCup T10 · 2027, overview">
+          <img src={mark.src} alt="" class="h-[42px] w-auto max-[350px]:h-[38px]" />
           <span class="leading-none">
             <span class="block font-display text-[0.6rem] font-semibold tracking-[0.3em] text-gold">SAIFEE BURHANI</span>{' '}
             <span class="block font-display text-2xl font-semibold tracking-[0.18em] text-cream">CALCUP</span>{' '}
@@ -67,7 +67,7 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
           <a
             href={item.href}
             aria-current={item.active ? 'page' : undefined}
-            class="rounded-full px-4 py-2 font-display text-base font-semibold tracking-wider text-cream/80 uppercase transition hover:text-gold aria-[current=page]:text-gold"
+            class="rounded-full px-4 py-2 font-display text-base whitespace-nowrap max-[1099px]:px-2.5 font-semibold tracking-wider text-cream/80 uppercase transition hover:text-gold aria-[current=page]:text-gold"
           >
             {item.label}
           </a>
@@ -76,7 +76,7 @@ const cta = inCalcup ? null : { href: url('support/'), label: 'Support us' };
       {cta && <a href={cta.href} class="btn-gold ml-2 !px-5 !py-2 !text-base">{cta.label}</a>}
       {
         inCalcup && (
-          <a href={url('')} class="btn-ghost ml-2 !px-4 !py-1.5 !text-sm">
+          <a href={url('')} class="btn-ghost ml-2 !px-4 !py-1.5 !text-sm whitespace-nowrap">
             Bay Area Kings →
           </a>
         )
