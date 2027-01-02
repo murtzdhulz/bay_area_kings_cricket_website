@@ -51,7 +51,9 @@ If a content file has a mistake (missing field, misspelt status), `npm run build
 
 ### Match day
 
-From the evening of March 19 until the end of March 22, 2027 (`calcup.matchDays` in `src/data/site.ts`), the home page and the CalCup home open with what's on now, what's next, results and the league table. It follows the visitor's clock, so nothing needs switching on. After that the pages go back to normal, and the Schedule page keeps the scores.
+From the evening of March 19 until the end of March 22, 2027 (`calcup.matchDays` in `src/data/site.ts`), the home page and the CalCup home open with what's on now, what's next, results and the league table. It follows the visitor's clock, so nothing needs switching on. The Schedule page keeps the scores afterwards.
+
+Once those dates are over, the champions take over: their name under the trophy on the CalCup home, with the knockout scores and the final table, and wording such as "We hosted" in place of "We're hosting" on the other pages. Anything with the class `after-only` shows only then, and `after-off` only before. The winner comes from the same scores, so they need to stay in CalCup Scorer, or be copied into `src/data/scores.json`, for as long as the page should show them.
 
 Scores come from [CalCup Scorer](https://github.com/mustansirlokhandwala/CalCupScorer) on their own. The app keeps a small public summary of every match (`matchSummaries` in its `calcup-2027` database), and `src/lib/scorer.ts` reads it every 30 seconds while the page is open, only for matches that could have changed. The site only reads; it can't change anything in the app. If the app's match ids or summary fields change, update that file. If scores can't be reached, the pages still show who is playing, by the schedule.
 
@@ -68,6 +70,10 @@ You only need `src/data/scores.json` to correct or add something. It goes on top
 ```
 
 To try it with made-up scores, run `PUBLIC_MATCHDAY_SAMPLE=1 npm run dev` and add a time to the address, such as `/calcup/?at=2027-03-20T11:20`. The made-up scores are never part of the live site.
+
+### Checks before publishing
+
+`npm run check` looks over the built site in `dist/`: broken links, missing files, pages without a title, description, main heading or photo description, a schedule that doesn't add up, and the league table and champion worked out from made-up scores. It runs on every pull request and again before every publish. If something is wrong, it says which page and what, and the live site stays as it was.
 
 ### Checking the site against the designs
 

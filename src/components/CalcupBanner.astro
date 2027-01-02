@@ -19,7 +19,11 @@ const { exploreOnly = false } = Astro.props;
     <div class="relative">
       <h2 id="calcup-banner-title" class="display text-5xl sm:text-6xl">CalCup 2027</h2>
       <p class="mt-3 font-display text-2xl font-semibold tracking-wide text-cream uppercase lg:text-xl xl:text-2xl"><span class="whitespace-nowrap">{calcup.dates}</span> · <span class="whitespace-nowrap">{calcup.location}</span></p>
-      <p class="mt-4 max-w-lg text-cream/75">
+      <p class="after-only mt-4 max-w-lg text-cream/75">
+        <strong data-champion="line" hidden class="block font-display text-2xl font-bold text-gold uppercase"></strong>
+        We hosted six T10 teams in Hayward: four from the Bay Area and two from Southern California.
+      </p>
+      <p class="after-off mt-4 max-w-lg text-cream/75">
         We’re hosting a two-day T10 tournament: four Bay Area teams and two visiting teams from Southern California. {calcup.tagline}
       </p>
       <div class="mt-6 flex flex-wrap gap-3">

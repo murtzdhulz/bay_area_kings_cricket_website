@@ -84,11 +84,12 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': [clu
         window.matchdayNow = Date.parse(`${sessionStorage.getItem('at') || '2027-03-20T11:20'}:00-07:00`);
       </script>
     )}
-    {/* Match day: marks the page before it is drawn, so it never shows the everyday version first. */}
+    {/* Match day, and after the tournament: marks the page before it is drawn, so it never shows the everyday version first. */}
     <script is:inline define:vars={{ from: Date.parse(calcup.matchDays.from), to: Date.parse(calcup.matchDays.to) }}>
       const mark = () => {
         const time = window.matchdayNow ?? Date.now();
         document.documentElement.toggleAttribute('data-matchday', time >= from && time < to);
+        document.documentElement.toggleAttribute('data-after', time >= to);
       };
       mark();
       document.addEventListener('astro:after-swap', mark);

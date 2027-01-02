@@ -2,8 +2,9 @@ import type { ImageMetadata } from 'astro';
 import practice from '../assets/kings/practice-2025.webp';
 
 // The Journey page timeline. Entries marked draft need dates and wording confirmed by the team.
+// `after` takes over from the title and body once CalCup has been played.
 // `tournament` links a step to its file in src/content/tournaments/.
-export const journey: { when: string; title: string; body: string; tournament?: string; image?: ImageMetadata; imageAlt?: string; draft?: boolean }[] = [
+export const journey: { when: string; title: string; body: string; after?: { title: string; body: string }; tournament?: string; image?: ImageMetadata; imageAlt?: string; draft?: boolean }[] = [
   {
     when: 'Spring 2025',
     title: 'One team, two cities',
@@ -43,6 +44,7 @@ export const journey: { when: string; title: string; body: string; tournament?: 
     when: 'Mar 2027',
     title: 'Hosting CalCup 2027',
     body: 'We’re hosting CalCup in Hayward on March 20–21, 2027.',
+    after: { title: 'Hosted CalCup 2027', body: 'Six teams came to Hayward for CalCup on March 20–21, 2027.' },
     tournament: 'calcup-2027',
   },
 ];

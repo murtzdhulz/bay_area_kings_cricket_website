@@ -32,7 +32,7 @@ const year = new Date().toLocaleDateString('en-US', { timeZone: 'America/Los_Ang
       </ul>
     </div>
     <div>
-      <p class="eyebrow mb-3 md:mb-4">{inCalcup ? 'Tournament weekend' : 'We’re hosting'}</p>
+      <p class="eyebrow mb-3 md:mb-4">{inCalcup ? 'Tournament weekend' : <><span class="after-off">We’re hosting</span><span class="after-only">We hosted</span></>}</p>
       <a href={calcupUrl()} class="group flex items-center gap-4">
         <img src={calcupLogo.src} alt={calcup.name} class="h-20 w-auto" />
         <span>
