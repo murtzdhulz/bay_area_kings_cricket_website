@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import CalcupBanner from '../../components/CalcupBanner.astro';
+import MatchDayData from '../../components/MatchDayData.astro';
 import TournamentCard from '../../components/TournamentCard.astro';
 import TrophyRoom from '../../components/TrophyRoom.astro';
 import { getTournaments } from '../../lib/tournaments';
@@ -13,6 +14,8 @@ const upcoming = tournaments.filter((t) => t.data.status === 'upcoming');
 
 <Base title="Tournaments" description="Tournaments Bay Area Kings has played, is hosting and will play next.">
   <PageHeader title="Tournaments" />
+  {/* So the CalCup space and banner can name the champions once it's been played. */}
+  <MatchDayData />
 
   <TrophyRoom />
 

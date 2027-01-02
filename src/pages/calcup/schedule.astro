@@ -53,7 +53,7 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
       <a href="#standings" class="btn-ghost !py-2 !text-base max-sm:!hidden">Standings</a>
       <TeamFilter teams={teams.map((t) => ({ id: t.id, name: t.data.name }))} />
     </div>}
-    {days.length > 0 && <p class="mt-6 hidden flex-wrap items-center gap-x-5 text-cream/75 sm:flex">
+    {days.length > 0 && <p class="after-off mt-6 hidden flex-wrap items-center gap-x-5 text-cream/75 sm:flex">
       <span class="w-full sm:w-auto">Add CalCup to your calendar:</span>
       <a href={calcupUrl('calcup-2027.ics')} data-astro-reload class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Apple or Outlook</a>
       <a href={googleCalendar} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Google</a>
@@ -149,7 +149,7 @@ const googleCalendar = `https://calendar.google.com/calendar/render?${new URLSea
   </section>}
   </div>
 
-  {days.length > 0 && <p class="wrap flex flex-wrap items-center gap-x-5 pt-10 text-cream/75 sm:hidden">
+  {days.length > 0 && <p class="after-off wrap flex flex-wrap items-center gap-x-5 pt-10 text-cream/75 sm:hidden">
     <span class="w-full">Add CalCup to your calendar:</span>
     <a href={calcupUrl('calcup-2027.ics')} data-astro-reload class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Apple or Outlook</a>
     <a href={googleCalendar} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold text-gold hover:underline">Google</a>

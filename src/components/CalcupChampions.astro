@@ -1,0 +1,28 @@
+---
+// The CalCup home after the tournament: the champions, under the trophy. The page is marked data-after once
+// calcup.matchDays is over (Base.astro), and lib/matchday-view.ts fills in the winner from the scores.
+import { calcup } from '../data/site';
+import { calcupUrl } from '../lib/url';
+---
+
+<div class="after-only champions" data-hero-in style="--i:0">
+  <p class="font-display text-xl font-semibold tracking-wider text-gold uppercase">{calcup.shortName} <span data-champion="label"></span></p>
+  <p class="display name" data-champion="name"></p>
+  <p class="score mt-3 text-lg text-cream/80 lg:text-xl" data-champion="score"></p>
+  <div class="mt-5 flex items-center justify-center gap-7 lg:mt-8 lg:justify-start">
+    <a href={calcupUrl('schedule/')} class="btn-gold">All the results</a>
+    <a href={calcupUrl('teams/')} class="textlink inline-flex min-h-11 items-center text-lg max-sm:hidden">The teams</a>
+  </div>
+</div>
+
+<style>
+  .champions { margin-top: 0.8rem; }
+  /* Keeps its room while the scores load, so the buttons don't move. */
+  .name { min-height: 0.95em; margin-top: 0.4rem; font-size: clamp(3.25rem, 16vw, 4.5rem); }
+  .score { min-height: 3.5em; }
+  .name[hidden], .score[hidden] { display: block; }
+  @media (min-width: 64rem) {
+    .champions { margin-top: min(2.25rem, 3.5svh); }
+    .name { font-size: clamp(4rem, min(8vw, 14svh), 7.5rem); }
+  }
+</style>

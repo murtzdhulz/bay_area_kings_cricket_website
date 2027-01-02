@@ -1,4 +1,4 @@
-// Fills in the match day panel (MatchDay.astro) and the scores and table on the Schedule page.
+// Fills in the match day panel (MatchDay.astro), the champions once it's over (CalcupChampions.astro), and the scores and table on the Schedule page.
 import { allOut, dayState, fillKnockouts, getScores, liveLine, now, resultLine, standings, winner, type DayData, type DayMatch, type Innings, type Score } from './matchday';
 import { lastChecked, refreshScores } from './scorer';
 
@@ -81,14 +81,41 @@ async function render(waiting: boolean) {
     return `<div class="grid gap-1.5">${line(s.first)}${line(s.first === 'a' ? 'b' : 'a')}<span class="text-sm text-muted">${m.stage === 'League' ? '' : `${m.stage}: `}${resultLine(m, s, name)}</span></div>`;
   };
 
+  const final = matches.at(-1)!;
+  const finalScore = scores[final.id];
+  const won = finalScore?.done ? winner(finalScore) : 'none';
+  const champion = won === 'a' || won === 'b' ? team(final[won]) : undefined;
+  const tableCard = () => `<div class="card overflow-hidden"><table class="w-full text-left">
+        <caption class="border-b border-line px-4 py-4 text-left font-display text-2xl font-bold uppercase">League table</caption>
+        <thead class="label"><tr><th class="py-3 pl-4 font-semibold">Team</th>${['P', 'W', 'NRR', 'Pts'].map((h) => `<th class="px-2 py-3 text-center font-semibold last:pr-4">${h}</th>`).join('')}</tr></thead>
+        <tbody>${standings(data, scores).map((r, i, rows) => `<tr class="border-t ${i === 3 && rows[0].p ? 'border-gold/50' : 'border-line/60'}"><td class="py-2.5 pl-4"><a href="${team(r.id)!.href}" class="flex items-center gap-2.5 hover:text-gold">${crest(r.id, 'size-8')}<span class="font-display text-lg font-semibold whitespace-nowrap uppercase">${name(r.id)}</span></a></td>${[r.p, r.w, rate(r.nrr)].map((v) => `<td class="px-2 text-center text-cream/75 tabular-nums">${v}</td>`).join('')}<td class="pr-4 pl-2 text-center font-bold text-gold tabular-nums">${r.pts}</td></tr>`).join('')}</tbody></table>
+        <p class="border-t border-line px-4 py-3 text-sm text-muted">The top three reach the knockouts.</p></div>`;
+
+  // After the tournament. Nothing is said about the winner until the scores are in, or have failed to load.
+  if (document.documentElement.hasAttribute('data-after') && (champion || !waiting)) {
+    const put = (key: string, html: string) => document.querySelectorAll(`[data-champion="${key}"]`).forEach((el) => fill(el, html));
+    if (champion) {
+      const [us, them] = won === 'a' ? (['a', 'b'] as const) : (['b', 'a'] as const);
+      const line = (key: 'a' | 'b') => `${name(final[key])}${finalScore[key] ? ` ${total(finalScore[key])}` : ''}`;
+      put('label', 'champions');
+      put('name', champion.name);
+      put('line', `${champion.name} are the champions`);
+      put('score', `${line(us)}, ${line(them)} in the final.<span class="block">${resultLine(final, finalScore, name)}.</span>`);
+    } else {
+      put('name', 'Thank you');
+      put('score', 'CalCup 2027 has been played. Every score is on CalCup Scorer.');
+    }
+    const played = matches.filter((m) => m.stage !== 'League' && scores[m.id]?.done).reverse();
+    fill(document.querySelector('[data-after-knockouts]'), played.length
+      ? `<ul class="divide-y divide-line border-y border-line">${played.map((m) => `<li class="py-5">${resultRow(m)}</li>`).join('')}</ul>`
+      : '<p class="text-lg text-cream/80">The scores can’t be reached right now. Please try again in a little while.</p>');
+    fill(document.querySelector('[data-after-table]'), results.length ? tableCard() : '');
+  }
+
   const panel = document.querySelector<HTMLElement>('[data-matchday] [data-matchday-panel]');
   if (panel) {
     const compact = panel.dataset.matchdayPanel === 'compact';
     const slot = (key: string) => panel.querySelector(`[data-md="${key}"]`);
-    const final = matches.at(-1)!;
-    const finalScore = scores[final.id];
-    const won = finalScore?.done ? winner(finalScore) : 'none';
-    const champion = won === 'a' || won === 'b' ? team(final[won]) : undefined;
     const day = live[0] ?? next[0];
     const title =
       state === 'finished'
@@ -109,16 +136,11 @@ async function render(waiting: boolean) {
     if (!compact) {
       const recent = results.filter((m) => state !== 'finished' || m !== final).slice(0, 4);
       fill(slot('results'), list('Latest results', recent.map(resultRow)));
-      const rows = standings(data, scores);
       // Matches have finished but no scores came in: point to the scorer instead of showing a table of zeros.
       const noScores = !connected && !results.length && matches[0].end <= time;
       fill(slot('table'), noScores && waiting ? '' : noScores ? `<div class="card p-6"><h2 class="display text-3xl">Scores and table</h2>
         <p class="mt-3 text-cream/80">Follow every match on CalCup Scorer.</p>
-        <a href="${panel.dataset.scorer}" target="_blank" rel="noopener noreferrer" class="btn-ghost mt-5 !px-5 !py-2.5 !text-base">Open the scorer ↗</a></div>` : `<div class="card overflow-hidden"><table class="w-full text-left">
-        <caption class="border-b border-line px-4 py-4 text-left font-display text-2xl font-bold uppercase">League table</caption>
-        <thead class="label"><tr><th class="py-3 pl-4 font-semibold">Team</th>${['P', 'W', 'NRR', 'Pts'].map((h) => `<th class="px-2 py-3 text-center font-semibold last:pr-4">${h}</th>`).join('')}</tr></thead>
-        <tbody>${rows.map((r, i) => `<tr class="border-t ${i === 3 && rows[0].p ? 'border-gold/50' : 'border-line/60'}"><td class="py-2.5 pl-4"><a href="${team(r.id)!.href}" class="flex items-center gap-2.5 hover:text-gold">${crest(r.id, 'size-8')}<span class="font-display text-lg font-semibold whitespace-nowrap uppercase">${name(r.id)}</span></a></td>${[r.p, r.w, rate(r.nrr)].map((v) => `<td class="px-2 text-center text-cream/75 tabular-nums">${v}</td>`).join('')}<td class="pr-4 pl-2 text-center font-bold text-gold tabular-nums">${r.pts}</td></tr>`).join('')}</tbody></table>
-        <p class="border-t border-line px-4 py-3 text-sm text-muted">The top three reach the knockouts.</p></div>`);
+        <a href="${panel.dataset.scorer}" target="_blank" rel="noopener noreferrer" class="btn-ghost mt-5 !px-5 !py-2.5 !text-base">Open the scorer ↗</a></div>` : tableCard());
     }
   }
 

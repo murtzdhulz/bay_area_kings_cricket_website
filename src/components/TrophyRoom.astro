@@ -50,7 +50,8 @@ const hosting = tournaments.find((t) => t.data.status === 'hosting');
               <span class="plate">
                 <span class="label block">{hosting.data.date}</span>
                 <span role="heading" aria-level="3" class="display mt-1 block text-3xl">{hosting.data.short}</span>
-                <span class="mt-2 block text-cream/75">This space is waiting. Six teams play for this one, here at home.</span>
+                <span class="after-only mt-2 block text-cream/75"><span data-champion="line">Six teams played for this one, here at home.</span></span>
+                <span class="after-off mt-2 block text-cream/75">This space is waiting. Six teams play for this one, here at home.</span>
                 <span class="textlink mt-3 inline-block group-hover:decoration-gold">Go to CalCup</span>
               </span>
             </a>

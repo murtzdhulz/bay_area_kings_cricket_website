@@ -8,6 +8,7 @@ import Howzat from '../../components/Howzat.astro';
 import HeroLogo from '../../components/HeroLogo.astro';
 import HeroStage from '../../components/HeroStage.astro';
 import TrophyFlight from '../../components/TrophyFlight.astro';
+import CalcupChampions from '../../components/CalcupChampions.astro';
 import MatchDay from '../../components/MatchDay.astro';
 import Countdown from '../../components/Countdown.astro';
 import { Image } from 'astro:assets';
@@ -43,11 +44,13 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
           <span class="sr-only">{calcup.name}: T10 cricket in {calcup.location}</span>
           <Howzat><HeroLogo class="hero-logo" /></Howzat>
         </h1>
-        <div data-hero-in style="--i:0">
+        <!-- Once it has been played: who won it, filled in from the scores. -->
+        <CalcupChampions />
+        <div class="after-off" data-hero-in style="--i:0">
           <p class="display hero-date">{calcup.datesShort}<span class="block text-gold">{calcup.location}</span></p>
           <p class="mt-2.5 text-lg text-cream/80 lg:mt-5 lg:text-xl">{calcup.tagline}</p>
         </div>
-        <div class="hero-buttons mt-5 flex items-center gap-7 lg:mt-8" data-hero-in style="--i:1">
+        <div class="hero-buttons after-off mt-5 flex items-center gap-7 lg:mt-8" data-hero-in style="--i:1">
           <a href={calcupUrl('teams/')} class="btn-gold">Meet the teams</a>
           <a href={calcupUrl('schedule/')} class="textlink inline-flex min-h-11 items-center text-lg">Schedule</a>
         </div>
@@ -80,7 +83,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
     <div data-reveal data-page-edge class="wrap flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 class="display text-5xl">Meet the teams</h2>
-        <p class="mt-2 text-lg text-cream/75">Pick yours and follow it through the weekend.</p>
+        <p class="mt-2 text-lg text-cream/75"><span class="after-off">Pick yours and follow it through the weekend.</span><span class="after-only">The six squads that played.</span></p>
       </div>
       <a href={calcupUrl('teams/')} class="textlink">All teams</a>
     </div>
@@ -102,7 +105,21 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
   </section>
 
   <!-- Opening matches -->
-  <section class="matchday-off border-y border-line bg-espresso/40">
+  <!-- After the tournament: the knockouts and the final table -->
+  <section class="after-only border-y border-line bg-espresso/40">
+    <div class="wrap py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 class="display text-5xl">How it finished</h2>
+        <a href={calcupUrl('schedule/')} class="textlink">Every result</a>
+      </div>
+      <div class="mt-8 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+        <div data-after-knockouts></div>
+        <div data-after-table class="min-w-0"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="matchday-off after-off border-y border-line bg-espresso/40">
     <div class="wrap py-20">
       <div data-reveal class="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -139,7 +156,7 @@ const grounds = [...new Set(matches.map((m) => m.data.ground))].sort();
   </section>
 
   <!-- Venue -->
-  <section class="wrap" data-reveal>
+  <section class="after-off wrap" data-reveal>
     <VenueCard>
       Both grounds, Anthony 1 and Anthony 2, are on the school’s field. First ball is at 8:00 AM on both days.
       <Fragment slot="actions">

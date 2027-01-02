@@ -51,6 +51,8 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 24
+          # If a check fails, nothing is published and the site stays as it was.
+          build-cmd: npm run build && npm run check
 
   deploy:
     needs: build
