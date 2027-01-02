@@ -11,59 +11,64 @@
 </span>
 
 <script>
-  let playing = false;
+  const HIT = 380; // when the ball reaches the stumps
+  const BACK = 2480; // when the bails drop back on, once the shout has gone
+  const FLIGHT = 560;
 
-  const bowl = async (box: HTMLElement) => {
-    if (playing) return;
-    playing = true;
+  // A bail's path once it's hit: one throw, up and then down, as [sideways, up, turn] per second in the logo's own units.
+  const flight = ([side, up, turn]: number[]): Keyframe[] =>
+    Array.from({ length: 17 }, (_, i) => {
+      const t = (i / 16) * (FLIGHT / 1000);
+      return {
+        transform: `translate(${side * t}px, ${-up * t + 1000 * t * t}px) rotate(${turn * t}deg)`,
+        opacity: Math.min(1, (16 - i) / 5),
+      };
+    });
+
+  const bowl = (box: HTMLElement) => {
+    // Not while the logo is still building, or while the last ball is still playing out.
+    if (box.getAnimations({ subtree: true }).some((a) => a.playState === 'running')) return;
     const call = box.querySelector<HTMLElement>('.call')!;
-    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const HIT = 380; // when the ball reaches the stumps
-    const out = { easing: 'cubic-bezier(.2,.7,.4,1)' };
-
-    const shout = call.animate(
-      calm
-        ? [{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }]
-        : [
-            { opacity: 0, transform: 'translate(-50%, 40%) scale(0.6)', easing: 'cubic-bezier(.34,1.56,.64,1)' },
-            { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: 0.2 },
-            { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: 0.8 },
-            { opacity: 0, transform: 'translate(-50%, -25%) scale(1)' },
-          ],
-      { duration: 1700, delay: calm ? 0 : HIT + 60 },
-    );
-    if (!calm) {
-      box.querySelector('.ball')!.animate(
-        [
-          { opacity: 1, transform: 'translate(-9rem, 1.4rem) scale(1.5) rotate(0)' },
-          { opacity: 1, transform: 'none', offset: 0.62, easing: 'ease-out' },
-          { opacity: 0, transform: 'translate(2.2rem, 1.1rem) scale(0.9) rotate(300deg)' },
-        ],
-        { duration: HIT / 0.62 },
-      );
-      box.querySelectorAll<SVGElement>('.cc-stump').forEach((stump, i) => {
-        stump.style.transformOrigin = '50% 100%';
-        stump.animate({ transform: ['none', `rotate(${[3, 4, 5][i]}deg)`, 'rotate(-2deg)', 'rotate(1deg)', 'none'] }, { duration: 520, delay: HIT, ...out });
-      });
-      box.querySelectorAll<SVGElement>('.cc-bail').forEach((bail, i) => {
-        bail.style.transformOrigin = '50% 50%';
-        const [x, up, turn] = [[34, -62, 300], [82, -46, 430]][i];
-        bail.animate(
-          [
-            { transform: 'none', opacity: 1, easing: 'cubic-bezier(.1,.7,.5,1)' },
-            { transform: `translate(${x * 0.55}px, ${up}px) rotate(${turn * 0.5}deg)`, opacity: 1, offset: 0.16, easing: 'cubic-bezier(.5,0,.9,.5)' },
-            { transform: `translate(${x}px, 70px) rotate(${turn}deg)`, opacity: 0, offset: 0.34 },
-            { transform: 'translate(0, -30px)', opacity: 0, offset: 0.35 },
-            { transform: 'translate(0, -30px)', opacity: 0, offset: 0.76 + i * 0.05, easing: 'cubic-bezier(.34,1.4,.64,1)' },
-            { transform: 'none', opacity: 1, offset: 0.92 + i * 0.05 },
-            { transform: 'none', opacity: 1 },
-          ],
-          { duration: 2500, delay: HIT },
-        );
-      });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      call.animate([{ opacity: 0 }, { opacity: 1, offset: 0.15 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], 1700);
+      return;
     }
-    await Promise.allSettled(box.getAnimations({ subtree: true }).map((a) => a.finished).concat(shout.finished));
-    playing = false;
+
+    // The shout waits for the bails to come down: it stands where they fly, and would hide them halfway.
+    call.animate(
+      [
+        { opacity: 0, transform: 'translate(-50%, 40%) scale(0.6)', easing: 'cubic-bezier(.34,1.56,.64,1)' },
+        { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: 0.2 },
+        { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: 0.8 },
+        { opacity: 0, transform: 'translate(-50%, -25%) scale(1)' },
+      ],
+      { duration: 1600, delay: HIT + 480 },
+    );
+    // The ball stops against the first stump and drops away to the side it came from.
+    box.querySelector('.ball')!.animate(
+      [
+        { opacity: 0, transform: 'translate(-8rem, 1.2rem) scale(1.5)' },
+        { opacity: 1, offset: 0.08 },
+        { opacity: 1, transform: 'none', offset: 0.5, easing: 'cubic-bezier(.2,.6,.6,1)' },
+        { opacity: 0, transform: 'translate(-2.4rem, 1.8rem) scale(0.9) rotate(-200deg)' },
+      ],
+      { duration: HIT * 2 },
+    );
+    box.querySelectorAll<SVGElement>('.cc-stump').forEach((stump, i) => {
+      stump.style.transformOrigin = '50% 100%';
+      stump.animate(
+        { transform: ['none', `rotate(${[3.5, 3, 2.5][i]}deg)`, 'rotate(-1.2deg)', 'rotate(0.5deg)', 'none'], offset: [0, 0.16, 0.45, 0.72, 1] },
+        { duration: 520, delay: HIT + i * 12, easing: 'ease-out' },
+      );
+    });
+    box.querySelectorAll<SVGElement>('.cc-bail').forEach((bail, i) => {
+      bail.style.transformOrigin = '50% 50%';
+      bail.animate(flight([[-190, 400, -520], [235, 430, 640]][i]), { duration: FLIGHT, delay: HIT });
+      // Out of sight until the shout is over, then they drop back on, one after the other.
+      const back = BACK + i * 125;
+      bail.animate([{ opacity: 0 }, { opacity: 0 }], { duration: back - HIT - FLIGHT, delay: HIT + FLIGHT });
+      bail.animate([{ opacity: 0, transform: 'translate(0, -30px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: back, easing: 'cubic-bezier(.34,1.4,.64,1)' });
+    });
   };
 
   document.addEventListener('click', (event) => {
@@ -74,9 +79,11 @@
 
 <style>
   .howzat { position: relative; display: inline-block; vertical-align: top; -webkit-tap-highlight-color: transparent; user-select: none; }
+  /* The bails fly out past the edge of the logo. */
+  .howzat > :global(svg) { overflow: visible; }
   .ball {
     position: absolute;
-    left: 47%;
+    left: calc(42% - 0.8rem); /* its right side touches the first stump */
     top: 9%;
     width: 0.8rem;
     height: 0.8rem;
