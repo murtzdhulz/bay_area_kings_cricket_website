@@ -2,13 +2,17 @@
 // The CalCup opening: a ball takes the bails, the lights drop, and the trophy comes up out of the dark.
 // The film is cut from the launch video clips in the calcup repo (2027/Drafts/08 Launch Video), and it ends on the
 // same picture as the still below, so the change from one to the other can't be seen.
-// It plays once per visit, and again on a refresh. Everyone else (reduced motion, data saver, no JavaScript, coming
-// back from another page) gets the still.
+// It plays each time someone opens this page. Going back with the browser's back button, reduced motion, data saver and
+// no JavaScript get the still.
 import { Image } from 'astro:assets';
 import trophy from '../assets/brand/calcup-trophy-stage.webp';
+// Laptops: the light in that photo, carried on across the whole opening, so the photo has no visible edge. It lines up
+// with the photo exactly (five times as wide, same height).
+import air from '../assets/brand/calcup-trophy-air.webp';
 import { url } from '../lib/url';
 ---
 
+<div class="hero-air" aria-hidden="true"><div style={`background-image:url(${air.src})`}></div></div>
 <div class="hero-stage" data-stage data-small={url('video/calcup-opening-720.mp4')} data-large={url('video/calcup-opening-1080.mp4')} aria-hidden="true">
   <Image src={trophy} alt="" widths={[540, 810, 1080]} sizes="(min-width: 64rem) 54vw, 100vw" loading="eager" fetchpriority="high" class="hero-stage-still" />
 </div>
@@ -18,14 +22,14 @@ import { url } from '../lib/url';
   (() => {
     const stage = document.querySelector('[data-stage]');
     const root = document.documentElement;
-    // Refreshing this page plays it again. Coming back from another page doesn't.
-    const [load] = performance.getEntriesByType('navigation');
-    const refreshed = !window.calcupOpened && load?.type === 'reload' && new URL(load.name).pathname === location.pathname;
-    window.calcupOpened = true;
-    if (!stage || 'matchday' in root.dataset || (sessionStorage.getItem('opening') && !refreshed)) return;
+    // The back and forward buttons return to where the visitor was, so the film stays out of the way then.
+    if (!window.calcupMoves) {
+      window.calcupMoves = { back: performance.getEntriesByType('navigation')[0]?.type === 'back_forward' };
+      document.addEventListener('astro:before-swap', (e) => (window.calcupMoves.back = e.navigationType === 'traverse'));
+    }
+    if (!stage || 'matchday' in root.dataset || window.calcupMoves.back) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-    sessionStorage.setItem('opening', '1');
-    stage.classList.add('is-playing');
+    stage.classList.add('is-playing', 'is-dark');
     const film = document.createElement('video');
     film.muted = true;
     film.playsInline = true;
@@ -33,7 +37,7 @@ import { url } from '../lib/url';
     film.tabIndex = -1;
     film.src = stage.offsetWidth * Math.min(devicePixelRatio, 2) > 900 ? stage.dataset.large : stage.dataset.small;
     const finish = () => {
-      stage.classList.remove('is-playing');
+      stage.classList.remove('is-playing', 'is-dark');
       setTimeout(() => film.remove(), 700);
     };
     // Slow signal, or a phone that won't play it (low power mode): the trophy comes straight up instead.
@@ -42,6 +46,13 @@ import { url } from '../lib/url';
       clearTimeout(late);
       setTimeout(finish, 9000); // in case the signal drops halfway
     }, { once: true });
+    // The film goes black for a moment 1.4 seconds in, then the trophy comes up. The room lights up with it.
+    const lights = () => {
+      if (!film.isConnected) return;
+      if (film.currentTime < 1.45) requestAnimationFrame(lights);
+      else stage.classList.remove('is-dark');
+    };
+    film.addEventListener('playing', lights, { once: true });
     film.addEventListener('ended', finish, { once: true });
     film.addEventListener('error', finish, { once: true });
     // Someone who scrolls on mid-film gets the trophy straight away: it is about to leave with them.
@@ -57,6 +68,7 @@ import { url } from '../lib/url';
 </script>
 
 <style>
+  .hero-air { display: none; }
   .hero-stage {
     position: absolute;
     inset: 0 0 auto;
@@ -93,8 +105,44 @@ import { url } from '../lib/url';
       width: min(56vw, 62rem);
       right: max(0px, calc(50vw - 58rem));
       height: auto;
-      mask-image: linear-gradient(90deg, transparent, #000 34%, #000 82%, transparent), linear-gradient(180deg, #000 74%, transparent 100%);
+      --sides: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.08) 3%, rgb(0 0 0 / 0.3) 6%, rgb(0 0 0 / 0.66) 10%, rgb(0 0 0 / 0.92) 15%, #000 20%, #000 80%, rgb(0 0 0 / 0.92) 85%, rgb(0 0 0 / 0.66) 90%, rgb(0 0 0 / 0.3) 94%, rgb(0 0 0 / 0.08) 97%, transparent);
+      --foot: linear-gradient(180deg, #000 66%, rgb(0 0 0 / 0.8) 76%, rgb(0 0 0 / 0.38) 87%, rgb(0 0 0 / 0.1) 95%, transparent 100%);
+      mask-image: var(--sides), var(--foot);
       mask-composite: intersect;
+    }
+    /* The ball against the dark: nothing around it yet to blend with, so a longer fade. Changes while the film is black. */
+    .hero-stage.is-dark { --sides: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.1) 8%, rgb(0 0 0 / 0.5) 22%, #000 40%, #000 64%, rgb(0 0 0 / 0.5) 82%, rgb(0 0 0 / 0.1) 94%, transparent); }
+    /* The same box as the stage, but not cut off at its sides: the opening itself does that. */
+    .hero-air {
+      display: block;
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: min(56vw, 62rem);
+      right: max(0px, calc(50vw - 58rem));
+      container-type: size;
+      pointer-events: none;
+      transition: opacity 0.5s ease-out;
+    }
+    .hero-air:has(+ .is-dark) { opacity: 0; transition: none; }
+    /* Sized and placed as object-fit: cover does for the photo (1080 x 1380, 40% down), so the two line up. */
+    .hero-air > div {
+      --tall: max(100cqh, 127.778cqw);
+      position: absolute;
+      top: calc((100cqh - var(--tall)) * 0.4);
+      left: 50%;
+      height: var(--tall);
+      aspect-ratio: 5400 / 1380;
+      translate: -50%;
+      background-size: 100% 100%;
+    }
+    /* Darker towards the words, the far right and the foot, for reading. 200vw is where the photo starts. */
+    .hero-air::after {
+      content: '';
+      position: absolute;
+      inset: 0 -200vw;
+      background:
+        linear-gradient(180deg, transparent 58%, rgb(15 9 5 / 0.45) 78%, rgb(15 9 5 / 0.86) 92%, var(--color-ink) 100%),
+        linear-gradient(90deg, rgb(15 9 5 / 0.8) calc(200vw - 42vw), rgb(15 9 5 / 0.66) calc(200vw - 18vw), rgb(15 9 5 / 0.4) 200vw, rgb(15 9 5 / 0.12) calc(200vw + 8vw), transparent calc(200vw + 13vw), transparent calc(100% - 200vw - 8vw), rgb(15 9 5 / 0.55) calc(100% - 200vw + 20vw));
     }
     .hero-stage > :global(*) { object-position: 50% 40%; }
   }
