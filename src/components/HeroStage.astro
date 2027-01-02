@@ -2,8 +2,7 @@
 // The CalCup opening: a ball takes the bails, the lights drop, and the trophy comes up out of the dark.
 // The film is cut from the launch video clips in the calcup repo (2027/Drafts/08 Launch Video), and it ends on the
 // same picture as the still below, so the change from one to the other can't be seen.
-// It plays each time someone opens this page. The first time in a visit, the floodlights come on between the stumps and
-// the trophy; after that it is the shorter film without them. Going back with the browser's back button, reduced motion, data saver and
+// It plays each time someone opens this page. Going back with the browser's back button, reduced motion, data saver and
 // no JavaScript get the still.
 import { Image } from 'astro:assets';
 import trophy from '../assets/brand/calcup-trophy-stage.webp';
@@ -14,7 +13,7 @@ import { url } from '../lib/url';
 ---
 
 <div class="hero-air" aria-hidden="true"><div style={`background-image:url(${air.src})`}></div></div>
-<div class="hero-stage" data-stage data-small={url('video/calcup-opening-720.mp4')} data-large={url('video/calcup-opening-1080.mp4')} data-lights-small={url('video/calcup-opening-lights-720.mp4')} data-lights-large={url('video/calcup-opening-lights-1080.mp4')} aria-hidden="true">
+<div class="hero-stage" data-stage data-small={url('video/calcup-opening-720.mp4')} data-large={url('video/calcup-opening-1080.mp4')} aria-hidden="true">
   <Image src={trophy} alt="" widths={[540, 810, 1080]} sizes="(min-width: 64rem) 54vw, 100vw" loading="eager" fetchpriority="high" class="hero-stage-still" />
 </div>
 
@@ -36,29 +35,21 @@ import { url } from '../lib/url';
     film.playsInline = true;
     film.preload = 'auto';
     film.tabIndex = -1;
-    let first = false;
-    try { first = !sessionStorage.getItem('floodlights'); } catch {}
-    const { small, large, lightsSmall, lightsLarge } = stage.dataset;
-    const big = stage.offsetWidth * Math.min(devicePixelRatio, 2) > 900;
-    film.src = first ? (big ? lightsLarge : lightsSmall) : big ? large : small;
+    film.src = stage.offsetWidth * Math.min(devicePixelRatio, 2) > 900 ? stage.dataset.large : stage.dataset.small;
     const finish = () => {
-      stage.classList.remove('is-playing', 'is-dark', 'is-wide');
+      stage.classList.remove('is-playing', 'is-dark');
       setTimeout(() => film.remove(), 700);
     };
     // Slow signal, or a phone that won't play it (low power mode): the trophy comes straight up instead.
     const late = setTimeout(finish, 2500);
     film.addEventListener('playing', () => {
       clearTimeout(late);
-      try { sessionStorage.setItem('floodlights', '1'); } catch {}
       setTimeout(finish, 9000); // in case the signal drops halfway
     }, { once: true });
-    // The film goes black for a moment 1.4 seconds in, then the trophy comes up. The room lights up with it. With the
-    // floodlights, the ground fills the picture from there, and the trophy comes up at 2.15 seconds.
-    const trophyAt = first ? 2.15 : 1.45;
+    // The film goes black for a moment 1.4 seconds in, then the trophy comes up. The room lights up with it.
     const lights = () => {
       if (!film.isConnected) return;
-      if (film.currentTime >= 1.43) stage.classList.add('is-wide');
-      if (film.currentTime < trophyAt) requestAnimationFrame(lights);
+      if (film.currentTime < 1.45) requestAnimationFrame(lights);
       else stage.classList.remove('is-dark');
     };
     film.addEventListener('playing', lights, { once: true });
@@ -120,7 +111,7 @@ import { url } from '../lib/url';
       mask-composite: intersect;
     }
     /* The ball against the dark: nothing around it yet to blend with, so a longer fade. Changes while the film is black. */
-    .hero-stage.is-dark:not(.is-wide) { --sides: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.1) 8%, rgb(0 0 0 / 0.5) 22%, #000 40%, #000 64%, rgb(0 0 0 / 0.5) 82%, rgb(0 0 0 / 0.1) 94%, transparent); }
+    .hero-stage.is-dark { --sides: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.1) 8%, rgb(0 0 0 / 0.5) 22%, #000 40%, #000 64%, rgb(0 0 0 / 0.5) 82%, rgb(0 0 0 / 0.1) 94%, transparent); }
     /* The same box as the stage, but not cut off at its sides: the opening itself does that. */
     .hero-air {
       display: block;
