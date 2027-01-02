@@ -114,10 +114,26 @@ import { url } from '../lib/url';
     };
     events.forEach((type) => document.addEventListener(type, once, true));
   };
+  // The music file is far bigger than any page, so the page (or the CalCup opening film) loads first. On a good
+  // connection that takes a moment; on a slow one it stops the music from making the film stutter.
+  const pageReady = () => new Promise<unknown>((done) => {
+    const film = document.querySelector<HTMLVideoElement>('[data-stage] video');
+    const arrived = () => !!film?.buffered.length && film.buffered.end(film.buffered.length - 1) >= film.duration - 0.1;
+    if (film && !arrived()) {
+      for (const type of ['progress', 'suspend', 'timeupdate']) film.addEventListener(type, () => arrived() && done(undefined));
+      for (const type of ['ended', 'error']) film.addEventListener(type, done, { once: true });
+      setTimeout(done, 9000); // the film can be taken away early, when the visitor scrolls on
+    } else if (document.readyState === 'complete') done(undefined);
+    else addEventListener('load', done, { once: true });
+  });
   // Visitors who paused the music before don't download it again unless they press play.
   if (audio && !stayOff()) {
-    audio.preload = 'auto';
-    start().then((playing) => playing || armFirstInteraction());
+    armFirstInteraction();
+    pageReady().then(() => {
+      if (stayOff()) return;
+      audio.preload = 'auto';
+      start();
+    });
   }
 
   // Out of the way while the visitor reads down the page, and back as soon as they scroll up. The styles for is-away

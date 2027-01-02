@@ -70,7 +70,7 @@ const initials = (n: string) =>
     <div data-reveal class="wrap relative grid items-center gap-8 py-12 sm:py-16 md:grid-cols-[auto_1fr]">
       <Crest team={team} variant="full" class="size-40 drop-shadow-[0_12px_30px_rgba(0,0,0,0.5)] sm:size-56" />
       <div>
-        <a href={calcupUrl('teams/')} class="label !text-cream/80 hover:!text-cream">← All teams</a>
+        <a href={calcupUrl('teams/')} class="label -my-3 inline-flex min-h-11 items-center !text-cream/80 hover:!text-cream">← All teams</a>
         <h1 class="display mt-3 text-6xl sm:text-8xl">{name}</h1>
         <div class="mt-5 flex flex-wrap gap-2">
           {region === 'Bay Area' ? <span class="chip !border-cream/30 !text-cream">Bay Area team</span> : <span class="chip !border-cream/30 !text-cream">Visiting team</span>}
