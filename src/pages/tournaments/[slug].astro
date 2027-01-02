@@ -40,7 +40,7 @@ const facts = [
   <section class="glow relative overflow-hidden border-b border-line">
     <div data-reveal class="wrap relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1fr_1.1fr]">
       <div>
-        <a href={url('tournaments/')} class="label hover:text-cream">← All tournaments</a>
+        <a href={url('tournaments/')} class="label -my-3 inline-flex min-h-11 items-center hover:text-cream">← All tournaments</a>
         <p class="eyebrow mt-6">{t.league ?? t.name}</p>
         <h1 class="display mt-3 text-6xl sm:text-8xl">{t.short}</h1>
         <p class:list={['mt-5 inline-block rounded-full px-4 py-1.5 font-display text-xl font-bold tracking-widest uppercase', champions ? 'bg-gold text-espresso' : 'border border-gold/60 text-gold']}>
